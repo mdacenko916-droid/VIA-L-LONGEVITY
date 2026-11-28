@@ -7,7 +7,7 @@
    Плеер: экран #sl-ov и стили sl-* из sleep.js, фон — записанные треки Pixabay по очереди (musicOn, docs/SLEEP-MUSIC-SOURCES.md; без сети — vialSleep._music), экран не гаснет.
    Рамка для сторов: «гипнотическая релаксация» / «аудиопрактика», без «лечения» и обещаний. */
 (function () {
-  var BASE = 'https://pub-2f2f1a44a98c46beabafa751ba849852.r2.dev/hypnosis/';
+  var BASE = 'https://interpreter.viaelcom.workers.dev/media/hypnosis/';
   var LANGS = ['ru', 'uk', 'es'];   // язык — сюда только когда все 8 его файлов лежат в R2
   var FILES = { 1: 's1', 2: 's2', 3: 's3', 4: 's4', 5: 's5', '6d': 's6d', '6n': 's6n', sos: 'sos' };
   var NIGHT = { 3: 1, '6n': 1 };   // ночные записи: в конце не возвращают, мелодия ещё 2 минуты
@@ -110,7 +110,7 @@
   // Фон под голосом (2026-11-26, выбор владельца): записанные треки Pixabay (docs/SLEEP-MUSIC-SOURCES.md) по очереди —
   // свой 195425 и 12 треков ритуала сна, каждый вечер с другого. Громкость зашита в файл (голос −16 LUFS; 195425 −30/−36,
   // треки сна −28/−35 — «Тише» почти одинаково). Нет сети / файла → мелодия, собранная на телефоне.
-  var R2 = 'https://pub-2f2f1a44a98c46beabafa751ba849852.r2.dev/';
+  var R2 = 'https://interpreter.viaelcom.workers.dev/media/';
   function musList() { var t = (window.vialSleep && vialSleep._tracks) || []; return ['h'].concat(t); }
   function musUrl(id, soft) { return id === 'h' ? R2 + 'hypnosis/music/195425' + (soft ? '-soft' : '') + '.m4a' : R2 + 'sleep/music/' + (soft ? 'soft/' : '') + id + '.m4a'; }
   function musicOn(my, i) {
