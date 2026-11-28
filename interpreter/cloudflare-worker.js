@@ -1416,6 +1416,8 @@ export default {
       if (path === '/specialists/public') return handleSpecialistsPublic(request, env, corsHeaders);
       // Полная библиотека: анонсы вышедших материалов — открыто всем (LIBRARY-FULL-MODEL §4).
       if (path === '/library/catalog') return handleLibraryCatalog(request, env, corsHeaders);
+      // Аудио «Прохлады» и голоса «Сна» из R2 через воркер (r2.dev в Испании режут блокировки LaLiga, 2026-11-28).
+      if (path.startsWith('/media/'))  return handleMedia(request, env, path);
       // Fitbit OAuth2 (self-serve) — connect ring/device, pull 7-day metrics
       if (path === '/fitbit/start')    return handleFitbitStart(request, env, corsHeaders);
       if (path === '/fitbit/callback') return handleFitbitCallback(request, env, corsHeaders);
@@ -4811,6 +4813,31 @@ async function cabinetIngestWeekly(env, code, text, lang, isMonth) {
 // ─────────────────────────────────────────────────────────────
 // Файлы чата (фото/голос) в R2. Публичный bucket vial-assets.
 const CHAT_PUBLIC_BASE = 'https://pub-2f2f1a44a98c46beabafa751ba849852.r2.dev';
+// GET /media/<hypnosis|sleep>/…/<файл>.m4a — аудио курсов из R2 (bucket vial-assets) с поддержкой Range.
+// Зачем через воркер: публичный r2.dev испанские провайдеры по выходным подменяют сертификатом-заглушкой
+// (блокировки трансляций LaLiga режут диапазоны Cloudflare) — 2026-11-28 на iPhone не грузился гипноз,
+// а «Сон» уходил в голос телефона. workers.dev при этом отвечал. Отдаём только эти два префикса.
+async function handleMedia(request, env, path) {
+  let key = '';
+  try { key = decodeURIComponent(path.slice('/media/'.length)); } catch (e) {}
+  if (!/^(hypnosis|sleep)\/[A-Za-z0-9_\/.-]+\.m4a$/.test(key) || key.includes('..')) return new Response('not found', { status: 404 });
+  const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
+  let range = null;
+  if (m && m[1] !== '') range = m[2] !== '' ? { offset: +m[1], length: Math.max(0, +m[2] - +m[1] + 1) } : { offset: +m[1] };
+  else if (m && m[2] !== '') range = { suffix: +m[2] };
+  const obj = await env.ASSETS.get(key, range ? { range } : {});
+  if (!obj) return new Response('not found', { status: 404 });
+  const h = new Headers({ 'Content-Type': 'audio/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'public, max-age=86400',
+                          'ETag': obj.httpEtag, 'Access-Control-Allow-Origin': '*' });
+  if (!range) { h.set('Content-Length', String(obj.size)); return new Response(obj.body, { headers: h }); }
+  const size = obj.size;
+  const start = range.suffix != null ? Math.max(0, size - range.suffix) : range.offset;
+  const end = range.suffix != null ? size - 1 : Math.min(size - 1, range.length != null ? range.offset + range.length - 1 : size - 1);
+  if (start >= size || end < start) { h.set('Content-Range', 'bytes */' + size); return new Response(null, { status: 416, headers: h }); }
+  h.set('Content-Range', 'bytes ' + start + '-' + end + '/' + size); h.set('Content-Length', String(end - start + 1));
+  return new Response(obj.body, { status: 206, headers: h });
+}
+
 // POST /chat/upload?code=<cardcode>&kind=image|audio  (тело = сырой файл) → {ok,url,type}.
 // Лёгкая авторизация: нужен реальный код карточки (его знают и клиент, и специалист).
 async function handleChatUpload(request, env, corsHeaders){

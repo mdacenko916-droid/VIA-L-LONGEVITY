@@ -376,7 +376,7 @@
   // ── записанный голос (Gemini TTS Achernar, 2026-11-25): фразы в R2 sleep/Achernar/<язык>/<fnv>.m4a ──
   // Озвучка — ~/Developer/VIA-L-HYPNOSIS/scripts/sleep_voice.py (имя файла = fnv() текста, как здесь).
   // Язык в REC_LANGS — только когда залиты ВСЕ его фразы. Нет файла / нет сети → до конца ритуала голос телефона.
-  var REC_BASE = 'https://pub-2f2f1a44a98c46beabafa751ba849852.r2.dev/sleep/Achernar/', REC_LANGS = ['ru', 'uk', 'es', 'en', 'de', 'pt'];
+  var REC_BASE = 'https://interpreter.viaelcom.workers.dev/media/sleep/Achernar/', REC_LANGS = ['ru', 'uk', 'es', 'en', 'de', 'pt'];
   var rec = null, recOff = false, recQ = [];   // recQ — обязательные фразы, ждущие конца текущей записи
   function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
   function recOn() { return !recOff && REC_LANGS.indexOf(L()) >= 0; }
@@ -526,7 +526,7 @@
   // Записанная музыка (2026-11-26, выбор владельца, Pixabay — docs/SLEEP-MUSIC-SOURCES.md): треки по очереди, каждый вечер
   // с другого. Громкость зашита в файл (−28 LUFS, «Тише» −35; голос −16): на iPhone audio.volume не работает.
   // Нет сети / файла → мелодия, собранная на телефоне (makeMusic).
-  var MUS_BASE = 'https://pub-2f2f1a44a98c46beabafa751ba849852.r2.dev/sleep/music/',
+  var MUS_BASE = 'https://interpreter.viaelcom.workers.dev/media/sleep/music/',
       TRACKS = ['636504', '562633', '614717', '627002', '628075', '587330', '626784', '580201', '577897', '578609', '587578', '571041'];
   function dayNum() { return Math.floor(Date.now() / 86400000); }
   function trackPlay(kind, i, my, keep) {
