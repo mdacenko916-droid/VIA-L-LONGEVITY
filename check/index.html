@@ -75,6 +75,12 @@
   .card b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;margin-bottom:4px}
   .card p{font-size:16px;color:var(--text-lt);margin-bottom:10px}
   .card .row{justify-content:flex-start}
+  .faq details{background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:'+';color:var(--text-lt);font-size:20px;line-height:1}
+  .faq details[open] summary::after{content:'−'}
+  .faq details p{font-size:16px;color:var(--text-lt);margin-top:8px}
   .err{color:var(--alert);font-size:16px}
   @media (max-width:360px){body,.msg{font-size:17px}.opt{font-size:17px;padding:13px 14px}}
 </style>
@@ -109,6 +115,11 @@ uk:{
   fine:'Розбір не ставить діагноз і не замінює візит до лікаря. Відповіді анонімні.',
   next:'Далі', write:'Написати', skip:'Пропустити', send:'Надіслати',
   hello:'Вітаю! Я поставлю 12 коротких питань. Можна відповідати «не знаю» — це теж відповідь.',
+  half:'Половина позаду — ще кілька питань 👍', almost:'Майже все — ще два кроки, і розбір готовий.',
+  faqH:'Часті питання',
+  faq:[['Це замінить лікаря?','Ні. Розбір допомагає зрозуміти, що з вами відбувається, і прийти до лікаря з правильними питаннями. Діагноз і лікування — тільки в лікаря.'],
+       ['Що вміє застосунок VIA-L?','Щодня за хвилину — короткий розбір вашого стану простими словами, меню й тренування на день. Раз на тиждень — підсумок і один головний крок. Є курси при припливах, проблемах зі сном, настроєм і вагою. Працює з кільцем чи годинником або без них. Перші 3 дні — безкоштовно.'],
+       ['Що буде на знайомстві з Мариною?','15 хвилин безкоштовно: обговорите свій розбір, і Марина підкаже, з чого почати саме вам. Це ні до чого не зобов’язує.']],
   safetyQ:'Спершу одна перевірка. Якщо зараз потрібна термінова допомога, з нею не можна чекати результату опитування. Чи є зараз щось із переліченого?',
   safety:{chest:'Сильний біль у грудях',breath:'Виражена задишка',faint:'Непритомність або стан, близький до неї',bleed:'Сильна кровотеча зі слабкістю або запамороченням',pmb:'Кровотеча після року без місячних',belly:'Раптовий сильний біль у животі або тазі',harm:'Я боюся, що можу заподіяти собі шкоду',none:'Нічого з переліченого'},
   stopT:'Будь ласка, зверніться по допомогу зараз',
@@ -153,6 +164,11 @@ ru:{
   fine:'Разбор не ставит диагноз и не заменяет визит к врачу. Ответы анонимны.',
   next:'Дальше', write:'Написать', skip:'Пропустить', send:'Отправить',
   hello:'Здравствуйте! Я задам 12 коротких вопросов. Можно отвечать «не знаю» — это тоже ответ.',
+  half:'Половина позади — ещё несколько вопросов 👍', almost:'Почти всё — ещё два шага, и разбор готов.',
+  faqH:'Частые вопросы',
+  faq:[['Это заменит врача?','Нет. Разбор помогает понять, что с вами происходит, и прийти к врачу с правильными вопросами. Диагноз и лечение — только у врача.'],
+       ['Что умеет приложение VIA-L?','Каждый день за минуту — короткий разбор вашего состояния простыми словами, меню и тренировка на день. Раз в неделю — итог и один главный шаг. Есть курсы при приливах, проблемах со сном, настроением и весом. Работает с кольцом или часами или без них. Первые 3 дня — бесплатно.'],
+       ['Что будет на знакомстве с Мариной?','15 минут бесплатно: обсудите свой разбор, и Марина подскажет, с чего начать именно вам. Это ни к чему не обязывает.']],
   safetyQ:'Сначала одна проверка. Если сейчас нужна срочная помощь, с ней нельзя ждать результата опроса. Есть ли сейчас что-то из перечисленного?',
   safety:{chest:'Сильная боль в груди',breath:'Выраженная одышка',faint:'Обморок или состояние, близкое к нему',bleed:'Сильное кровотечение со слабостью или головокружением',pmb:'Кровотечение после года без месячных',belly:'Внезапная сильная боль в животе или тазу',harm:'Я опасаюсь, что могу причинить себе вред',none:'Ничего из перечисленного'},
   stopT:'Пожалуйста, обратитесь за помощью сейчас',
@@ -197,6 +213,10 @@ es:{
   fine:'El análisis no es un diagnóstico ni sustituye la visita al médico. Las respuestas son anónimas.',
   next:'Siguiente', write:'Escribir', skip:'Omitir', send:'Enviar',
   hello:'¡Hola! Te haré 12 preguntas cortas. Puedes responder «no lo sé» — también es una respuesta.',
+  half:'Ya vas por la mitad — quedan pocas preguntas 👍', almost:'Casi listo — dos pasos más y tendrás tu análisis.',
+  faqH:'Preguntas frecuentes',
+  faq:[['¿Sustituye al médico?','No. El análisis te ayuda a entender qué te pasa y a llegar al médico con las preguntas adecuadas. El diagnóstico y el tratamiento son cosa del médico.'],
+       ['¿Qué hace la app VIA-L?','Cada día, en un minuto: un análisis breve de tu estado en palabras sencillas, menú y entrenamiento del día. Una vez por semana, un resumen y un paso principal. Tiene cursos para sofocos, sueño, ánimo y peso. Funciona con anillo o reloj, o sin ellos. Los 3 primeros días son gratis.']],
   safetyQ:'Primero, una comprobación. Si ahora necesitas ayuda urgente, no puede esperar al resultado de este cuestionario. ¿Tienes ahora algo de esto?',
   safety:{chest:'Dolor fuerte en el pecho',breath:'Falta de aire importante',faint:'Desmayo o sensación de estar a punto de desmayarte',bleed:'Sangrado abundante con debilidad o mareo',pmb:'Sangrado después de un año sin regla',belly:'Dolor fuerte y repentino en el abdomen o la pelvis',harm:'Temo hacerme daño',none:'Nada de esto'},
   stopT:'Por favor, pide ayuda ahora',
@@ -240,6 +260,10 @@ en:{
   fine:'This is not a diagnosis and does not replace a visit to a doctor. Answers are anonymous.',
   next:'Next', write:'Write', skip:'Skip', send:'Send',
   hello:'Hi! I’ll ask you 12 short questions. “I don’t know” is a fine answer too.',
+  half:'Halfway there — just a few more questions 👍', almost:'Almost done — two more steps and your summary is ready.',
+  faqH:'Common questions',
+  faq:[['Does this replace a doctor?','No. The summary helps you understand what’s going on and arrive at your doctor with the right questions. Diagnosis and treatment stay with your doctor.'],
+       ['What does the VIA-L app do?','Every day, in a minute: a short plain-language read of how you are, plus a menu and workout for the day. Once a week, a recap and one main step. Courses for hot flushes, sleep, mood and weight. Works with a ring or watch, or without. The first 3 days are free.']],
   safetyQ:'First, one check. If you need urgent help right now, it can’t wait for the result of a questionnaire. Do you have any of these right now?',
   safety:{chest:'Severe chest pain',breath:'Marked shortness of breath',faint:'Fainting or feeling close to fainting',bleed:'Heavy bleeding with weakness or dizziness',pmb:'Bleeding after a year without periods',belly:'Sudden severe pain in the abdomen or pelvis',harm:'I’m afraid I might harm myself',none:'None of these'},
   stopT:'Please get help now',
@@ -362,6 +386,7 @@ function ask(i){
   if(i>=STEPS.length){ askNote(); return; }
   var s=STEPS[i], key=s[0], q=L().q[key], opts=q[1];
   if(key==='also'){ opts={}; Object.keys(q[1]).forEach(function(k){ if(k!==A.main) opts[k]=q[1][k]; }); }  // главное не повторяем
+  if(i===6) say(L().half); else if(i===STEPS.length-1) say(L().almost);
   say(q[0]);
   choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; prog(i+2); ask(i+1); });
 }
@@ -420,6 +445,7 @@ function showReport(r){
       ? '<div class="card"><b>'+esc(t.calT)+'</b><p>'+esc(t.calP)+'</p><div class="row"><a class="btn" href="'+CAL+'" target="_blank" rel="noopener">'+esc(t.calB)+'</a></div></div>'+
         '<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>'
       : '<div class="card"><b>'+esc(t.wrT)+'</b><p>'+esc(t.wrP)+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a><a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a></div></div>')+
+    (t.faq?'<div class="faq"><h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join('')+'</div>':'')+
     '</div>';
   $('dl').onclick=download; $('ag').onclick=restart;
   scrollEnd();
