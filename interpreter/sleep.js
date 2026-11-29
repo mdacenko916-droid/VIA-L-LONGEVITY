@@ -599,7 +599,7 @@
   function player(p) {
     var o = ovEl();
     o.innerHTML = '<div class="sl-ov-in">'
-      + '<div class="sl-eyb">VIA·L · ' + esc(p.eyb || t('eyb')) + '</div>'
+      + '<div class="sl-eyb">' + esc(brand()) + ' · ' + esc(p.eyb || t('eyb')) + '</div>'
       + '<div class="sl-ov-t">' + esc(p.title) + '</div>'
       + (p.sub ? '<div class="sl-sub">' + esc(p.sub) + '</div>' : '')
       + '<div class="sl-ring"><div class="sl-circle' + (p.breath ? ' hy-breath' : '') + '" id="sl-circle"></div>'
