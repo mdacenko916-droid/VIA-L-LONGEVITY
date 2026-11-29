@@ -43,6 +43,13 @@
     // (i) в карточке — про голос и звук (2026-11-11, владелец: пути в настройках не называть — их меняют обновления)
     info: {ru:'Голос ритуала — встроенный голос вашего телефона, он работает без интернета. Его можно сменить или скачать более естественный в настройках телефона. Фон — тихая мелодия 60 ударов в минуту, она гаснет после ритуала. «Тише» делает мелодию тише голоса, общую громкость меняют кнопки телефона.',uk:'Голос ритуалу — вбудований голос вашого телефона, він працює без інтернету. Його можна змінити або завантажити природніший у налаштуваннях телефона. Фон — тиха мелодія 60 ударів на хвилину, вона згасає після ритуалу. «Тихіше» робить мелодію тихішою за голос, загальну гучність змінюють кнопки телефона.',en:'The ritual voice is your phone’s built-in voice and works offline. You can change it or download a more natural one in your phone’s settings. The background is a quiet melody at 60 beats per minute that fades after the ritual. “Softer” keeps the melody below the voice; your phone’s volume buttons set the overall level.',es:'La voz del ritual es la voz integrada de tu teléfono y funciona sin internet. Puedes cambiarla o descargar una más natural en los ajustes del teléfono. El fondo es una melodía suave de 60 pulsaciones por minuto que se apaga al terminar el ritual. «Más suave» deja la melodía por debajo de la voz; el volumen general se ajusta con los botones del teléfono.',de:'Die Stimme im Ritual ist die eingebaute Stimme deines Telefons und funktioniert ohne Internet. Du kannst sie in den Einstellungen des Telefons ändern oder eine natürlichere herunterladen. Im Hintergrund läuft eine leise Melodie mit 60 Schlägen pro Minute, die nach dem Ritual ausklingt. „Leiser“ hält die Melodie unter der Stimme; die Gesamtlautstärke regeln die Tasten des Telefons.',pt:'A voz do ritual é a voz embutida do seu celular e funciona sem internet. Você pode trocá-la ou baixar uma mais natural nas configurações do celular. O fundo é uma melodia suave de 60 batidas por minuto que se apaga depois do ritual. «Mais baixo» deixa a melodia abaixo da voz; o volume geral se ajusta nos botões do celular.',fr:'La voix du rituel est la voix intégrée de votre téléphone et fonctionne sans internet. Vous pouvez la changer ou en télécharger une plus naturelle dans les réglages du téléphone. En fond, une mélodie douce à 60 battements par minute, qui s’éteint après le rituel. « Plus doux » garde la mélodie sous la voix ; le volume général se règle avec les boutons du téléphone.',pl:'Głos rytuału to wbudowany głos Twojego telefonu i działa bez internetu. Możesz go zmienić albo pobrać bardziej naturalny w ustawieniach telefonu. W tle gra cicha melodia 60 uderzeń na minutę, która wygasa po rytuale. „Ciszej” ścisza melodię pod głos; ogólną głośność ustawiasz przyciskami telefonu.',it:'La voce del rituale è la voce integrata del tuo telefono e funziona senza internet. Puoi cambiarla o scaricarne una più naturale nelle impostazioni del telefono. Lo sfondo è una melodia leggera a 60 battiti al minuto che si spegne dopo il rituale. «Più piano» tiene la melodia sotto la voce; il volume generale si regola con i tasti del telefono.',he:'הקול בטקס הוא הקול המובנה של הטלפון, והוא עובד בלי אינטרנט. אפשר להחליף אותו או להוריד קול טבעי יותר בהגדרות הטלפון. ברקע מתנגנת מנגינה שקטה של 60 פעימות לדקה, שדועכת בסוף הטקס. «שקט יותר» משאיר את המנגינה מתחת לקול; את העוצמה הכללית מכוונים בכפתורי הטלפון.',ja:'習慣の声はスマートフォンに内蔵された音声で、インターネットなしで使えます。スマートフォンの設定で変更したり、より自然な音声をダウンロードしたりできます。背景は1分間60拍の静かなメロディで、習慣が終わると消えていきます。「控えめ」にするとメロディが声より小さくなります。全体の音量はスマートフォンの音量ボタンで調整できます。',ko:'루틴의 목소리는 휴대폰에 내장된 음성이라 인터넷 없이도 작동해요. 휴대폰 설정에서 바꾸거나 더 자연스러운 음성을 내려받을 수 있어요. 배경은 분당 60박의 조용한 멜로디이고, 루틴이 끝나면 사라져요. ‘더 작게’를 고르면 멜로디가 목소리보다 작아져요. 전체 음량은 휴대폰 음량 버튼으로 조절해요.'},
     info_rec: {ru:'Голос ритуала — записанный спокойный голос, для него нужен интернет. Без сети ритуал читает встроенный голос телефона. Фон — тихая мелодия 60 ударов в минуту, она гаснет после ритуала. «Тише» делает мелодию тише голоса, общую громкость меняют кнопки телефона.',uk:'Голос ритуалу — записаний спокійний голос, для нього потрібен інтернет. Без мережі ритуал читає вбудований голос телефона. Фон — тиха мелодія 60 ударів на хвилину, вона згасає після ритуалу. «Тихіше» робить мелодію тихішою за голос, загальну гучність змінюють кнопки телефона.',en:'The ritual voice is a recorded calm voice and needs internet. Offline, the ritual uses your phone’s built-in voice. The background is a quiet melody at 60 beats per minute that fades after the ritual. “Softer” keeps the melody below the voice; your phone’s volume buttons set the overall level.',es:'La voz del ritual es una voz tranquila grabada y necesita internet. Sin conexión, el ritual usa la voz integrada del teléfono. El fondo es una melodía suave de 60 pulsaciones por minuto que se apaga al terminar el ritual. «Más suave» deja la melodía por debajo de la voz; el volumen general se ajusta con los botones del teléfono.',de:'Die Stimme im Ritual ist eine aufgenommene ruhige Stimme und braucht Internet. Offline liest das Ritual mit der eingebauten Stimme deines Telefons. Im Hintergrund läuft eine leise Melodie mit 60 Schlägen pro Minute, die nach dem Ritual ausklingt. „Leiser“ hält die Melodie unter der Stimme; die Gesamtlautstärke regeln die Tasten des Telefons.',pt:'A voz do ritual é uma voz calma gravada e precisa de internet. Sem conexão, o ritual usa a voz embutida do celular. O fundo é uma melodia suave de 60 batidas por minuto que se apaga depois do ritual. «Mais baixo» deixa a melodia abaixo da voz; o volume geral se ajusta nos botões do celular.',fr:'La voix du rituel est une voix calme enregistrée et nécessite internet. Hors ligne, le rituel utilise la voix intégrée du téléphone. En fond, une mélodie douce à 60 battements par minute, qui s’éteint après le rituel. « Plus doux » garde la mélodie sous la voix ; le volume général se règle avec les boutons du téléphone.',pl:'Głos rytuału to nagrany spokojny głos i potrzebuje internetu. Bez sieci rytuał czyta wbudowanym głosem telefonu. W tle gra cicha melodia 60 uderzeń na minutę, która wygasa po rytuale. „Ciszej” ścisza melodię pod głos; ogólną głośność ustawiasz przyciskami telefonu.',it:'La voce del rituale è una voce calma registrata e serve internet. Senza rete, il rituale usa la voce integrata del telefono. Lo sfondo è una melodia leggera a 60 battiti al minuto che si spegne dopo il rituale. «Più piano» tiene la melodia sotto la voce; il volume generale si regola con i tasti del telefono.',he:'הקול בטקס הוא קול רגוע מוקלט, ונדרש לו אינטרנט. בלי רשת הטקס משתמש בקול המובנה של הטלפון. ברקע מתנגנת מנגינה שקטה של 60 פעימות לדקה, שדועכת בסוף הטקס. «שקט יותר» משאיר את המנגינה מתחת לקול; את העוצמה הכללית מכוונים בכפתורי הטלפון.',ja:'習慣の声は録音された落ち着いた声で、インターネットが必要です。オフラインのときはスマートフォンの内蔵音声で読み上げます。背景は1分間60拍の静かなメロディで、習慣が終わると消えていきます。「控えめ」にするとメロディが声より小さくなります。全体の音量はスマートフォンの音量ボタンで調整できます。',ko:'루틴의 목소리는 녹음된 차분한 목소리라 인터넷이 필요해요. 오프라인에서는 휴대폰 내장 음성으로 읽어요. 배경은 분당 60박의 조용한 멜로디이고, 루틴이 끝나면 사라져요. ‘더 작게’를 고르면 멜로디가 목소리보다 작아져요. 전체 음량은 휴대폰 음량 버튼으로 조절해요.'},
+    eyb_r: {ru:'Вечерняя практика',uk:'Вечірня практика',en:'Evening practice',es:'Práctica de la noche',de:'Abendübung',pt:'Prática da noite',fr:'Pratique du soir',pl:'Praktyka wieczorna',it:'Pratica serale',he:'תרגול ערב',ja:'夜のプラクティス',ko:'저녁 연습'},
+    min_self: {ru:'{n} минут для себя',uk:'{n} хвилин для себе',en:'{n} minutes for yourself',es:'{n} minutos para ti',de:'{n} Minuten für dich',pt:'{n} minutos para você',fr:'{n} minutes pour vous',pl:'{n} minut dla siebie',it:'{n} minuti per te',he:'{n} דקות בשבילך',ja:'自分のための{n}分',ko:'나를 위한 {n}분'},
+    dur_lbl: {ru:'До конца практики',uk:'До кінця практики',en:'Until the end',es:'Hasta el final',de:'Bis zum Ende',pt:'Até o fim',fr:'Jusqu’à la fin',pl:'Do końca',it:'Alla fine',he:'עד הסוף',ja:'終了まで',ko:'끝까지'},
+    calmly: {ru:'спокойно',uk:'спокійно',en:'gently',es:'con calma',de:'ruhig',pt:'com calma',fr:'calmement',pl:'spokojnie',it:'con calma',he:'בנחת',ja:'ゆっくり',ko:'천천히'},
+    sec_breath: {ru:'Дышите в своём ритме',uk:'Дихайте у своєму ритмі',en:'Breathe at your own pace',es:'Respira a tu ritmo',de:'Atme in deinem Rhythmus',pt:'Respire no seu ritmo',fr:'Respirez à votre rythme',pl:'Oddychaj we własnym rytmie',it:'Respira al tuo ritmo',he:'נשמי בקצב שלך',ja:'自分のペースで呼吸を',ko:'나만의 속도로 숨 쉬세요'},
+    sec_pmr: {ru:'Напрячь и отпустить',uk:'Напружити й відпустити',en:'Tense and release',es:'Tensar y soltar',de:'Anspannen und loslassen',pt:'Tensionar e soltar',fr:'Contracter et relâcher',pl:'Napnij i puść',it:'Contrarre e rilasciare',he:'לכווץ ולשחרר',ja:'力を入れて、ゆるめる',ko:'긴장했다가 풀기'},
+    sec_scan: {ru:'Внимание к телу',uk:'Увага до тіла',en:'Attention to the body',es:'Atención al cuerpo',de:'Achtsam durch den Körper',pt:'Atenção ao corpo',fr:'Attention au corps',pl:'Uwaga na ciało',it:'Attenzione al corpo',he:'קשב לגוף',ja:'体に意識を向ける',ko:'몸에 주의 기울이기'},
     eyb: {ru:'Ночная практика',uk:'Нічна практика',en:'Night practice',es:'Práctica nocturna',de:'Nächtliche Übung',pt:'Prática noturna',fr:'Pratique nocturne',pl:'Praktyka nocna',it:'Pratica notturna',he:'תרגול לילה',ja:'夜のプラクティス',ko:'밤 연습'},
     calm: {ru:'Покой',uk:'Спокій',en:'Calm',es:'Calma',de:'Ruhe',pt:'Calma',fr:'Calme',pl:'Spokój',it:'Calma',he:'שלווה',ja:'静けさ',ko:'평온'},
     sub_s: {ru:'Дыхание и расслабление',uk:'Дихання та розслаблення',en:'Breathing and relaxation',es:'Respiración y relajación',de:'Atmung und Entspannung',pt:'Respiração e relaxamento',fr:'Respiration et détente',pl:'Oddech i relaks',it:'Respiro e rilassamento',he:'נשימה והרפיה',ja:'呼吸とリラックス',ko:'호흡과 이완'},
@@ -592,21 +599,42 @@
   function player(p) {
     var o = ovEl();
     o.innerHTML = '<div class="sl-ov-in">'
-      + '<div class="sl-eyb">VIA·L · ' + esc(t('eyb')) + '</div>'
+      + '<div class="sl-eyb">VIA·L · ' + esc(p.eyb || t('eyb')) + '</div>'
       + '<div class="sl-ov-t">' + esc(p.title) + '</div>'
       + (p.sub ? '<div class="sl-sub">' + esc(p.sub) + '</div>' : '')
       + '<div class="sl-ring"><div class="sl-circle' + (p.breath ? ' hy-breath' : '') + '" id="sl-circle"></div>'
-      + '<div class="sl-core"><span class="sl-ico">' + (p.icon || '☾') + '</span><span class="sl-calm">' + esc(t('calm')) + '</span></div></div>'
-      + '<div class="sl-clock" id="sl-clock"></div>'
-      + (p.card || '<div class="sl-ov-tx" id="sl-tx"></div>')
+      + '<div class="sl-core"><span class="sl-ico">' + (p.icon || '☾') + '</span><span class="sl-ph" id="sl-ph"></span><span class="sl-cnt" id="sl-cnt"></span>'
+      + '<span class="sl-calm" id="sl-calm">' + esc(t('calm')) + '</span></div></div>'
+      + (p.body || '<div class="sl-clock" id="sl-clock"></div>' + (p.card || ''))
       + '<button type="button" class="sl-stop" onclick="' + p.stop + '">' + esc(t('stop')) + '</button>'
       + '<div class="sl-ov-keep">' + esc(t('hint')) + '</div></div>';
     o.style.display = 'flex'; dimArm();
     return o;
   }
   function clockSet(sec) { var e = $('sl-clock'); if (e) e.textContent = sec == null ? '' : (Math.floor(Math.max(0, sec) / 60) + ':' + ('0' + Math.max(0, Math.round(sec)) % 60).slice(-2)); }
-  function clockRun(sec) { clearInterval(clk); var end = Date.now() + sec * 1000; clockSet(sec); clk = setInterval(function () { clockSet((end - Date.now()) / 1000); }, 1000); }
-  function overlay(title) { return player({ title: title, sub: t('sub_s'), stop: 'vialSleep.stop()' }); }
+  function clockRun(sec) { clearInterval(clk); var end = Date.now() + sec * 1000; clockSet(sec); clk = setInterval(function () { var left = (end - Date.now()) / 1000, b = $('sl-bar'); clockSet(left); if (b) b.style.width = Math.min(100, 100 * (1 - left / sec)).toFixed(1) + '%'; }, 1000); }
+  // «Ритуал перед сном» (2026-11-29, второй макет): кольцо ведёт дыхание (вдох/выдох + счёт), под ним фраза крупнее,
+  // карточка этапа, «до конца практики» с полоской. «Не спится» — то же без подзаголовка минут.
+  function overlay(title) {
+    var r = title === t('ritual');
+    return player({ title: title, eyb: r ? t('eyb_r') : t('eyb'), sub: r ? t('min_self').replace('{n}', settings().dur) : t('sub_s'), stop: 'vialSleep.stop()',
+      body: '<div class="sl-ov-tx" id="sl-tx"></div>'
+        + '<div class="sl-pcard sl-sec" id="sl-sec" hidden><div class="sl-sec-t" id="sl-sec-t"></div><div class="sl-ptx" id="sl-sec-x"></div></div>'
+        + '<div class="sl-dur"><div class="sl-dur-l">' + esc(t('dur_lbl')) + '</div><div class="sl-clock" id="sl-clock"></div><div class="sl-bar"><i id="sl-bar"></i></div></div>' });
+  }
+  var phT = null;
+  function phase(word, sec) {
+    clearInterval(phT); var ph = $('sl-ph'), n = $('sl-cnt'), cl = $('sl-calm'); if (!ph) return;
+    var c = sec; ph.textContent = word; if (cl) cl.textContent = t('calmly');
+    var upd = function () { if (n) n.textContent = ('0' + Math.max(1, c)).slice(-2); c--; if (c < 1) clearInterval(phT); };
+    upd(); phT = setInterval(upd, 1000);
+  }
+  function rest() { clearInterval(phT); var ph = $('sl-ph'), n = $('sl-cnt'), cl = $('sl-calm'); if (ph) ph.textContent = ''; if (n) n.textContent = ''; if (cl) cl.textContent = t('calm'); }
+  function section(kind) {
+    rest(); var b = $('sl-sec'); if (!b) return;
+    b.hidden = false; $('sl-sec-t').textContent = t('sec_' + kind);
+    $('sl-sec-x').textContent = tr({ breath: SAY.breath, pmr: SAY.pmr_in, scan: SAY.scan_in }[kind]);
+  }
   function show(text) { var e = $('sl-tx'); if (e) e.textContent = text; }
   // Пул фраз (sleep-phrases.js): каждый вечер — свой сдвиг по кругу, внутри ритуала фразы не повторяются.
   var cursor = {};
@@ -623,18 +651,22 @@
   // (дыхание или мысли), между ними — снова тихие «вдох/выдох». Тишины длиннее одного цикла (10 с) нет.
   function breathe(at, sec, mindToo) {
     var cyc = Math.floor(sec / 10);
+    later(function () { section('breath'); }, at * 1000);
     for (var i = 0; i < cyc; i++) (function (i) {
       var talk = i >= 3 && i % 2 === 1;
       later(function () { var c = $('sl-circle'); if (c) { c.style.transition = 'transform 4s ease-in-out'; c.style.transform = 'scale(1.2)'; }
-        if (talk) filler(pool(mindToo && i % 4 === 3 ? 'mind' : 'breath')); else { show(t('b_in')); say(t('b_in')); } }, (at + i * 10) * 1000);
+        phase(t('b_in'), 4);   // кольцо ведёт дыхание: «вдох» и счёт 04→01 (на экране — всегда, голосом — не во время фразы)
+        if (talk) filler(pool(mindToo && i % 4 === 3 ? 'mind' : 'breath')); else say(t('b_in')); }, (at + i * 10) * 1000);
       later(function () { var c = $('sl-circle'); if (c) { c.style.transition = 'transform 6s ease-in-out'; c.style.transform = 'scale(1)'; }
-        if (!talk) { show(t('b_out')); say(t('b_out')); } }, (at + i * 10 + 4) * 1000);
+        phase(t('b_out'), 6);
+        if (!talk) say(t('b_out')); }, (at + i * 10 + 4) * 1000);
     })(i);
+    later(rest, (at + cyc * 10) * 1000);
     return at + cyc * 10;
   }
   // Блок практики: вступление, затем пункты списка; между ними — фразы из пула каждые ~11 с (тело и мысли по очереди).
   function phrases(at, sec, intro, list) {
-    later(function () { line(tr(intro)); }, at * 1000);
+    later(function () { section(intro === SAY.pmr_in ? 'pmr' : 'scan'); line(tr(intro)); }, at * 1000);
     var slot = (sec - 10) / list.length;
     list.forEach(function (p, i) {
       var t0 = at + (recOn() ? 16 : 10) + i * slot;   // записанное вступление длиннее голоса телефона
@@ -678,9 +710,9 @@
     later(function () { finish(); }, (at + 2) * 1000);
     clockRun(at + 2);
   }
-  function finish() { clearInterval(clk); undim(); if (curKind) logUse(curKind, true); curKind = ''; active = false; noiseStop(false); awakeOff(); var o = $('sl-ov'); if (o) o.style.display = 'none'; run++; }
+  function finish() { clearInterval(clk); clearInterval(phT); undim(); if (curKind) logUse(curKind, true); curKind = ''; active = false; noiseStop(false); awakeOff(); var o = $('sl-ov'); if (o) o.style.display = 'none'; run++; }
   function stop(quiet) {
-    clearInterval(clk); undim(); active = false; curKind = ""; run++; timers.forEach(clearTimeout); timers = []; hush(); noiseStop(true); awakeOff();
+    clearInterval(clk); clearInterval(phT); undim(); active = false; curKind = ""; run++; timers.forEach(clearTimeout); timers = []; hush(); noiseStop(true); awakeOff();
     var o = $('sl-ov'); if (o && !quiet) o.style.display = 'none';
   }
 
@@ -742,6 +774,10 @@
     + '.sl-ring{position:relative;width:min(230px,58vw);aspect-ratio:1;margin:22px auto 14px;border-radius:50%;border:1px solid rgba(238,175,84,.55);}'
     + '.sl-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold-lt);}'
     + '.sl-ico{font-size:22px;line-height:1;}.sl-calm{font-size:13px;letter-spacing:.14em;text-transform:uppercase;}'
+    + '.sl-ph{font-size:30px;line-height:1.1;}.sl-cnt{font-size:40px;font-weight:600;line-height:1;font-variant-numeric:tabular-nums;}.sl-ph:empty,.sl-cnt:empty{display:none;}'
+    + '.sl-ph:not(:empty)~.sl-calm{text-transform:none;letter-spacing:0;font-size:14px;color:rgba(255,255,255,.6);}.sl-core{gap:6px;}'
+    + '.sl-pcard.sl-sec{text-align:center;}.sl-sec-t{font-size:19px;color:var(--gold-lt);margin-bottom:6px;}'
+    + '.sl-dur{margin-top:16px;}.sl-dur-l{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.5);}.sl-dur .sl-clock{font-size:30px;min-height:38px;}.sl-dur .sl-bar{margin:8px 0 0;}'
     + '.sl-clock{min-height:44px;font-size:38px;font-weight:600;color:var(--gold-lt);font-variant-numeric:tabular-nums;letter-spacing:.02em;}'
     + '.sl-pcard{margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.045);text-align:start;}'
     + '.sl-prow{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.7);}.sl-prow b{font-weight:400;letter-spacing:.12em;text-transform:uppercase;}'
@@ -752,7 +788,7 @@
     + '@media (prefers-reduced-motion:reduce){.hy-breath{animation:none;}}'
     + '.sl-ov-t{font-family:"Playfair Display",serif;color:var(--gold-lt);font-size:34px;line-height:1.15;margin:8px 0 4px;text-wrap:balance;}'
     + '.sl-circle{position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(238,175,84,.28);background:radial-gradient(circle,rgba(238,175,84,.12),rgba(238,175,84,.03) 70%);}'
-    + '.sl-ov-tx{min-height:44px;color:rgba(255,255,255,.6);font-size:var(--fs-body);line-height:1.5;}'
+    + '.sl-ov-tx{min-height:50px;color:rgba(255,255,255,.82);font-size:17px;line-height:1.45;}'
     + '.sl-ov-keep{font-size:12px;color:rgba(255,255,255,.35);margin:12px 0 4px;line-height:1.4;}'
     + '#sl-ov .sl-btn{opacity:.6;}'
     + '.sl-ta{width:100%;min-height:140px;margin-top:14px;border-radius:14px;background:#0d0d0d;color:var(--t1);border:1px solid rgba(255,255,255,.14);padding:10px;font-size:var(--fs-body);font-family:inherit;box-sizing:border-box;}';
