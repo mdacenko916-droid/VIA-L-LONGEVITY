@@ -179,7 +179,8 @@
     mel: function (m) { var s = get(); s.mel = m; put(s); card(); },
     info: function () { infoOpen = !infoOpen; var e = $('hy-info'); if (e) e.hidden = !infoOpen; },
     list: function () { listOpen = !listOpen; card(); },
-    langs: LANGS
+    langs: LANGS, avail: avail, weekKey: function () { return key6(week()); }, label: function (k) { return t(k); }
   };
   card();
+  try { if (window.vialSleep && vialSleep.quick) vialSleep.quick(); } catch (e) {}   // полоска «без прохода» — уже с «Прохладой»
 })();
