@@ -43,6 +43,10 @@
     // (i) в карточке — про голос и звук (2026-11-11, владелец: пути в настройках не называть — их меняют обновления)
     info: {ru:'Голос ритуала — встроенный голос вашего телефона, он работает без интернета. Его можно сменить или скачать более естественный в настройках телефона. Фон — тихая мелодия 60 ударов в минуту, она гаснет после ритуала. «Тише» делает мелодию тише голоса, общую громкость меняют кнопки телефона.',uk:'Голос ритуалу — вбудований голос вашого телефона, він працює без інтернету. Його можна змінити або завантажити природніший у налаштуваннях телефона. Фон — тиха мелодія 60 ударів на хвилину, вона згасає після ритуалу. «Тихіше» робить мелодію тихішою за голос, загальну гучність змінюють кнопки телефона.',en:'The ritual voice is your phone’s built-in voice and works offline. You can change it or download a more natural one in your phone’s settings. The background is a quiet melody at 60 beats per minute that fades after the ritual. “Softer” keeps the melody below the voice; your phone’s volume buttons set the overall level.',es:'La voz del ritual es la voz integrada de tu teléfono y funciona sin internet. Puedes cambiarla o descargar una más natural en los ajustes del teléfono. El fondo es una melodía suave de 60 pulsaciones por minuto que se apaga al terminar el ritual. «Más suave» deja la melodía por debajo de la voz; el volumen general se ajusta con los botones del teléfono.',de:'Die Stimme im Ritual ist die eingebaute Stimme deines Telefons und funktioniert ohne Internet. Du kannst sie in den Einstellungen des Telefons ändern oder eine natürlichere herunterladen. Im Hintergrund läuft eine leise Melodie mit 60 Schlägen pro Minute, die nach dem Ritual ausklingt. „Leiser“ hält die Melodie unter der Stimme; die Gesamtlautstärke regeln die Tasten des Telefons.',pt:'A voz do ritual é a voz embutida do seu celular e funciona sem internet. Você pode trocá-la ou baixar uma mais natural nas configurações do celular. O fundo é uma melodia suave de 60 batidas por minuto que se apaga depois do ritual. «Mais baixo» deixa a melodia abaixo da voz; o volume geral se ajusta nos botões do celular.',fr:'La voix du rituel est la voix intégrée de votre téléphone et fonctionne sans internet. Vous pouvez la changer ou en télécharger une plus naturelle dans les réglages du téléphone. En fond, une mélodie douce à 60 battements par minute, qui s’éteint après le rituel. « Plus doux » garde la mélodie sous la voix ; le volume général se règle avec les boutons du téléphone.',pl:'Głos rytuału to wbudowany głos Twojego telefonu i działa bez internetu. Możesz go zmienić albo pobrać bardziej naturalny w ustawieniach telefonu. W tle gra cicha melodia 60 uderzeń na minutę, która wygasa po rytuale. „Ciszej” ścisza melodię pod głos; ogólną głośność ustawiasz przyciskami telefonu.',it:'La voce del rituale è la voce integrata del tuo telefono e funziona senza internet. Puoi cambiarla o scaricarne una più naturale nelle impostazioni del telefono. Lo sfondo è una melodia leggera a 60 battiti al minuto che si spegne dopo il rituale. «Più piano» tiene la melodia sotto la voce; il volume generale si regola con i tasti del telefono.',he:'הקול בטקס הוא הקול המובנה של הטלפון, והוא עובד בלי אינטרנט. אפשר להחליף אותו או להוריד קול טבעי יותר בהגדרות הטלפון. ברקע מתנגנת מנגינה שקטה של 60 פעימות לדקה, שדועכת בסוף הטקס. «שקט יותר» משאיר את המנגינה מתחת לקול; את העוצמה הכללית מכוונים בכפתורי הטלפון.',ja:'習慣の声はスマートフォンに内蔵された音声で、インターネットなしで使えます。スマートフォンの設定で変更したり、より自然な音声をダウンロードしたりできます。背景は1分間60拍の静かなメロディで、習慣が終わると消えていきます。「控えめ」にするとメロディが声より小さくなります。全体の音量はスマートフォンの音量ボタンで調整できます。',ko:'루틴의 목소리는 휴대폰에 내장된 음성이라 인터넷 없이도 작동해요. 휴대폰 설정에서 바꾸거나 더 자연스러운 음성을 내려받을 수 있어요. 배경은 분당 60박의 조용한 멜로디이고, 루틴이 끝나면 사라져요. ‘더 작게’를 고르면 멜로디가 목소리보다 작아져요. 전체 음량은 휴대폰 음량 버튼으로 조절해요.'},
     info_rec: {ru:'Голос ритуала — записанный спокойный голос, для него нужен интернет. Без сети ритуал читает встроенный голос телефона. Фон — тихая мелодия 60 ударов в минуту, она гаснет после ритуала. «Тише» делает мелодию тише голоса, общую громкость меняют кнопки телефона.',uk:'Голос ритуалу — записаний спокійний голос, для нього потрібен інтернет. Без мережі ритуал читає вбудований голос телефона. Фон — тиха мелодія 60 ударів на хвилину, вона згасає після ритуалу. «Тихіше» робить мелодію тихішою за голос, загальну гучність змінюють кнопки телефона.',en:'The ritual voice is a recorded calm voice and needs internet. Offline, the ritual uses your phone’s built-in voice. The background is a quiet melody at 60 beats per minute that fades after the ritual. “Softer” keeps the melody below the voice; your phone’s volume buttons set the overall level.',es:'La voz del ritual es una voz tranquila grabada y necesita internet. Sin conexión, el ritual usa la voz integrada del teléfono. El fondo es una melodía suave de 60 pulsaciones por minuto que se apaga al terminar el ritual. «Más suave» deja la melodía por debajo de la voz; el volumen general se ajusta con los botones del teléfono.',de:'Die Stimme im Ritual ist eine aufgenommene ruhige Stimme und braucht Internet. Offline liest das Ritual mit der eingebauten Stimme deines Telefons. Im Hintergrund läuft eine leise Melodie mit 60 Schlägen pro Minute, die nach dem Ritual ausklingt. „Leiser“ hält die Melodie unter der Stimme; die Gesamtlautstärke regeln die Tasten des Telefons.',pt:'A voz do ritual é uma voz calma gravada e precisa de internet. Sem conexão, o ritual usa a voz embutida do celular. O fundo é uma melodia suave de 60 batidas por minuto que se apaga depois do ritual. «Mais baixo» deixa a melodia abaixo da voz; o volume geral se ajusta nos botões do celular.',fr:'La voix du rituel est une voix calme enregistrée et nécessite internet. Hors ligne, le rituel utilise la voix intégrée du téléphone. En fond, une mélodie douce à 60 battements par minute, qui s’éteint après le rituel. « Plus doux » garde la mélodie sous la voix ; le volume général se règle avec les boutons du téléphone.',pl:'Głos rytuału to nagrany spokojny głos i potrzebuje internetu. Bez sieci rytuał czyta wbudowanym głosem telefonu. W tle gra cicha melodia 60 uderzeń na minutę, która wygasa po rytuale. „Ciszej” ścisza melodię pod głos; ogólną głośność ustawiasz przyciskami telefonu.',it:'La voce del rituale è una voce calma registrata e serve internet. Senza rete, il rituale usa la voce integrata del telefono. Lo sfondo è una melodia leggera a 60 battiti al minuto che si spegne dopo il rituale. «Più piano» tiene la melodia sotto la voce; il volume generale si regola con i tasti del telefono.',he:'הקול בטקס הוא קול רגוע מוקלט, ונדרש לו אינטרנט. בלי רשת הטקס משתמש בקול המובנה של הטלפון. ברקע מתנגנת מנגינה שקטה של 60 פעימות לדקה, שדועכת בסוף הטקס. «שקט יותר» משאיר את המנגינה מתחת לקול; את העוצמה הכללית מכוונים בכפתורי הטלפון.',ja:'習慣の声は録音された落ち着いた声で、インターネットが必要です。オフラインのときはスマートフォンの内蔵音声で読み上げます。背景は1分間60拍の静かなメロディで、習慣が終わると消えていきます。「控えめ」にするとメロディが声より小さくなります。全体の音量はスマートフォンの音量ボタンで調整できます。',ko:'루틴의 목소리는 녹음된 차분한 목소리라 인터넷이 필요해요. 오프라인에서는 휴대폰 내장 음성으로 읽어요. 배경은 분당 60박의 조용한 멜로디이고, 루틴이 끝나면 사라져요. ‘더 작게’를 고르면 멜로디가 목소리보다 작아져요. 전체 음량은 휴대폰 음량 버튼으로 조절해요.'},
+    eyb: {ru:'Ночная практика',uk:'Нічна практика',en:'Night practice',es:'Práctica nocturna',de:'Nächtliche Übung',pt:'Prática noturna',fr:'Pratique nocturne',pl:'Praktyka nocna',it:'Pratica notturna',he:'תרגול לילה',ja:'夜のプラクティス',ko:'밤 연습'},
+    calm: {ru:'Покой',uk:'Спокій',en:'Calm',es:'Calma',de:'Ruhe',pt:'Calma',fr:'Calme',pl:'Spokój',it:'Calma',he:'שלווה',ja:'静けさ',ko:'평온'},
+    sub_s: {ru:'Дыхание и расслабление',uk:'Дихання та розслаблення',en:'Breathing and relaxation',es:'Respiración y relajación',de:'Atmung und Entspannung',pt:'Respiração e relaxamento',fr:'Respiration et détente',pl:'Oddech i relaks',it:'Respiro e rilassamento',he:'נשימה והרפיה',ja:'呼吸とリラックス',ko:'호흡과 이완'},
+    hint: {ru:'Положите телефон рядом — экран сам потемнеет. Не блокируйте его.',uk:'Покладіть телефон поруч — екран сам потемніє. Не блокуйте його.',en:'Put the phone down nearby — the screen will dim by itself. Don’t lock it.',es:'Deja el teléfono cerca: la pantalla se oscurecerá sola. No la bloquees.',de:'Leg das Telefon neben dich – der Bildschirm dunkelt von selbst ab. Sperr ihn nicht.',pt:'Deixe o celular por perto — a tela escurece sozinha. Não bloqueie.',fr:'Posez le téléphone près de vous : l’écran s’assombrira tout seul. Ne le verrouillez pas.',pl:'Odłóż telefon obok — ekran sam przygaśnie. Nie blokuj go.',it:'Appoggia il telefono vicino: lo schermo si scurirà da solo. Non bloccarlo.',he:'הניחי את הטלפון לידך — המסך יחשיך מעצמו. אל תנעלי אותו.',ja:'スマートフォンをそばに置いてください。画面は自動で暗くなります。ロックはしないでください。',ko:'휴대폰을 곁에 두세요. 화면은 저절로 어두워져요. 잠그지는 마세요.'},
     // «Читать о сне»: 5 статей «Основ» раздела «Сон: КПТ-И» (articles.js) + исследования о сне в Библиотеке VIA-L
     read: {ru:'Читать о сне',uk:'Читати про сон',en:'Read about sleep',es:'Leer sobre el sueño',de:'Über Schlaf lesen',pt:'Ler sobre o sono',fr:'Lire sur le sommeil',pl:'Czytaj o śnie',it:'Leggi sul sonno',he:'לקרוא על שינה',ja:'睡眠について読む',ko:'수면에 대해 읽기'},
     read_res: {ru:'Исследования о сне',uk:'Дослідження про сон',en:'Sleep research',es:'Estudios sobre el sueño',de:'Studien zum Schlaf',pt:'Estudos sobre o sono',fr:'Études sur le sommeil',pl:'Badania o śnie',it:'Studi sul sonno',he:'מחקרים על שינה',ja:'睡眠の研究',ko:'수면 연구'},
@@ -566,16 +570,43 @@
   // ── экран-плеер (общий для ритуала и «Не спится») ──
   var run = 0, timers = [];
   function later(fn, ms) { var my = run; timers.push(setTimeout(function () { if (my === run) fn(); }, ms)); }
-  function overlay(title) {
+  // Экран прослушивания (2026-11-29, макет владельца): тёплый графит, кольцо «дыхания», таймер, лёгкая кнопка.
+  // Через 20 с экран гаснет почти полностью (ночью не светит в глаза); касание возвращает его на 20 с —
+  // первое касание по тёмному экрану только будит и не нажимает «Остановить». Общий с «Прохладой» (hypnosis.js → _player).
+  var dimT = null, wokeAt = 0, clk = null;
+  function undim() { clearTimeout(dimT); var o = $('sl-ov'); if (o) o.classList.remove('dim'); }
+  function dimArm() { undim(); dimT = setTimeout(function () { var o = $('sl-ov'); if (o && o.querySelector('.sl-ring') && o.style.display !== 'none') o.classList.add('dim'); }, 20000); }
+  function ovEl() {
     var o = $('sl-ov');
-    if (!o) { o = document.createElement('div'); o.id = 'sl-ov'; document.body.appendChild(o); }
-    o.innerHTML = '<div class="sl-ov-in"><div class="sl-ov-t">' + esc(title) + '</div>'
-      + '<div class="sl-circle" id="sl-circle"></div><div class="sl-ov-tx" id="sl-tx"></div>'
-      + '<div class="sl-ov-keep">' + esc(t('keep')) + '</div>'
-      + '<button type="button" class="sl-btn" onclick="vialSleep.stop()">' + esc(t('stop')) + '</button></div>';
-    o.style.display = 'flex';
+    if (!o) {
+      o = document.createElement('div'); o.id = 'sl-ov'; document.body.appendChild(o);
+      var wake = function (e) {
+        if (o.classList.contains('dim')) { wokeAt = Date.now(); dimArm(); if (e.type === 'click') { e.preventDefault(); e.stopPropagation(); } return; }
+        if (e.type === 'click' && Date.now() - wokeAt < 700) { e.preventDefault(); e.stopPropagation(); return; }
+        if (o.querySelector('.sl-ring')) dimArm();
+      };
+      o.addEventListener('touchstart', wake, true); o.addEventListener('click', wake, true);
+    }
     return o;
   }
+  function player(p) {
+    var o = ovEl();
+    o.innerHTML = '<div class="sl-ov-in">'
+      + '<div class="sl-eyb">VIA·L · ' + esc(t('eyb')) + '</div>'
+      + '<div class="sl-ov-t">' + esc(p.title) + '</div>'
+      + (p.sub ? '<div class="sl-sub">' + esc(p.sub) + '</div>' : '')
+      + '<div class="sl-ring"><div class="sl-circle' + (p.breath ? ' hy-breath' : '') + '" id="sl-circle"></div>'
+      + '<div class="sl-core"><span class="sl-ico">' + (p.icon || '☾') + '</span><span class="sl-calm">' + esc(t('calm')) + '</span></div></div>'
+      + '<div class="sl-clock" id="sl-clock"></div>'
+      + (p.card || '<div class="sl-ov-tx" id="sl-tx"></div>')
+      + '<button type="button" class="sl-stop" onclick="' + p.stop + '">' + esc(t('stop')) + '</button>'
+      + '<div class="sl-ov-keep">' + esc(t('hint')) + '</div></div>';
+    o.style.display = 'flex'; dimArm();
+    return o;
+  }
+  function clockSet(sec) { var e = $('sl-clock'); if (e) e.textContent = sec == null ? '' : (Math.floor(Math.max(0, sec) / 60) + ':' + ('0' + Math.max(0, Math.round(sec)) % 60).slice(-2)); }
+  function clockRun(sec) { clearInterval(clk); var end = Date.now() + sec * 1000; clockSet(sec); clk = setInterval(function () { clockSet((end - Date.now()) / 1000); }, 1000); }
+  function overlay(title) { return player({ title: title, sub: t('sub_s'), stop: 'vialSleep.stop()' }); }
   function show(text) { var e = $('sl-tx'); if (e) e.textContent = text; }
   // Пул фраз (sleep-phrases.js): каждый вечер — свой сдвиг по кругу, внутри ритуала фразы не повторяются.
   var cursor = {};
@@ -594,7 +625,7 @@
     var cyc = Math.floor(sec / 10);
     for (var i = 0; i < cyc; i++) (function (i) {
       var talk = i >= 3 && i % 2 === 1;
-      later(function () { var c = $('sl-circle'); if (c) { c.style.transition = 'transform 4s ease-in-out'; c.style.transform = 'scale(1.35)'; }
+      later(function () { var c = $('sl-circle'); if (c) { c.style.transition = 'transform 4s ease-in-out'; c.style.transform = 'scale(1.2)'; }
         if (talk) filler(pool(mindToo && i % 4 === 3 ? 'mind' : 'breath')); else { show(t('b_in')); say(t('b_in')); } }, (at + i * 10) * 1000);
       later(function () { var c = $('sl-circle'); if (c) { c.style.transition = 'transform 6s ease-in-out'; c.style.transform = 'scale(1)'; }
         if (!talk) { show(t('b_out')); say(t('b_out')); } }, (at + i * 10 + 4) * 1000);
@@ -636,6 +667,7 @@
     at = phrases(at, plan[2], SAY.scan_in, SCAN);
     later(function () { show(tr(SAY.outro)); say(tr(SAY.outro)); }, at * 1000);
     later(function () { finish(); }, (at + 12) * 1000);
+    clockRun(at + 12);
   }
   function awake() {
     begin(t('awake')); noiseStart('none'); curKind = 'a'; logUse('a');
@@ -644,16 +676,17 @@
     at = AWAKE.length * 11;
     at = breathe(at, 150, true);
     later(function () { finish(); }, (at + 2) * 1000);
+    clockRun(at + 2);
   }
-  function finish() { if (curKind) logUse(curKind, true); curKind = ''; active = false; noiseStop(false); awakeOff(); var o = $('sl-ov'); if (o) o.style.display = 'none'; run++; }
+  function finish() { clearInterval(clk); undim(); if (curKind) logUse(curKind, true); curKind = ''; active = false; noiseStop(false); awakeOff(); var o = $('sl-ov'); if (o) o.style.display = 'none'; run++; }
   function stop(quiet) {
-    active = false; curKind = ""; run++; timers.forEach(clearTimeout); timers = []; hush(); noiseStop(true); awakeOff();
+    clearInterval(clk); undim(); active = false; curKind = ""; run++; timers.forEach(clearTimeout); timers = []; hush(); noiseStop(true); awakeOff();
     var o = $('sl-ov'); if (o && !quiet) o.style.display = 'none';
   }
 
   // ── «Выгрузить мысли» ──
   function worry() {
-    var o = $('sl-ov'); if (!o) { o = document.createElement('div'); o.id = 'sl-ov'; document.body.appendChild(o); }
+    var o = ovEl(); undim();
     var w = get(KEY_WORRY, null), cur = (w && w.day === dayKey()) ? w.text : '';
     o.innerHTML = '<div class="sl-ov-in"><div class="sl-ov-t">' + esc(t('worry')) + '</div><div class="sl-ov-tx" style="min-height:0;">' + esc(t('w_tx')) + '</div>'
       + '<textarea id="sl-w" class="sl-ta" maxlength="1500" placeholder="' + esc(t('w_ph')) + '">' + esc(cur) + '</textarea>'
@@ -701,20 +734,26 @@
     + '.sl-d-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}.sl-d-row .q-prompt{margin:0;}'
     + '.sl-time{max-width:120px;text-align:center;font-size:18px;font-weight:700;}'
     + '.sl-hint{font-size:var(--fs-cap);color:var(--t3);margin-top:8px;}'
-    + '#sl-ov{position:fixed;inset:0;z-index:100000;background:#000;display:none;align-items:center;justify-content:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));}'
-    + '.sl-ov-in{width:100%;max-width:420px;text-align:center;}'
-    // звёздное небо под плеером (2026-11-29): тусклое, тёплое (без синего), медленное — экран у кровати не должен будить
-    + '#sl-ov{overflow:hidden;background:radial-gradient(120% 55% at 70% -10%,rgba(238,175,84,.07),transparent 60%),#000;}#sl-ov .sl-ov-in{position:relative;z-index:1;}'
-    + '#sl-ov::before,#sl-ov::after{content:"";position:absolute;inset:-4%;pointer-events:none;}'
-    + '#sl-ov::before{background-image:radial-gradient(circle 3px at 33.1% 16.2%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 9.0% 52.4%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 1.5px at 89.3% 22.2%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 2.5px at 42.1% 24.6%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 1.5px at 7.7% 55.2%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 1.5px at 57.4% 39.3%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 55.4% 14.5%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 2.5px at 53.9% 55.7%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 11.9% 55.7%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 2.5px at 11.4% 68.9%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2.5px at 61.4% 48.7%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 2px at 76.6% 45.8%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 3px at 30.8% 76.7%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 2px at 9.9% 30.2%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 1.5px at 72.0% 29.1%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 51.1% 17.5%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 3px at 91.6% 41.6%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 75.4% 55.9%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 2.5px at 68.7% 57.9%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 2px at 8.6% 10.8%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 3px at 68.9% 8.1%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 2px at 64.1% 95.4%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 2px at 70.8% 85.4%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2.5px at 92.3% 35.4%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 49.4% 22.5%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 2px at 72.9% 39.4%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 18.0% 39.8%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 2px at 80.7% 83.2%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 2px at 96.7% 66.2%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 16.5% 18.6%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 3.2% 80.1%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 2.5px at 29.1% 15.7%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 1.5px at 60.5% 31.9%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 3px at 45.8% 83.9%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 2px at 40.2% 39.0%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 1.5px at 8.0% 8.3%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 1.5px at 17.6% 34.0%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 1.5px at 2.0% 16.2%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 1.5px at 60.9% 8.6%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 2px at 16.3% 25.7%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 2px at 47.5% 12.8%,rgba(255,236,205,1) 0,rgba(255,236,205,0.35) 45%,transparent 100%),radial-gradient(circle 1.5px at 48.1% 31.3%,rgba(255,236,205,0.55) 0,rgba(255,236,205,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 74.0% 71.6%,rgba(255,236,205,0.7) 0,rgba(255,236,205,0.24) 45%,transparent 100%),radial-gradient(circle 2.5px at 51.6% 21.3%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 1.5px at 16.1% 53.1%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%),radial-gradient(circle 3px at 95.9% 83.2%,rgba(255,236,205,0.85) 0,rgba(255,236,205,0.30) 45%,transparent 100%);animation:slTw 9s ease-in-out infinite alternate,slDr 180s linear infinite alternate;}'
-    + '#sl-ov::after{background-image:radial-gradient(circle 2px at 51.8% 87.4%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 2px at 53.1% 75.2%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 60.9% 76.1%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 80.6% 71.5%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 51.7% 35.4%,rgba(238,175,84,0.55) 0,rgba(238,175,84,0.19) 45%,transparent 100%),radial-gradient(circle 1.5px at 77.9% 46.4%,rgba(238,175,84,0.85) 0,rgba(238,175,84,0.30) 45%,transparent 100%),radial-gradient(circle 2px at 44.9% 90.1%,rgba(238,175,84,0.85) 0,rgba(238,175,84,0.30) 45%,transparent 100%),radial-gradient(circle 2px at 9.7% 11.6%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 2.5px at 34.4% 47.4%,rgba(238,175,84,0.55) 0,rgba(238,175,84,0.19) 45%,transparent 100%),radial-gradient(circle 3px at 48.0% 63.4%,rgba(238,175,84,0.55) 0,rgba(238,175,84,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 82.1% 13.3%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 3px at 47.9% 18.8%,rgba(238,175,84,0.85) 0,rgba(238,175,84,0.30) 45%,transparent 100%),radial-gradient(circle 3px at 10.3% 90.9%,rgba(238,175,84,1) 0,rgba(238,175,84,0.35) 45%,transparent 100%),radial-gradient(circle 1.5px at 46.5% 71.9%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 18.3% 13.9%,rgba(238,175,84,1) 0,rgba(238,175,84,0.35) 45%,transparent 100%),radial-gradient(circle 2.5px at 79.4% 15.7%,rgba(238,175,84,1) 0,rgba(238,175,84,0.35) 45%,transparent 100%),radial-gradient(circle 2.5px at 65.1% 34.9%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 3px at 4.1% 77.1%,rgba(238,175,84,0.55) 0,rgba(238,175,84,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 52.6% 89.8%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 2px at 81.3% 21.8%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 2.5px at 30.1% 24.6%,rgba(238,175,84,0.85) 0,rgba(238,175,84,0.30) 45%,transparent 100%),radial-gradient(circle 1.5px at 26.9% 41.4%,rgba(238,175,84,0.55) 0,rgba(238,175,84,0.19) 45%,transparent 100%),radial-gradient(circle 2px at 89.4% 35.3%,rgba(238,175,84,1) 0,rgba(238,175,84,0.35) 45%,transparent 100%),radial-gradient(circle 1.5px at 81.4% 84.5%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 2px at 52.3% 3.8%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 60.4% 74.9%,rgba(238,175,84,0.7) 0,rgba(238,175,84,0.24) 45%,transparent 100%),radial-gradient(circle 1.5px at 15.6% 60.2%,rgba(238,175,84,0.55) 0,rgba(238,175,84,0.19) 45%,transparent 100%),radial-gradient(circle 2.5px at 33.3% 50.7%,rgba(238,175,84,1) 0,rgba(238,175,84,0.35) 45%,transparent 100%),radial-gradient(circle 2.5px at 77.3% 12.0%,rgba(238,175,84,0.55) 0,rgba(238,175,84,0.19) 45%,transparent 100%),radial-gradient(circle 1.5px at 25.9% 28.0%,rgba(238,175,84,1) 0,rgba(238,175,84,0.35) 45%,transparent 100%);animation:slTw 13s ease-in-out -6s infinite alternate,slDr 240s linear -60s infinite alternate-reverse;}'
-    + '@keyframes slTw{0%{opacity:.35;}50%{opacity:.75;}100%{opacity:.45;}}'
-    + '@keyframes slDr{from{transform:translate(0,0);}to{transform:translate(-1.5%,-2.5%);}}'
-    + '@media (prefers-reduced-motion:reduce){#sl-ov::before,#sl-ov::after{animation:none;opacity:.4;}}'
-    + '.sl-ov-t{font-family:"Playfair Display",serif;color:rgba(238,175,84,.55);font-size:20px;margin-bottom:28px;}'
-    + '.sl-circle{width:120px;height:120px;margin:0 auto 28px;border-radius:50%;border:1px solid rgba(238,175,84,.35);background:radial-gradient(circle,rgba(238,175,84,.10),rgba(238,175,84,0) 70%);}'
-    + '.sl-ov-tx{min-height:96px;color:rgba(255,255,255,.55);font-size:var(--fs-body);line-height:1.5;}'
-    + '.sl-ov-keep{font-size:12px;color:rgba(255,255,255,.28);margin:18px 0 6px;}'
+    + '#sl-ov{position:fixed;inset:0;z-index:100000;display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:calc(20px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));background:radial-gradient(70% 45% at 50% 40%,rgba(238,175,84,.09),transparent 70%),#0e0c0a;transition:background 4s;}'
+    + '.sl-ov-in{width:100%;max-width:400px;margin:auto 0;text-align:center;transition:opacity 4s;}'
+    + '#sl-ov.dim{background:#050403;}#sl-ov.dim .sl-ov-in{opacity:.07;}'
+    + '.sl-eyb{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:rgba(238,175,84,.75);}'
+    + '.sl-sub{font-size:14px;color:rgba(255,255,255,.55);}'
+    + '.sl-ring{position:relative;width:min(230px,58vw);aspect-ratio:1;margin:22px auto 14px;border-radius:50%;border:1px solid rgba(238,175,84,.55);}'
+    + '.sl-core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:var(--gold-lt);}'
+    + '.sl-ico{font-size:22px;line-height:1;}.sl-calm{font-size:13px;letter-spacing:.14em;text-transform:uppercase;}'
+    + '.sl-clock{min-height:44px;font-size:38px;font-weight:600;color:var(--gold-lt);font-variant-numeric:tabular-nums;letter-spacing:.02em;}'
+    + '.sl-pcard{margin-top:14px;padding:14px 16px;border-radius:18px;background:rgba(255,255,255,.045);text-align:start;}'
+    + '.sl-prow{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:rgba(255,255,255,.7);}.sl-prow b{font-weight:400;letter-spacing:.12em;text-transform:uppercase;}'
+    + '.sl-bar{height:3px;border-radius:2px;background:rgba(238,175,84,.18);margin:10px 0;overflow:hidden;}.sl-bar i{display:block;height:100%;width:0;background:var(--gold-lt);transition:width 1s linear;}'
+    + '.sl-ptx{font-size:14px;color:rgba(255,255,255,.65);line-height:1.45;}'
+    + '.sl-stop{width:100%;min-height:46px;margin-top:16px;border-radius:23px;border:1px solid rgba(238,175,84,.45);background:transparent;color:rgba(238,175,84,.85);font-size:var(--fs-body);font-family:inherit;}'
+    + '@keyframes hyBreath{0%,100%{transform:scale(1);}40%{transform:scale(1.12);}}.hy-breath{animation:hyBreath 10s ease-in-out infinite;}'
+    + '@media (prefers-reduced-motion:reduce){.hy-breath{animation:none;}}'
+    + '.sl-ov-t{font-family:"Playfair Display",serif;color:var(--gold-lt);font-size:34px;line-height:1.15;margin:8px 0 4px;text-wrap:balance;}'
+    + '.sl-circle{position:absolute;inset:11%;border-radius:50%;border:1px solid rgba(238,175,84,.28);background:radial-gradient(circle,rgba(238,175,84,.12),rgba(238,175,84,.03) 70%);}'
+    + '.sl-ov-tx{min-height:44px;color:rgba(255,255,255,.6);font-size:var(--fs-body);line-height:1.5;}'
+    + '.sl-ov-keep{font-size:12px;color:rgba(255,255,255,.35);margin:12px 0 4px;line-height:1.4;}'
     + '#sl-ov .sl-btn{opacity:.6;}'
     + '.sl-ta{width:100%;min-height:140px;margin-top:14px;border-radius:14px;background:#0d0d0d;color:var(--t1);border:1px solid rgba(255,255,255,.14);padding:10px;font-size:var(--fs-body);font-family:inherit;box-sizing:border-box;}';
   document.head.appendChild(css);
@@ -724,6 +763,7 @@
     set: function (k, v) { setSet(k, v); card(); },
     own: own, pick: pick, remind: remind, ritual: ritual, awake: awake, stop: function () { stop(false); },
     worry: worry, worrySave: worrySave, mountDiary: mountDiary, info: info, read: read, open: open, goCard: goCard, stats: stats, label: function (k) { return t(k); },
+    _player: player, _clock: clockSet, _undim: undim,
     _music: makeMusic,  // запасная мелодия (без сети) — её же берёт гипноз, если нет файла
     _musBase: MUS_BASE, _tracks: TRACKS
   };
