@@ -661,8 +661,15 @@ var lang=(function(){
   return T[n]?n:'en';
 })();
 // Воронка «Безкоштовний розбір»: открыл лендинг (метка источника, без личных данных) — воркер /check-event.
+// Счётчик воронки — только живые: первый жест (касание, прокрутка, клавиша) или 4 с видимой страницы. Роботы-проверяльщики ссылок (Instagram/Meta) открывают и уходят за 1–2 с без жестов.
+function whenHuman(fn){ if(navigator.webdriver) return; var done=0, t=null, ms=0;
+  function go(){ if(done) return; done=1; clearInterval(t); ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ removeEventListener(e,go,true); }); fn(); }
+  ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ addEventListener(e,go,{capture:true,passive:true}); });
+  t=setInterval(function(){ if(document.visibilityState==='visible'){ ms+=500; if(ms>=4000) go(); } },500); }
+whenHuman(function(){
 try{ var EVB=JSON.stringify({ev:'land',src:SRC,lang:lang}), EVU='https://interpreter.viaelcom.workers.dev/check-event';
   if(navigator.sendBeacon) navigator.sendBeacon(EVU,new Blob([EVB],{type:'text/plain'})); else fetch(EVU,{method:'POST',body:EVB,keepalive:true}); }catch(e){}
+});
 // Кнопка языка: открыть/закрыть список, подпись = текущий язык.
 var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU'],es:['🇪🇸','ES'],en:['🇬🇧','EN']};
 function lbtnSync(){ var f=LF[lang]||LF.uk; document.getElementById('lflag').textContent=f[0]; document.getElementById('lcode').textContent=f[1]; document.getElementById('lsw').classList.remove('open'); }

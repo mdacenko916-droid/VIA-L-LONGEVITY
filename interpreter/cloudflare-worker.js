@@ -4628,6 +4628,8 @@ async function handleCheckEvent(request, env, corsHeaders) {
   let body = {}; try { body = JSON.parse(await request.text()); } catch (_) {}
   const ev = ['land', 'open', 'start'].includes(body.ev) ? body.ev : null;
   if (!ev || !env.DB) return jsonResponse({ ok: false }, corsHeaders, 400);
+  // роботы, которые сами себя называют (превью ссылок Meta/Telegram/WhatsApp, безголовые браузеры) — не считаем
+  if (/bot|crawl|spider|facebookexternalhit|meta-external|facebookcatalog|headless|preview|lighthouse|whatsapp|slurp|python|curl|wget/i.test(request.headers.get('User-Agent') || '')) return jsonResponse({ ok: true, skip: 1 }, corsHeaders);
   const lang = ['uk', 'ru', 'en', 'es'].includes(body.lang) ? body.lang : '';
   const src = String(body.src || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
   const day = new Date().toISOString().slice(0, 10);
