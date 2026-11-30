@@ -318,10 +318,15 @@ function say(text,me){ var d=document.createElement('div'); d.className='msg'+(m
 function scrollEnd(){ setTimeout(function(){ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); },30); }
 // Воронка «Безкоштовний розбір»: open — открыл опросник, start — нажал «Почати» (метка источника, без личных данных).
 var EVSENT={};
+// Счётчик воронки — только живые: первый жест (касание, прокрутка, клавиша) или 4 с видимой страницы. Роботы-проверяльщики ссылок (Instagram/Meta) открывают и уходят за 1–2 с без жестов.
+function whenHuman(fn){ if(navigator.webdriver) return; var done=0, t=null, ms=0;
+  function go(){ if(done) return; done=1; clearInterval(t); ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ removeEventListener(e,go,true); }); fn(); }
+  ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ addEventListener(e,go,{capture:true,passive:true}); });
+  t=setInterval(function(){ if(document.visibilityState==='visible'){ ms+=500; if(ms>=4000) go(); } },500); }
 function ev(name){ if(EVSENT[name]) return; EVSENT[name]=1;
   try{ var b=JSON.stringify({ev:name,src:SRC,lang:lang}), u='https://interpreter.viaelcom.workers.dev/check-event';
     if(navigator.sendBeacon) navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})); else fetch(u,{method:'POST',body:b,keepalive:true}); }catch(e){} }
-ev('open');
+whenHuman(function(){ ev('open'); });
 
 // Кнопка языка: открыть/закрыть список, подпись = текущий язык.
 var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU'],es:['🇪🇸','ES'],en:['🇬🇧','EN']};
