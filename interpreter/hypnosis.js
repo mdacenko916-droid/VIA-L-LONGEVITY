@@ -9,6 +9,11 @@
 (function () {
   var BASE = 'https://interpreter.viaelcom.workers.dev/media/hypnosis/';
   var LANGS = ['ru', 'uk', 'es'];   // язык — сюда только когда все 8 его файлов лежат в R2
+
+  // + языки с сервера (/media/…/langs.json): язык включается заливкой записей и списка, без новой сборки; кэш — на офлайн
+  (function () { function add(a) { (Array.isArray(a) ? a : []).forEach(function (x) { if (/^[a-z]{2}$/.test(x) && LANGS.indexOf(x) < 0) LANGS.push(x); }); }
+    try { add(JSON.parse(localStorage.getItem('vial_hyp_langs') || '[]')); } catch (e) {}
+    try { fetch(BASE + 'langs.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (!Array.isArray(a)) return; try { localStorage.setItem('vial_hyp_langs', JSON.stringify(a)); } catch (e) {} add(a); }).catch(function () {}); } catch (e) {} })();
   var FILES = { 1: 's1', 2: 's2', 3: 's3', 4: 's4', 5: 's5', '6d': 's6d', '6n': 's6n', sos: 'sos' };
   var NIGHT = { 3: 1, '6n': 1 };   // ночные записи: в конце не возвращают, мелодия ещё 2 минуты
   var KEY = 'vial_hyp';            // { start, ok, mel, log:[{d,k}] }
