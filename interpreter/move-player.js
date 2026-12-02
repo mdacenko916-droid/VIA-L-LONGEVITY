@@ -3,7 +3,7 @@
    «как делать», кольцо-таймер; голос телефона ведёт; повторы — по времени (≈3,5 с на повтор). Механика роликов
    ниже оставлена (CLIPS/BOX пусты): ролик вернётся — вписать номер в CLIPS, файл в clips/ и строку в app/sync-web.sh. Механика взята из пробы владельца
    (скрин/Eva тренер видео/player.html, FITNESS-APP-MODEL.md §12.3): ролик Евы на весь экран, кольцо-таймер,
-   счёт повторов по самому ролику, писки 3-2-1, музыка (WebAudio, своя), голос — ГОЛОС ТЕЛЕФОНА
+   счёт повторов по самому ролику, писки 3-2-1, музыка (с 2026-12-02 — записанные треки из R2, без сети — WebAudio), голос — ГОЛОС ТЕЛЕФОНА
    (плагин TextToSpeech в приложении, speechSynthesis в браузере; решение 2026-10-10, Cartesia не нужна).
    Шаги собирает vialWorkouts.steps(id) из плана тренировки; ролик — по номеру каталога (clips/<номер>.mp4,
    точка → дефис). Нет ролика — экран с названием и «как делать». В конце — отметка «Сделано».
@@ -240,9 +240,39 @@
     }
     mGain.gain.setTargetAtTime(!musicOn ? .0001 : ((speaking || Date.now() < vEnd) ? .12 : .45), AC.currentTime, .15);
   }
-  function startMusic() { if (!AC || mGain) return; mGain = AC.createGain(); mGain.gain.value = .0001; mGain.connect(AC.destination);
+  function synthStart() { if (!AC || mGain) return; mGain = AC.createGain(); mGain.gain.value = .0001; mGain.connect(AC.destination);
     mNext = AC.currentTime + .1; mTimer = setInterval(musicTick, 100); }
-  function stopMusic() { if (mGain && AC) mGain.gain.setTargetAtTime(.0001, AC.currentTime, .8); setTimeout(function () { clearInterval(mTimer); mTimer = null; mGain = null; }, 2500); }
+  // Записанная музыка (2026-12-02, выбор владельца, Pixabay — docs/SLEEP-MUSIC-SOURCES.md, раздел «Тренировка»): треки
+  // по очереди, каждый день с другого. Уровень зашит в файл (−24 LUFS) — тише голоса. Под голосом притихает через
+  // audio.volume (Android; на iPhone volume не работает — там ровный тихий фон). Кнопка «Музыка» — пауза трека.
+  // Нет сети / файла → прежняя музыка WebAudio (synthStart). Запуск — прямо из нажатия «Начать» (iPhone).
+  var SPORT_BASE = 'https://pub-2f2f1a44a98c46beabafa751ba849852.r2.dev/sport/music/',
+      SPORT = ['606254', '468928', '551837', '511260', '523744', '540856', '540855', '640226', '599007', '639593', '593067', '582771', '582819'];
+  var trk = null, trkT = null, trkRun = 0;
+  function trkPlay(i, my) {
+    if (my !== trkRun) return;
+    var a = new Audio(SPORT_BASE + SPORT[i % SPORT.length] + '.m4a'); a.setAttribute('playsinline', ''); a.volume = 0; trk = a;
+    a.addEventListener('ended', function () { if (trk === a && my === trkRun) trkPlay(i + 1, my); });
+    a.addEventListener('error', function () { if (trk !== a || my !== trkRun) return; trk = null; synthStart(); });
+    if (musicOn && !paused) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); }
+  }
+  function trkTick() {
+    var a = trk; if (!a) return;
+    if (!musicOn || paused) { if (!a.paused) a.pause(); return; }
+    if (a.paused && !a.ended) { var pr = a.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    var want = (speaking || Date.now() < vEnd) ? .35 : 1, v = a.volume;
+    a.volume = Math.abs(want - v) < .05 ? want : v + (want - v) * .25;
+  }
+  function startMusic() {
+    if (trk || mGain) return;
+    var my = ++trkRun; trkPlay(Math.floor(Date.now() / 86400000) % SPORT.length, my);
+    trkT = setInterval(trkTick, 120);
+  }
+  function stopMusic() {
+    trkRun++; clearInterval(trkT); trkT = null;
+    var a = trk; trk = null; if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} }
+    if (mGain && AC) mGain.gain.setTargetAtTime(.0001, AC.currentTime, .8); setTimeout(function () { clearInterval(mTimer); mTimer = null; mGain = null; }, 2500);
+  }
 
   // ── состояние ──
   var S = [], idx = 0, phase = 'work', left = 0, total = 0, paused = false, last = 0, raf = 0, wid = '', lastWhole = -1, saidHalf = false;
@@ -532,7 +562,7 @@
     build();
     if (navigator.wakeLock) navigator.wakeLock.request('screen').then(function (w) { wake = w; }).catch(function () {});
     vids().forEach(function (v) { v.muted = true; v.playsInline = true; });
-    P = prefs(); startMusic(); applyPrefs();
+    P = prefs(); musicOn = P.music; paused = false; startMusic(); applyPrefs();
     idx = 0; paused = false; last = 0;
     startPhase('work');
     raf = setInterval(tick, 100);
