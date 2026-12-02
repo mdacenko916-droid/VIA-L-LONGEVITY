@@ -511,7 +511,8 @@ Android-сборка возьмёт **всё, что лежит в `main` на �
 - [ ] **Подать 1.0.21 со сборкой 368** (или новее): whatsNew ×12 + примечания — кадры уже в версии.
 - ✅ 11-30 **ru**: App Store 10 / Play 8 (имя → «Елена»), загружены в черновик 1.0.21 и Play. uk 01 заменён на главную с полоской практик (IMG_7024).
 - ✅ 12-01 **es**: App Store 10 / Play 8 (имя на кадрах — Lucía, как снято; специалиста по имени нет), загружены в черновик 1.0.21 (es-ES) и Play (es-US). Подписи бирюзой: Entiende qué te pasa… / Tu anillo conoce tu noche… / Tu día… / Qué te pasa… / Qué hacer hoy… / Qué comer hoy… / Entrenamiento del día… / «Frescor»… / Biblioteca… / En compañía…; Play = кадры 1–7 и 9.
-- [ ] Остальные языки — владелец снимает (en, …), сборка тем же скриптом.
+- ✅ 12-02 **en**: App Store 10 / Play 8 (имя на кадрах — Olivia, как снято; без лекарств, доз и специалиста по имени), загружены в черновик 1.0.21 (en-US, все 10 COMPLETE) и Play (en-US). Подписи: Understand what’s happening… / Your ring knows your night… / Your day… / What’s happening… / What to do today… / What to eat today… / Today’s workout… / “Coolness”… / Library… / Together…; Play = кадры 1–7 и 9. Снимки: IMG_7117, 7122, 7123, 7126, 7127, 7128, 7130, 7140, 7144, 7134.
+- [ ] Остальные языки — владелец снимает (de, fr, …), сборка тем же скриптом.
 - [ ] Сайт (interpreter/index.html): новые uk-кадры в `images-app/store/uk/` + новые главы «Прохолода», «Бібліотека», «Удвох» ×12.
 
 Интерфейс сменился целиком (вкладки, «Сегодня» по шагам, графит). Нужны к iOS 1.0.12 и к Android. Снимки — оригиналом
