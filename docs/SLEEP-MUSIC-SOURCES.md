@@ -33,6 +33,29 @@
 |---|---|---|---|
 | 195425 | relaxingtime | ГИПНОЗ_relaxingtime-sleep-music-vol15-195425.mp3 | 22:06 |
 
+## Тренировка дня (`move-player.js`, `SPORT`) — R2 `vial-assets/sport/music/<ID>.m4a`
+
+Выбор владельца 2026-12-02 (взамен музыки WebAudio). Оригиналы — `/Users/foxmaster/Developer/VIA-L-HYPNOSIS/музыка-оригиналы/спорт/`.
+Обработка: `loudnorm` −24 LUFS (TP −2), вход 1 с, выход 2 с, AAC 96k стерео. Треки по очереди, каждый день с другого;
+под голосом `audio.volume` 0,35 (только Android; на iPhone ровный уровень). Нет сети → прежняя музыка WebAudio.
+Приглушение через WebAudio на iPhone потребовало бы CORS на бакете `vial-assets` — не включено (2026-12-02).
+
+| ID | Автор на Pixabay | Файл-оригинал | Длина |
+|---|---|---|---|
+| 606254 | atlasaudio | atlasaudio-fitness-workout-606254.mp3 | 2:35 |
+| 468928 | blesksound | blesksound-workout-468928.mp3 | 2:27 |
+| 551837 | bombinsound | bombinsound-workout-workout-music-version-2-551837.mp3 | 1:17 |
+| 511260 | prettyjohn1 | prettyjohn1-sport-workout-gym-511260.mp3 | 1:28 |
+| 523744 | prettyjohn1 | prettyjohn1-workout-523744.mp3 | 1:18 |
+| 540856 | prettyjohn1 | prettyjohn1-workout-workout-music_53sec-540856.mp3 | 0:53 |
+| 540855 | prettyjohn1 | prettyjohn1-workout-workout-music_73sec-540855.mp3 | 1:13 |
+| 640226 | sub_clair | sub_clair-workout-640226.mp3 | 2:37 |
+| 599007 | tatamusic | tatamusic-workout-workout-music-599007.mp3 | 2:33 |
+| 639593 | the_mountain | the_mountain-fitness-motivation-639593.mp3 | 2:13 |
+| 593067 | the_mountain | the_mountain-sport-workout-593067.mp3 | 2:06 |
+| 582771 | vaitsez | vaitsez-fitness-fitness-workout-beat-582771.mp3 | 2:39 |
+| 582819 | vaitsez | vaitsez-gym-gym-music-582819.mp3 | 2:49 |
+
 ## Обработка
 
 ffmpeg: `loudnorm` (линейно, TP −3), плавный вход 2 с и выход 3 с, AAC 96k стерео 44,1 кГц, faststart.
