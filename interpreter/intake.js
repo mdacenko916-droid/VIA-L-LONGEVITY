@@ -94,9 +94,10 @@
     cyc_off: { ru: 'Сегодня {d}-й день цикла — сегодня приёма нет.', uk: 'Сьогодні {d}-й день циклу — сьогодні прийому немає.', en: 'Today is cycle day {d} — not today.', es: 'Hoy es el día {d} del ciclo — hoy no toca.', de: 'Heute ist Zyklustag {d} — heute nicht.', pt: 'Hoje é o dia {d} do ciclo — hoje não.', fr: 'Aujourd’hui, jour {d} du cycle — pas de prise.', pl: 'Dziś {d}. dzień cyklu — dziś bez przyjmowania.', it: 'Oggi è il giorno {d} del ciclo — oggi no.', he: 'היום יום {d} במחזור — לא היום.', ja: '今日は周期{d}日目。今日は服用しません。', ko: '오늘은 주기 {d}일째 — 오늘은 복용하지 않습니다.' },
     st_today: { ru: 'Сегодня вы начинаете приём: {n}.', uk: 'Сьогодні ви починаєте прийом: {n}.', en: 'Today you start taking: {n}.', es: 'Hoy empiezas a tomar: {n}.', de: 'Heute beginnst du mit: {n}.', pt: 'Hoje começa a tomar: {n}.', fr: 'Aujourd’hui, vous commencez : {n}.', pl: 'Dziś zaczynasz przyjmować: {n}.', it: 'Oggi inizi a prendere: {n}.', he: 'היום מתחילים ליטול: {n}.', ja: '今日から服用開始：{n}', ko: '오늘부터 복용 시작: {n}' },
     st_tom: { ru: 'Завтра у вас начинается приём: {n}. Проверьте, есть ли он у вас; если нет — купите.', uk: 'Завтра у вас починається прийом: {n}. Перевірте, чи є він у вас; якщо ні — купіть.', en: 'Tomorrow you start taking: {n}. Check you have it at home; if not, buy it.', es: 'Mañana empiezas a tomar: {n}. Comprueba que lo tienes; si no, cómpralo.', de: 'Morgen beginnst du mit: {n}. Prüfe, ob du es zu Hause hast; wenn nicht, kauf es.', pt: 'Amanhã começa a tomar: {n}. Verifique se o tem em casa; se não, compre.', fr: 'Demain, vous commencez : {n}. Vérifiez que vous l’avez ; sinon, achetez-le.', pl: 'Jutro zaczynasz przyjmować: {n}. Sprawdź, czy masz go w domu; jeśli nie — kup.', it: 'Domani inizi a prendere: {n}. Controlla di averlo in casa; se no, compralo.', he: 'מחר מתחילים ליטול: {n}. בדקו שיש לכם בבית; אם לא — קנו.', ja: '明日から服用開始：{n}。手元にあるか確認し、なければ購入してください。', ko: '내일부터 복용 시작: {n}. 집에 있는지 확인하고, 없으면 구입하세요.' },
-    // ⚠️ Уведомления видны на заблокированном экране — без названий (см. шапку файла).
-    push_start: { ru: 'Сегодня по циклу начинается новый приём ({t}) — откройте VIA·L', uk: 'Сьогодні за циклом починається новий прийом ({t}) — відкрийте VIA·L', en: 'A new cycle-day intake starts today ({t}) — open VIA·L', es: 'Hoy empieza una nueva toma según el ciclo ({t}) — abre VIA·L', de: 'Heute beginnt eine neue Einnahme nach Zyklus ({t}) — öffne VIA·L', pt: 'Hoje começa uma nova toma pelo ciclo ({t}) — abra a VIA·L', fr: 'Une nouvelle prise selon le cycle commence aujourd’hui ({t}) — ouvrez VIA·L', pl: 'Dziś według cyklu zaczyna się nowe przyjmowanie ({t}) — otwórz VIA·L', it: 'Oggi inizia una nuova assunzione secondo il ciclo ({t}) — apri VIA·L', he: 'היום מתחילה נטילה חדשה לפי המחזור ({t}) — פתחו את VIA·L', ja: '今日から周期に合わせた新しい服用（{t}）— VIA·L を開く', ko: '오늘부터 주기에 따른 새 복용 시작({t}) — VIA·L 열기' },
-    push_pre: { ru: 'Завтра по циклу начинается приём — проверьте, есть ли он у вас. Откройте VIA·L', uk: 'Завтра за циклом починається прийом — перевірте, чи є він у вас. Відкрийте VIA·L', en: 'A cycle-day intake starts tomorrow — check you have it. Open VIA·L', es: 'Mañana empieza una toma según el ciclo — comprueba que la tienes. Abre VIA·L', de: 'Morgen beginnt eine Einnahme nach Zyklus — prüfe, ob du sie hast. Öffne VIA·L', pt: 'Amanhã começa uma toma pelo ciclo — verifique se a tem. Abra a VIA·L', fr: 'Une prise selon le cycle commence demain — vérifiez que vous l’avez. Ouvrez VIA·L', pl: 'Jutro według cyklu zaczyna się przyjmowanie — sprawdź, czy masz. Otwórz VIA·L', it: 'Domani inizia un’assunzione secondo il ciclo — controlla di averla. Apri VIA·L', he: 'מחר מתחילה נטילה לפי המחזור — בדקו שיש לכם. פתחו את VIA·L', ja: '明日から周期に合わせた服用が始まります。手元にあるか確認を。VIA·L を開く', ko: '내일부터 주기에 따른 복용이 시작돼요. 있는지 확인하세요. VIA·L 열기' },
+    // Уведомления по дням цикла — С НАЗВАНИЕМ (решение владельца 2026-12-03: «в уведомлении было написано
+    // «прогестерон»»). Это исключение из правила «на заблокированном экране без названий» — только для них.
+    push_start: { ru: 'Сегодня вы начинаете приём: {n} ({t})', uk: 'Сьогодні ви починаєте прийом: {n} ({t})', en: 'Today you start taking: {n} ({t})', es: 'Hoy empiezas a tomar: {n} ({t})', de: 'Heute beginnst du mit: {n} ({t})', pt: 'Hoje começa a tomar: {n} ({t})', fr: 'Aujourd’hui, vous commencez : {n} ({t})', pl: 'Dziś zaczynasz przyjmować: {n} ({t})', it: 'Oggi inizi a prendere: {n} ({t})', he: 'היום מתחילים ליטול: {n} ({t})', ja: '今日から服用開始：{n}（{t}）', ko: '오늘부터 복용 시작: {n} ({t})' },
+    push_pre: { ru: 'Завтра у вас должен начаться приём: {n}. Проверьте, есть ли он у вас; если нет — купите.', uk: 'Завтра у вас має початися прийом: {n}. Перевірте, чи є він у вас; якщо ні — купіть.', en: 'Tomorrow you start taking: {n}. Check you have it; if not, buy it.', es: 'Mañana empiezas a tomar: {n}. Comprueba que lo tienes; si no, cómpralo.', de: 'Morgen beginnst du mit: {n}. Prüfe, ob du es hast; wenn nicht, kauf es.', pt: 'Amanhã começa a tomar: {n}. Verifique se o tem; se não, compre.', fr: 'Demain, vous commencez : {n}. Vérifiez que vous l’avez ; sinon, achetez-le.', pl: 'Jutro zaczynasz przyjmować: {n}. Sprawdź, czy masz; jeśli nie — kup.', it: 'Domani inizi a prendere: {n}. Controlla di averlo; se no, compralo.', he: 'מחר מתחילים ליטול: {n}. בדקו שיש לכם; אם לא — קנו.', ja: '明日から服用開始：{n}。手元にあるか確認し、なければ購入を。', ko: '내일부터 복용 시작: {n}. 있는지 확인하고, 없으면 구입하세요.' },
     spec: { ru: 'от специалиста', uk: 'від спеціаліста', en: 'from your specialist', es: 'de tu especialista', de: 'von deiner Fachperson', pt: 'do seu especialista', fr: 'de votre spécialiste', pl: 'od specjalisty', it: 'dal tuo specialista', he: 'מהמומחה', ja: '専門家より', ko: '전문가 지정' },
   };
   var TIPS = {
@@ -562,7 +563,7 @@
       (byTime[it.time] = byTime[it.time] || []).push(it);
     });
     // Накануне первого дня цикла — «завтра начинается приём, проверьте, есть ли он» (в 10:00, чтобы успеть купить).
-    // Одно на день, даже если начинаются два средства. Без названий — только плашка внутри приложения их показывает.
+    // Одно на день, даже если начинаются два средства — тогда оба названия через запятую.
     var pre = [], preDay = {}, c = cycP();
     if (c) o.items.forEach(function (it) {
       if (!it.remind || !hasCyc(it)) return;
@@ -570,11 +571,13 @@
         var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k, 10, 0, 0);
         if (d <= now) continue;
         var dn = addDays(ymd(d), 1);
-        if (preDay[dn] || cycDay(dn, c) !== it.cs || (it.start && it.start > dn) || (it.end && it.end < dn)) continue;
-        preDay[dn] = 1;
-        pre.push({ id: 3000 + k, at: d.getTime(), t: '', kind: 'intake_pre', day: dn, title: 'VIA·L', body: T('push_pre') });
+        if (cycDay(dn, c) !== it.cs || (it.start && it.start > dn) || (it.end && it.end < dn)) continue;
+        if (preDay[dn]) { preDay[dn].n.push(it.name); continue; }
+        preDay[dn] = { id: 3000 + k, at: d.getTime(), t: '', kind: 'intake_pre', day: dn, title: 'VIA·L', n: [it.name] };
+        pre.push(preDay[dn]);
       }
     });
+    pre.forEach(function (p) { p.body = T('push_pre').replace('{n}', p.n.join(', ')); delete p.n; });
     var out = [], times = Object.keys(byTime).sort();
     times.forEach(function (t, i) {
       var its = byTime[t], hh = parseInt(t.slice(0, 2), 10), mm = parseInt(t.slice(3, 5), 10);
@@ -589,8 +592,10 @@
         if (d <= now) continue;
         var ds = ymd(d);
         if (!its.some(function (it) { return activeOn(it, ds); })) continue;
-        var first = its.some(function (it) { return hasCyc(it) && activeOn(it, ds) && cycDay(ds) === it.cs; });
-        out.push({ id: 2000 + i * 14 + k, at: d.getTime(), t: t, day: ds, end: end, title: 'VIA·L', body: first ? T('push_start').replace('{t}', t) : body });
+        var first = its.filter(function (it) { return hasCyc(it) && activeOn(it, ds) && cycDay(ds) === it.cs; })
+          .map(function (it) { return it.name; });
+        out.push({ id: 2000 + i * 14 + k, at: d.getTime(), t: t, day: ds, end: end, title: 'VIA·L',
+          body: first.length ? T('push_start').replace('{n}', first.join(', ')).replace('{t}', t) : body });
       }
     });
     return pre.concat(out).slice(0, 48);   // «завтра начинается» — первыми, чтобы лимит их не срезал   // iOS держит 64 отложенных: 48 приём + утреннее + до 12 о воде
