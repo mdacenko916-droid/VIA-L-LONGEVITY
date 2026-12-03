@@ -161,7 +161,7 @@
     try {
       var today = ymd(), nm = function (a) { return a.map(function (it) { return it.name; }).join(', '); };
       var a = startsOn(today), b = startsOn(addDays(today, 1)), h = '';
-      var box = function (s) { return '<div style="margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(244,114,182,.45);background:rgba(244,114,182,.08);color:var(--t1);font-size:var(--fs-cap);line-height:1.55;">🌸 ' + _esc(s) + '</div>'; };
+      var box = function (s) { return '<div onclick="_ikOpen()" style="cursor:pointer;margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(244,114,182,.45);background:rgba(244,114,182,.08);color:var(--t1);font-size:var(--fs-cap);line-height:1.55;">🌸 ' + _esc(s) + '</div>'; };
       if (a.length) h += box(T('st_today').replace('{n}', nm(a)));
       if (b.length) h += box(T('st_tom').replace('{n}', nm(b)));
       return h;
@@ -578,6 +578,7 @@
       }
     });
     pre.forEach(function (p) { p.body = T('push_pre').replace('{n}', p.n.join(', ')); delete p.n; });
+    try { if (window.vialTherapy) pre = pre.concat(vialTherapy.schedule()); } catch (e) {}   // «Моя терапия»: вехи 4/8/12 недель, канун визита
     var out = [], times = Object.keys(byTime).sort();
     times.forEach(function (t, i) {
       var its = byTime[t], hh = parseInt(t.slice(0, 2), 10), mm = parseInt(t.slice(3, 5), 10);

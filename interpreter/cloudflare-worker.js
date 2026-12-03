@@ -2406,10 +2406,13 @@ function _cycleTemp(data) {
   if (!ct) return null;
   if (['meno', 'post'].indexOf(String(data.phase || '')) >= 0) return null;
   const meds = Array.isArray(data.meds) ? data.meds : (data.meds ? [data.meds] : []);
-  return _onHormones(meds) ? null : ct;
+  return _onHormones(meds, data) ? null : ct;
 }
 // Гормональная контрацепция/МГТ, эстроген, прогестерон (2026-12-03: отдельные галочки) — естественного паттерна нет.
-function _onHormones(meds) { return ['cycle_factor', 'estrogen', 'progesterone'].some(m => meds.indexOf(m) >= 0); }
+function _onHormones(meds, data) {
+  const sup = (data && Array.isArray(data.supplements)) ? data.supplements : [];   // старая галочка «Гормональная поддержка (МГТ)» в добавках
+  return ['cycle_factor', 'estrogen', 'progesterone'].some(m => meds.indexOf(m) >= 0) || sup.indexOf('hrt') >= 0;
+}
 // ЖУРНАЛ НАЧАЛ ЦИКЛОВ → признаки стадии перехода по STRAW+10 (2026-10-26). Клиент шлёт cycle_log
 // {lens: длины последних циклов по отметкам, since: дней с последнего начала}. Счёт — здесь, кодом:
 // модель получает готовые факты (сколько раз соседние циклы разошлись на ≥7 дн, пауза ≥60 дн), а
@@ -2420,7 +2423,7 @@ function _cycleLogLine(data) {
   if (!cl || data.cycle_status === 'absent' || data.meno_surgical === 'yes') return '';
   if (['meno', 'post'].indexOf(String(data.phase || '')) >= 0) return '';
   const meds = Array.isArray(data.meds) ? data.meds : (data.meds ? [data.meds] : []);
-  if (_onHormones(meds)) return '';
+  if (_onHormones(meds, data)) return '';
   const lens = (Array.isArray(cl.lens) ? cl.lens : []).map(n => parseInt(n, 10)).filter(n => n >= 15 && n <= 400).slice(-6);
   const since = parseInt(cl.since, 10);
   let diffs = 0;
