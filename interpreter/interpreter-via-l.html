@@ -6437,7 +6437,7 @@ function renderCard(){
   var _edit=function(field,val){return '<input type="number" class="vh-edit" value="'+(val==null?'':_esc(val))+'" placeholder="—" oninput="_cardSaveNum(\''+field+'\',this.value)">';};
   var _loc={ru:'ru-RU',uk:'uk-UA',en:'en-GB',es:'es-ES',de:'de-DE',pt:'pt-BR',fr:'fr-FR',pl:'pl-PL',it:'it-IT',he:'he-IL',ja:'ja-JP',ko:'ko-KR'};
   var fmtDate=function(d){ if(!d)return '—'; try{return new Date(d).toLocaleDateString(_loc[lang]||'en-GB',{day:'numeric',month:'short',year:'numeric'});}catch(e){return d;} };
-  var SUP=['sup1','sup2','sup3','sup4','sup5','sup6','sup7','sup8','sup9','sup10','sup11'],MED=['med2','med3','med4','med5'],
+  var SUP=['sup1','sup2','sup3','sup4','sup5','sup6','sup7','sup8','sup9','sup10','sup11'],MED=['med2','med3','med4','med6','med7','med5'],
       GI=['gi1','gi2','gi3','gi4','gi5'],ACT=['act1','act2','act3','act4','act5','act6','act7'],
       GSM=['gsm1','gsm2','gsm3','gsm4','gsm5','gsm6','gsm7'],BONE=['bone1','bone2','bone3','bone5'],
       BREAST=['breast1','breast2','breast3','breast4'],PMS=['pmss1','pmss2','pmss3','pmss4','pmss5','pmss9','pmss6'],CORT=['cort2','cort3','cort4','cort5','cort6','cort7'];
@@ -8818,7 +8818,7 @@ function saveProfile(){
       allergy:((typeof getRadio==='function'&&getRadio('allergy_has')==='yes'&&document.getElementById('allergy')?document.getElementById('allergy').value:'').trim())||P.allergy||'',
       // 8. Добавки и препараты
       supplements:keepArr(gc(['sup1','sup2','sup3','sup4','sup5','sup6','sup7','sup8','sup9','sup10','sup11']),P.supplements),
-      meds:keepArr(gc(['med2','med3','med4','med5']),P.meds),
+      meds:keepArr(gc(['med2','med3','med4','med6','med7','med5']),P.meds),
       // Состояния здоровья и классы лекарств (§9): живут в карточке, пересборка их не трогает.
       conditions:((typeof _condCollect==='function'?_condCollect().conditions:null)||P.conditions||[]),
       cond_meds:((typeof _condCollect==='function'?_condCollect().cond_meds:null)||P.cond_meds||[]),
@@ -9069,7 +9069,7 @@ function loadProfile(){
     _checkByVal(['gi1','gi2','gi3','gi4','gi5'],p.gi);
     ['appetite','eating_pattern','protein_intake','wl_exp','wl_how','bp_high','bp_family','bp_want'].forEach(n=>{const v=p[n];if(v){const el=document.querySelector('input[name='+n+'][value="'+v+'"]');if(el)el.checked=true;}});
     const cr=document.getElementById('crav1'); if(cr&&p.cravings==='yes')cr.checked=true;
-    _checkByVal(['med2','med3','med4','med5'],p.meds);
+    _checkByVal(['med2','med3','med4','med6','med7','med5'],p.meds);
     const mo=document.getElementById('meds_other'); if(mo&&p.meds_other){mo.value=p.meds_other;} if(typeof _medsChange==='function')_medsChange();
     _checkByVal(['pmss1','pmss2','pmss3','pmss4','pmss5','pmss6','pmss7','pmss8','pmss9','pmss10','pmss11'],p.pms_symptoms);
     const setRadio=(name,v)=>{if(!v)return;const el=document.querySelector('input[name='+name+'][value="'+v+'"]');if(el)el.checked=true;};
@@ -11500,7 +11500,8 @@ function _phaseGate(data){
   if(!data || data.gender!=='female') return false;
   if(['meno','post','andro','pre_andro'].indexOf(data.phase)>=0) return false;
   var meds=Array.isArray(data.meds)?data.meds:(data.meds?[data.meds]:[]);
-  return meds.indexOf('cycle_factor')<0;
+  // эстроген / прогестерон (med6/med7, 2026-12-03) — тоже: прогестерон сам поднимает температуру
+  return meds.indexOf('cycle_factor')<0 && meds.indexOf('estrogen')<0 && meds.indexOf('progesterone')<0;
 }
 function _phaseTrusted(data){
   try{
@@ -12323,7 +12324,7 @@ function _showResultsInner(){
     act_freq:getRadio('act_freq'),
     act_recovery:getRadio('act_recovery'),
     supplements:getChecked(['sup1','sup2','sup3','sup4','sup5','sup6','sup7','sup8','sup9','sup10','sup11']),
-    meds:getChecked(['med2','med3','med4','med5']),
+    meds:getChecked(['med2','med3','med4','med6','med7','med5']),
     intake:(typeof _ikForAI==='function'?_ikForAI():[]),   // «Мои приёмы» на сегодня: имя + время (без доз)
     // Состояния и классы лекарств — из карточки: шаг base на дневном проходе не показывается.
     conditions:(function(){try{var P=_condProf();return P.conditions||[];}catch(e){return [];}})(),

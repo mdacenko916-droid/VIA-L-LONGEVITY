@@ -2406,8 +2406,10 @@ function _cycleTemp(data) {
   if (!ct) return null;
   if (['meno', 'post'].indexOf(String(data.phase || '')) >= 0) return null;
   const meds = Array.isArray(data.meds) ? data.meds : (data.meds ? [data.meds] : []);
-  return meds.indexOf('cycle_factor') >= 0 ? null : ct;
+  return _onHormones(meds) ? null : ct;
 }
+// Гормональная контрацепция/МГТ, эстроген, прогестерон (2026-12-03: отдельные галочки) — естественного паттерна нет.
+function _onHormones(meds) { return ['cycle_factor', 'estrogen', 'progesterone'].some(m => meds.indexOf(m) >= 0); }
 // ЖУРНАЛ НАЧАЛ ЦИКЛОВ → признаки стадии перехода по STRAW+10 (2026-10-26). Клиент шлёт cycle_log
 // {lens: длины последних циклов по отметкам, since: дней с последнего начала}. Счёт — здесь, кодом:
 // модель получает готовые факты (сколько раз соседние циклы разошлись на ≥7 дн, пауза ≥60 дн), а
@@ -2418,7 +2420,7 @@ function _cycleLogLine(data) {
   if (!cl || data.cycle_status === 'absent' || data.meno_surgical === 'yes') return '';
   if (['meno', 'post'].indexOf(String(data.phase || '')) >= 0) return '';
   const meds = Array.isArray(data.meds) ? data.meds : (data.meds ? [data.meds] : []);
-  if (meds.indexOf('cycle_factor') >= 0) return '';
+  if (_onHormones(meds)) return '';
   const lens = (Array.isArray(cl.lens) ? cl.lens : []).map(n => parseInt(n, 10)).filter(n => n >= 15 && n <= 400).slice(-6);
   const since = parseInt(cl.since, 10);
   let diffs = 0;
@@ -7478,7 +7480,7 @@ function _suppCrossChecks(data) {
     out.push('БЕЗ МОЛОЧНОГО (в т.ч. безлактозное) → предсказуемо не хватает кальция, витамина D, рибофлавина и йода.');
   if (has(supp, 'iron') && labs.ferritin == null)
     out.push('Принимает ЖЕЛЕЗО, но анализа запасов нет → скажи прямо: железо без подтверждённого дефицита — накопление, а не польза; здесь нужен ферритин, а не догадка.');
-  if (has(meds, 'contraceptive', 'cycle_factor', 'hrt') || has(supp, 'hrt'))
+  if (has(meds, 'contraceptive', 'cycle_factor', 'hrt', 'estrogen', 'progesterone') || has(supp, 'hrt'))
     out.push('На гормональной контрацепции или МГТ → зверобой роняет их действие вплоть до отказа контрацепции; травы с фитоэстрогенами поверх гормональной терапии избыточны.');
   if (has(meds, 'antidepressant', 'emotion_factor'))
     out.push('Принимает антидепрессант → зверобой, 5-HTP, триптофан и SAMe несовместимы (серотониновая нагрузка); гинкго и высокие дозы рыбьего жира вместе с обезболивающими повышают кровоточивость.');
@@ -9119,6 +9121,7 @@ function buildUserMessage(data, lang, tier) {
   // антидепрессанте, разнесение с левотироксином). Это не диагноз: человек сам сообщил, что
   // принимает. Названия БОЛЕЗНЕЙ по-прежнему не пишем.
   const _MEDS_LBL = { energy_factor:'препарат щитовидной железы', emotion_factor:'антидепрессант', cycle_factor:'гормональная контрацепция или МГТ', other_factor:'другой препарат',
+                      estrogen:'эстроген (МГТ)', progesterone:'прогестерон (МГТ)',
                       thyroid:'препарат щитовидной железы', contraceptive:'гормональная контрацепция или МГТ', antidepressant:'антидепрессант' };
   const _medsStr = Array.isArray(data.meds)
     ? (data.meds.filter(Boolean).map(m => _MEDS_LBL[m] || m).join(', ') || '—')
