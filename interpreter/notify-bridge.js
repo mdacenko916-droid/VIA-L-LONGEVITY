@@ -152,6 +152,7 @@
         try {
           var ex = ev && ev.notification && ev.notification.extra;
           if (typeof navTo === 'function') navTo('today');
+          if (ex && ex.kind === 'therapy' && window.vialTherapy) { setTimeout(function () { vialTherapy.open(); }, 300); return; }   // «Моя терапия»
           if (ex && ex.kind === 'intake_pre' && typeof _ikOpen === 'function') { setTimeout(function () { _ikOpen(); }, 300); return; }   // лист с плашкой «завтра начинается»
           if (ex && ex.kind === 'intake' && typeof _ikOpen === 'function') {
             var _t = ex.t;

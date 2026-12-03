@@ -271,6 +271,10 @@
     if (labs.length) h += '<div class="dv-sec"><div class="dv-h">' + esc(T('h_labs')) + '</div><table class="dv-tbl">'
       + labs.map(function (x) { return '<tr><td>' + esc(x[0]) + '</td><td>' + esc(x[1]) + '</td><td>' + esc(x[2]) + '</td></tr>'; }).join('')
       + '</table><div class="dv-small" style="margin-top:6px;">' + esc(T('h_labs_sub')) + '</div></div>';
+    // «Моя терапия» (therapy.js, только VIA-L): МГТ с какого числа, что принимает, до/после, что замечает.
+    var th = thLines();
+    if (th.length) h += '<div class="dv-sec"><div class="dv-h">🌸 ' + esc(window.vialTherapy.title()) + '</div><ul class="dv-ol" style="list-style:disc;">'
+      + th.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul></div>';
     h += '<div class="dv-sec"><div class="dv-h">' + esc(T('h_ask')) + '</div><ol class="dv-ol">'
       + questions(d).map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ol></div>';
     h += '<div class="dv-sec"><div class="dv-h">' + esc(T('h_take')) + '</div><ul class="dv-ol" style="list-style:disc;">'
@@ -280,11 +284,13 @@
     h += '<div class="dv-small" style="text-align:center;margin-top:12px;">' + esc(T('note')) + '</div></div>';
     return h;
   }
+  function thLines() { try { return (window.vialTherapy && vialTherapy.relevant()) ? vialTherapy.docLines() : []; } catch (e) { return []; } }
   function plainText(d) {
     var out = [T('title')];
     var say = sayLines(d); if (say.length) out.push('', T('h_say') + ':', say.join(SP()));
     var rows = dataRows(d); if (rows.length) { out.push('', T('h_data') + ':'); rows.forEach(function (x) { out.push('• ' + x[0] + ': ' + x[1] + (x[2] ? ' (' + x[2] + ')' : '')); }); }
     var labs = labRows(); if (labs.length) { out.push('', T('h_labs') + ':'); labs.forEach(function (x) { out.push('• ' + x[0] + ': ' + x[1] + (x[2] ? ' (' + x[2] + ')' : '')); }); }
+    var th = thLines(); if (th.length) { out.push('', window.vialTherapy.title() + ':'); th.forEach(function (x) { out.push('• ' + x); }); }
     out.push('', T('h_ask') + ':'); questions(d).forEach(function (q, i) { out.push((i + 1) + '. ' + q); });
     out.push('', T('h_take') + ':'); takeLines(d).forEach(function (q) { out.push('• ' + q); });
     out.push('', T('note'));
