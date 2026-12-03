@@ -98,9 +98,12 @@
             sound: 'vialchime.wav',                   // см. про звук выше
             // Время приёма — чтобы клик открыл ИМЕННО его, а не весь список. Названий здесь нет
             // и не будет: extra не видно на экране, но и хранить их незачем — время однозначно.
-            extra: { kind: 'intake', t: String(it.t || '') },
-            actionTypeId: 'VIAL_INTAKE',
+            extra: { kind: it.kind || 'intake', t: String(it.t || '') },
           };
+        }).map(function (n, i) {
+          // «Завтра начинается приём» (kind 'intake_pre', дни цикла) — без кнопки «Принято»: принимать ещё нечего.
+          if (!items[i].kind) n.actionTypeId = 'VIAL_INTAKE';
+          return n;
         }),
       });
       return true;
@@ -149,6 +152,7 @@
         try {
           var ex = ev && ev.notification && ev.notification.extra;
           if (typeof navTo === 'function') navTo('today');
+          if (ex && ex.kind === 'intake_pre' && typeof _ikOpen === 'function') { setTimeout(function () { _ikOpen(); }, 300); return; }   // лист с плашкой «завтра начинается»
           if (ex && ex.kind === 'intake' && typeof _ikOpen === 'function') {
             var _t = ex.t;
             // «✓ Принято» в уведомлении — отмечаем все приёмы этого времени, список открываем уже с галочками.

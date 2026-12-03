@@ -33,9 +33,11 @@
     hrt: { t: '08:00', tip: 'prescribed' },
     emotion_factor: { t: '08:00', tip: 'prescribed' },
     cycle_factor: { t: '08:00', tip: 'prescribed' },
+    estrogen: { t: '08:00', tip: 'prescribed' },
+    progesterone: { t: '21:30', tip: 'prescribed' },
   };
   var SUP_IDS = ['sup1', 'sup2', 'sup3', 'sup4', 'sup5', 'sup6', 'sup7', 'sup8', 'sup9', 'sup10'];
-  var MED_IDS = ['med2', 'med3', 'med4'];
+  var MED_IDS = ['med2', 'med3', 'med4', 'med6', 'med7'];   // med6 эстроген, med7 прогестерон (2026-12-03)
 
   var TX = {
     m_bf: { ru: 'Завтрак', uk: 'Сніданок', en: 'Breakfast', es: 'Desayuno', de: 'Frühstück', pt: 'Café da manhã', fr: 'Petit-déj.', pl: 'Śniadanie', it: 'Colazione', he: 'בוקר', ja: '朝食', ko: '아침' },
@@ -85,6 +87,16 @@
     mark_btn: { ru: 'Отметить', uk: 'Позначити', en: 'Mark', es: 'Marcar', de: 'Abhaken', pt: 'Marcar', fr: 'Cocher', pl: 'Odhacz', it: 'Segna', he: 'לסמן', ja: '記録する', ko: '체크' },
     all_btn: { ru: 'Отметить всё как принятое', uk: 'Позначити все як прийняте', en: 'Mark all as taken', es: 'Marcar todo como tomado', de: 'Alles als eingenommen markieren', pt: 'Marcar tudo como tomado', fr: 'Tout marquer comme pris', pl: 'Oznacz wszystko jako przyjęte', it: 'Segna tutto come preso', he: 'לסמן הכול כנלקח', ja: 'すべて服用済みにする', ko: '모두 복용함으로 표시' },
     count: { ru: 'Принято {n} из {m}', uk: 'Прийнято {n} з {m}', en: '{n} of {m} taken', es: '{n} de {m} tomados', de: '{n} von {m} eingenommen', pt: '{n} de {m} tomados', fr: '{n} sur {m} pris', pl: 'Przyjęte: {n} z {m}', it: '{n} su {m} presi', he: 'נלקחו {n} מתוך {m}', ja: '{m}件中{n}件服用済み', ko: '{m}개 중 {n}개 복용' },
+    cyc_days: { ru: 'Дни цикла', uk: 'Дні циклу', en: 'Cycle days', es: 'Días del ciclo', de: 'Zyklustage', pt: 'Dias do ciclo', fr: 'Jours du cycle', pl: 'Dni cyklu', it: 'Giorni del ciclo', he: 'ימי המחזור', ja: '周期の日', ko: '주기 일차' },
+    cyc_hint: { ru: 'Пусто — каждый день. Например, прогестерон с 15-го по 28-й день.', uk: 'Порожньо — щодня. Наприклад, прогестерон з 15-го по 28-й день.', en: 'Empty — every day. For example, progesterone on days 15–28.', es: 'Vacío — todos los días. Por ejemplo, progesterona del día 15 al 28.', de: 'Leer — jeden Tag. Zum Beispiel Progesteron an Tag 15–28.', pt: 'Vazio — todos os dias. Por exemplo, progesterona do dia 15 ao 28.', fr: 'Vide — tous les jours. Par exemple, progestérone du 15e au 28e jour.', pl: 'Puste — codziennie. Na przykład progesteron od 15. do 28. dnia.', it: 'Vuoto — ogni giorno. Ad esempio, progesterone dal 15° al 28° giorno.', he: 'ריק — כל יום. למשל, פרוגסטרון בימים 15–28.', ja: '空欄＝毎日。例：プロゲステロンは15〜28日目。', ko: '비우면 매일. 예: 프로게스테론 15~28일째.' },
+    cyc_need: { ru: 'Чтобы напоминать по дням цикла, укажите в профиле дату начала последних месячных и длину цикла.', uk: 'Щоб нагадувати за днями циклу, вкажіть у профілі дату початку останніх місячних і довжину циклу.', en: 'To remind you by cycle day, add the start date of your last period and your cycle length in your profile.', es: 'Para recordarte por días del ciclo, añade en tu perfil la fecha de inicio de tu última regla y la duración del ciclo.', de: 'Für Erinnerungen nach Zyklustag trage im Profil den Beginn deiner letzten Periode und die Zykluslänge ein.', pt: 'Para lembrar pelos dias do ciclo, indique no perfil a data de início da última menstruação e a duração do ciclo.', fr: 'Pour un rappel selon le jour du cycle, indiquez dans le profil le début de vos dernières règles et la durée du cycle.', pl: 'Aby przypominać według dni cyklu, podaj w profilu datę początku ostatniej miesiączki i długość cyklu.', it: 'Per ricordarti in base al giorno del ciclo, inserisci nel profilo l’inizio dell’ultimo ciclo e la sua durata.', he: 'כדי לקבל תזכורת לפי ימי המחזור, הוסיפו בפרופיל את תאריך תחילת הווסת האחרונה ואת אורך המחזור.', ja: '周期の日で通知するには、プロフィールに前回の生理開始日と周期の長さを入力してください。', ko: '주기 일차로 알림을 받으려면 프로필에 마지막 생리 시작일과 주기 길이를 입력하세요.' },
+    cyc_on: { ru: 'Сегодня {d}-й день цикла — приём сегодня есть.', uk: 'Сьогодні {d}-й день циклу — прийом сьогодні є.', en: 'Today is cycle day {d} — take it today.', es: 'Hoy es el día {d} del ciclo — hoy toca.', de: 'Heute ist Zyklustag {d} — heute einnehmen.', pt: 'Hoje é o dia {d} do ciclo — hoje toma.', fr: 'Aujourd’hui, jour {d} du cycle — prise aujourd’hui.', pl: 'Dziś {d}. dzień cyklu — dziś przyjmujesz.', it: 'Oggi è il giorno {d} del ciclo — oggi si prende.', he: 'היום יום {d} במחזור — נוטלים היום.', ja: '今日は周期{d}日目。今日は服用日です。', ko: '오늘은 주기 {d}일째 — 오늘 복용합니다.' },
+    cyc_off: { ru: 'Сегодня {d}-й день цикла — сегодня приёма нет.', uk: 'Сьогодні {d}-й день циклу — сьогодні прийому немає.', en: 'Today is cycle day {d} — not today.', es: 'Hoy es el día {d} del ciclo — hoy no toca.', de: 'Heute ist Zyklustag {d} — heute nicht.', pt: 'Hoje é o dia {d} do ciclo — hoje não.', fr: 'Aujourd’hui, jour {d} du cycle — pas de prise.', pl: 'Dziś {d}. dzień cyklu — dziś bez przyjmowania.', it: 'Oggi è il giorno {d} del ciclo — oggi no.', he: 'היום יום {d} במחזור — לא היום.', ja: '今日は周期{d}日目。今日は服用しません。', ko: '오늘은 주기 {d}일째 — 오늘은 복용하지 않습니다.' },
+    st_today: { ru: 'Сегодня вы начинаете приём: {n}.', uk: 'Сьогодні ви починаєте прийом: {n}.', en: 'Today you start taking: {n}.', es: 'Hoy empiezas a tomar: {n}.', de: 'Heute beginnst du mit: {n}.', pt: 'Hoje começa a tomar: {n}.', fr: 'Aujourd’hui, vous commencez : {n}.', pl: 'Dziś zaczynasz przyjmować: {n}.', it: 'Oggi inizi a prendere: {n}.', he: 'היום מתחילים ליטול: {n}.', ja: '今日から服用開始：{n}', ko: '오늘부터 복용 시작: {n}' },
+    st_tom: { ru: 'Завтра у вас начинается приём: {n}. Проверьте, есть ли он у вас; если нет — купите.', uk: 'Завтра у вас починається прийом: {n}. Перевірте, чи є він у вас; якщо ні — купіть.', en: 'Tomorrow you start taking: {n}. Check you have it at home; if not, buy it.', es: 'Mañana empiezas a tomar: {n}. Comprueba que lo tienes; si no, cómpralo.', de: 'Morgen beginnst du mit: {n}. Prüfe, ob du es zu Hause hast; wenn nicht, kauf es.', pt: 'Amanhã começa a tomar: {n}. Verifique se o tem em casa; se não, compre.', fr: 'Demain, vous commencez : {n}. Vérifiez que vous l’avez ; sinon, achetez-le.', pl: 'Jutro zaczynasz przyjmować: {n}. Sprawdź, czy masz go w domu; jeśli nie — kup.', it: 'Domani inizi a prendere: {n}. Controlla di averlo in casa; se no, compralo.', he: 'מחר מתחילים ליטול: {n}. בדקו שיש לכם בבית; אם לא — קנו.', ja: '明日から服用開始：{n}。手元にあるか確認し、なければ購入してください。', ko: '내일부터 복용 시작: {n}. 집에 있는지 확인하고, 없으면 구입하세요.' },
+    // ⚠️ Уведомления видны на заблокированном экране — без названий (см. шапку файла).
+    push_start: { ru: 'Сегодня по циклу начинается новый приём ({t}) — откройте VIA·L', uk: 'Сьогодні за циклом починається новий прийом ({t}) — відкрийте VIA·L', en: 'A new cycle-day intake starts today ({t}) — open VIA·L', es: 'Hoy empieza una nueva toma según el ciclo ({t}) — abre VIA·L', de: 'Heute beginnt eine neue Einnahme nach Zyklus ({t}) — öffne VIA·L', pt: 'Hoje começa uma nova toma pelo ciclo ({t}) — abra a VIA·L', fr: 'Une nouvelle prise selon le cycle commence aujourd’hui ({t}) — ouvrez VIA·L', pl: 'Dziś według cyklu zaczyna się nowe przyjmowanie ({t}) — otwórz VIA·L', it: 'Oggi inizia una nuova assunzione secondo il ciclo ({t}) — apri VIA·L', he: 'היום מתחילה נטילה חדשה לפי המחזור ({t}) — פתחו את VIA·L', ja: '今日から周期に合わせた新しい服用（{t}）— VIA·L を開く', ko: '오늘부터 주기에 따른 새 복용 시작({t}) — VIA·L 열기' },
+    push_pre: { ru: 'Завтра по циклу начинается приём — проверьте, есть ли он у вас. Откройте VIA·L', uk: 'Завтра за циклом починається прийом — перевірте, чи є він у вас. Відкрийте VIA·L', en: 'A cycle-day intake starts tomorrow — check you have it. Open VIA·L', es: 'Mañana empieza una toma según el ciclo — comprueba que la tienes. Abre VIA·L', de: 'Morgen beginnt eine Einnahme nach Zyklus — prüfe, ob du sie hast. Öffne VIA·L', pt: 'Amanhã começa uma toma pelo ciclo — verifique se a tem. Abra a VIA·L', fr: 'Une prise selon le cycle commence demain — vérifiez que vous l’avez. Ouvrez VIA·L', pl: 'Jutro według cyklu zaczyna się przyjmowanie — sprawdź, czy masz. Otwórz VIA·L', it: 'Domani inizia un’assunzione secondo il ciclo — controlla di averla. Apri VIA·L', he: 'מחר מתחילה נטילה לפי המחזור — בדקו שיש לכם. פתחו את VIA·L', ja: '明日から周期に合わせた服用が始まります。手元にあるか確認を。VIA·L を開く', ko: '내일부터 주기에 따른 복용이 시작돼요. 있는지 확인하세요. VIA·L 열기' },
     spec: { ru: 'от специалиста', uk: 'від спеціаліста', en: 'from your specialist', es: 'de tu especialista', de: 'von deiner Fachperson', pt: 'do seu especialista', fr: 'de votre spécialiste', pl: 'od specjalisty', it: 'dal tuo specialista', he: 'מהמומחה', ja: '専門家より', ko: '전문가 지정' },
   };
   var TIPS = {
@@ -107,7 +119,53 @@
 
   // Календарная дата (без сдвига «дня VIA·L» на 4:00 — курс кончается по календарю).
   function ymd(d) { d = d || new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
-  function activeOn(it, day) { return (!it.start || it.start <= day) && (!it.end || it.end >= day); }
+  function activeOn(it, day) { return (!it.start || it.start <= day) && (!it.end || it.end >= day) && cycOn(it, day); }
+
+  // ── Дни цикла (2026-12-03, владелец): эстроген и прогестерон пьют по дням цикла (например, прогестерон 15–28).
+  // it.cs / it.ce — первый и последний день цикла (1–45); 0 — каждый день. День цикла считаем от даты начала
+  // последних месячных и длины цикла из профиля (те же поля, что «Цикл сегодня»). Нет этих данных — по дням
+  // цикла не напоминаем (иначе звенело бы каждый день), а в строке просим их указать.
+  // Отметка «Сегодня начались месячные» пишет новую дату → _cycSetLast вызывает _ikArm, расписание сдвигается.
+  function cycP() {
+    try {
+      var P = JSON.parse(localStorage.getItem(PROF()) || '{}') || {}, len = parseInt(P.cyclelen, 10) || 28;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(P.lastperiod || '') || len < 20 || len > 45) return null;
+      return { s: P.lastperiod, len: len };
+    } catch (e) { return null; }
+  }
+  function cycDay(ds, c) {
+    c = c || cycP(); if (!c) return 0;
+    var diff = Math.round((new Date(ds + 'T00:00:00') - new Date(c.s + 'T00:00:00')) / 86400000);
+    return (isFinite(diff) && diff >= 0) ? diff % c.len + 1 : 0;
+  }
+  function hasCyc(it) { return it.cs > 0 && it.ce > 0; }
+  function cycOn(it, ds) {
+    if (!hasCyc(it)) return true;
+    var d = cycDay(ds); if (!d) return false;
+    return it.cs <= it.ce ? (d >= it.cs && d <= it.ce) : (d >= it.cs || d <= it.ce);
+  }
+  // Поле «Дни цикла» показываем у эстрогена, прогестерона, гормональных средств и у вписанных с такими названиями.
+  var CYC_NAME = /эстр|естр|estr|oestr|östr|прогест|progest|утрож|дюфаст|duphast|utroges|фемост|femost|дивигел|divigel|овестин|ovestin/i;
+  function cycCan(it) { return hasCyc(it) || /^(estrogen|progesterone|cycle_factor|hrt)$/.test(it.key || '') || CYC_NAME.test(it.name || ''); }
+  function addDays(ds, n) { var d = new Date(ds + 'T00:00:00'); d.setDate(d.getDate() + n); return ymd(d); }
+  // Что начинается в этот день по циклу (первый день диапазона, в пределах сроков «С / По»).
+  function startsOn(ds) {
+    var c = cycP(); if (!c) return [];
+    return _ikGet().items.filter(function (it) {
+      return hasCyc(it) && cycDay(ds, c) === it.cs && (!it.start || it.start <= ds) && (!it.end || it.end >= ds);
+    });
+  }
+  // Плашка «сегодня начинаете / завтра начинается — проверьте, есть ли, если нет — купите» (лист приёма и «Сегодня»).
+  window._ikNotice = function () {
+    try {
+      var today = ymd(), nm = function (a) { return a.map(function (it) { return it.name; }).join(', '); };
+      var a = startsOn(today), b = startsOn(addDays(today, 1)), h = '';
+      var box = function (s) { return '<div style="margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(244,114,182,.45);background:rgba(244,114,182,.08);color:var(--t1);font-size:var(--fs-cap);line-height:1.55;">🌸 ' + _esc(s) + '</div>'; };
+      if (a.length) h += box(T('st_today').replace('{n}', nm(a)));
+      if (b.length) h += box(T('st_tom').replace('{n}', nm(b)));
+      return h;
+    } catch (e) { return ''; }
+  };
   window._ikActiveOn = function (day) {
     var d = day || ymd();
     return _ikGet().items.filter(function (it) { return activeOn(it, d); })
@@ -305,6 +363,22 @@
       + (row2 ? '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">' + row2 + '</div>' : '<div style="font-size:var(--fs-cap);color:var(--t3);line-height:1.45;margin-top:6px;">' + _esc(T('when_hint')) + '</div>')
       + '</div>';
   }
+  // «Дни цикла: с [ ] по [ ]» + что сегодня (или просьба указать цикл в профиле).
+  function cycRow(it, id) {
+    if (!cycCan(it)) return '';
+    var num = function (f) { return '<input type="number" inputmode="numeric" min="1" max="45" class="manual-input" style="width:100%;min-width:0;box-sizing:border-box;" value="' + (it[f] > 0 ? it[f] : '') + '" onchange="_ikUpd(\'' + id + '\',\'' + f + '\',this.value)">'; };
+    var st = '';
+    if (hasCyc(it)) {
+      var d = cycDay(ymd());
+      st = d ? '<div style="font-size:var(--fs-cap);color:#F9A8D4;margin-top:6px;">' + _esc(T(cycOn(it, ymd()) ? 'cyc_on' : 'cyc_off').replace('{d}', d)) + '</div>'
+             : '<div style="font-size:var(--fs-cap);color:var(--gold-lt);margin-top:6px;line-height:1.45;">' + _esc(T('cyc_need')) + '</div>';
+    }
+    return '<div style="margin-top:10px;"><div style="font-size:var(--fs-cap);color:var(--t3);margin-bottom:4px;">🌸 ' + _esc(T('cyc_days')) + '</div>'
+      + '<div style="display:grid;grid-template-columns:auto 1fr auto 1fr;gap:8px;align-items:center;">'
+      + '<span style="font-size:var(--fs-cap);color:var(--t3);">' + _esc(T('from')) + '</span>' + num('cs')
+      + '<span style="font-size:var(--fs-cap);color:var(--t3);">' + _esc(T('to')) + '</span>' + num('ce') + '</div>'
+      + '<div style="font-size:var(--fs-cap);color:var(--t3);margin-top:4px;line-height:1.45;">' + _esc(T('cyc_hint')) + '</div>' + st + '</div>';
+  }
   window._ikInner = function () {
     var o = _ikGet(), rows = '';
     o.items.forEach(function (it) {
@@ -326,7 +400,7 @@
         + '<input type="date" class="manual-input" style="width:100%;min-width:0;box-sizing:border-box;" value="' + _esc(it.start || '') + '" onchange="_ikUpd(\'' + id + '\',\'start\',this.value)"></div>'
         + '<div style="min-width:0;"><div style="font-size:var(--fs-cap);color:var(--t3);margin-bottom:4px;">' + _esc(T('to')) + '</div>'
         + '<input type="date" class="manual-input" style="width:100%;min-width:0;box-sizing:border-box;" value="' + _esc(it.end || '') + '" onchange="_ikUpd(\'' + id + '\',\'end\',this.value)" title="' + _esc(T('open_end')) + '"></div>'
-        + '</div></div>';
+        + '</div>' + cycRow(it, id) + '</div>';
     });
     var inner = '<div style="font-size:var(--fs-cap);color:var(--t2);line-height:1.6;">' + _esc(T('intro')) + '</div>'
       + (rows || '<div style="font-size:var(--fs-cap);color:var(--t3);margin-top:10px;">' + _esc(T('empty')) + '</div>')
@@ -370,6 +444,10 @@
     if (f === 'time') it.time = /^([01]\d|2[0-3]):[0-5]\d$/.test(v) ? v : it.time;
     else if (f === 'start' || f === 'end') it[f] = /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : '';
     else if (f === 'remind') it.remind = !!v;
+    else if (f === 'cs' || f === 'ce') {
+      var n = parseInt(v, 10); it[f] = (n >= 1 && n <= 45) ? n : 0;
+      _ikSave(o); _ikArm(); if (typeof renderCard === 'function') renderCard(); return;   // перерисовать «сегодня N-й день»
+    }
     _ikSave(o); _ikArm();
   };
   window._ikDel = function (id) {
@@ -417,7 +495,7 @@
 
   // ── памятка дня: глава «Приём сегодня» ──
   window._ikChapter = function () {
-    if (!_ikActiveOn().length) return null;
+    if (!_ikActiveOn().length && !window._ikNotice()) return null;
     return { id: 'intake', icon: '<i class="ph ph-pill" style="color:var(--gold-lt);"></i>', pr: '💊', title: T('chapter'), teaser: T('teaser') };
   };
   // atTime ('HH:MM') — открыть ОДИН приём, о котором только что напомнили (клик по уведомлению).
@@ -428,7 +506,7 @@
     var list = at ? all.filter(function (x) { return x.time === at; }) : all;
     if (at && !list.length) { at = ''; list = all; }   // приём убрали, а уведомление ещё висело
     window.__ikAt = at || undefined;
-    var h = '<div id="ik-sheet">', c0 = list.filter(function (it) { return window._ikDone(it.id); }).length;
+    var h = '<div id="ik-sheet">' + window._ikNotice(), c0 =list.filter(function (it) { return window._ikDone(it.id); }).length;
     if (list.length) h += '<div style="font-size:var(--fs-cap);color:' + (c0 === list.length ? 'var(--gold-lt)' : 'var(--t3)') + ';margin-bottom:4px;">' + _esc(T('count').replace('{n}', c0).replace('{m}', list.length)) + '</div>';
     list.forEach(function (it) {
       var dn = !!window._ikDone(it.id);
@@ -483,11 +561,26 @@
       if (it.end && it.end < today) return;
       (byTime[it.time] = byTime[it.time] || []).push(it);
     });
+    // Накануне первого дня цикла — «завтра начинается приём, проверьте, есть ли он» (в 10:00, чтобы успеть купить).
+    // Одно на день, даже если начинаются два средства. Без названий — только плашка внутри приложения их показывает.
+    var pre = [], preDay = {}, c = cycP();
+    if (c) o.items.forEach(function (it) {
+      if (!it.remind || !hasCyc(it)) return;
+      for (var k = 0; k < 14; k++) {
+        var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + k, 10, 0, 0);
+        if (d <= now) continue;
+        var dn = addDays(ymd(d), 1);
+        if (preDay[dn] || cycDay(dn, c) !== it.cs || (it.start && it.start > dn) || (it.end && it.end < dn)) continue;
+        preDay[dn] = 1;
+        pre.push({ id: 3000 + k, at: d.getTime(), t: '', kind: 'intake_pre', day: dn, title: 'VIA·L', body: T('push_pre') });
+      }
+    });
     var out = [], times = Object.keys(byTime).sort();
     times.forEach(function (t, i) {
       var its = byTime[t], hh = parseInt(t.slice(0, 2), 10), mm = parseInt(t.slice(3, 5), 10);
       var body = T('push').replace('{t}', t);
-      var openEnded = its.every(function (it) { return !it.end && (!it.start || it.start <= today); });
+      // По дням цикла повторяющееся «каждый день» не годится — ставим разовые на дни приёма.
+      var openEnded = its.every(function (it) { return !it.end && !hasCyc(it) && (!it.start || it.start <= today); });
       if (openEnded) { out.push({ id: 1000 + i, hh: hh, mm: mm, t: t, title: 'VIA·L', body: body }); return; }
       // Настоящий конец курса для этого времени (серверным напоминаниям EXPERT окно в 14 дней не нужно).
       var end = its.every(function (it) { return !!it.end; }) ? its.map(function (it) { return it.end; }).sort().pop() : null;
@@ -496,10 +589,11 @@
         if (d <= now) continue;
         var ds = ymd(d);
         if (!its.some(function (it) { return activeOn(it, ds); })) continue;
-        out.push({ id: 2000 + i * 14 + k, at: d.getTime(), t: t, day: ds, end: end, title: 'VIA·L', body: body });
+        var first = its.some(function (it) { return hasCyc(it) && activeOn(it, ds) && cycDay(ds) === it.cs; });
+        out.push({ id: 2000 + i * 14 + k, at: d.getTime(), t: t, day: ds, end: end, title: 'VIA·L', body: first ? T('push_start').replace('{t}', t) : body });
       }
     });
-    return out.slice(0, 48);   // iOS держит 64 отложенных: 48 приём + утреннее + до 12 о воде
+    return pre.concat(out).slice(0, 48);   // «завтра начинается» — первыми, чтобы лимит их не срезал   // iOS держит 64 отложенных: 48 приём + утреннее + до 12 о воде
   };
   window._ikCountLbl = function (n, m) { return T('count').replace('{n}', n).replace('{m}', m); };
   window._ikTakenLabel = function () { return '✓ ' + T('done_btn'); };

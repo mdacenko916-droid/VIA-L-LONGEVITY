@@ -4172,6 +4172,8 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
           <div class="chip"><input type="checkbox" name="meds" id="med2" value="energy_factor" onchange="_medsChange()"><label for="med2" data-t="med_thyroid">⚡ Препараты для щитовидной железы</label></div>
           <div class="chip"><input type="checkbox" name="meds" id="med3" value="emotion_factor" onchange="_medsChange()"><label for="med3" data-t="med_antidep">💊 Антидепрессанты</label></div>
           <div class="chip"><input type="checkbox" name="meds" id="med4" value="cycle_factor" onchange="_medsChange()"><label for="med4" data-t="med_coc">🌸 Гормональная контрацепция / МГТ</label></div>
+          <div class="chip"><input type="checkbox" name="meds" id="med6" value="estrogen" onchange="_medsChange()"><label for="med6" data-t="med_estr">🌸 Эстроген</label></div>
+          <div class="chip"><input type="checkbox" name="meds" id="med7" value="progesterone" onchange="_medsChange()"><label for="med7" data-t="med_prog">🌸 Прогестерон</label></div>
           <div class="chip"><input type="checkbox" name="meds" id="med5" value="other_factor" onchange="_medsChange()"><label for="med5" data-t="med_other">➕ Другие</label></div>
         </div>
         <input type="text" id="meds_other" data-t-placeholder="meds_other_ph" placeholder="Какие именно? (названия)" style="display:none;margin-top:10px;width:100%;background:rgba(226,185,90,.06);border:1px solid rgba(226,185,90,.3);border-radius:10px;color:var(--t1);padding:10px 12px;font-family:inherit;font-size:var(--fs-body);box-sizing:border-box;" oninput="if(typeof _ikStepRender==='function')_ikStepRender()">
@@ -4867,6 +4869,8 @@ const _SUPK={
   sup_none:{en:"❌ I take none of these",ru:"❌ Ничего из этого не принимаю",uk:"❌ Нічого з цього не приймаю",es:"❌ No tomo nada de esto",de:"❌ Nichts davon",pt:"❌ Não tomo nada disso",fr:"❌ Aucun de ces produits",pl:"❌ Nie biorę żadnego",it:"❌ Non prendo nessuno",he:"❌ לא נוטל מאלה",ja:"❌ どれも摂っていない",ko:"❌ 해당 없음"},
   med_thyroid:{en:"⚡ Thyroid medication",ru:"⚡ Препараты для щитовидной железы",uk:"⚡ Препарати для щитоподібної залози",es:"⚡ Medicación tiroidea",de:"⚡ Schilddrüsen-Medikamente",pt:"⚡ Medicação para a tireoide",fr:"⚡ Traitement thyroïdien",pl:"⚡ Leki na tarczycę",it:"⚡ Farmaci per la tiroide",he:"⚡ תרופות לבלוטת התריס",ja:"⚡ 甲状腺の薬",ko:"⚡ 갑상선 약"},
   med_antidep:{en:"💊 Antidepressants",ru:"💊 Антидепрессанты",uk:"💊 Антидепресанти",es:"💊 Antidepresivos",de:"💊 Antidepressiva",pt:"💊 Antidepressivos",fr:"💊 Antidépresseurs",pl:"💊 Leki przeciwdepresyjne",it:"💊 Antidepressivi",he:"💊 נוגדי דיכאון",ja:"💊 抗うつ薬",ko:"💊 항우울제"},
+  med_estr:{en:"🌸 Estrogen",ru:"🌸 Эстроген",uk:"🌸 Естроген",es:"🌸 Estrógeno",de:"🌸 Östrogen",pt:"🌸 Estrogénio",fr:"🌸 Œstrogène",pl:"🌸 Estrogen",it:"🌸 Estrogeno",he:"🌸 אסטרוגן",ja:"🌸 エストロゲン",ko:"🌸 에스트로겐"},
+  med_prog:{en:"🌸 Progesterone",ru:"🌸 Прогестерон",uk:"🌸 Прогестерон",es:"🌸 Progesterona",de:"🌸 Progesteron",pt:"🌸 Progesterona",fr:"🌸 Progestérone",pl:"🌸 Progesteron",it:"🌸 Progesterone",he:"🌸 פרוגסטרון",ja:"🌸 プロゲステロン",ko:"🌸 프로게스테론"},
   med_coc:{en:"🌸 Hormonal contraception / MHT",ru:"🌸 Гормональная контрацепция / МГТ",uk:"🌸 Гормональна контрацепція / МГТ",es:"🌸 Anticoncepción hormonal / THM",de:"🌸 Hormonelle Verhütung / MHT",pt:"🌸 Contracepção hormonal / TH",fr:"🌸 Contraception hormonale / THM",pl:"🌸 Antykoncepcja hormonalna / MHT",it:"🌸 Contraccezione ormonale / TOS",he:"🌸 אמצעי מניעה הורמונליים / הורמונים חלופיים",ja:"🌸 ホルモン避妊／ホルモン補充療法",ko:"🌸 호르몬 피임 / 호르몬 요법"},
   med_other:{en:"➕ Other",ru:"➕ Другие",uk:"➕ Інші",es:"➕ Otros",de:"➕ Andere",pt:"➕ Outros",fr:"➕ Autres",pl:"➕ Inne",it:"➕ Altri",he:"➕ אחר",ja:"➕ その他",ko:"➕ 기타"},
   meds_other_ph:{en:"Which ones? (names)",ru:"Какие именно? (названия)",uk:"Які саме? (назви)",es:"¿Cuáles? (nombres)",de:"Welche? (Namen)",pt:"Quais? (nomes)",fr:"Lesquels ? (noms)",pl:"Jakie? (nazwy)",it:"Quali? (nomi)",he:"אילו? (שמות)",ja:"どの薬？（名称）",ko:"어떤 약? (이름)"},
@@ -5621,12 +5625,14 @@ function _rdPlate(){
 function _rdIntake(){
   var box=document.getElementById('rdIntake'); if(!box) return;
   var its=[]; try{ its=(typeof _ikActiveOn==='function')?_ikActiveOn():[]; }catch(e){}
-  if(!its.length){ _rdSetHtml(box,''); return; }
+  var nt=''; try{ nt=(typeof _ikNotice==='function')?_ikNotice():''; }catch(e){}   // дни цикла: «сегодня начинаете / завтра начинается»
+  if(!its.length&&!nt){ _rdSetHtml(box,''); return; }
   var ttl=(typeof _ikTitle==='function')?_ikTitle():'';
   // «Принято» (2026-11-08): кружок справа отмечает приём, счётчик в шапке — сверка днём «что уже выпито».
   var ck=(typeof _ikCheck==='function'), dc=(typeof _ikDoneCount==='function')?_ikDoneCount():null;
   var cnt=(dc&&ck&&typeof _ikCountLbl==='function')?'<span class="rd-ik-c'+(dc.n===dc.m?' all':'')+'">'+_esc(_ikCountLbl(dc.n,dc.m))+'</span>':'';
-  _rdSetHtml(box,'<div class="rd-ik-h"><i class="ph ph-pill" aria-hidden="true"></i>'+_esc(ttl)+cnt+'</div>'
+  _rdSetHtml(box,'<div class="rd-ik-h"><i class="ph ph-pill" aria-hidden="true"></i>'+_esc(ttl)+(its.length?cnt:'')+'</div>'
+    +(nt?'<div onclick="_ikOpen()" style="cursor:pointer;">'+nt+'</div>':'')
     +its.slice(0,8).map(function(it){ var dn=ck&&typeof _ikDone==='function'&&_ikDone(it.id); return '<div class="rd-ik-r'+(dn?' done':'')+'" onclick="_ikOpen()"><b>'+_esc(it.time||'')+'</b><span>'+_esc(it.name||'')+'</span>'+(ck?_ikCheck(it):'')+'</div>'; }).join(''));
 }
 // ══ «ТРЕНИРОВКА ДНЯ» (этап 1 — текстом; workouts.js) ══════════════════════════════════════════
@@ -9458,6 +9464,7 @@ function _cycSetLast(v){
   try{ localStorage.setItem('vialp_profile', JSON.stringify(P)); }catch(e){}
   var inp=document.getElementById('prof-lastperiod'); if(inp) inp.value=v||'';
   if(typeof renderCycleDay==='function'){ try{ renderCycleDay(); }catch(e){} }
+  try{ if(typeof _ikArm==='function') _ikArm(); }catch(e){}   // приёмы по дням цикла — переставить от новой даты
 }
 function _cycTodayRender(){
   var box=document.getElementById('cyc-today'); if(!box) return;
