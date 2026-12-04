@@ -1587,6 +1587,7 @@ export default {
     ctx.waitUntil(runPushReminders(env));          // ежечасно: разбудить тех, у кого local-час настал
     ctx.waitUntil(runPushIntake(env));             // ежечасно: напоминания о приёме добавок/препаратов (EXPERT)
     ctx.waitUntil(runReviewSweep(env));            // ежечасно: разовые разборы — продление срока на 48 ч и просрочка
+    ctx.waitUntil(runClubNews(env));               // ежечасно: «Новини науки» и рубрики клуба UA — по местному времени Мадрида (очередь в R2)
     if (_h === 9) {
       ctx.waitUntil(expireSpecialistAccess(env));   // Шаг 4: закрыть доступ при истёкшей абонплате
       ctx.waitUntil(eraseExpiredHealthData(env));    // E3 §5: данные о здоровье — 90 дней после ведения
@@ -4822,6 +4823,38 @@ async function cabinetIngestWeekly(env, code, text, lang, isMonth) {
   if (d.breakdowns.length > 50) d.breakdowns = d.breakdowns.slice(-50);
   await env.DB.prepare('UPDATE clients SET data=?, updated_at=? WHERE code=?')
     .bind(JSON.stringify(d), Date.now(), code).run();
+}
+
+// Клуб UA — «Новини науки» и рубрики (2026-12-04, владелец: выход не должен зависеть от Mac).
+// Очередь собирает Mac: Библиотека-VIA-L/tools/news_sync.py → R2 club/news-queue.json
+// [{id, date:'YYYY-MM-DD', time:'HH:MM' (Мадрид), chat_id, thread_id, text (HTML ≤4000), img_url}].
+// Отметки «вышло» — R2 club/news-posted.json {id: message_id}. Cron ежечасный (в :00), поэтому время
+// поста — целый час; не вышедшее (сбой Telegram) выходит в следующий час, не больше 2 постов за запуск.
+async function runClubNews(env) {
+  if (!env.CLUB_BOT_TOKEN || !env.ASSETS) return;
+  try {
+    const qo = await env.ASSETS.get('club/news-queue.json'); if (!qo) return;
+    const queue = await qo.json();
+    const po = await env.ASSETS.get('club/news-posted.json');
+    const posted = po ? await po.json() : {};
+    const parts = Object.fromEntries(new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit',
+      day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(new Date()).map(x => [x.type, x.value]));
+    const now = `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+    const due = queue.filter(e => !posted[e.id] && `${e.date} ${e.time || '10:00'}` <= now)
+                     .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`)).slice(0, 2);
+    let changed = false;
+    for (const e of due) {
+      const body = { chat_id: e.chat_id, text: e.text, parse_mode: 'HTML' };
+      if (e.thread_id) body.message_thread_id = e.thread_id;
+      body.link_preview_options = e.img_url ? { url: e.img_url, prefer_large_media: true, show_above_text: true } : { is_disabled: true };
+      const r = await fetch(`https://api.telegram.org/bot${env.CLUB_BOT_TOKEN}/sendMessage`,
+        { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const j = await r.json().catch(() => ({}));
+      if (j.ok) { posted[e.id] = j.result.message_id; changed = true; }
+      else console.error('club-news: не вышла', e.id, j.description || r.status);
+    }
+    if (changed) await env.ASSETS.put('club/news-posted.json', JSON.stringify(posted), { httpMetadata: { contentType: 'application/json' } });
+  } catch (err) { console.error('club-news:', err && err.message); }
 }
 
 // ─────────────────────────────────────────────────────────────
