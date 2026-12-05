@@ -391,7 +391,7 @@
   // ── записанный голос (Gemini TTS Achernar, 2026-11-25): фразы в R2 sleep/Achernar/<язык>/<fnv>.m4a ──
   // Озвучка — ~/Developer/VIA-L-HYPNOSIS/scripts/sleep_voice.py (имя файла = fnv() текста, как здесь).
   // Язык в REC_LANGS — только когда залиты ВСЕ его фразы. Нет файла / нет сети → до конца ритуала голос телефона.
-  var REC_BASE = 'https://interpreter.viaelcom.workers.dev/media/sleep/Achernar/', REC_LANGS = ['ru', 'uk', 'es', 'en', 'de', 'pt', 'fr', 'pl', 'it', 'he'];
+  var REC_BASE = 'https://interpreter.viaelcom.workers.dev/media/sleep/Achernar/', REC_LANGS = ['ru', 'uk', 'es', 'en', 'de', 'pt', 'fr', 'pl', 'it', 'he', 'ja', 'ko'];
 
   // + языки с сервера (/media/…/langs.json): язык включается заливкой записей и списка, без новой сборки; кэш — на офлайн
   (function () { function add(a) { (Array.isArray(a) ? a : []).forEach(function (x) { if (/^[a-z]{2}$/.test(x) && REC_LANGS.indexOf(x) < 0) REC_LANGS.push(x); }); }
