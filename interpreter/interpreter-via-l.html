@@ -5634,7 +5634,7 @@ function _rdIntake(){
   var cnt=(dc&&ck&&typeof _ikCountLbl==='function')?'<span class="rd-ik-c'+(dc.n===dc.m?' all':'')+'">'+_esc(_ikCountLbl(dc.n,dc.m))+'</span>':'';
   _rdSetHtml(box,'<div class="rd-ik-h"><i class="ph ph-pill" aria-hidden="true"></i>'+_esc(ttl)+(its.length?cnt:'')+'</div>'
     +(nt||'')
-    +its.slice(0,8).map(function(it){ var dn=ck&&typeof _ikDone==='function'&&_ikDone(it.id); return '<div class="rd-ik-r'+(dn?' done':'')+'" onclick="_ikOpen()"><b>'+_esc(it.time||'')+'</b><span>'+_esc(it.name||'')+'</span>'+(ck?_ikCheck(it):'')+'</div>'; }).join(''));
+    +its.slice(0,8).map(function(it){ var dn=ck&&typeof _ikDone==='function'&&_ikDone(it.id); return '<div class="rd-ik-r'+(dn?' done':'')+'" onclick="_ikOpen()"><b>'+_esc(it.time||'')+'</b><span>'+_esc((typeof _ikName==='function'?_ikName(it):it.name)||'')+'</span>'+(ck?_ikCheck(it):'')+'</div>'; }).join(''));
 }
 // ══ «ТРЕНИРОВКА ДНЯ» (этап 1 — текстом; workouts.js) ══════════════════════════════════════════
 // Выбирает КОД по docs/FITNESS-SELECTION-RULES.md; здесь только собираем вход из того, что уже есть:
@@ -11750,6 +11750,11 @@ function _renderDayFromSnap(snap, todayFlag){
   try{ var dEl=document.getElementById('rd-date'); if(dEl){ var dd=new Date(snap.day); dEl.textContent=dd.toLocaleDateString(_locale(),{day:'numeric',month:'long',year:'numeric'}); } }catch(e){}
   // разбор из кэша дня (без вызова ИИ)
   var an=''; try{ var _e=_aiDayEntry(snap.day); if(_e&&_e.analysis)an=_e.analysis; }catch(_x){}
+  // Новый разбор этого дня ещё считается — старый из кэша НЕ показываем: он может быть другого прохода
+  // и даже другого языка (_aiDayEntry отдаёт любой язык). Живой случай 2026-12-05: немецкий проход,
+  // приложение смахнули во время разбора — при открытии встал утренний английский разбор, ожидание
+  // нового отменилось. Ниже ветка «Разбор готовится» сама дождётся задания и впишет новый текст.
+  try{ if(an && snap.day===_dayKey() && _aiJobLive(snap.day)) an=''; }catch(_x){}
   var card=document.getElementById('aiCard'), r=document.getElementById('aiResult'), load=document.getElementById('aiLoading'), err=document.getElementById('aiError'), disc=document.getElementById('aiDisc');
   if(card)card.style.display='block'; if(err)err.style.display='none';
   if(an && r){ r.innerHTML=(typeof _renderAnalysis==='function')?_renderAnalysis(an):_esc(an); r.style.display='block'; if(load)load.style.display='none'; if(disc)disc.style.display='block'; }
@@ -14020,7 +14025,7 @@ function _bpChapters(){
   // Глава «Разбор дня» убиралась 2026-08-06 как дубль карточки над памяткой. Возвращена 2026-09-12
   // (просьба владельца): с фоновым разбором памятку открывают РАНЬШЕ, чем разбор готов, и человеку
   // нужно видеть прямо здесь, что он ещё считается, а когда готов — открыть его отсюда же.
-  var _an=''; try{ var _ae=_aiDayEntry(_dayKey()); if(_ae&&_ae.analysis)_an=_ae.analysis; }catch(e){}
+  var _an=''; try{ var _ae=_aiDayEntry(_dayKey()); if(_ae&&_ae.analysis)_an=_ae.analysis; if(_an&&_aiJobLive(_dayKey()))_an=''; }catch(e){}   // новый разбор в пути — старый не в счёт (2026-12-05)
   var _anWait=false;
   if(!_an){ var _pj=null; try{ _pj=JSON.parse(localStorage.getItem('vialp_an_job')||'null'); }catch(e){}
     _anWait=!!window._anLoading || !!(_pj && _pj.day===_dayKey() && Date.now()-_pj.ts < 10*60*1000); }
@@ -14920,6 +14925,12 @@ async function _aiFromServer(day){
 // Срок считаем по часам, а не по числу кругов: в свёрнутом приложении таймеры стоят, и после возврата
 // цикл просто продолжается. Задание лежит в localStorage — если систему приложение выгрузило, экран
 // «Сегодня» при следующем открытии подхватит его (_renderDayFromSnap), а не напишет «не сохранён».
+// Идёт ли сейчас разбор этого дня: запрос этой сессии или фоновое задание из прошлого запуска (≤10 мин).
+function _aiJobLive(day){
+  if(window._anLoading) return true;
+  var pj=null; try{ pj=JSON.parse(localStorage.getItem('vialp_an_job')||'null'); }catch(e){}
+  return !!(pj && pj.job && pj.day===day && Date.now()-pj.ts < 10*60*1000);
+}
 function _aiAwaitJob(day, job, ts){
   if(window._anJobP && window._anJobP.job===job) return window._anJobP.p;   // перерисовка экрана не плодит опросы
   var start=ts||Date.now();

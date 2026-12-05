@@ -111,6 +111,48 @@
   };
   function T(k) { return L(TX[k]); }
 
+  // Вписанное своим текстом («Vitamina D, Magnesio») хранится как набрано — и после смены языка
+  // приложения висело на чужом языке (немецкий интерфейс, скрин владельца 2026-12-05). Узнаваемые
+  // добавки показываем на языке интерфейса; незнакомое — как вписал человек. Хранимое имя не трогаем.
+  //            ru            uk            en              es              de              pt              fr               pl                       it              he             ja                ko
+  var NM = {
+    magnesium: ['Магний', 'Магній', 'Magnesium', 'Magnesio', 'Magnesium', 'Magnésio', 'Magnésium', 'Magnez', 'Magnesio', 'מגנזיום', 'マグネシウム', '마그네슘'],
+    zinc: ['Цинк', 'Цинк', 'Zinc', 'Zinc', 'Zink', 'Zinco', 'Zinc', 'Cynk', 'Zinco', 'אבץ', '亜鉛', '아연'],
+    iron: ['Железо', 'Залізо', 'Iron', 'Hierro', 'Eisen', 'Ferro', 'Fer', 'Żelazo', 'Ferro', 'ברזל', '鉄', '철분'],
+    omega3: ['Омега-3', 'Омега-3', 'Omega-3', 'Omega-3', 'Omega-3', 'Ômega-3', 'Oméga-3', 'Omega-3', 'Omega-3', 'אומגה 3', 'オメガ3', '오메가-3'],
+    collagen: ['Коллаген', 'Колаген', 'Collagen', 'Colágeno', 'Kollagen', 'Colágeno', 'Collagène', 'Kolagen', 'Collagene', 'קולגן', 'コラーゲン', '콜라겐'],
+    probiotics: ['Пробиотики', 'Пробіотики', 'Probiotics', 'Probióticos', 'Probiotika', 'Probióticos', 'Probiotiques', 'Probiotyki', 'Probiotici', 'פרוביוטיקה', 'プロバイオティクス', '프로바이오틱스'],
+    b_complex: ['B-комплекс', 'B-комплекс', 'B-complex', 'Complejo B', 'B-Komplex', 'Complexo B', 'Complexe B', 'B-kompleks', 'Complesso B', 'קומפלקס B', 'Bコンプレックス', 'B 복합'],
+    resveratrol: ['Ресвератрол', 'Ресвератрол', 'Resveratrol', 'Resveratrol', 'Resveratrol', 'Resveratrol', 'Resvératrol', 'Resweratrol', 'Resveratrolo', 'רסברטרול', 'レスベラトロール', '레스베라트롤'],
+    melatonin: ['Мелатонин', 'Мелатонін', 'Melatonin', 'Melatonina', 'Melatonin', 'Melatonina', 'Mélatonine', 'Melatonina', 'Melatonina', 'מלטונין', 'メラトニン', '멜라토닌'],
+    coq10: ['Коэнзим Q10', 'Коензим Q10', 'Coenzyme Q10', 'Coenzima Q10', 'Coenzym Q10', 'Coenzima Q10', 'Coenzyme Q10', 'Koenzym Q10', 'Coenzima Q10', 'קו-אנזים Q10', 'コエンザイムQ10', '코엔자임 Q10'],
+    antidep: ['Антидепрессанты', 'Антидепресанти', 'Antidepressants', 'Antidepresivos', 'Antidepressiva', 'Antidepressivos', 'Antidépresseurs', 'Leki przeciwdepresyjne', 'Antidepressivi', 'נוגדי דיכאון', '抗うつ薬', '항우울제'],
+  };
+  var NM_LANGS = ['ru', 'uk', 'en', 'es', 'de', 'pt', 'fr', 'pl', 'it', 'he', 'ja', 'ko'];
+  var VIT = ['Витамин', 'Вітамін', 'Vitamin', 'Vitamina', 'Vitamin', 'Vitamina', 'Vitamine', 'Witamina', 'Vitamina', 'ויטמין', 'ビタミン', '비타민'];
+  var NM_EXTRA = { resveratrolum: 'resveratrol', coq10: 'coq10', q10: 'coq10', ubiquinol: 'coq10', omega: 'omega3', omega3: 'omega3',
+    bcomplex: 'b_complex', complexob: 'b_complex', complejob: 'b_complex', antidepressant: 'antidep', zinco: 'zinc' };
+  var nmNorm = function (s) { return String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\p{L}\p{N}]+/gu, ''); };
+  var NM_IDX = null;
+  function locName(n) {
+    try {
+      var li = NM_LANGS.indexOf((typeof lang !== 'undefined' && lang) || 'en'); if (li < 0) li = 2;
+      var raw = String(n || '').trim();
+      // «Vitamina D», «Vitamin D3», «Вітамін B12» → слово «витамин» на языке интерфейса + буква как есть
+      var vm = raw.normalize('NFD').replace(/[̀-ͯ]/g, '')
+        .match(/^(vitamin[ae]?|witamina|витамин|вітамін|ויטמין|ビタミン|비타민)[\s-]*([a-kA-K][0-9]{0,2})$/i);
+      if (vm) return VIT[li] + (li === 10 ? '' : ' ') + vm[2].toUpperCase();
+      if (!NM_IDX) {
+        NM_IDX = {};
+        Object.keys(NM).forEach(function (k) { NM[k].forEach(function (v) { NM_IDX[nmNorm(v)] = k; }); });
+        Object.keys(NM_EXTRA).forEach(function (k) { NM_IDX[k] = NM_EXTRA[k]; });
+      }
+      var k = NM_IDX[nmNorm(raw)];
+      return k ? NM[k][li] : raw;
+    } catch (e) { return n; }
+  }
+  window._ikName = function (it) { return locName(it && it.name); };
+
   // ── хранилище ──
   window._ikGet = function () {
     try { var o = JSON.parse(localStorage.getItem(KEY()) || 'null'); if (o && Array.isArray(o.items)) return o; } catch (e) {}
@@ -159,7 +201,7 @@
   // Плашка «сегодня начинаете / завтра начинается — проверьте, есть ли, если нет — купите» (лист приёма и «Сегодня»).
   window._ikNotice = function () {
     try {
-      var today = ymd(), nm = function (a) { return a.map(function (it) { return it.name; }).join(', '); };
+      var today = ymd(), nm = function (a) { return a.map(function (it) { return locName(it.name); }).join(', '); };
       var a = startsOn(today), b = startsOn(addDays(today, 1)), h = '';
       var box = function (s) { return '<div onclick="_ikOpen()" style="cursor:pointer;margin:6px 0 10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(244,114,182,.45);background:rgba(244,114,182,.08);color:var(--t1);font-size:var(--fs-cap);line-height:1.55;">🌸 ' + _esc(s) + '</div>'; };
       if (a.length) h += box(T('st_today').replace('{n}', nm(a)));
@@ -291,7 +333,7 @@
         var tm = (it && it.time) || (RULES[w.key] ? RULES[w.key].t : '08:00');
         var ek = _esc(w.key).replace(/'/g, '');
         rows += '<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--b1);">'
-          + '<span style="font-size:var(--fs-body);color:var(--t1);flex:1 1 auto;min-width:0;overflow-wrap:anywhere;">' + _esc(w.name) + '</span>'
+          + '<span style="font-size:var(--fs-body);color:var(--t1);flex:1 1 auto;min-width:0;overflow-wrap:anywhere;">' + _esc(locName(w.name)) + '</span>'
           + '<input type="time" class="manual-input" value="' + _esc(tm) + '" onchange="_ikSetTime(\'' + ek + '\',this.value)" style="width:118px;flex:0 0 auto;">'
           + '</div>';
       });
@@ -386,7 +428,7 @@
       var id = _esc(it.id), fixed = it.src === 'spec';
       rows += '<div style="padding:12px 0;border-bottom:1px solid var(--b1);">'
         + '<div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">'
-        + '<div style="font-size:var(--fs-body);color:var(--t1);font-weight:600;">' + _esc(it.name) + (fixed ? ' <span style="font-size:var(--fs-cap);color:var(--gold-lt);font-weight:400;">· ' + _esc(T('spec')) + '</span>' : '') + '</div>'
+        + '<div style="font-size:var(--fs-body);color:var(--t1);font-weight:600;">' + _esc(locName(it.name)) + (fixed ? ' <span style="font-size:var(--fs-cap);color:var(--gold-lt);font-weight:400;">· ' + _esc(T('spec')) + '</span>' : '') + '</div>'
         + (fixed ? '' : '<button type="button" onclick="_ikDel(\'' + id + '\')" style="background:none;border:none;color:var(--t3);font-size:var(--fs-cap);text-decoration:underline;cursor:pointer;">' + _esc(T('del')) + '</button>')
         + '</div>'
         + (it.tip && TIPS[it.tip] ? '<div style="font-size:var(--fs-cap);color:var(--t3);margin-top:3px;">' + _esc(L(TIPS[it.tip])) + '</div>' : '')
@@ -513,7 +555,7 @@
       var dn = !!window._ikDone(it.id);
       h += '<div style="display:flex;gap:14px;align-items:center;padding:11px 0;border-bottom:1px solid var(--b1);' + (dn ? 'opacity:.75;' : '') + '">'
         + '<div style="font-family:var(--font-ui);font-weight:600;color:var(--gold-lt);min-width:52px;">' + _esc(it.time || '') + '</div>'
-        + '<div style="flex:1 1 auto;min-width:0;overflow-wrap:break-word;"><div style="color:var(--t1);font-weight:600;">' + _esc(it.name) + (it.src === 'spec' ? ' <span style="font-size:var(--fs-cap);color:var(--gold-lt);font-weight:400;">· ' + _esc(T('spec')) + '</span>' : '') + '</div>'
+        + '<div style="flex:1 1 auto;min-width:0;overflow-wrap:break-word;"><div style="color:var(--t1);font-weight:600;">' + _esc(locName(it.name)) + (it.src === 'spec' ? ' <span style="font-size:var(--fs-cap);color:var(--gold-lt);font-weight:400;">· ' + _esc(T('spec')) + '</span>' : '') + '</div>'
         + (it.dose ? '<div style="font-size:var(--fs-cap);color:var(--t2);">' + _esc(it.dose) + '</div>' : '')
         + (it.tip && TIPS[it.tip] ? '<div style="font-size:var(--fs-cap);color:var(--t3);">' + _esc(L(TIPS[it.tip])) + '</div>' : '')
         + (it.note ? '<div style="font-size:var(--fs-cap);color:var(--t2);">' + _esc(it.note) + '</div>' : '')
@@ -572,8 +614,8 @@
         if (d <= now) continue;
         var dn = addDays(ymd(d), 1);
         if (cycDay(dn, c) !== it.cs || (it.start && it.start > dn) || (it.end && it.end < dn)) continue;
-        if (preDay[dn]) { preDay[dn].n.push(it.name); continue; }
-        preDay[dn] = { id: 3000 + k, at: d.getTime(), t: '', kind: 'intake_pre', day: dn, title: 'VIA·L', n: [it.name] };
+        if (preDay[dn]) { preDay[dn].n.push(locName(it.name)); continue; }
+        preDay[dn] = { id: 3000 + k, at: d.getTime(), t: '', kind: 'intake_pre', day: dn, title: 'VIA·L', n: [locName(it.name)] };
         pre.push(preDay[dn]);
       }
     });
@@ -594,7 +636,7 @@
         var ds = ymd(d);
         if (!its.some(function (it) { return activeOn(it, ds); })) continue;
         var first = its.filter(function (it) { return hasCyc(it) && activeOn(it, ds) && cycDay(ds) === it.cs; })
-          .map(function (it) { return it.name; });
+          .map(function (it) { return locName(it.name); });
         out.push({ id: 2000 + i * 14 + k, at: d.getTime(), t: t, day: ds, end: end, title: 'VIA·L',
           body: first.length ? T('push_start').replace('{n}', first.join(', ')).replace('{t}', t) : body });
       }

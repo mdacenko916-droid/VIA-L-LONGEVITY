@@ -193,7 +193,7 @@
   }
   function takeLines(d) {
     var t = [], meds = [];
-    try { if (typeof _ikActiveOn === 'function') meds = _ikActiveOn().map(function (it) { return String(it.name || '').trim(); }).filter(Boolean); } catch (e) {}
+    try { if (typeof _ikActiveOn === 'function') meds = _ikActiveOn().map(function (it) { return String((typeof _ikName === 'function' ? _ikName(it) : it.name) || '').trim(); }).filter(Boolean); } catch (e) {}
     meds = meds.filter(function (m, i) { return meds.indexOf(m) === i; }).slice(0, 15);
     t.push(meds.length ? T('take_meds') + ' ' + meds.join(lg() === 'ja' ? '、' : ', ') + END() : T('take_meds0'));
     if (!d.male && d.cs !== 'absent') t.push(d.starts.length ? T('take_cyc') + ' ' + d.starts.slice(-4).map(fmtDate).join(lg() === 'ja' ? '、' : '; ') + END() : T('take_cyc0'));
