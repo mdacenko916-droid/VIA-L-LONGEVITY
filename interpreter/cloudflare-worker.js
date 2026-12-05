@@ -6750,6 +6750,9 @@ const _UK_RUSSISMS = [
   // «ужин» (разбор ADAM-L uk 2026-11-02): только косвенные формы — у них падеж ясен. Сам «ужин» кодом не
   // меняем: «вечеря» женского рода, и прилагательное рядом («важкий ужин») стало бы неграмотным — его ловит промпт.
   ['ужином', 'вечерею'], ['ужина', 'вечері'], ['ужину', 'вечері'],
+  // Разбор ADAM-L uk 2026-12-05 (скрин владельца): «з ощущенням туману», «паттерни», «по ранкам».
+  ['ощущенням', 'відчуттям'], ['ощущением', 'відчуттям'], ['ощущення', 'відчуття'], ['ощущение', 'відчуття'],
+  ['паттерни', 'патерни'], ['паттернів', 'патернів'], ['паттерн', 'патерн'], ['по ранкам', 'вранці'],
 ];
 function _ukPolish(text, env) {
   let out = String(text || ''), hit = [];
@@ -6805,10 +6808,12 @@ async function translateReply(env, text, targetLang, maxTokens) {
     '- Do not judge, summarize, or describe the content. Just translate it.\n' +
     '- Preserve exact structure: paragraphs, line breaks, bullet lists, headings.\n' +
     '- Keep medical terms and supplement names accurate (international/Latin where appropriate).\n' +
+    // Имя переводчик принял за слово: «Играк» → «Гравець» (разбор ADAM-L uk 2026-12-05).
+    "- Never translate personal names (the name in the greeting, a specialist's name): copy them exactly as in the source, even if a name looks like an ordinary word.\n" +
     // Украинский: переводчик калькировал русский — «закінчили ужин», «супроводжуються ночами
     // пробудженнями» (разбор ADAM-L uk, скрин владельца 2026-11-02). Правило — внутри списка, не хвостом.
     (targetLang === 'uk'
-      ? "- Write natural, literary Ukrainian — never a word-by-word calque of Russian and never Russian words. Examples: «ужин» → «вечеря», «поздний ужин» → «пізня вечеря», «плотный ужин» → «ситна вечеря», «ночные пробуждения» → «нічні пробудження», «приливы» → «припливи».\n"
+      ? "- Write natural, literary Ukrainian — never a word-by-word calque of Russian and never Russian words. Examples: «ужин» → «вечеря», «поздний ужин» → «пізня вечеря», «плотный ужин» → «ситна вечеря», «ночные пробуждения» → «нічні пробудження», «приливы» → «припливи», «ощущение» → «відчуття», «паттерны» → «патерни», «по утрам» → «вранці», «витальность» → «життєвий тонус», «скорее» → «радше»; keep gender agreement («недостатнім м'язовим навантаженням»).\n"
       : '') +
     '- Tone: warm but professional, addressing the client directly.\n' +
     '- Do not wrap the output in quotes.\n' +
