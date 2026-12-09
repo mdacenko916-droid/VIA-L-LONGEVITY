@@ -253,7 +253,10 @@ def main():
                 nxt = [keys[(i + j) % len(keys)] for j in (1, 2, 3)]
                 more = '<section class="more"><h2>%s</h2><div class="cards">%s</div></section>' % (tx('more', L), ''.join(
                     '<a class="card" href="%s.html"><span class="t">%s</span><span class="m">%s</span></a>' % (n, esc(d[n]['t']), esc(d[n]['min'])) for n in nxt))
-                chk = ('<span class="ok">%s · %s</span>' % (tx('check', L), REVIEWED[8:] + '.' + REVIEWED[5:7] + '.' + REVIEWED[:4])
+                # дата вычитки — из служебного комментария статьи («Вычитано специалистом ГГГГ-ММ-ДД»), иначе общая REVIEWED
+                rm = re.search(r'Вычитано специалистом (\d{4}-\d{2}-\d{2})', open(os.path.join(BA.SRC, L, k + '.md'), encoding='utf-8').read())
+                rd = rm.group(1) if rm else REVIEWED
+                chk = ('<span class="ok">%s · %s</span>' % (tx('check', L), rd[8:] + '.' + rd[5:7] + '.' + rd[:4])
                        if L in BA.REVIEWED and not a.get('nr') else '')   # подпись — только у вычитанных специалистом языков
                 body = ('<article><a class="backl" href="./">‹ %s</a><h1>%s</h1><div class="meta"><span>%s</span>%s</div>%s</article>%s%s'
                         ) % (tx('back', L), esc(a['t']), esc(a['min']), chk, art, dl_block(L, sub[L]), more)
