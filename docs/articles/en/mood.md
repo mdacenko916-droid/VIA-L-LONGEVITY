@@ -2,7 +2,7 @@
      P-F4 (суточный ритм стресса), P-F17 (сон↔настроение), карточка mood в complaint-table.js,
      шаги levers.js (wake, strength). «На чём основано» — по P-F9, P-F4, P-F17. -->
 
-# Mood swings, anxiety and irritability: what is happening
+# Perimenopause mood swings and anxiety: what is happening
 
 *5 min read*
 

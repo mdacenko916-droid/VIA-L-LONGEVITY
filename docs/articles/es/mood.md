@@ -2,7 +2,7 @@
      P-F4 (суточный ритм стресса), P-F17 (сон↔настроение), карточка mood в complaint-table.js,
      шаги levers.js (wake, strength). «На чём основано» — по P-F9, P-F4, P-F17. -->
 
-# Cambios de humor, ansiedad e irritabilidad: qué está pasando
+# Cambios de humor y ansiedad en la perimenopausia: qué está pasando
 
 *5 minutos de lectura*
 

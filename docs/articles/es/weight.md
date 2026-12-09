@@ -3,7 +3,7 @@
      метаболическая история, ~+6%/год), P-F8 (талия вместо весов), карточка weight в complaint-table.js,
      шаги levers.js (order, walk, strength, protein). «На чём основано» — по P-F7, P-F1, P-F8. -->
 
-# Por qué crece la cintura aunque el peso apenas cambie
+# Barriga en la perimenopausia: por qué crece la cintura aunque el peso apenas cambie
 
 *5 minutos de lectura*
 

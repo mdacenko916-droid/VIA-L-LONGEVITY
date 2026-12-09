@@ -3,7 +3,7 @@
      карточка hf в complaint-table.js, шаги levers.js (cool, strength, evening).
      «На чём основано» — из evidence-registry.json по P-F1, P-F17, P-F13 (вручную ссылки не пишем). -->
 
-# Sofocos: por qué aparecen y qué ayuda de verdad
+# Sofocos en la perimenopausia y la menopausia: por qué aparecen y qué ayuda de verdad
 
 *4 minutos de lectura*
 

@@ -3,7 +3,7 @@
      карточка hf в complaint-table.js, шаги levers.js (cool, strength, evening).
      «На чём основано» — из evidence-registry.json по P-F1, P-F17, P-F13 (вручную ссылки не пишем). -->
 
-# Hot flashes: why they happen and what really helps
+# Hot flashes in perimenopause and menopause: why they happen and what really helps
 
 *4 min read*
 

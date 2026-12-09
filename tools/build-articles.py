@@ -24,7 +24,7 @@ OUT = os.path.join(REPO, 'interpreter', 'articles.js')
 # Порядок и разделы (docs/ARTICLE-LIBRARY-PLAN.md §7б)
 SECTIONS = [
     ('start', ['start-peri', 'start-meno', 'start-tests']),
-    ('cmp',   ['hf', 'sleep', 'energy', 'mood', 'fog', 'weight', 'pain', 'muscle', 'libido_f', 'cycle']),
+    ('cmp',   ['hf', 'sleep', 'night', 'energy', 'mood', 'fog', 'weight', 'pain', 'muscle', 'libido_f', 'cycle']),
     ('step',  ['evening', 'wake', 'strength', 'protein', 'cool', 'walk', 'breath', 'bed', 'order']),
 ]
 ALL_KEYS = [k for _, ks in SECTIONS for k in ks]
@@ -45,7 +45,7 @@ SLEEP = ['cbti', 'cbti-diary', 'cbti-window', 'cbti-mind', 'cbti-relax']
 # Лекция «КПТ сну» целиком (2026-11-11, владелец): про перименопаузу и в женском роде — только в женском разделе.
 SLEEP_F = ['cbti-lecture']
 # Раздел «Сон» собирает всё о сне в одно место: лекция + 5 статей + уже существующие статьи о сне (они остаются и в своих разделах).
-SLEEP_SEC = SLEEP_F + SLEEP + ['sleep', 'bed', 'evening', 'wake', 'cool']
+SLEEP_SEC = SLEEP_F + SLEEP + ['sleep', 'night', 'bed', 'evening', 'wake', 'cool']
 SLEEP_SEC_M = SLEEP + ['sleep_m', 'bed_m', 'evening_m', 'wake_m']
 
 

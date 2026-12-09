@@ -2,7 +2,7 @@
      Факты: P-F17 (сон в менопаузе), P-F3 (прогестерон и засыпание), P-F4 (вечерний подъём), карточка sleep
      в complaint-table.js, шаги levers.js (wake, evening, cool, bed). «На чём основано» — по P-F17, P-F3, P-F4. -->
 
-# Por qué empeora el sueño después de los 40 y qué hacer
+# El sueño en la perimenopausia: por qué empeora y qué hacer
 
 *5 minutos de lectura*
 
