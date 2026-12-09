@@ -310,7 +310,10 @@ var lang=(function(){
   try{ var q=new URLSearchParams(location.search).get('lang'); if(T[q]) return q; }catch(e){}
   try{ var s=localStorage.getItem('selectedLang'); if(T[s]) return s; }catch(e){}
   var n=(navigator.language||'').slice(0,2).toLowerCase();
-  return T[n]?n:(n==='ua'?'uk':'en');
+  if(n==='ua') n='uk';
+  // fb=uk|ru — язык по умолчанию для ссылок из соцсетей (шапка IG): uk/ru — по телефону, остальные — fb
+  try{ var fb=new URLSearchParams(location.search).get('fb'); if(T[fb] && n!=='uk' && n!=='ru') return fb; }catch(e){}
+  return T[n]?n:'en';
 })();
 var A={}, step=-1, report=null;
 var $=function(id){return document.getElementById(id);};
