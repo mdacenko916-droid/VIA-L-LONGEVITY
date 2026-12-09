@@ -3,7 +3,7 @@
      карточка energy в complaint-table.js, шаги levers.js (protein, walk, strength, wake).
      «На чём основано» — по P-F5, P-F22, P-F4, P-F17. -->
 
-# De dónde viene el cansancio después de los 40 y cómo recuperar la energía
+# Cansancio en la perimenopausia: de dónde viene y cómo recuperar la energía
 
 *5 minutos de lectura*
 

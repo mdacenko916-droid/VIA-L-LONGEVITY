@@ -3,7 +3,7 @@
      метаболическая история, ~+6%/год), P-F8 (талия вместо весов), карточка weight в complaint-table.js,
      шаги levers.js (order, walk, strength, protein). «На чём основано» — по P-F7, P-F1, P-F8. -->
 
-# Why your waist grows even when your weight barely changes
+# Perimenopause belly fat: why your waist grows even when your weight barely changes
 
 *5 min read*
 

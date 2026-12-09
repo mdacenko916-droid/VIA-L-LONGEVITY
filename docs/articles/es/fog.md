@@ -2,7 +2,7 @@
      Факты: P-F10 (когнитивный «туман»), P-F9 (тревога↔концентрация), P-F17 (сон), карточка fog в complaint-table.js
      (в т. ч. креатин), шаги levers.js (wake, strength). «На чём основано» — по P-F10, P-F9, P-F17. -->
 
-# «Niebla mental»: se me olvidan las palabras, pierdo el hilo — ¿qué me pasa?
+# Niebla mental en la perimenopausia: se me olvidan las palabras, pierdo el hilo — ¿qué me pasa?
 
 *4 minutos de lectura*
 

@@ -2,7 +2,7 @@
      Факты: P-F10 (когнитивный «туман»), P-F9 (тревога↔концентрация), P-F17 (сон), карточка fog в complaint-table.js
      (в т. ч. креатин), шаги levers.js (wake, strength). «На чём основано» — по P-F10, P-F9, P-F17. -->
 
-# "Brain fog": I forget words and lose my train of thought — what's wrong with me?
+# Perimenopause brain fog: I forget words and lose my train of thought — what's wrong with me?
 
 *4 min read*
 
