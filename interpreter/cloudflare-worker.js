@@ -11735,8 +11735,13 @@ async function handleSpecialistsPublic(request, env, corsHeaders){
   // Язык — из ?lang, иначе из Accept-Language: сборка 1.0 (138) на ревью Apple ещё без ?lang.
   const qLang = String(new URL(request.url).searchParams.get('lang')||'').toLowerCase();
   const lang = _OAUTH_BACK_T[qLang] ? qLang : _oauthBackLang(request);
+  // Текст уже на языке клиента — отдаём как есть: живой случай 2026-12-10 — русское bio с заданием
+  // «перевести на русский» Haiku вернул по-английски, и русская витрина показала английский.
+  // Язык текста — по буквам: specialists.lang — язык кабинета, а не текста (кабинет uk, bio русское).
+  const srcLang = (t) => /[іїєґ]/i.test(t) ? 'uk' : (/[ыэъё]/i.test(t) ? 'ru' : '');
   const trField = async (text) => {
     if(!text || !env.CLAUDE_API_KEY || !env.ANALYSIS_CACHE) return text;
+    if(srcLang(text) === lang) return text;
     const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))))
       .slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');
     const key = 'spec_tr:'+lang+':'+h;
