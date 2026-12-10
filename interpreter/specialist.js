@@ -1001,6 +1001,7 @@ async function unlink(){
 // ── витрина наставников (public=1) ──
 // Локализация специальности (как в кабинете); фолбэк — сырое значение.
 const SPEC_LBL={
+  multidisciplinary:{ru:"Мультидисциплинарный специалист",uk:"Мультидисциплінарний спеціаліст",en:"Multidisciplinary specialist",es:"Especialista multidisciplinar",de:"Multidisziplinäre Fachkraft",pt:"Especialista multidisciplinar",fr:"Spécialiste pluridisciplinaire",pl:"Specjalista multidyscyplinarny",it:"Specialista multidisciplinare",he:"מומחית רב־תחומית",ja:"多分野専門家",ko:"다학제 전문가"},
   nutritionist:{ru:"Нутрициолог",uk:"Нутриціолог",en:"Nutritionist",es:"Nutricionista",de:"Ernährungsberater",pt:"Nutricionista",fr:"Nutritionniste",pl:"Dietetyk",it:"Nutrizionista",he:"תזונאי",ja:"栄養士",ko:"영양사"},
   gynecologist:{ru:"Гинеколог",uk:"Гінеколог",en:"Gynecologist",es:"Ginecólogo",de:"Gynäkologe",pt:"Ginecologista",fr:"Gynécologue",pl:"Ginekolog",it:"Ginecologo",he:"גינקולוג",ja:"婦人科医",ko:"산부인과 의사"},
   endocrinologist:{ru:"Эндокринолог",uk:"Ендокринолог",en:"Endocrinologist",es:"Endocrinólogo",de:"Endokrinologe",pt:"Endocrinologista",fr:"Endocrinologue",pl:"Endokrynolog",it:"Endocrinologo",he:"אנדוקרינולוג",ja:"内分泌科医",ko:"내분비내과 의사"}

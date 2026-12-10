@@ -243,7 +243,7 @@
     try { if (typeof closeCircModal === 'function') closeCircModal(); } catch (e) {}
     if (typeof window.vialGoSpec !== 'function') return;
     if (specLinked()) vialGoSpec({ chat: 1 });
-    else vialGoSpec({ catalog: 1, prefer: male ? ['nutritionist', 'endocrinologist', 'urologist', 'andrologist'] : ['nutritionist', 'gynecologist', 'endocrinologist'] });
+    else vialGoSpec({ catalog: 1, prefer: male ? ['multidisciplinary', 'nutritionist', 'endocrinologist', 'urologist', 'andrologist'] : ['multidisciplinary', 'nutritionist', 'gynecologist', 'endocrinologist'] });
   }
   function cardHTML(d) {
     var r = reasons(d);
