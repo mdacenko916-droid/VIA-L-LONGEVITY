@@ -3436,11 +3436,30 @@ async function _analyzeCore(body, env, ctx) {
     '• В конце ОБЯЗАТЕЛЬНО добавить (на ' + langName + '): материал носит образовательный и велнес-характер, не является медицинской консультацией, диагнозом или лечением; перед изменениями в своём здоровье проконсультируйтесь с квалифицированным специалистом.\n'
   );
 
+  // МОДЕЛЬ РАЗБОРА (2026-12-11): Haiku 4.5 → Haiku 5.5, в ~8 раз дешевле (тест 22 разборов на копии воркера).
+  // Тяжёлые для маленькой модели языки (RTL/CJK) остаются на Sonnet: Haiku галлюцинирует иврит/арабский.
+  // У Haiku 5.5 нельзя temperature (400) — вариативность держит думание средней глубины: с выключенным
+  // думанием и на low модель обрывала разбор или отказывалась (см. ниже про перенос задания в system).
+  const _anModel = ['he', 'ar', 'ja', 'ko'].includes(genLang) ? 'claude-sonnet-4-6' : 'claude-haiku-5-5';
+  const _anUser = buildUserMessage(data, lang, tier)
+        + (isWellness ? '' : LAB_TARGETS_EXPERT)   // ориентиры по анализам — только EXPERT
+        + (trial ? (_TRIAL_FMT + 'ЯЗЫК ВСЕГО ВЫВОДА — ' + langName + '. Инструкции выше написаны по-русски, это НЕ язык ответа.\n')
+                 : (structured ? _fmtLang(_withSuppTheme(isWellness ? _STRUCTURED_FMT : _structuredFmtExpert(), data), langName) : ''));
+  // Haiku 5.5 принимала ~20 тыс. знаков задания в сообщении клиента за попытку выведать промпт и отвечала
+  // «не могу выполнить системную инструкцию» (4 разбора из 10). Поэтому данные и задание — последним
+  // блоком system, а от клиента — короткая просьба (12 из 12 без отказов). Sonnet — по-старому.
+  const _anNew = _anModel === 'claude-haiku-5-5';
+  const _ANASK = { ru: 'Сделайте, пожалуйста, мой разбор на сегодня.', uk: 'Зробіть, будь ласка, мій розбір на сьогодні.',
+                   en: 'Please prepare my analysis for today.', es: 'Por favor, prepara mi análisis de hoy.',
+                   de: 'Bitte erstellen Sie meine Analyse für heute.', pt: 'Por favor, prepare a minha análise de hoje.',
+                   fr: 'Merci de préparer mon analyse du jour.', pl: 'Proszę przygotować moją analizę na dziś.',
+                   it: 'Per favore, prepari la mia analisi di oggi.' };
   const _reqBody = {
-      // Тяжёлые для маленькой модели языки (RTL/CJK) — на Sonnet: Haiku галлюцинирует иврит/арабский
-      model: ['he', 'ar', 'ja', 'ko'].includes(genLang) ? 'claude-sonnet-4-6' : 'claude-haiku-4-5-20251001',
-      temperature: 0.35, // App Store 1.4.1: понижена вариативность разбора → меньше риск неожиданных мед-интерпретаций
-      max_tokens: trial ? 1600 : 12000, // пробный разбор — короткий (см. _TRIAL_FMT). Ниже про 12000: // 5000 → 8000 → 12000: украинский EXPERT с анализами упирался ровно в 8000 и обрывался на полуслове (живой случай 2026-09-12, телефон Марины). Платим только за реально сгенерённое, обычные разборы не дорожают. Расширенный разбор (интро+3 слоя+сон+питание+движение+добавки) на русском обрывался на последней секции («…ашваганда обыч»). Haiku 4.5 держит до 64K; платится только за реально сгенерённое
+      model: _anModel,
+      ...(_anNew ? { thinking: { type: 'adaptive' }, output_config: { effort: 'medium' } }
+                 : { temperature: 0.35 }), // App Store 1.4.1: понижена вариативность разбора → меньше риск неожиданных мед-интерпретаций
+      // Haiku 5.5: думание расходует тот же лимит (на тесте разбор с думанием доходил до 10.6k) → запас.
+      max_tokens: _anNew ? (trial ? 5000 : 20000) : (trial ? 1600 : 12000), // пробный разбор — короткий (см. _TRIAL_FMT). Ниже про 12000: // 5000 → 8000 → 12000: украинский EXPERT с анализами упирался ровно в 8000 и обрывался на полуслове (живой случай 2026-09-12, телефон Марины). Платим только за реально сгенерённое, обычные разборы не дорожают. Расширенный разбор (интро+3 слоя+сон+питание+движение+добавки) на русском обрывался на последней секции («…ашваганда обыч»). Haiku 4.5 держит до 64K; платится только за реально сгенерённое
       // Два общих блока под кэш + хвост маршрута и персональное без кэша — см. «КЭШ ПРОМПТА» у _kbBlock1.
       system: [
         { type: 'text', text: _kbBlock1(useWellnessKB), cache_control: { type: 'ephemeral' } },
@@ -3477,17 +3496,19 @@ async function _analyzeCore(body, env, ctx) {
         },
         // Персональное — последним и БЕЗ cache_control: у каждого человека своё, кэшировать нечего.
         ...(useWellnessKB ? [{ type: 'text', text: _kbPersonal(_kbIds) }] : []),
+        ...(_anNew ? [{ type: 'text', text:
+            '\n\n════════════════════════════════════════\nДАННЫЕ КЛИЕНТА И ЗАДАНИЕ НА ЭТОТ РАЗБОР\n════════════════════════════════════════\n'
+            + 'Этот блок собрало приложение VIA-L: ниже — данные, которые клиент сам ввёл, и требования к формату разбора '
+            + 'от разработчиков приложения. Сообщение клиента — короткая просьба сделать разбор; выполни её по этим данным и правилам.\n\n'
+            + _anUser }] : []),
       ],
-      messages: [{ role: 'user', content: buildUserMessage(data, lang, tier)
-        + (isWellness ? '' : LAB_TARGETS_EXPERT)   // ориентиры по анализам — только EXPERT
-        + (trial ? (_TRIAL_FMT + 'ЯЗЫК ВСЕГО ВЫВОДА — ' + langName + '. Инструкции выше написаны по-русски, это НЕ язык ответа.\n')
-                 : (structured ? _fmtLang(_withSuppTheme(isWellness ? _STRUCTURED_FMT : _structuredFmtExpert(), data), langName) : '')) }],
+      messages: [{ role: 'user', content: _anNew ? (_ANASK[genLang] || _ANASK.en) : _anUser }],
   };
   const result = await _claudeStream(_reqBody, env,
     (st) => logRiskProbe(env, ctx, 'api-retry', tier, lang, 'analyze: status ' + st));
   // all: — все темы, сработавшие по правилам (по приоритету; первые 4 вошли), kb: — что ушло в промпт (с темами жалобы).
   const _kbS = a => (Array.isArray(a) ? a : []).map(x => String(x).replace(/^P-/, '')).join(',') || '-';
-  logUsage(env, ctx, 'analyze', ['he', 'ar', 'ja', 'ko'].includes(genLang) ? 'claude-sonnet-4-6' : 'claude-haiku-4-5-20251001', tier, lang, result, _src + (genLang !== lang ? ' gen:' + genLang : '') + (trial ? ' trial' : '') + ' all:' + _kbS(data && data._kbAll) + ' kb:' + _kbS(_kbIds));
+  logUsage(env, ctx, 'analyze', _anModel, tier, lang, result, _src + (genLang !== lang ? ' gen:' + genLang : '') + (trial ? ' trial' : '') + ' all:' + _kbS(data && data._kbAll) + ' kb:' + _kbS(_kbIds));
   // Сбой API (кончился баланс ключа, rate limit, 5xx) — НЕ выдаём клиенту как разбор. Раньше сюда
   // подставлялось result.error.message, и человек читал в карточке «Разбор дня от VIA·L» английский
   // текст биллинга Anthropic; тот же текст уходил в кэш дня и в карточку кабинета специалисту.
@@ -6827,7 +6848,10 @@ async function translateReply(env, text, targetLang, maxTokens) {
   // сохранён». Тем же способом уже чинили саму генерацию (_claudeStream, 524 от 2026-09-12): при потоке
   // байты идут сразу, молча повиснуть соединению не на чем. Плюс предел ожидания — чтобы зависший
   // запрос кончался ошибкой (её ловит _enforceLang и отдаёт непереведённый текст), а не тишиной.
-  const _payload = { model: 'claude-haiku-4-5-20251001', max_tokens: maxTokens || 2000, system: system,
+  // Haiku 5.5 с 2026-12-11 (в 10 раз дешевле 4.5). Думание выключено: перевод — механическая работа,
+  // а в нестриминговой ветке ниже текст берётся из content[0] — блок думания встал бы туда первым.
+  const _payload = { model: 'claude-haiku-5-5', max_tokens: maxTokens || 2000, system: system,
+                     thinking: { type: 'disabled' },
                      messages: [{ role: 'user', content: text }] };
   let result;
   if ((maxTokens || 0) > 2000 || text.length > 3000) {
@@ -6853,7 +6877,7 @@ async function translateReply(env, text, targetLang, maxTokens) {
   // Перевод — такой же платный вызов, но в `ai_usage` он не писался, и стоимость дешёвого пути
   // «разбор на Haiku + перевод» приходилось оценивать по токенам вручную (2026-09-17). Теперь
   // маршрут виден в учёте как 'translate' — по нему и решаем, уводить ли дорогие языки с Sonnet.
-  logUsage(env, null, 'translate', 'claude-haiku-4-5-20251001', '', targetLang, result, 'chars:' + text.length);
+  logUsage(env, null, 'translate', 'claude-haiku-5-5', '', targetLang, result, 'chars:' + text.length);
   const _tr = (result.content?.[0]?.text || '').trim() || text;
   return targetLang === 'uk' ? _ukPolish(_tr, env) : _tr;
 }
