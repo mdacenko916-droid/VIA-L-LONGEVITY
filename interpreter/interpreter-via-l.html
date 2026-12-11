@@ -227,7 +227,7 @@ html.app-shell body:not(.flow-mode):not(.view-result) .legal-links{padding-top:2
 /* нав-паритет VIO: пружинка нажатия, phosphor-иконки, уезжающий футер, шторка глав памятки */
 .bottom-nav{transition:transform .3s ease,opacity .3s ease;}
 .bottom-nav.nav-hidden{transform:translateY(110%);opacity:0;pointer-events:none;}
-i.bottom-nav-icon{width:auto;height:auto;font-size:24px;line-height:1;color:var(--gold-lt);display:block;margin:0 auto;}
+i.bottom-nav-icon{width:auto;height:auto;font-size:24px;line-height:1;color:inherit;display:block;margin:0 auto;}   /* цвет — от кнопки: неактивные приглушены, выбранная золотая (2026-12-11) */
 .bottom-nav-item:active .bottom-nav-icon{transform:scale(.85);}
 .vio-ic{font-family:"Phosphor"!important;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;display:inline-block;line-height:1;vertical-align:-0.125em;font-size:1em;color:inherit;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .input-group label .vio-ic{font-size:14px;vertical-align:-0.15em;}
@@ -552,13 +552,13 @@ body.imp-open #topbar::before{display:none;}
 .bottom-nav-item{
   display:flex;flex-direction:column;align-items:center;gap:4px;
   font-size:9px;letter-spacing:1.5px;text-transform:none;   /* 2026-10-17: обычные буквы — заглавными пять подписей не влезали */
-  color:var(--gold-lt);cursor:pointer;transition:color .2s;
+  color:rgba(238,199,122,.45);cursor:pointer;transition:color .2s;   /* 2026-12-11: неактивные приглушены — раньше все пять были золотыми и выбранную было не видно */
   background:none;border:none;font-family:var(--font-ui);
   padding:4px 12px;border-radius:12px;
 }
 .bottom-nav-item.active{color:var(--gold-lt);}
-.bottom-nav-item:hover{color:var(--gold-lt);}
-.bottom-nav-icon{width:26px;height:26px;object-fit:contain;display:block;margin:0 auto;opacity:1;filter:drop-shadow(0 0 3px rgba(226,185,90,.55));transition:filter .2s ease;}
+@media(hover:hover){.bottom-nav-item:hover{color:var(--gold-lt);}}   /* только мышь: на телефоне «залипший» hover выглядел бы второй выбранной кнопкой */
+.bottom-nav-icon{width:26px;height:26px;object-fit:contain;display:block;margin:0 auto;opacity:1;filter:none;transition:filter .2s ease;}
 .bottom-nav-item.active .bottom-nav-icon{filter:drop-shadow(0 0 9px rgba(226,185,90,.85));}
 
 /* ══ GATE ═════════════════════════════════════════════════ */
