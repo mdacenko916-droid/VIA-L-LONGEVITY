@@ -5509,5 +5509,182 @@ html[lang="en"] #b9CalCard,      html[lang="es"] #b9CalCard,
 html[lang="en"] #footerCalBtn,   html[lang="es"] #footerCalBtn,
 html[lang="en"] #gmodalCalBtn,   html[lang="es"] #gmodalCalBtn { display:none !important; }
 </style>
+
+<!-- ════ ПАНЕЛЬ «ПОСЛУГИ І ЦІНИ» (боковой полукруг справа, 2026-12-12) ════
+     Открывается кликом по полукругу или ссылкой via-l.com/#prices (для рекламы: ?lang=uk#prices).
+     Оплата — Hotmart (до ФОП). Цены те же, что в блоках #consultations, #guides и на *-program.html:
+     при смене цены править и здесь. -->
+<style>
+#ppTab { position: fixed; z-index: 160; right: 0; top: 50%; transform: translateY(-50%); width: 48px; height: 104px; border: 0; padding: 0 0 0 8px; border-radius: 104px 0 0 104px; background: var(--gold); color: var(--gold-xp); cursor: pointer; box-shadow: -4px 6px 18px rgba(44,36,23,.28); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-family: 'DM Sans', sans-serif; transition: width .25s, background .25s; }
+#ppTab:hover { width: 56px; background: var(--gold-lt); }
+#ppTab .pp-eur { font-family: 'Playfair Display', serif; font-size: 26px; line-height: 1; }
+#ppTab .pp-word { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; }
+#ppOverlay { position: fixed; inset: 0; z-index: 10002; background: rgba(20,14,5,.45); opacity: 0; pointer-events: none; transition: opacity .3s; }
+#ppPanel { position: fixed; z-index: 10003; top: 0; right: 0; bottom: 0; width: min(440px, 100vw); background: var(--cream); box-shadow: -10px 0 40px rgba(20,14,5,.25); transform: translateX(105%); transition: transform .35s cubic-bezier(.2,.8,.2,1); display: flex; flex-direction: column; }
+body.pp-open #ppOverlay { opacity: 1; pointer-events: auto; }
+body.pp-open #ppPanel { transform: none; }
+body.pp-open #ppTab { opacity: 0; pointer-events: none; }
+#ppPanel .pp-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 26px 26px 14px; border-bottom: 1px solid var(--line); }
+#ppPanel .pp-title { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 400; line-height: 1.15; color: var(--text); }
+#ppPanel .pp-title em { color: var(--gold); }
+#ppPanel .pp-close { flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: var(--cream-dk); font-size: 18px; line-height: 1; color: var(--text); cursor: pointer; }
+#ppPanel .pp-body { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 8px 22px 28px; }
+#ppPanel .pp-sec { margin: 20px 4px 10px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
+#ppPanel .pp-card { background: var(--cream-dk); border-radius: 18px; padding: 18px 20px; margin-bottom: 12px; }
+#ppPanel .pp-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+#ppPanel .pp-card h4 { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 400; line-height: 1.25; color: var(--text); margin: 0; }
+#ppPanel .pp-price { flex: none; font-family: 'Playfair Display', serif; font-size: 20px; color: var(--gold); white-space: nowrap; }
+#ppPanel .pp-price.free { font-family: 'DM Sans', sans-serif; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 4px 10px; border-radius: 20px; background: var(--gold-xp); }
+#ppPanel .pp-card p { font-size: 15px; line-height: 1.5; color: var(--text-lt); margin: 8px 0 0; }
+#ppPanel .pp-card .pp-meta { font-size: 13px; color: var(--gold-lt); }
+#ppPanel .pp-btn { display: inline-block; margin-top: 14px; padding: 10px 20px; border-radius: 30px; background: var(--gold); color: var(--gold-xp); font-size: 14px; text-decoration: none; cursor: pointer; border: 0; font-family: inherit; }
+#ppPanel .pp-btn.ghost { background: transparent; color: var(--gold); border: 1px solid var(--gold-pale); }
+#ppPanel .pp-foot { font-size: 13px; line-height: 1.5; color: var(--text-lt); margin: 18px 4px 0; }
+html[lang="en"] #ppCal, html[lang="es"] #ppCal, html[lang="en"] #ppClub { display: none; }
+@media (max-width: 768px) {
+  #ppTab { width: 40px; height: 84px; border-radius: 84px 0 0 84px; padding-left: 6px; }
+  #ppTab .pp-eur { font-size: 22px; } #ppTab .pp-word { font-size: 9px; }
+  #ppPanel .pp-head { padding: 20px 18px 12px; } #ppPanel .pp-body { padding: 4px 14px 24px; }
+}
+@media print { #ppTab, #ppPanel, #ppOverlay { display: none; } }
+</style>
+
+<button id="ppTab" type="button" onclick="ppOpen()" aria-controls="ppPanel" aria-expanded="false"><span class="pp-eur">€</span><span class="pp-word" data-i18n="pp_tab">Ціни</span></button>
+<div id="ppOverlay" onclick="ppClose()"></div>
+<aside id="ppPanel" role="dialog" aria-modal="true" aria-labelledby="ppTitle" aria-hidden="true">
+  <div class="pp-head">
+    <div class="pp-title" id="ppTitle" data-i18n="pp_title">Послуги <em>і ціни</em></div>
+    <button class="pp-close" type="button" onclick="ppClose()" aria-label="✕">✕</button>
+  </div>
+  <div class="pp-body">
+    <div class="pp-sec" data-i18n="pp_free">Безкоштовно</div>
+
+    <div class="pp-card">
+      <div class="pp-row"><h4 data-i18n="pp_check_t">Безкоштовний розбір VIA-L</h4><span class="pp-price free" data-i18n="pp_0">0 €</span></div>
+      <p data-i18n="pp_check_d">12 запитань про ваше самопочуття — і ви побачите, що з вами відбувається і з чого почати.</p>
+      <p class="pp-meta" data-i18n="pp_check_m">≈ 1 хвилина · без пошти й реєстрації</p>
+      <a class="pp-btn" href="perimenopause/?src=prices" data-i18n="pp_check_b">Пройти розбір</a>
+    </div>
+
+    <div class="pp-card" id="ppCal">
+      <div class="pp-row"><h4 data-i18n="pp_cal_t">Знайомство зі спеціалістом</h4><span class="pp-price free" data-i18n="pp_0">0 €</span></div>
+      <p data-i18n="pp_cal_d">15 хвилин онлайн: розкажете, що турбує, і вирішимо, який формат вам підходить.</p>
+      <button class="pp-btn" type="button" onclick="ppClose();openCalModal()" data-i18n="pp_cal_b">Обрати час</button>
+    </div>
+
+    <div class="pp-card" id="ppClub">
+      <div class="pp-row"><h4 data-i18n="pp_club_t">VIA-L Club у Telegram</h4><span class="pp-price free" data-i18n="pp_0">0 €</span></div>
+      <p data-i18n="pp_club_d">Розбори досліджень простою мовою, чат і питання спеціалісту.</p>
+      <a class="pp-btn" id="ppClubLink" href="https://t.me/vial_club_guard_bot?start=UK" target="_blank" rel="noopener" data-i18n="pp_club_b">Приєднатися</a>
+    </div>
+
+    <div class="pp-card">
+      <div class="pp-row"><h4 data-i18n="pp_app_t">Застосунок VIA-L</h4><span class="pp-price free" data-i18n="pp_app_p">3 дні 0 €</span></div>
+      <p data-i18n="pp_app_d">Щоденний розбір самопочуття, сну і припливів — з кільцем, годинником або без них.</p>
+      <p class="pp-meta" data-i18n="pp_app_m">Далі — підписка; ціни в App Store і Google Play</p>
+      <a class="pp-btn ghost" href="interpreter/index.html" data-i18n="pp_app_b">Детальніше</a>
+    </div>
+
+    <div class="pp-sec" data-i18n="pp_paid">Платні послуги</div>
+
+    <div class="pp-card">
+      <div class="pp-row"><h4 data-i18n="pp_r1_t">Розбір зі спеціалістом</h4><span class="pp-price">€25</span></div>
+      <p data-i18n="pp_r1_d">Спеціаліст вивчить ваші дані й письмово відповість, що робити саме вам: харчування, режим, добавки, які аналізи здати.</p>
+      <p class="pp-meta" data-i18n="pp_r1_m">Письмово · відповідь за 48 годин · 7 днів на запитання</p>
+      <a class="pp-btn" href="https://pay.hotmart.com/L108327479C" target="_blank" rel="noopener" data-i18n="pp_pay25">Оплатити · €25</a>
+    </div>
+
+    <div class="pp-card">
+      <div class="pp-row"><h4 data-i18n="pp_r2_t">Рекомендації на 3 місяці</h4><span class="pp-price">€75</span></div>
+      <p data-i18n="pp_r2_d">Повний розбір вашої ситуації і план на три місяці: харчування, рух, сон, добавки, аналізи.</p>
+      <p class="pp-meta" data-i18n="pp_r2_m">Онлайн-зустріч · 7 днів на запитання</p>
+      <a class="pp-btn" href="https://pay.hotmart.com/W108327700Y" target="_blank" rel="noopener" data-i18n="pp_pay75">Оплатити · €75</a>
+    </div>
+
+    <div class="pp-card">
+      <div class="pp-row"><h4 data-i18n="pp_prog_t">Програми супроводу</h4><span class="pp-price" data-i18n="pp_prog_p">від €195</span></div>
+      <p data-i18n="pp_prog_d">Спеціаліст поруч 8 або 12 тижнів: менопауза, андропауза, антивікове харчування, естрогеновий баланс.</p>
+      <p class="pp-meta" data-i18n="pp_prog_m">8 тижнів — €195 · 12 тижнів — €295</p>
+      <a class="pp-btn ghost" href="#programs" onclick="ppClose()" data-i18n="pp_prog_b">Обрати програму</a>
+    </div>
+
+    <div class="pp-card">
+      <div class="pp-row"><h4 data-i18n="pp_guide_t">Гайди</h4><span class="pp-price">€5</span></div>
+      <p data-i18n="pp_guide_d">7 гайдів: гормони, аналізи, втома, цукор, запалення, шкіра і волосся після 40.</p>
+      <a class="pp-btn ghost" href="#guides" onclick="ppClose()" data-i18n="pp_guide_b">Переглянути гайди</a>
+    </div>
+
+    <p class="pp-foot" data-i18n="pp_foot">Оплата карткою через Hotmart. Після оплати прийде лист, що робити далі. Спеціаліст — не лікар: не ставить діагнозів і не призначає ліків.</p>
+  </div>
+</aside>
+
+<script>
+(function(){
+  var T = {
+    uk: { pp_tab:"Ціни", pp_title:"Послуги <em>і ціни</em>", pp_free:"Безкоштовно", pp_paid:"Платні послуги", pp_0:"0 €",
+      pp_check_t:"Безкоштовний розбір VIA-L", pp_check_d:"12 запитань про ваше самопочуття — і ви побачите, що з вами відбувається і з чого почати.", pp_check_m:"≈ 1 хвилина · без пошти й реєстрації", pp_check_b:"Пройти розбір",
+      pp_cal_t:"Знайомство зі спеціалістом", pp_cal_d:"15 хвилин онлайн: розкажете, що турбує, і вирішимо, який формат вам підходить.", pp_cal_b:"Обрати час",
+      pp_club_t:"VIA-L Club у Telegram", pp_club_d:"Розбори досліджень простою мовою, чат і питання спеціалісту.", pp_club_b:"Приєднатися",
+      pp_app_t:"Застосунок VIA-L", pp_app_p:"3 дні 0 €", pp_app_d:"Щоденний розбір самопочуття, сну і припливів — з кільцем, годинником або без них.", pp_app_m:"Далі — підписка; ціни в App Store і Google Play", pp_app_b:"Детальніше",
+      pp_r1_t:"Розбір зі спеціалістом", pp_r1_d:"Спеціаліст вивчить ваші дані й письмово відповість, що робити саме вам: харчування, режим, добавки, які аналізи здати.", pp_r1_m:"Письмово · відповідь за 48 годин · 7 днів на запитання", pp_pay25:"Оплатити · €25",
+      pp_r2_t:"Рекомендації на 3 місяці", pp_r2_d:"Повний розбір вашої ситуації і план на три місяці: харчування, рух, сон, добавки, аналізи.", pp_r2_m:"Онлайн-зустріч · 7 днів на запитання", pp_pay75:"Оплатити · €75",
+      pp_prog_t:"Програми супроводу", pp_prog_p:"від €195", pp_prog_d:"Спеціаліст поруч 8 або 12 тижнів: менопауза, андропауза, антивікове харчування, естрогеновий баланс.", pp_prog_m:"8 тижнів — €195 · 12 тижнів — €295", pp_prog_b:"Обрати програму",
+      pp_guide_t:"Гайди", pp_guide_d:"7 гайдів: гормони, аналізи, втома, цукор, запалення, шкіра і волосся після 40.", pp_guide_b:"Переглянути гайди",
+      pp_foot:"Оплата карткою через Hotmart. Після оплати прийде лист, що робити далі. Спеціаліст — не лікар: не ставить діагнозів і не призначає ліків." },
+    ru: { pp_tab:"Цены", pp_title:"Услуги <em>и цены</em>", pp_free:"Бесплатно", pp_paid:"Платные услуги", pp_0:"0 €",
+      pp_check_t:"Бесплатный разбор VIA-L", pp_check_d:"12 вопросов о вашем самочувствии — и вы увидите, что с вами происходит и с чего начать.", pp_check_m:"≈ 1 минута · без почты и регистрации", pp_check_b:"Пройти разбор",
+      pp_cal_t:"Знакомство со специалистом", pp_cal_d:"15 минут онлайн: расскажете, что беспокоит, и решим, какой формат вам подходит.", pp_cal_b:"Выбрать время",
+      pp_club_t:"VIA-L Club в Telegram", pp_club_d:"Разборы исследований простым языком, чат и вопросы специалисту.", pp_club_b:"Присоединиться",
+      pp_app_t:"Приложение VIA-L", pp_app_p:"3 дня 0 €", pp_app_d:"Ежедневный разбор самочувствия, сна и приливов — с кольцом, часами или без них.", pp_app_m:"Дальше — подписка; цены в App Store и Google Play", pp_app_b:"Подробнее",
+      pp_r1_t:"Разбор со специалистом", pp_r1_d:"Специалист изучит ваши данные и письменно ответит, что делать именно вам: питание, режим, добавки, какие анализы сдать.", pp_r1_m:"Письменно · ответ за 48 часов · 7 дней на вопросы", pp_pay25:"Оплатить · €25",
+      pp_r2_t:"Рекомендации на 3 месяца", pp_r2_d:"Полный разбор вашей ситуации и план на три месяца: питание, движение, сон, добавки, анализы.", pp_r2_m:"Онлайн-встреча · 7 дней на вопросы", pp_pay75:"Оплатить · €75",
+      pp_prog_t:"Программы сопровождения", pp_prog_p:"от €195", pp_prog_d:"Специалист рядом 8 или 12 недель: менопауза, андропауза, антивозрастное питание, эстрогеновый баланс.", pp_prog_m:"8 недель — €195 · 12 недель — €295", pp_prog_b:"Выбрать программу",
+      pp_guide_t:"Гайды", pp_guide_d:"7 гайдов: гормоны, анализы, усталость, сахар, воспаление, кожа и волосы после 40.", pp_guide_b:"Смотреть гайды",
+      pp_foot:"Оплата картой через Hotmart. После оплаты придёт письмо, что делать дальше. Специалист — не врач: не ставит диагнозы и не назначает лекарства." },
+    es: { pp_tab:"Precios", pp_title:"Servicios <em>y precios</em>", pp_free:"Gratis", pp_paid:"Servicios de pago", pp_0:"0 €",
+      pp_check_t:"Análisis gratuito VIA-L", pp_check_d:"12 preguntas sobre cómo te sientes, y verás qué te está pasando y por dónde empezar.", pp_check_m:"≈ 1 minuto · sin correo ni registro", pp_check_b:"Hacer el análisis",
+      pp_club_t:"VIA-L Club en Telegram", pp_club_d:"Estudios explicados con palabras sencillas y un chat.", pp_club_b:"Unirme",
+      pp_app_t:"App VIA-L", pp_app_p:"3 días 0 €", pp_app_d:"Un análisis diario de tu bienestar, sueño y sofocos, con anillo, reloj o sin ellos.", pp_app_m:"Después, suscripción; precios en App Store y Google Play", pp_app_b:"Más información",
+      pp_r1_t:"Revisión con especialista", pp_r1_d:"Un especialista estudia tus datos y te responde por escrito qué hacer en tu caso: alimentación, rutina, suplementos y qué análisis hacer.", pp_r1_m:"Por escrito · respuesta en 48 horas · 7 días para preguntas", pp_pay25:"Pagar · 25 €",
+      pp_r2_t:"Recomendaciones para 3 meses", pp_r2_d:"Un análisis completo de tu situación y un plan de tres meses: alimentación, ejercicio, sueño, suplementos y análisis.", pp_r2_m:"Por escrito · 7 días para preguntas", pp_pay75:"Pagar · 75 €",
+      pp_prog_t:"Programas de acompañamiento", pp_prog_p:"desde 195 €", pp_prog_d:"Un especialista a tu lado durante 8 o 12 semanas: menopausia, andropausia, nutrición antiedad, equilibrio estrogénico.", pp_prog_m:"8 semanas — 195 € · 12 semanas — 295 €", pp_prog_b:"Elegir programa",
+      pp_guide_t:"Guías", pp_guide_d:"7 guías: hormonas, análisis, cansancio, azúcar, inflamación, piel y cabello después de los 40.", pp_guide_b:"Ver las guías",
+      pp_foot:"Pago con tarjeta a través de Hotmart. Tras el pago recibirás un correo con los siguientes pasos. El especialista no es médico: no diagnostica ni receta medicamentos." },
+    en: { pp_tab:"Prices", pp_title:"Services <em>&amp; prices</em>", pp_free:"Free", pp_paid:"Paid services", pp_0:"€0",
+      pp_check_t:"Free VIA-L check", pp_check_d:"12 questions about how you feel, and you will see what is going on and where to start.", pp_check_m:"≈ 1 minute · no email, no sign-up", pp_check_b:"Take the check",
+      pp_app_t:"VIA-L app", pp_app_p:"3 days €0", pp_app_d:"A daily read of your wellbeing, sleep and hot flushes, with a ring, a watch or neither.", pp_app_m:"Then a subscription; prices in the App Store and Google Play", pp_app_b:"Learn more",
+      pp_r1_t:"Specialist review", pp_r1_d:"A specialist studies your data and replies in writing with what to do in your case: nutrition, routine, supplements and which tests to take.", pp_r1_m:"Written · reply within 48 hours · 7 days for questions", pp_pay25:"Pay · €25",
+      pp_r2_t:"3-month recommendations", pp_r2_d:"A full review of your situation and a three-month plan: nutrition, exercise, sleep, supplements and tests.", pp_r2_m:"Written · 7 days for questions", pp_pay75:"Pay · €75",
+      pp_prog_t:"Support programmes", pp_prog_p:"from €195", pp_prog_d:"A specialist by your side for 8 or 12 weeks: menopause, andropause, anti-ageing nutrition, oestrogen balance.", pp_prog_m:"8 weeks — €195 · 12 weeks — €295", pp_prog_b:"Choose a programme",
+      pp_guide_t:"Guides", pp_guide_d:"7 guides: hormones, lab tests, fatigue, sugar, inflammation, skin and hair after 40.", pp_guide_b:"See the guides",
+      pp_foot:"Card payment via Hotmart. After payment you will get an email with the next steps. The specialist is not a doctor: no diagnoses, no prescription medicines." }
+  };
+  // ключи панели — в общий словарь страницы: applyLang переводит их вместе со всем сайтом
+  if (typeof translations === 'object') {
+    Object.keys(T).forEach(function(l){ if (translations[l]) for (var k in T[l]) translations[l][k] = T[l][k]; });
+  }
+  var CLUB = { uk: 'UK', ru: 'RU', es: 'ES' };
+  function lang(){ return document.documentElement.lang || 'uk'; }
+  window.ppOpen = function(){
+    var a = document.getElementById('ppClubLink');
+    if (a) a.href = 'https://t.me/vial_club_guard_bot?start=' + (CLUB[lang()] || 'UK');
+    document.body.classList.add('pp-open');
+    document.getElementById('ppPanel').setAttribute('aria-hidden', 'false');
+    document.getElementById('ppTab').setAttribute('aria-expanded', 'true');
+    if (location.hash !== '#prices') try { history.replaceState(null, '', location.pathname + location.search + '#prices'); } catch(e) {}
+  };
+  window.ppClose = function(){
+    document.body.classList.remove('pp-open');
+    document.getElementById('ppPanel').setAttribute('aria-hidden', 'true');
+    document.getElementById('ppTab').setAttribute('aria-expanded', 'false');
+    if (location.hash === '#prices') try { history.replaceState(null, '', location.pathname + location.search); } catch(e) {}
+  };
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && document.body.classList.contains('pp-open')) ppClose(); });
+  function fromHash(){ if (location.hash === '#prices') ppOpen(); }
+  window.addEventListener('hashchange', fromHash);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(fromHash, 300); });
+  else setTimeout(fromHash, 300);
+})();
+</script>
 </body>
 </html>
