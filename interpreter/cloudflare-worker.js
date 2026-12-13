@@ -4371,6 +4371,8 @@ async function handleWeeklyReport(request, env, corsHeaders, ctx) {
   const weeklySystem =
     'OUTPUT LANGUAGE: ' + outLang + '. Write the ENTIRE review in ' + outLang + ' — the heading too, with no ' +
     'English words (HRV aside) — even though these instructions and the data below are in English.\n' +
+    // Иврит — мн. ч. (אתם), как интерфейс VIA-L с 2026-12-13 и дневной разбор.
+    (lang === 'he' ? 'HEBREW: address the reader ONLY in the plural (אתם): «שימו לב», «נסו», «שלכם». Never singular — neither feminine («את», «נסי», «שלך») nor masculine («אתה», «נסה»).\n' : '') +
     // Даты модель не видит и выдумывала месяц («Ваш novembre в цифрах» в сентябре, 2026-09-23).
     'This is a ' + perAdj.toUpperCase() + ' review: call the period "' + perThis + '" (in ' + outLang + '), never the other period. ' +
     'NEVER name a calendar month, date or season.\n\n' +
