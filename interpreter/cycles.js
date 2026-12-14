@@ -19,7 +19,7 @@
      • кровотечение после ≥12 месяцев без месячных (промежуток ≥365 дней, закончившийся за последний год; на МГТ — это задача therapy.js);
      • 2+ цикла подряд короче 21 дня (не на контрацепции/МГТ);
      • очень обильные/долгие месячные (анкета: heavy_period = yes).
-   Кровотечения между циклами приложение пока не записывает — сигнала нет.
+   • кровь вне месячных (кнопка в «Цикл сегодня» → vialp_spot; за 120 дней, кроме дней 0–7 от начала цикла; при cycle_status=absent — любая).
    Правишь русский — правь все 12 языков. Иврит — мн. ч. */
 (function () {
   var DAY = 864e5, MAXN = 10;
@@ -94,8 +94,14 @@
       if (best >= 2) sig.push('short');
     }
     if (P.heavy_period === 'yes') sig.push('heavy');
+    // кровь вне месячных (кнопка в «Цикл сегодня», vialp_spot): за 120 дней, кроме дней 0–7 от отмеченного начала цикла
+    var spots = (J('vialp_spot', []) || []).filter(function (d) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(d) || dd(d, now) > 120) return false;
+      return !st.some(function (x) { var k = dd(x, d); return k >= 0 && k <= 7; });
+    });
+    if (spots.length) sig.unshift('spot');
 
-    return { lens: lens, ok: ok.length, since: since, starts: st.length, ctx: ctx, cs: cs, pat: pat, sig: sig, shorts: (shortList || []), pend: pend, preg: preg, meno: meno };
+    return { lens: lens, ok: ok.length, since: since, starts: st.length, ctx: ctx, cs: cs, pat: pat, sig: sig, spots: spots, shorts: (shortList || []), pend: pend, preg: preg, meno: meno };
   }
 
   // ── строки ×12 (русский — канон) ──
@@ -122,6 +128,8 @@
     src_meno: {ru:'По шкале STRAW+10 (Harlow, 2012): менопауза — 12 месяцев без месячных. Кровотечение после этого — повод сразу сказать врачу.',uk:'За шкалою STRAW+10 (Harlow, 2012): менопауза — 12 місяців без місячних. Кровотеча після цього — привід одразу сказати лікарю.',en:'STRAW+10 scale (Harlow, 2012): menopause = 12 months without periods. Any bleeding after that is a reason to tell your doctor right away.',es:'Escala STRAW+10 (Harlow, 2012): menopausia = 12 meses sin regla. Un sangrado después es motivo para decírselo enseguida al médico.',de:'STRAW+10-Skala (Harlow, 2012): Menopause = 12 Monate ohne Periode. Eine Blutung danach ist ein Grund, es sofort der Ärztin oder dem Arzt zu sagen.',pt:'Escala STRAW+10 (Harlow, 2012): menopausa = 12 meses sem menstruação. Sangramento depois disso é motivo para avisar o médico logo.',fr:'Échelle STRAW+10 (Harlow, 2012) : ménopause = 12 mois sans règles. Un saignement ensuite est une raison d’en parler tout de suite au médecin.',pl:'Skala STRAW+10 (Harlow, 2012): menopauza = 12 miesięcy bez miesiączki. Krwawienie po tym to powód, by od razu powiedzieć lekarzowi.',it:'Scala STRAW+10 (Harlow, 2012): menopausa = 12 mesi senza mestruazioni. Un sanguinamento dopo è un motivo per dirlo subito al medico.',he:'לפי סולם STRAW+10 (Harlow, 2012): מנופאוזה — 12 חודשים בלי וסת. דימום אחרי זה — סיבה לספר מיד לרופא.',ja:'STRAW+10（Harlow, 2012）：閉経＝生理のない状態が12か月。その後の出血はすぐ医師に伝えてください。',ko:'STRAW+10 척도(Harlow, 2012): 폐경 = 생리 없는 12개월. 그 뒤의 출혈은 바로 의사에게 알릴 이유입니다.'},
     doc_h: {ru:'Сказать врачу',uk:'Сказати лікарю',en:'Tell your doctor',es:'Para decírselo al médico',de:'Der Ärztin / dem Arzt sagen',pt:'Dizer ao médico',fr:'À dire au médecin',pl:'Powiedz lekarzowi',it:'Da dire al medico',he:'לספר לרופא',ja:'医師に伝えること',ko:'의사에게 알릴 것'},
     d_pmb: {ru:'Кровотечение после 12 месяцев без месячных. Об этом нужно сказать врачу, не дожидаясь планового визита.',uk:'Кровотеча після 12 місяців без місячних. Про це треба сказати лікарю, не чекаючи планового візиту.',en:'Bleeding after 12 months without periods. Tell your doctor about it without waiting for a routine visit.',es:'Sangrado después de 12 meses sin regla. Hay que decírselo al médico sin esperar a la revisión programada.',de:'Blutung nach 12 Monaten ohne Periode. Das sollten Sie der Ärztin oder dem Arzt sagen, ohne auf den Routinetermin zu warten.',pt:'Sangramento após 12 meses sem menstruação. É preciso avisar o médico sem esperar a consulta de rotina.',fr:'Saignement après 12 mois sans règles. Il faut en parler au médecin sans attendre la visite de routine.',pl:'Krwawienie po 12 miesiącach bez miesiączki. Trzeba powiedzieć o tym lekarzowi, nie czekając na planową wizytę.',it:'Sanguinamento dopo 12 mesi senza mestruazioni. Va detto al medico senza aspettare la visita di routine.',he:'דימום אחרי 12 חודשים בלי וסת. צריך לספר על כך לרופא בלי לחכות לביקור השגרתי.',ja:'生理がない状態が12か月続いた後の出血。定期受診を待たずに医師に伝えてください。',ko:'12개월 동안 생리가 없다가 생긴 출혈. 정기 진료를 기다리지 말고 의사에게 알려야 합니다.'},
+    d_spot: {ru:'Вы отмечали кровь вне месячных.',uk:'Ви позначали кров поза місячними.',en:'You marked bleeding outside your period.',es:'Marcaste sangrado fuera de la regla.',de:'Sie haben Blutungen außerhalb der Periode eingetragen.',pt:'Você marcou sangramento fora da menstruação.',fr:'Vous avez noté des saignements en dehors des règles.',pl:'Zaznaczono krwawienie poza miesiączką.',it:'Hai segnato sanguinamenti fuori dal ciclo.',he:'סימנתם דימום מחוץ לווסת.',ja:'生理以外の出血が記録されています。',ko:'생리 외 출혈을 기록하셨습니다.'},
+    s_spot: {ru:'У меня была кровь вне месячных: {d}.',uk:'У мене була кров поза місячними: {d}.',en:'I had bleeding outside my period: {d}.',es:'Tuve sangrado fuera de la regla: {d}.',de:'Ich hatte Blutungen außerhalb der Periode: {d}.',pt:'Tive sangramento fora da menstruação: {d}.',fr:'J’ai eu des saignements en dehors des règles : {d}.',pl:'Miałam krwawienie poza miesiączką: {d}.',it:'Ho avuto sanguinamenti fuori dal ciclo: {d}.',he:'היה לי דימום מחוץ לווסת: {d}.',ja:'生理以外の出血がありました：{d}。',ko:'생리 외 출혈이 있었습니다: {d}.'},
     d_short: {ru:'Несколько циклов подряд короче 21 дня.',uk:'Кілька циклів поспіль коротші за 21 день.',en:'Several cycles in a row shorter than 21 days.',es:'Varios ciclos seguidos de menos de 21 días.',de:'Mehrere Zyklen hintereinander kürzer als 21 Tage.',pt:'Vários ciclos seguidos com menos de 21 dias.',fr:'Plusieurs cycles de suite de moins de 21 jours.',pl:'Kilka cykli z rzędu krótszych niż 21 dni.',it:'Diversi cicli di fila più brevi di 21 giorni.',he:'כמה מחזורים ברצף קצרים מ־21 ימים.',ja:'21日より短い周期が数回続いています。',ko:'21일보다 짧은 주기가 여러 번 연속되었습니다.'},
     d_heavy: {ru:'Вы отметили очень обильные или долгие месячные.',uk:'Ви позначили дуже рясні або тривалі місячні.',en:'You noted very heavy or long periods.',es:'Indicaste reglas muy abundantes o largas.',de:'Sie haben sehr starke oder lange Blutungen angegeben.',pt:'Você indicou menstruações muito intensas ou longas.',fr:'Vous avez indiqué des règles très abondantes ou longues.',pl:'Zaznaczono bardzo obfite lub długie miesiączki.',it:'Hai indicato mestruazioni molto abbondanti o lunghe.',he:'סימנתם וסת כבדה מאוד או ממושכת.',ja:'とても多い、または長く続く生理が記録されています。',ko:'생리량이 매우 많거나 오래간다고 표시하셨습니다.'},
     doc_tail: {ru:'Эти пункты уже есть в «Подготовке к визиту».',uk:'Ці пункти вже є в «Підготовці до візиту».',en:'These points are already in “Preparing for your visit”.',es:'Estos puntos ya están en «Preparar la consulta».',de:'Diese Punkte stehen bereits in „Vorbereitung auf den Termin“.',pt:'Estes pontos já estão em “Preparar a consulta”.',fr:'Ces points figurent déjà dans « Préparer la consultation ».',pl:'Te punkty są już w „Przygotowaniu do wizyty”.',it:'Questi punti sono già in «Prepararsi alla visita».',he:'הנקודות האלה כבר נמצאות ב״הכנה לביקור״.',ja:'これらは「受診の準備」にも入っています。',ko:'이 항목은 이미 ‘진료 준비’에 들어 있습니다.'},
@@ -151,7 +159,7 @@
       if (r.since != null && r.since < 60 && r.cs !== 'absent') h += '<div class="sl-lbl">' + esc(fill(t('now'), { n: r.since + 1 })) + '</div>';
     }
     if (r.pat) h += '<div class="sl-tx">' + esc(t(r.pat)) + '</div>';
-    else if (r.ok < 3 && !r.meno && (!r.ctx || r.ctx === 'contra')) h += '<div class="sl-tx">' + esc(t('wait')) + '</div><div class="sl-lbl">' + esc(fill(t('wait_n'), { n: Math.min(r.starts, 4) })) + '</div>';
+    else if (r.ok < 3 && !r.meno && r.cs !== 'absent' && (!r.ctx || r.ctx === 'contra')) h += '<div class="sl-tx">' + esc(t('wait')) + '</div><div class="sl-lbl">' + esc(fill(t('wait_n'), { n: Math.min(r.starts, 4) })) + '</div>';
     if (r.pend) {   // один вопрос: не было месячных или не отмечали?
       var q = r.pend.b ? fill(t('q_gap'), { a: fmt(r.pend.a), b: fmt(r.pend.b) }) : fill(t('q_open'), { a: fmt(r.pend.a) });
       h += '<div class="cy-q"><div class="sl-tx">' + esc(q) + '</div>'
@@ -181,6 +189,7 @@
     if (!r) return [];
     return r.sig.map(function (k) {
       if (k === 'pmb') { var x = r.lens.filter(function (l) { return l.n >= 365; }).pop(); var ds = ''; try { ds = x ? new Date(x.end + 'T12:00:00').toLocaleDateString(L(), { day: 'numeric', month: 'long', year: 'numeric' }) : ''; } catch (e) { ds = x ? x.end : ''; } return fill(t('s_pmb'), { d: ds }); }
+      if (k === 'spot') return fill(t('s_spot'), { d: r.spots.map(fmt).join(', ') });
       if (k === 'short') return fill(t('s_short'), { x: r.shorts.join(', ') });
       return t('s_heavy');
     });

@@ -5989,7 +5989,7 @@ function _cardSaveNum(field,val){var P={};try{P=JSON.parse(localStorage.getItem(
 // Данные НЕ уходят на сервер: пользователь сам сохраняет файл и импортирует на новом устройстве.
 // Пароль знает только он: PBKDF2→AES-GCM. Единый модуль с VIO (источник по _SEC; в PRO — localStorage).
 var _BK_KEYS = (typeof _SEC!=='undefined' && _SEC.keys) ? _SEC.keys.slice()
-  : ['vialp_profile','vialp_history','vialp_daily','vialp_weekly_text','vialp_monthly_text','vialp_quarterly_text','vialp_ai_memory','vialp_ai_daily','vialp_day_plan','vialp_lastanswers','vialp_imported','vialp_days','vialp_pid','vialp_research_consent','vialp_experiment','vialp_exp_log','vialp_labs','vialp_labs_hist','vial_pelvic','vial_wplan','vial_ftest','vial_screen','vial_cyc_gaps','vial_gut','vialp_bigtext','vialp_workouts','vialp_wo_lv','vialp_sports'];   // активный эксперимент и журнал закрытых — иначе на новом устройстве петля обрывается; pid+согласие в копию: перенос на новое устройство не создаёт «нового участника» (P2/P6)
+  : ['vialp_profile','vialp_history','vialp_daily','vialp_weekly_text','vialp_monthly_text','vialp_quarterly_text','vialp_ai_memory','vialp_ai_daily','vialp_day_plan','vialp_lastanswers','vialp_imported','vialp_days','vialp_pid','vialp_research_consent','vialp_experiment','vialp_exp_log','vialp_labs','vialp_labs_hist','vial_pelvic','vial_wplan','vial_ftest','vial_screen','vial_cyc_gaps','vialp_spot','vial_gut','vialp_bigtext','vialp_workouts','vialp_wo_lv','vialp_sports'];   // активный эксперимент и журнал закрытых — иначе на новом устройстве петля обрывается; pid+согласие в копию: перенос на новое устройство не создаёт «нового участника» (P2/P6)
 function _bkGet(k){ return (typeof secGet==='function')?secGet(k):localStorage.getItem(k); }
 function _bkSet(k,v){ if(typeof secSet==='function'){ secSet(k,v); } else { localStorage.setItem(k,v); } }
 function _bkB64(u8){ var s=''; for(var i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]); return btoa(s); }
@@ -9451,6 +9451,9 @@ function _wlExpChange(){
 // Смена статуса цикла: «менструаций больше нет» → скрыть ПМС и выраженность фазы, показать вопрос ранней менопаузы
 // ── ЦИКЛ СЕГОДНЯ: «Сегодня начались месячные» ─────────────────────────────────
 var _CYC_T = {
+  sp_btn:{ru:'Кровь вне месячных сегодня',uk:'Кров поза місячними сьогодні',en:'Bleeding outside my period today',es:'Sangrado fuera de la regla hoy',de:'Blutung außerhalb der Periode heute',pt:'Sangramento fora da menstruação hoje',fr:'Saignement en dehors des règles aujourd’hui',pl:'Krwawienie poza miesiączką dziś',it:'Sanguinamento fuori dal ciclo oggi',he:'דימום מחוץ לווסת היום',ja:'今日、生理以外の出血があった',ko:'오늘 생리 외 출혈이 있었어요'},
+  sp_btn0:{ru:'Сегодня было кровотечение или мажущие выделения',uk:'Сьогодні була кровотеча або мажучі виділення',en:'I had bleeding or spotting today',es:'Hoy tuve sangrado o manchado',de:'Heute hatte ich eine Blutung oder Schmierblutung',pt:'Hoje tive sangramento ou escape',fr:'J’ai eu un saignement ou des spottings aujourd’hui',pl:'Dziś było krwawienie lub plamienie',it:'Oggi ho avuto un sanguinamento o delle perdite',he:'היום היה דימום או הכתמה',ja:'今日、出血または少量の出血があった',ko:'오늘 출혈이나 점상 출혈이 있었어요'},
+  sp_done:{ru:'✓ Отмечено: кровь вне месячных сегодня. Это попадёт в «Подготовку к визиту».',uk:'✓ Позначено: кров поза місячними сьогодні. Це потрапить у «Підготовку до візиту».',en:'✓ Noted: bleeding outside your period today. It will appear in “Preparing for your visit”.',es:'✓ Anotado: sangrado fuera de la regla hoy. Aparecerá en «Preparar la consulta».',de:'✓ Notiert: Blutung außerhalb der Periode heute. Das erscheint in „Vorbereitung auf den Termin“.',pt:'✓ Anotado: sangramento fora da menstruação hoje. Vai aparecer em “Preparar a consulta”.',fr:'✓ Noté : saignement en dehors des règles aujourd’hui. Cela figurera dans « Préparer la consultation ».',pl:'✓ Zaznaczono: krwawienie poza miesiączką dziś. Pojawi się w „Przygotowaniu do wizyty”.',it:'✓ Annotato: sanguinamento fuori dal ciclo oggi. Comparirà in «Prepararsi alla visita».',he:'✓ סומן: דימום מחוץ לווסת היום. זה יופיע ב״הכנה לביקור״.',ja:'✓ 記録しました：今日の生理以外の出血。「受診の準備」に入ります。',ko:'✓ 기록됨: 오늘 생리 외 출혈. ‘진료 준비’에 들어갑니다.'},
   title:{ru:'Цикл сегодня',uk:'Цикл сьогодні',en:'Your cycle today',es:'Tu ciclo hoy',de:'Dein Zyklus heute',pt:'Seu ciclo hoje',fr:'Votre cycle aujourd’hui',pl:'Twój cykl dziś',it:'Il tuo ciclo oggi',he:'המחזור שלכם היום',ja:'今日の周期',ko:'오늘의 주기'},
   day:{ru:'Сейчас {d}-й день цикла по вашим данным.',uk:'Зараз {d}-й день циклу за вашими даними.',en:'Day {d} of your cycle, based on your dates.',es:'Día {d} de tu ciclo, según tus fechas.',de:'Tag {d} deines Zyklus, laut deinen Angaben.',pt:'Dia {d} do seu ciclo, pelos seus dados.',fr:'Jour {d} de votre cycle, d’après vos dates.',pl:'Dzień {d} cyklu według Twoich danych.',it:'Giorno {d} del tuo ciclo, secondo i tuoi dati.',he:'יום {d} במחזור, לפי הנתונים שלכם.',ja:'あなたのデータでは周期{d}日目です。',ko:'입력하신 날짜 기준 주기 {d}일째입니다.'},
   btn:{ru:'Сегодня начались месячные',uk:'Сьогодні почалися місячні',en:'My period started today',es:'Hoy me ha venido la regla',de:'Meine Periode hat heute begonnen',pt:'Minha menstruação começou hoje',fr:'Mes règles ont commencé aujourd’hui',pl:'Dziś zaczęła się miesiączka',it:'Oggi è iniziato il ciclo',he:'הווסת התחילה היום',ja:'今日、生理が始まりました',ko:'오늘 생리가 시작됐어요'},
@@ -9492,9 +9495,15 @@ function _cycTodayRender(){
   var P=_cycProfile();
   var isM=(typeof getRadio==='function' && getRadio('gender')==='male') || P.gender==='male';
   var cs=(typeof getRadio==='function' && getRadio('cycle_status')) || P.cycle_status || '';
-  if(isM || cs==='absent'){ box.style.display='none'; return; }   // нет цикла — нечего отмечать
+  if(isM){ box.style.display='none'; return; }
   box.style.display='';
   var today=_dayKey();
+  // «Кровь вне месячных» (2026-12-14): отметка дня → сигнал врачу (cycles.js, «Подготовка к визиту»).
+  // Месячных нет (cycle_status=absent) — блок показываем ТОЛЬКО с этой кнопкой: кровь после менопаузы — повод к врачу.
+  var spOn=_spotDays().indexOf(today)>=0;
+  var spH=spOn ? '<p class="step-desc" style="margin:12px 0 6px;">'+L(_CYC_T.sp_done)+'</p><button type="button" class="as-usual" onclick="_spotToggle()">'+L(_CYC_T.undo)+'</button>'
+              : '<button type="button" class="as-usual" style="margin-top:12px;" onclick="_spotToggle()">'+L(cs==='absent'?_CYC_T.sp_btn0:_CYC_T.sp_btn)+'</button>';
+  if(cs==='absent'){ box.innerHTML='<div class="card-accent"></div><div class="step-badge">'+L(_CYC_T.title)+'</div>'+spH; return; }
   var inp=document.getElementById('prof-lastperiod');
   var marked=((inp&&inp.value)||P.lastperiod||'')===today;
   var ci=(typeof cycleInfo==='function')?cycleInfo():null;
@@ -9506,8 +9515,17 @@ function _cycTodayRender(){
     if(ci && ci.day) h+='<p class="step-desc" style="margin:0 0 10px;">'+L(_CYC_T.day).replace('{d}', ci.day)+'</p>';
     h+='<button type="button" class="as-usual" onclick="_cycStartToday()">'+L(_CYC_T.btn)+'</button>'
      + '<div style="margin-top:10px;font-size:var(--fs-cap);opacity:.72;line-height:1.5;">'+L(_CYC_T.hint)+'</div>';
+    h+=spH;   // в день начала месячных кнопки нет: это и есть месячные
   }
   box.innerHTML=h;
+}
+function _spotDays(){ try{ var a=JSON.parse(localStorage.getItem('vialp_spot')||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function _spotToggle(){
+  var d=_dayKey(), a=_spotDays(), i=a.indexOf(d);
+  if(i>=0) a.splice(i,1); else a.push(d);
+  a.sort(); try{ localStorage.setItem('vialp_spot', JSON.stringify(a.slice(-30))); }catch(e){}
+  _cycTodayRender();
+  try{ if(window.vialCycles) vialCycles.card(); }catch(e){}
 }
 function _cycStartToday(){
   var P=_cycProfile(); window._cycPrev=P.lastperiod||'';   // для «Отменить» в пределах сессии
