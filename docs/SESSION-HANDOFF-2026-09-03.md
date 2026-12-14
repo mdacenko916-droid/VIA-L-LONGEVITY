@@ -37,7 +37,7 @@
 ## Формы Play Console — готовые ответы
 
 Полный разбор анкеты «Безопасность данных» — `docs/PLAY-DATA-SAFETY-ANSWERS.md`.
-Разбор правил Apple/Google про исследования — `docs/HEALTH-RESEARCH-POLICY-CHECK.md`.
+Разбор правил Apple/Google про исследования — `~/Developer/VIA-L-Исследование/партнёры/HEALTH-RESEARCH-POLICY-CHECK.md`.
 
 - **Политика конфиденциальности:** `https://via-l.com/legal-app/privacy.html`
 - **URL удаления данных:** `https://via-l.com/legal-app/delete-data.html` (создан 2026-09-03,
@@ -56,7 +56,7 @@
 
 Исследовательский синк переведён из рамки «исследование» в рамку **«улучшение управления
 здоровьем»**. Основание — не удобство, а текст правил (цитаты в
-`docs/HEALTH-RESEARCH-POLICY-CHECK.md`):
+`~/Developer/VIA-L-Исследование/партнёры/HEALTH-RESEARCH-POLICY-CHECK.md`):
 
 - Apple 5.1.3(i) выводит «improving health management» из-под запрета на use-based data mining
   наравне с health research; 5.1.3(iv) требует для исследования на людях одобрения независимого

@@ -5,8 +5,8 @@
 подачи: «Your Oura developer application has been approved, and we've lifted the ten-user limit.
 You should be all set with your integration.» В коде менять ничего не пришлось: Client ID/Secret
 те же, роуты `/oura/start|callback|metrics` работают как работали. Прямая интеграция готова к
-продакшену и в браузере, и в нативном приложении. История подачи — `docs/OURA-APP-REVIEW-SUBMISSION.md`,
-сверка с их юр. документами — `docs/OURA-COMPLIANCE-REVIEW.md`.
+продакшену и в браузере, и в нативном приложении. История подачи — `~/Developer/VIA-L-Исследование/партнёры/OURA-APP-REVIEW-SUBMISSION.md`,
+сверка с их юр. документами — `~/Developer/VIA-L-Исследование/партнёры/OURA-COMPLIANCE-REVIEW.md`.
 
 **Условия из письма (важны для интерфейса и маркетинга):** работа по API Agreement (нарушение =
 отзыв доступа без предупреждения); одобрение **не даёт** прав на имя, торговые марки и логотипы
@@ -23,7 +23,7 @@ Guidelines; **запрещено** использовать их в имени, 
 трекера отбрасываются на СЕРВЕРЕ, когда `src = 'oura'` (`WEARABLE_RESEARCH_BLOCK`,
 `RESEARCH_DEVICE_FIELDS`, отсев в `_researchPick`); самооценки остаются — они наши. Проверено
 вживую на боевом воркере: при `src='oura'` в базу легло только `{"energy":6,"stress":5}`, при
-`src='apple'` — весь набор. Детали и таблица проверки — `docs/OURA-COMPLIANCE-REVIEW.md` §2.1.
+`src='apple'` — весь набор. Детали и таблица проверки — `~/Developer/VIA-L-Исследование/партнёры/OURA-COMPLIANCE-REVIEW.md` §2.1.
 
 **Как устроен путь данных.** Прямой OAuth2 (PAT Oura убрал в дек 2025). Регистрация приложения —
 самообслуживание на `cloud.ouraring.com/oauth/applications`. Параллельно кольцо читается и через
@@ -87,7 +87,7 @@ Oura (см. раздел «Зачем прямой Oura» ниже).
   через партнёрку) — одобрено, лимит снят. Вывод на будущее: **партнёрская дверь и app review —
   разные двери**, отказ в первой не закрывает вторую.
 - 2026-08-26, тикет #7815466: на нашу благодарность ответил бот (Finn, Oura Virtual Assistant) —
-  обязательства зафиксированы. Тексты писем — `docs/OURA-THANKYOU-LETTERS.md`.
+  обязательства зафиксированы. Тексты писем — `~/Developer/VIA-L-Исследование/партнёры/OURA-THANKYOU-LETTERS.md`.
 
 ## Что нужно сделать
 1. ✅ Регистрация приложения (самообслуживание) — сделано.
