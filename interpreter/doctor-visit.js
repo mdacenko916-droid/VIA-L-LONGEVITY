@@ -37,6 +37,7 @@
     say_age:{ru:'Мне {a}.',uk:'Мені {a}.',en:'I’m {a}.',es:'Tengo {a} años.',de:'Ich bin {a}.',pt:'Tenho {a} anos.',fr:'J’ai {a} ans.',pl:'Mam {a} lat.',it:'Ho {a} anni.',he:'אני בת {a}.',ja:'{a}歳です。',ko:'{a}세예요.'},
     say_cmp:{ru:'Больше всего беспокоит: {x}.',uk:'Найбільше турбує: {x}.',en:'What bothers me most: {x}.',es:'Lo que más me preocupa: {x}.',de:'Am meisten belastet mich: {x}.',pt:'O que mais me incomoda: {x}.',fr:'Ce qui me gêne le plus : {x}.',pl:'Najbardziej niepokoi mnie: {x}.',it:'Ciò che mi disturba di più: {x}.',he:'מה שהכי מטריד אותי: {x}.',ja:'いちばん気になるのは{x}です。',ko:'가장 불편한 점: {x}.'},
     say_since:{ru:'Отмечаю это с {d}.',uk:'Помічаю це з {d}.',en:'I’ve noticed it since {d}.',es:'Lo noto desde el {d}.',de:'Ich bemerke das seit dem {d}.',pt:'Percebo isso desde {d}.',fr:'Je le remarque depuis le {d}.',pl:'Zauważam to od {d}.',it:'Lo noto dal {d}.',he:'אני שמה לב לזה מאז {d}.',ja:'{d}から気づいています。',ko:'{d}부터 느끼고 있어요.'},
+    why_cycsig:{ru:'По отметкам цикла есть то, о чём стоит сказать врачу.',uk:'За позначками циклу є те, про що варто сказати лікарю.',en:'Your cycle marks show something worth telling a doctor.',es:'Tus marcas del ciclo muestran algo que conviene decirle al médico.',de:'Ihre Zykluseinträge zeigen etwas, das Sie der Ärztin oder dem Arzt sagen sollten.',pt:'As marcações do ciclo mostram algo que vale contar ao médico.',fr:'Vos repères de cycle montrent quelque chose à signaler au médecin.',pl:'Zapisy cyklu pokazują coś, o czym warto powiedzieć lekarzowi.',it:'I segni del ciclo mostrano qualcosa da dire al medico.',he:'בסימוני המחזור יש משהו שכדאי לספר עליו לרופא.',ja:'周期の記録に、医師に伝えたほうがよいことがあります。',ko:'주기 기록에 의사에게 알릴 만한 것이 있습니다.'},
     say_cyc_rng:{ru:'Цикл стал нерегулярным: от {a} до {b} дней.',uk:'Цикл став нерегулярним: від {a} до {b} днів.',en:'My cycle has become irregular: from {a} to {b} days.',es:'Mi ciclo se ha vuelto irregular: de {a} a {b} días.',de:'Mein Zyklus ist unregelmäßig geworden: {a} bis {b} Tage.',pt:'Meu ciclo ficou irregular: de {a} a {b} dias.',fr:'Mon cycle est devenu irrégulier : de {a} à {b} jours.',pl:'Cykl stał się nieregularny: od {a} do {b} dni.',it:'Il ciclo è diventato irregolare: da {a} a {b} giorni.',he:'המחזור שלי הפך ללא סדיר: בין {a} ל־{b} ימים.',ja:'周期が不規則になりました（{a}〜{b}日）。',ko:'주기가 불규칙해졌어요: {a}~{b}일.'},
     say_cyc:{ru:'Цикл стал нерегулярным.',uk:'Цикл став нерегулярним.',en:'My cycle has become irregular.',es:'Mi ciclo se ha vuelto irregular.',de:'Mein Zyklus ist unregelmäßig geworden.',pt:'Meu ciclo ficou irregular.',fr:'Mon cycle est devenu irrégulier.',pl:'Mój cykl stał się nieregularny.',it:'Il mio ciclo è diventato irregolare.',he:'המחזור שלי הפך ללא סדיר.',ja:'周期が不規則になりました。',ko:'주기가 불규칙해졌어요.'},
     say_nocyc_d:{ru:'Месячных больше нет, последние были {d}.',uk:'Місячних більше немає, останні були {d}.',en:'My periods have stopped; the last one was on {d}.',es:'Ya no tengo la regla; la última fue el {d}.',de:'Meine Periode ist ausgeblieben; die letzte war am {d}.',pt:'Minha menstruação parou; a última foi em {d}.',fr:'Je n’ai plus de règles ; les dernières remontent au {d}.',pl:'Nie mam już miesiączki; ostatnia była {d}.',it:'Non ho più il ciclo; l’ultimo è stato il {d}.',he:'אין לי יותר וסת; האחרונה הייתה ב־{d}.',ja:'月経はもうありません。最後は{d}でした。',ko:'생리가 끊겼어요. 마지막은 {d}이었어요.'},
@@ -130,6 +131,7 @@
       cItems:cItems, cSince:(c && c.since) || '', cRel:cItems.filter(function (k) { return KEYS.indexOf(k) >= 0; }),
       long:cDays >= 42 && cItems.some(function (k) { return KEYS.indexOf(k) >= 0; }),
       male:male,
+      sig:(!male && window.vialCycles) ? (function () { try { return vialCycles.say(); } catch (e) { return []; } })() : [],   // сигналы цикла (cycles.js, 2026-12-14)
       hfDays:male ? 0 : hfDays, hfMode:hfMode,
       irr:!male && (cs === 'irregular' || spread >= 7),
       bp:(bpS != null && bpD != null && (bpS >= 140 || bpD >= 90)) ? Math.round(bpS) + '/' + Math.round(bpD) : '',
@@ -144,10 +146,11 @@
     if (d.long) r.push(T('why_long'));
     if (d.hfDays >= 8) r.push(T('why_hf').replace('{n}', d.hfDays));
     if (d.irr && d.cs !== 'absent') r.push(T('why_cyc'));
+    if (d.sig && d.sig.length) r.push(T('why_cycsig'));
     if (d.bp) r.push(T('why_bp').replace('{v}', d.bp));
     return r;
   }
-  function gynNeeded(d) { return d.long || d.hfDays >= 8 || (d.irr && d.cs !== 'absent'); }   // «есть повод к профильному» (у мужчин — к урологу)
+  function gynNeeded(d) { return d.long || d.hfDays >= 8 || (d.irr && d.cs !== 'absent') || !!(d.sig && d.sig.length); }   // «есть повод к профильному» (у мужчин — к урологу)
   // ── куда идти (2026-11-07, слово владельца): в госсистеме любой страны к профильному врачу направляет семейный,
   // частно в любой стране можно сразу к любому специалисту. Поэтому всегда семейный врач + строка «частно — напрямую»;
   // таблиц стран нет (было по часовому поясу — снято).
@@ -165,6 +168,7 @@
     if (d.male) {}
     else if (d.cs === 'absent') s.push(d.P.lastperiod ? T('say_nocyc_d').replace('{d}', fmtDate(d.P.lastperiod)) : T('say_nocyc'));
     else if (d.irr) s.push(d.gaps.length >= 3 ? T('say_cyc_rng').replace('{a}', Math.min.apply(null, d.gaps)).replace('{b}', Math.max.apply(null, d.gaps)) : T('say_cyc'));
+    if (d.sig && d.sig.length) s = s.concat(d.sig);   // кровотечение после года без месячных / короткие циклы / обильные (cycles.js)
     if (d.hfDays) s.push(T('say_hf').replace('{n}', d.hfDays) + (HF_F[d.hfMode] ? SP() + T('say_hf_f').replace('{f}', HF_F[d.hfMode]) : ''));
     if (d.sleep[0] && d.sleep[1] && d.sleep[1] - d.sleep[0] >= 1 / 3) s.push(T('say_sleep').replace('{h}', fmtH(d.sleep[0])).replace('{m}', Math.round((d.sleep[1] - d.sleep[0]) * 60)));
     return s;

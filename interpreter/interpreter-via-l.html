@@ -4552,7 +4552,7 @@ body.spec-open #specTop{display:block;}
   var E={ph:$('rd-phasenote'),row:rd.querySelector('.rd-row-2'),ai:$('aiCard'),da:$('doctorAlert'),fo:$('rd-focus'),duo:$('rd-duo'),dp:rd.querySelector('.rd-dayplan'),ex:$('rd-exp')};
   var S=[mk(1,'rd_s1','Мой день'),mk(2,'rd_s2','На что это похоже'),mk(3,'rd_s3','Что делать сегодня'),mk(4,'rd_s4','Почему у меня так'),mk(5,'rd_s5','Мой вечерний ритуал')];
   var put=function(n,el){ if(el) S[n-1].querySelector('.rd-step-b').appendChild(el); };
-  put(1,div('rdB1')); put(1,div('rdSelf')); put(1,E.ph); put(1,E.row);
+  put(1,div('rdB1')); put(1,div('rdSelf')); put(1,E.ph); put(1,div('rdCycles')); put(1,E.row);   // «Как меняются ваши циклы» (cycles.js, 2026-12-14)
   put(2,E.ai); put(2,E.da); put(2,div('rdEv'));
   var tts=function(src){ var d=document.createElement('div'); d.className='rd-tts-row'; d.innerHTML='<button type="button" class="ai-tts-btn tts-btn" data-src="'+src+'" onclick="vialTtsToggle(\''+src+'\')" style="display:none;"></button>'; return d; };
   put(3,div('rdMeals')); put(3,tts('rdPlan')); put(3,div('rdPlan')); var wo=div('rdWorkout'); wo.className='wo-card'; put(3,wo); put(3,div('rdPelvic')); put(3,div('rdWplan')); put(3,div('rdFtest')); put(3,div('rdLabs')); put(3,div('rdScreen')); put(3,div('rdGut')); put(3,div('rdIntake')); put(3,div('rdFocusLine')); put(3,E.fo); put(3,E.duo); put(3,E.ex);   // «Вдвоём» — под фокусом недели (2026-10-15)
@@ -5346,6 +5346,7 @@ function setLang(l){
   try{ if(window.vialFtest) vialFtest.card(); }catch(e){}   // «Сила и баланс — тест раз в месяц» (ftest.js, 2026-12-14)
   try{ if(window.vialRecov) vialRecov.card(); }catch(e){}   // «Как быстро вы восстанавливаетесь» (recover.js, 2026-12-14)
   try{ if(window.vialScreen) vialScreen.card(); }catch(e){}   // «Проверки по возрасту» (screen.js, 2026-12-14)
+  try{ if(window.vialCycles) vialCycles.card(); }catch(e){}   // «Как меняются ваши циклы» (cycles.js, 2026-12-14)
   try{ if(window.vialSleepReg) vialSleepReg.card(); }catch(e){}   // «Ритм сна» (sleepreg.js, 2026-12-14)
   try{ if(window.vialLabFollow) vialLabFollow.card(); }catch(e){}   // «Мои анализы: что дальше» (labfollow.js)
   try{ if(window.vialGut) vialGut.card(); }catch(e){}   // «Пищеварение: щадящие недели и возврат» (gut.js)
@@ -9484,6 +9485,7 @@ function _cycSetLast(v){
   var inp=document.getElementById('prof-lastperiod'); if(inp) inp.value=v||'';
   if(typeof renderCycleDay==='function'){ try{ renderCycleDay(); }catch(e){} }
   try{ if(typeof _ikArm==='function') _ikArm(); }catch(e){}   // приёмы по дням цикла — переставить от новой даты
+  try{ if(window.vialCycles) vialCycles.card(); }catch(e){}   // «Как меняются ваши циклы» — новая отметка меняет столбики
 }
 function _cycTodayRender(){
   var box=document.getElementById('cyc-today'); if(!box) return;
@@ -15460,7 +15462,7 @@ window.vialGoSpec=function(want){
 <script src="intake.js"></script>
 <script src="therapy.js"></script><!-- «Моя терапия» (МГТ): до/после 4-8-12 недель, дневник, контрольный визит (2026-12-03) -->
 <script src="levers.js"></script>
-<script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="hypnosis.js"></script><script src="pelvic.js"></script><script src="wplan.js"></script><script src="ftest.js"></script><script src="recover.js"></script><script src="screen.js"></script><script src="sleepreg.js"></script><script src="year.js"></script><script src="labfollow.js"></script><script src="gut.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
+<script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="hypnosis.js"></script><script src="pelvic.js"></script><script src="wplan.js"></script><script src="ftest.js"></script><script src="recover.js"></script><script src="screen.js"></script><script src="cycles.js"></script><script src="sleepreg.js"></script><script src="year.js"></script><script src="labfollow.js"></script><script src="gut.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
 <script src="duo.js"></script><!-- «Вдвоём» (2026-10-15): включено владельцем 2026-10-15 вместе с парой у специалиста -->
 <script src="doctor-visit.js"></script><!-- «Подготовка к визиту»: карточка к врачу, акцент на «Сегодня» (2026-11-06) -->
 <script src="sports.js"></script><!-- «Мой спорт», проверка перед тренировкой, сверка прибора и самочувствия (2026-10-11) -->
