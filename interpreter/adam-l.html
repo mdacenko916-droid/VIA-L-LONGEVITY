@@ -11210,7 +11210,8 @@ function renderBioLoad(data, score, type){
      })():null,
      hrvRaw: _seen('hrv')?(parseInt(data.hrv)||null):null,
      hrvNoBase: _seen('hrv')?(parseInt(data.hrv)&&!_hrvTileBase()):false,
-     note:'self',
+     // ВСР с кольца Ultrahuman (цифру не правили вручную) → «с кольца Ultrahuman»: их API Agreement, «Attribution» (2026-12-14)
+     note:(typeof importedData!=='undefined'&&importedData&&importedData.source==='ultrahuman'&&importedData.hrv!=null&&Math.round(importedData.hrv)===parseInt(data.hrv))?'device':'self',
      color:'#4ECCA3'},
     {label: L({ru:'Качество сна',uk:'Якість сну',en:'Sleep Quality',es:'Calidad sueño',de:'Schlafqualität',pt:'Qualidade do sono',fr:'Qualité du sommeil',pl:'Jakość snu',it:'Qualità del sonno',he:'איכות שינה',ja:'睡眠の質',ko:'수면 질'}),
      // самооценка × объективные маркёры: бар не может быть 100% при провале глубокого сна/частых пробуждениях
@@ -11254,6 +11255,7 @@ function renderBioLoad(data, score, type){
        if(r>=hi+15) return 25;
        return Math.max(25,Math.min(90,Math.round(90-((r-lo)/((hi+15)-lo))*65)));
      })():null,
+     note:(typeof importedData!=='undefined'&&importedData&&importedData.source==='ultrahuman'&&importedData.rhr!=null&&Math.round(importedData.rhr)===parseInt(data.rhr))?'device':'',   // пульс с кольца Ultrahuman — подпись источника (2026-12-14)
      color:'#FF6B8A'},
   ];
   // 6-я плитка — Давление (только если клиент ввёл; сетка .rd-tiles уже на 6 колонок)
@@ -11269,6 +11271,8 @@ function renderBioLoad(data, score, type){
   // Честная подпись источника под плиткой: замер с прибора / ваша оценка / от чего считается
   function _srcNote(k){
     if(k==='self') return L({ru:'по вашей оценке',uk:'за вашою оцінкою',en:'your own rating',es:'según tu valoración',de:'nach deiner Einschätzung',pt:'pela sua avaliação',fr:'selon votre évaluation',pl:'wg Twojej oceny',it:'secondo la tua valutazione',he:'לפי הדירוג שלכם',ja:'あなたの自己評価',ko:'본인 평가 기준'});
+    // Данные кольца Ultrahuman — с указанием источника: так требует их API Agreement («Attribution»), 2026-12-14
+    if(k==='device' && typeof importedData!=='undefined' && importedData && importedData.source==='ultrahuman') return L({ru:'с кольца Ultrahuman',uk:'з кільця Ultrahuman',en:'from your Ultrahuman ring',es:'desde tu anillo Ultrahuman',de:'vom Ultrahuman-Ring',pt:'do seu anel Ultrahuman',fr:'depuis votre bague Ultrahuman',pl:'z pierścienia Ultrahuman',it:'dal tuo anello Ultrahuman',he:'מטבעת Ultrahuman',ja:'Ultrahumanリングから',ko:'Ultrahuman 링에서'});
     if(k==='device') return L({ru:'с трекера',uk:'з трекера',en:'from your tracker',es:'desde tu tracker',de:'vom Tracker',pt:'do seu tracker',fr:'depuis votre tracker',pl:'z trackera',it:'dal tuo tracker',he:'מהטרקר',ja:'トラッカーから',ko:'트래커에서'});
     if(k==='bp') return L({ru:'ваш замер тонометром',uk:'ваш замір тонометром',en:'your cuff reading',es:'tu medición',de:'deine Messung',pt:'sua medição',fr:'votre mesure',pl:'twój pomiar',it:'la tua misurazione',he:'המדידה שלך',ja:'あなたの測定',ko:'본인 측정값'});
     if(k==='hrv') return L({ru:'HRV к норме возраста',uk:'HRV до норми віку',en:'HRV vs age norm',es:'HRV frente a la norma por edad',de:'HRV zur Altersnorm',pt:'HRV vs norma da idade',fr:'HRV vs norme d’âge',pl:'HRV wzgl. normy wieku',it:'HRV rispetto alla norma per età',he:'HRV מול נורמת הגיל',ja:'年齢基準に対するHRV',ko:'연령 기준 대비 HRV'});
