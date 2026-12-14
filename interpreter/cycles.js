@@ -4,6 +4,10 @@
    Данные: журнал начал цикла vialp_cycle_starts (до 12 дат, _cycLogStart) + profile.lastperiod.
    Показываем столбиками длины последних ≤10 циклов и одну фразу «так часто бывает…» — без прогноза, процентов и «ваша стадия — …».
    Один выпавший цикл (две разницы подряд в разные стороны) — один случай. После промежутка ≥365 дней фраз о переходе нет.
+   Пауза 60–364 дня (между отметками или сейчас) — сначала один вопрос «не было или не отмечали?» (vial_cyc_gaps {'нач|кон' или 'нач|open': real|miss});
+   до ответа «не было» фразы о поздней части нет; «не отмечала» — промежуток не цикл (столбик «?», без сравнений).
+   Пауза ≥60 дней сейчас без контрацепции/МГТ/операции — строка «если беременность возможна — сделайте тест».
+   Год без месячных сейчас — «так обычно определяют наступление менопаузы» (не «поздняя часть»).
    Опора — STRAW+10 (Harlow 2012, J Clin Endocrinol Metab, PMID 22344196):
      • ранняя часть перехода — СТОЙКАЯ разница ≥7 дней между соседними циклами: повтор в пределах 10 циклов (≥2 раза), одна пара — не признак;
      • поздняя часть — перерыв ≥60 дней;
@@ -39,7 +43,7 @@
     if (/^\d{4}-\d{2}-\d{2}$/.test(lp || '') && !st.some(function (d) { return Math.abs(dd(d, lp)) < 15; })) st.push(lp);
     st.sort();
     var lens = [];
-    for (var i = 1; i < st.length; i++) lens.push({ n: dd(st[i - 1], st[i]), end: st[i] });
+    for (var i = 1; i < st.length; i++) lens.push({ n: dd(st[i - 1], st[i]), start: st[i - 1], end: st[i] });
     lens = lens.slice(-MAXN);
     var now = today(), last = st.length ? st[st.length - 1] : '', since = last ? dd(last, now) : null;
     var meds = P.meds || [], sup = P.supplements || [];
@@ -47,33 +51,51 @@
     var cs = radio('cycle_status') || P.cycle_status || '';
     var age = parseInt(P.age) || 0;
 
+    // Пауза 60–364 дня может быть пропущенной отметкой, а не пропуском месячных — спрашиваем один раз (vial_cyc_gaps).
+    // Ответ «не отмечала» — этот промежуток не цикл: не столбик-длина, не признак, не сравнение с соседями.
+    var GA = J('vial_cyc_gaps', {}) || {}, pend = null, gap = false;
+    lens.forEach(function (x) {
+      x.key = x.start + '|' + x.end;
+      if (x.n >= 60 && x.n < 365) { x.ans = GA[x.key] || ''; if (x.ans === 'real') gap = true; else if (!x.ans && !pend) pend = { key: x.key, a: x.start, b: x.end }; }
+    });
+    var openGap = since != null && since >= 60 && since < 365 && cs !== 'absent' && ctx !== 'surg';
+    var openAns = openGap ? (GA[last + '|open'] || '') : '';
+    if (openGap && !ctx) { if (openAns === 'real') gap = true; else if (!openAns && !pend) pend = { key: last + '|open', a: last, b: '' }; }
+    var ok = lens.filter(function (x) { return x.ans !== 'miss'; });
+
     // признаки (только по естественному циклу)
-    var jumps = 0, gap = false, pat = '';
-    // один выпавший цикл (28 → 37 → 30) даёт две разницы подряд в разные стороны — это ОДИН случай, не повтор
+    var jumps = 0, pat = '';
+    // один выпавший цикл (28 → 37 → 30) даёт две разницы подряд в разные стороны — это ОДИН случай, не повтор;
+    // соседи через «не отмечала» не сравниваются
     for (var j = 1; j < lens.length; j++) {
+      if (lens[j].n >= 60 || lens[j - 1].n >= 60) continue;   // перерыв — отдельный признак (или «не отмечала»), не «разница соседних»
       var dj = lens[j].n - lens[j - 1].n; if (Math.abs(dj) < 7) continue;
       jumps++;
-      if (j + 1 < lens.length) { var dn = lens[j + 1].n - lens[j].n; if (Math.abs(dn) >= 7 && (dn > 0) !== (dj > 0)) j++; }
+      if (j + 1 < lens.length && lens[j + 1].n < 60) { var dn = lens[j + 1].n - lens[j].n; if (Math.abs(dn) >= 7 && (dn > 0) !== (dj > 0)) j++; }
     }
     var post = lens.some(function (x) { return x.n >= 365; });   // был год без месячных — о переходе уже не говорим
-    lens.forEach(function (x) { if (x.n >= 60 && x.n < 365) gap = true; });
-    if (since != null && since >= 60 && since < 365 && cs !== 'absent') gap = true;
-    if (!ctx && !post && lens.length >= 3) {
+    if (!ctx && !post && ok.length >= 3) {
       if (age && age < 40) pat = (jumps >= 2 || gap) ? 'p_var' : jumps === 1 ? 'p_one' : 'p_even';
       else pat = gap ? 'p_gap' : jumps >= 2 ? 'p_early' : jumps === 1 ? 'p_one' : 'p_even';
     }
+    // год без месячных — это уже определение менопаузы (STRAW+10), не «поздняя часть перехода»
+    var meno = !ctx && since != null && since >= 365;
+    if (pend && !gap) pat = '';   // сначала ответ на вопрос «не было или не отмечали?», потом вывод
+    if (meno) { pat = 'p_meno'; pend = null; }
+    // пауза ≥60 дней сейчас, без контрацепции/МГТ/операции — беременность ещё возможна: мягкая строка про тест
+    var preg = !ctx && openGap && openAns !== 'miss';
 
     // сигналы врачу
     var sig = [];
     if (ctx !== 'hrt' && lens.some(function (x) { return x.n >= 365 && dd(x.end, now) <= 365; })) sig.push('pmb');
     if (!ctx) {
       var run = 0, best = 0, shortList = [];
-      lens.slice(-6).forEach(function (x) { if (x.n < 21) { run++; shortList.push(x.n); } else run = 0; if (run > best) best = run; });
+      ok.slice(-6).forEach(function (x) { if (x.n < 21) { run++; shortList.push(x.n); } else run = 0; if (run > best) best = run; });
       if (best >= 2) sig.push('short');
     }
     if (P.heavy_period === 'yes') sig.push('heavy');
 
-    return { lens: lens, since: since, starts: st.length, ctx: ctx, cs: cs, pat: pat, sig: sig, shorts: (shortList || []) };
+    return { lens: lens, ok: ok.length, since: since, starts: st.length, ctx: ctx, cs: cs, pat: pat, sig: sig, shorts: (shortList || []), pend: pend, preg: preg, meno: meno };
   }
 
   // ── строки ×12 (русский — канон) ──
@@ -91,6 +113,13 @@
     ctx_contra: {ru:'Вы отметили гормональную контрацепцию. Кровотечения на ней задаёт препарат, поэтому по ним нельзя судить, как меняется ваш собственный цикл. Отметки сохраняются — пригодятся, если прекратите приём.',uk:'Ви позначили гормональну контрацепцію. Кровотечі на ній задає препарат, тому за ними не можна судити, як змінюється ваш власний цикл. Позначки зберігаються — знадобляться, якщо припините прийом.',en:'You noted hormonal contraception. On it, bleeding is set by the medication, so it can’t show how your own cycle is changing. Your marks are kept — they’ll be useful if you stop.',es:'Indicaste anticoncepción hormonal. Con ella, los sangrados los marca el fármaco, así que no muestran cómo cambia tu propio ciclo. Las marcas se guardan: servirán si la dejas.',de:'Sie haben hormonelle Verhütung angegeben. Die Blutungen bestimmt dabei das Präparat, deshalb zeigen sie nicht, wie sich Ihr eigener Zyklus verändert. Ihre Einträge bleiben gespeichert — nützlich, falls Sie absetzen.',pt:'Você indicou contracepção hormonal. Com ela, os sangramentos são definidos pelo medicamento, por isso não mostram como o seu próprio ciclo está mudando. As marcações ficam guardadas — serão úteis se parar.',fr:'Vous avez indiqué une contraception hormonale. Les saignements sont alors réglés par le médicament : ils ne montrent pas l’évolution de votre propre cycle. Vos repères sont conservés — utiles si vous arrêtez.',pl:'Zaznaczono antykoncepcję hormonalną. Krwawienia wyznacza wtedy lek, więc nie pokazują, jak zmienia się Twój własny cykl. Zapisy zostają — przydadzą się po odstawieniu.',it:'Hai indicato una contraccezione ormonale. Con essa i sanguinamenti li regola il farmaco, quindi non mostrano come cambia il tuo ciclo. I segni restano salvati: serviranno se smetti.',he:'סימנתם אמצעי מניעה הורמונלי. בזמן השימוש הדימומים נקבעים על ידי התכשיר, ולכן הם לא מראים איך המחזור שלכם עצמו משתנה. הסימונים נשמרים — הם יועילו אם תפסיקו.',ja:'ホルモン避妊薬の使用が記録されています。服用中の出血は薬によって決まるため、ご自身の周期の変化はわかりません。記録は保存され、服用をやめたときに役立ちます。',ko:'호르몬 피임을 한다고 표시하셨습니다. 이때 출혈은 약이 정하므로 본래 주기의 변화를 알 수 없습니다. 기록은 저장되며 복용을 멈추면 도움이 됩니다.'},
     ctx_hrt: {ru:'Вы отметили гормональную терапию (МГТ). На ней ритм кровотечений во многом задаёт схема приёма, поэтому картина ниже — не о вашем собственном цикле. Кровянистые выделения после первых 3 месяцев терапии — повод сказать врачу.',uk:'Ви позначили гормональну терапію (МГТ). На ній ритм кровотеч багато в чому задає схема прийому, тому картина нижче — не про ваш власний цикл. Кров’янисті виділення після перших 3 місяців терапії — привід сказати лікарю.',en:'You noted hormone therapy (HRT). On it, the bleeding pattern is largely set by the regimen, so the picture below isn’t about your own cycle. Spotting or bleeding after the first 3 months of therapy is a reason to tell your doctor.',es:'Indicaste terapia hormonal (THM). Con ella, el ritmo de los sangrados depende sobre todo de la pauta, así que lo de abajo no habla de tu propio ciclo. Un sangrado o manchado después de los primeros 3 meses es motivo para decírselo a tu médico.',de:'Sie haben eine Hormontherapie (HRT) angegeben. Dabei bestimmt vor allem das Einnahmeschema den Blutungsrhythmus — das Bild unten zeigt also nicht Ihren eigenen Zyklus. Blutungen oder Schmierblutungen nach den ersten 3 Monaten sind ein Grund, es der Ärztin oder dem Arzt zu sagen.',pt:'Você indicou terapia hormonal (TH). Nela, o ritmo dos sangramentos depende muito do esquema, por isso o quadro abaixo não é sobre o seu próprio ciclo. Sangramento ou escape após os primeiros 3 meses de terapia é motivo para avisar o médico.',fr:'Vous avez indiqué un traitement hormonal (THM). Le rythme des saignements dépend alors surtout du schéma de prise : le tableau ci-dessous ne parle pas de votre propre cycle. Des saignements ou spottings après les 3 premiers mois sont une raison d’en parler au médecin.',pl:'Zaznaczono terapię hormonalną (HTZ). Rytm krwawień wyznacza wtedy głównie schemat przyjmowania, więc obraz poniżej nie dotyczy Twojego własnego cyklu. Plamienie lub krwawienie po pierwszych 3 miesiącach terapii to powód, by powiedzieć lekarzowi.',it:'Hai indicato una terapia ormonale (TOS). Con essa il ritmo dei sanguinamenti dipende soprattutto dallo schema, quindi il quadro qui sotto non riguarda il tuo ciclo. Perdite o sanguinamenti dopo i primi 3 mesi di terapia sono un motivo per dirlo al medico.',he:'סימנתם טיפול הורמונלי. בזמן הטיפול קצב הדימומים נקבע בעיקר לפי אופן הנטילה, ולכן התמונה למטה אינה על המחזור שלכם עצמו. הכתמה או דימום אחרי 3 החודשים הראשונים של הטיפול — סיבה לספר לרופא.',ja:'ホルモン療法（HRT）が記録されています。療法中の出血のリズムは主に服用方法で決まるため、下の記録はご自身の周期を表すものではありません。開始から3か月を過ぎての出血・不正出血は医師に伝えてください。',ko:'호르몬 요법(HRT)을 한다고 표시하셨습니다. 요법 중 출혈 리듬은 주로 복용 방식이 정하므로 아래 기록은 본래 주기에 관한 것이 아닙니다. 요법 시작 3개월 이후의 출혈이나 점상 출혈은 의사에게 알릴 이유입니다.'},
     ctx_surg: {ru:'Вы отметили операцию. После неё по длине циклов нельзя судить о переходе к менопаузе, поэтому выводов здесь не делаем. Если появилось кровотечение — сообщите врачу.',uk:'Ви позначили операцію. Після неї за тривалістю циклів не можна судити про перехід до менопаузи, тому висновків тут не робимо. Якщо з’явилася кровотеча — повідомте лікаря.',en:'You noted surgery. After it, cycle length can’t show the transition to menopause, so we draw no conclusions here. If any bleeding appears, tell your doctor.',es:'Indicaste una operación. Después de ella, la duración de los ciclos no permite valorar la transición a la menopausia, así que aquí no sacamos conclusiones. Si aparece un sangrado, díselo a tu médico.',de:'Sie haben eine Operation angegeben. Danach lässt die Zykluslänge keinen Schluss auf den Übergang in die Menopause zu — hier ziehen wir daher keine Schlüsse. Bei einer Blutung sagen Sie es bitte der Ärztin oder dem Arzt.',pt:'Você indicou uma cirurgia. Depois dela, a duração dos ciclos não permite avaliar a transição para a menopausa, por isso aqui não tiramos conclusões. Se surgir sangramento, avise o médico.',fr:'Vous avez indiqué une opération. Après celle-ci, la durée des cycles ne permet pas de juger la transition vers la ménopause : nous ne tirons donc pas de conclusion ici. En cas de saignement, parlez-en au médecin.',pl:'Zaznaczono operację. Po niej długość cykli nie mówi o przejściu do menopauzy, więc nie wyciągamy tu wniosków. Jeśli pojawi się krwawienie — powiedz lekarzowi.',it:'Hai indicato un intervento. Dopo di esso la durata dei cicli non permette di valutare la transizione verso la menopausa, quindi qui non traiamo conclusioni. Se compare un sanguinamento, dillo al medico.',he:'סימנתם ניתוח. אחריו אורך המחזורים לא מלמד על המעבר לגיל המעבר, ולכן איננו מסיקים כאן מסקנות. אם מופיע דימום — ספרו לרופא.',ja:'手術が記録されています。手術後は周期の長さから閉経への移行を判断できないため、ここでは結論を出しません。出血があれば医師に伝えてください。',ko:'수술을 받았다고 표시하셨습니다. 수술 후에는 주기 길이로 폐경 이행을 판단할 수 없어 여기서는 결론을 내리지 않습니다. 출혈이 생기면 의사에게 알려 주세요.'},
+    q_gap: {ru:'Между {a} и {b} месячных не было — или вы просто не отмечали?',uk:'Між {a} і {b} місячних не було — чи ви просто не позначали?',en:'Between {a} and {b} — did you have no periods, or just not mark them?',es:'Entre el {a} y el {b}, ¿no tuviste la regla o simplemente no la marcaste?',de:'Zwischen {a} und {b} — hatten Sie keine Periode, oder haben Sie sie nur nicht eingetragen?',pt:'Entre {a} e {b}, não houve menstruação ou você só não marcou?',fr:'Entre le {a} et le {b}, n’avez-vous pas eu de règles, ou simplement pas noté ?',pl:'Między {a} a {b} nie było miesiączki — czy po prostu nie została zaznaczona?',it:'Tra il {a} e il {b} non hai avuto le mestruazioni, o semplicemente non le hai segnate?',he:'בין {a} ל־{b} לא הייתה וסת — או שפשוט לא סימנתם?',ja:'{a}から{b}の間、生理はなかったのですか？それとも記録していなかっただけですか？',ko:'{a}부터 {b}까지 생리가 없었나요, 아니면 기록하지 않으셨나요?'},
+    q_open: {ru:'С {a} месячных не было — или вы просто не отмечали?',uk:'З {a} місячних не було — чи ви просто не позначали?',en:'Since {a} — have you had no periods, or just not marked them?',es:'Desde el {a}, ¿no has tenido la regla o simplemente no la has marcado?',de:'Seit {a} — hatten Sie keine Periode, oder haben Sie sie nur nicht eingetragen?',pt:'Desde {a}, não houve menstruação ou você só não marcou?',fr:'Depuis le {a}, n’avez-vous pas eu de règles, ou simplement pas noté ?',pl:'Od {a} nie było miesiączki — czy po prostu nie została zaznaczona?',it:'Dal {a} non hai avuto le mestruazioni, o semplicemente non le hai segnate?',he:'מאז {a} לא הייתה וסת — או שפשוט לא סימנתם?',ja:'{a}以降、生理はないのですか？それとも記録していないだけですか？',ko:'{a} 이후 생리가 없었나요, 아니면 기록하지 않으셨나요?'},
+    a_real: {ru:'Не было',uk:'Не було',en:'No periods',es:'No tuve',de:'Keine Periode',pt:'Não houve',fr:'Pas de règles',pl:'Nie było',it:'Non le ho avute',he:'לא הייתה',ja:'なかった',ko:'없었어요'},
+    a_miss: {ru:'Не отмечала',uk:'Не позначала',en:'Didn’t mark',es:'No la marqué',de:'Nicht eingetragen',pt:'Não marquei',fr:'Pas noté',pl:'Nie zaznaczałam',it:'Non le ho segnate',he:'לא סימנתי',ja:'記録していない',ko:'기록 안 했어요'},
+    preg: {ru:'Если беременность возможна — сделайте тест.',uk:'Якщо вагітність можлива — зробіть тест.',en:'If pregnancy is possible, take a test.',es:'Si es posible un embarazo, hazte un test.',de:'Wenn eine Schwangerschaft möglich ist, machen Sie einen Test.',pt:'Se a gravidez for possível, faça um teste.',fr:'Si une grossesse est possible, faites un test.',pl:'Jeśli ciąża jest możliwa — zrób test.',it:'Se una gravidanza è possibile, fai un test.',he:'אם הריון אפשרי — עשו בדיקה.',ja:'妊娠の可能性があれば、検査薬で確認してください。',ko:'임신 가능성이 있다면 테스트를 해 보세요.'},
+    p_meno: {ru:'Прошёл год без месячных — так обычно определяют наступление менопаузы.',uk:'Минув рік без місячних — так зазвичай визначають настання менопаузи.',en:'A full year without periods — this is how the onset of menopause is usually defined.',es:'Ha pasado un año sin regla: así se suele definir la llegada de la menopausia.',de:'Ein Jahr ohne Periode — so wird der Eintritt der Menopause üblicherweise bestimmt.',pt:'Passou um ano sem menstruação — é assim que se costuma definir a chegada da menopausa.',fr:'Une année sans règles : c’est ainsi qu’on définit habituellement l’arrivée de la ménopause.',pl:'Minął rok bez miesiączki — tak zwykle określa się nadejście menopauzy.',it:'È passato un anno senza mestruazioni: così di solito si definisce l’arrivo della menopausa.',he:'עברה שנה בלי וסת — כך בדרך כלל מגדירים את הגעת גיל המעבר (מנופאוזה).',ja:'生理のない状態が1年続きました。一般的に、これをもって閉経とします。',ko:'생리 없이 1년이 지났습니다 — 보통 이것으로 폐경을 정의합니다.'},
+    src_meno: {ru:'По шкале STRAW+10 (Harlow, 2012): менопауза — 12 месяцев без месячных. Кровотечение после этого — повод сразу сказать врачу.',uk:'За шкалою STRAW+10 (Harlow, 2012): менопауза — 12 місяців без місячних. Кровотеча після цього — привід одразу сказати лікарю.',en:'STRAW+10 scale (Harlow, 2012): menopause = 12 months without periods. Any bleeding after that is a reason to tell your doctor right away.',es:'Escala STRAW+10 (Harlow, 2012): menopausia = 12 meses sin regla. Un sangrado después es motivo para decírselo enseguida al médico.',de:'STRAW+10-Skala (Harlow, 2012): Menopause = 12 Monate ohne Periode. Eine Blutung danach ist ein Grund, es sofort der Ärztin oder dem Arzt zu sagen.',pt:'Escala STRAW+10 (Harlow, 2012): menopausa = 12 meses sem menstruação. Sangramento depois disso é motivo para avisar o médico logo.',fr:'Échelle STRAW+10 (Harlow, 2012) : ménopause = 12 mois sans règles. Un saignement ensuite est une raison d’en parler tout de suite au médecin.',pl:'Skala STRAW+10 (Harlow, 2012): menopauza = 12 miesięcy bez miesiączki. Krwawienie po tym to powód, by od razu powiedzieć lekarzowi.',it:'Scala STRAW+10 (Harlow, 2012): menopausa = 12 mesi senza mestruazioni. Un sanguinamento dopo è un motivo per dirlo subito al medico.',he:'לפי סולם STRAW+10 (Harlow, 2012): מנופאוזה — 12 חודשים בלי וסת. דימום אחרי זה — סיבה לספר מיד לרופא.',ja:'STRAW+10（Harlow, 2012）：閉経＝生理のない状態が12か月。その後の出血はすぐ医師に伝えてください。',ko:'STRAW+10 척도(Harlow, 2012): 폐경 = 생리 없는 12개월. 그 뒤의 출혈은 바로 의사에게 알릴 이유입니다.'},
     doc_h: {ru:'Сказать врачу',uk:'Сказати лікарю',en:'Tell your doctor',es:'Para decírselo al médico',de:'Der Ärztin / dem Arzt sagen',pt:'Dizer ao médico',fr:'À dire au médecin',pl:'Powiedz lekarzowi',it:'Da dire al medico',he:'לספר לרופא',ja:'医師に伝えること',ko:'의사에게 알릴 것'},
     d_pmb: {ru:'Кровотечение после 12 месяцев без месячных. Об этом нужно сказать врачу, не дожидаясь планового визита.',uk:'Кровотеча після 12 місяців без місячних. Про це треба сказати лікарю, не чекаючи планового візиту.',en:'Bleeding after 12 months without periods. Tell your doctor about it without waiting for a routine visit.',es:'Sangrado después de 12 meses sin regla. Hay que decírselo al médico sin esperar a la revisión programada.',de:'Blutung nach 12 Monaten ohne Periode. Das sollten Sie der Ärztin oder dem Arzt sagen, ohne auf den Routinetermin zu warten.',pt:'Sangramento após 12 meses sem menstruação. É preciso avisar o médico sem esperar a consulta de rotina.',fr:'Saignement après 12 mois sans règles. Il faut en parler au médecin sans attendre la visite de routine.',pl:'Krwawienie po 12 miesiącach bez miesiączki. Trzeba powiedzieć o tym lekarzowi, nie czekając na planową wizytę.',it:'Sanguinamento dopo 12 mesi senza mestruazioni. Va detto al medico senza aspettare la visita di routine.',he:'דימום אחרי 12 חודשים בלי וסת. צריך לספר על כך לרופא בלי לחכות לביקור השגרתי.',ja:'生理がない状態が12か月続いた後の出血。定期受診を待たずに医師に伝えてください。',ko:'12개월 동안 생리가 없다가 생긴 출혈. 정기 진료를 기다리지 말고 의사에게 알려야 합니다.'},
     d_short: {ru:'Несколько циклов подряд короче 21 дня.',uk:'Кілька циклів поспіль коротші за 21 день.',en:'Several cycles in a row shorter than 21 days.',es:'Varios ciclos seguidos de menos de 21 días.',de:'Mehrere Zyklen hintereinander kürzer als 21 Tage.',pt:'Vários ciclos seguidos com menos de 21 dias.',fr:'Plusieurs cycles de suite de moins de 21 jours.',pl:'Kilka cykli z rzędu krótszych niż 21 dni.',it:'Diversi cicli di fila più brevi di 21 giorni.',he:'כמה מחזורים ברצף קצרים מ־21 ימים.',ja:'21日より短い周期が数回続いています。',ko:'21일보다 짧은 주기가 여러 번 연속되었습니다.'},
@@ -106,31 +135,44 @@
   function bars(lens) {
     var mx = Math.max.apply(null, lens.map(function (x) { return Math.min(x.n, 90); }).concat([35]));
     return '<div class="cy-bars">' + lens.map(function (x) {
-      var h = Math.max(14, Math.round(Math.min(x.n, 90) / mx * 100)), cls = x.n >= 60 ? ' cy-long' : x.n < 21 ? ' cy-short' : '';
-      return '<div class="cy-col"><div class="cy-bar' + cls + '" style="height:' + h + '%"></div><div class="cy-n">' + x.n + '</div></div>';
+      var h = Math.max(14, Math.round(Math.min(x.n, 90) / mx * 100)), cls = x.ans === 'miss' ? ' cy-miss' : x.n >= 60 ? ' cy-long' : x.n < 21 ? ' cy-short' : '';
+      return '<div class="cy-col"><div class="cy-bar' + cls + '" style="height:' + h + '%"></div><div class="cy-n">' + (x.ans === 'miss' ? '?' : x.n) + '</div></div>';
     }).join('') + '</div>';
   }
 
   function card() {
     var box = $('rdCycles'); if (!box) return;
     var r = null; try { r = analyse(); } catch (e) { r = null; }
-    if (!r || (r.cs === 'absent' && !r.ctx && r.lens.length < 3 && !r.sig.length)) { box.innerHTML = ''; return; }
+    if (!r || (r.cs === 'absent' && !r.ctx && r.lens.length < 3 && !r.sig.length && !r.meno)) { box.innerHTML = ''; return; }
     var h = '<div class="sl-card"><div class="sl-h">🌙 ' + esc(t('card_t')) + '</div>';
     if (r.ctx) h += '<div class="sl-note">' + esc(t('ctx_' + r.ctx)) + '</div>';
     if (r.lens.length >= 3) {
       h += '<div class="sl-lbl">' + esc(t('lbl')) + '</div>' + bars(r.lens);
       if (r.since != null && r.since < 60 && r.cs !== 'absent') h += '<div class="sl-lbl">' + esc(fill(t('now'), { n: r.since + 1 })) + '</div>';
-      if (r.pat) h += '<div class="sl-tx">' + esc(t(r.pat)) + '</div>';
-    } else if (!r.ctx || r.ctx === 'contra') {
-      h += '<div class="sl-tx">' + esc(t('wait')) + '</div><div class="sl-lbl">' + esc(fill(t('wait_n'), { n: Math.min(r.starts, 4) })) + '</div>';
     }
+    if (r.pat) h += '<div class="sl-tx">' + esc(t(r.pat)) + '</div>';
+    else if (r.ok < 3 && !r.meno && (!r.ctx || r.ctx === 'contra')) h += '<div class="sl-tx">' + esc(t('wait')) + '</div><div class="sl-lbl">' + esc(fill(t('wait_n'), { n: Math.min(r.starts, 4) })) + '</div>';
+    if (r.pend) {   // один вопрос: не было месячных или не отмечали?
+      var q = r.pend.b ? fill(t('q_gap'), { a: fmt(r.pend.a), b: fmt(r.pend.b) }) : fill(t('q_open'), { a: fmt(r.pend.a) });
+      h += '<div class="cy-q"><div class="sl-tx">' + esc(q) + '</div>'
+        + '<div class="sl-two"><button class="sl-btn" onclick="vialCycles.gap(\'' + r.pend.key + '\',\'real\')">' + esc(t('a_real')) + '</button>'
+        + '<button class="sl-btn" onclick="vialCycles.gap(\'' + r.pend.key + '\',\'miss\')">' + esc(t('a_miss')) + '</button></div></div>';
+    }
+    if (r.preg) h += '<div class="sl-note">' + esc(t('preg')) + '</div>';
     if (r.sig.length) {
       h += '<div class="cy-doc"><b>' + esc(t('doc_h')) + '</b>';
       r.sig.forEach(function (k) { h += '<div>• ' + esc(t('d_' + k)) + '</div>'; });
       h += '<div class="sl-lbl">' + esc(t('doc_tail')) + '</div></div>';
     }
-    if (r.pat && r.pat !== 'p_even') h += '<div class="sl-lbl">' + esc(t('src')) + '</div>';
+    if (r.pat && r.pat !== 'p_even' && r.pat !== 'p_var') h += '<div class="sl-lbl">' + esc(t(r.pat === 'p_meno' ? 'src_meno' : 'src')) + '</div>';
     box.innerHTML = h + '</div>';
+  }
+
+  function fmt(d) { try { return new Date(d + 'T12:00:00').toLocaleDateString(L(), { day: 'numeric', month: 'long' }); } catch (e) { return d; } }
+  function gap(key, ans) {
+    var o = J('vial_cyc_gaps', {}) || {}; o[key] = ans;
+    try { localStorage.setItem('vial_cyc_gaps', JSON.stringify(o)); } catch (e) {}
+    card();
   }
 
   // строки для «Подготовки к визиту» — от первого лица, на текущем языке
@@ -149,11 +191,11 @@
     + '.cy-bars{display:flex;align-items:flex-end;gap:6px;height:96px;margin:8px 0 4px;}'
     + '.cy-col{flex:1 1 0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0;}'
     + '.cy-bar{width:100%;max-width:26px;border-radius:5px 5px 2px 2px;background:var(--gold,#C68C34);opacity:.85;}'
-    + '.cy-bar.cy-long{opacity:.45;}.cy-bar.cy-short{background:#c96a5a;}'
+    + '.cy-bar.cy-long{opacity:.45;}.cy-bar.cy-miss{opacity:.18;}.cy-q{margin-top:10px;}.cy-q .sl-two{margin-top:8px;}.cy-bar.cy-short{background:#c96a5a;}'
     + '.cy-n{font-size:11px;color:var(--t2,rgba(255,255,255,.7));margin-top:3px;}'
     + '.cy-doc{margin-top:10px;padding:10px 12px;border-radius:10px;border:1px solid rgba(201,106,90,.45);background:rgba(201,106,90,.08);font-size:var(--fs-cap,13px);line-height:1.5;}'
     + '.cy-doc b{display:block;margin-bottom:4px;}';
   document.head.appendChild(css);
-  window.vialCycles = { card: card, analyse: analyse, say: say };
+  window.vialCycles = { card: card, analyse: analyse, say: say, gap: gap };
   card();
 })();
