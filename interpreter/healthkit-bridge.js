@@ -196,6 +196,11 @@
           out.nightWakes = { d:dk, w:w.map(function(x){ return { t:x.t, m:x.m }; }) };
         }
       }
+      // Окно сна прошлой ночи (2026-12-14) → «Ритм сна» (sleepreg.js): время засыпания и подъёма по первому/последнему отрезку сна.
+      if(nightStart && nightEnd && asleepMin >= 180){
+        var _hm = function(d){ return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }, _e = nightEnd;
+        out.sleepWin = { d:_e.getFullYear() + '-' + ('0' + (_e.getMonth() + 1)).slice(-2) + '-' + ('0' + _e.getDate()).slice(-2), on:_hm(nightStart), off:_hm(nightEnd) };
+      }
     } catch(e){}
     // HRV (SDNN): среднее по сэмплам внутри окна сна, сопоставимо с ночной HRV кольца.
     // Фолбэк на последний сэмпл, если ночь не размечена (нет sleepAnalysis за сутки).
@@ -298,6 +303,7 @@
     }
     window._vialHealthExtras(data, 'apple');
     if(data.nightWakes && typeof window._nightWakesSave === 'function') window._nightWakesSave('apple', data.nightWakes);
+    if(data.sleepWin && typeof window._sleepWinSave === 'function') window._sleepWinSave('apple', data.sleepWin);   // «Ритм сна» (sleepreg.js)
     if(typeof window.updateImportSummary === 'function') window.updateImportSummary();
     // ⚠️ Успехом считаем ТОЛЬКО показатели панели. Раньше здесь стояло Object.keys(data).length > 0,
     // и если Health отдал один вес или глюкозу (а сон, ВСР и пульс покоя не отдал), человек видел
