@@ -4555,7 +4555,7 @@ body.spec-open #specTop{display:block;}
   put(2,E.ai); put(2,E.da); put(2,div('rdEv'));
   var tts=function(src){ var d=document.createElement('div'); d.className='rd-tts-row'; d.innerHTML='<button type="button" class="ai-tts-btn tts-btn" data-src="'+src+'" onclick="vialTtsToggle(\''+src+'\')" style="display:none;"></button>'; return d; };
   put(3,div('rdMeals')); put(3,tts('rdPlan')); put(3,div('rdPlan')); var wo=div('rdWorkout'); wo.className='wo-card'; put(3,wo); put(3,div('rdPelvic')); put(3,div('rdWplan')); put(3,div('rdFtest')); put(3,div('rdLabs')); put(3,div('rdGut')); put(3,div('rdIntake')); put(3,div('rdFocusLine')); put(3,E.fo); put(3,E.duo); put(3,E.ex);   // «Вдвоём» — под фокусом недели (2026-10-15)
-  put(4,tts('rdWhy')); put(4,div('rdWhy'));
+  put(4,tts('rdWhy')); put(4,div('rdWhy')); put(4,div('rdRecov'));
   put(5,div('rdSleep')); put(5,div('rdHypno')); put(5,div('rdRitual'));   // блок «Сон» (sleep.js, 2026-11-11) — над ритуалом; под ним «Прохлада» (hypnosis.js, 2026-11-24)
   // метка конца шага: дочитал до неё — подсвечиваем следующий шаг
   S.forEach(function(s,i){ if(i<S.length-1){
@@ -5343,6 +5343,7 @@ function setLang(l){
   try{ if(window.vialPelvic) vialPelvic.card(); }catch(e){}   // «Тазовое дно — 12 недель» (pelvic.js)
   try{ if(window.vialWplan) vialWplan.card(); }catch(e){}   // «Талия и вес — 8 недель» (wplan.js)
   try{ if(window.vialFtest) vialFtest.card(); }catch(e){}   // «Сила и баланс — тест раз в месяц» (ftest.js, 2026-12-14)
+  try{ if(window.vialRecov) vialRecov.card(); }catch(e){}   // «Как быстро вы восстанавливаетесь» (recover.js, 2026-12-14)
   try{ if(window.vialLabFollow) vialLabFollow.card(); }catch(e){}   // «Мои анализы: что дальше» (labfollow.js)
   try{ if(window.vialGut) vialGut.card(); }catch(e){}   // «Пищеварение: щадящие недели и возврат» (gut.js)
   try{ if(typeof renderCycleDay==='function') renderCycleDay(); }catch(e){}   // плашка «День цикла · фаза» — innerHTML, data-t не берёт (2026-12-12)
@@ -7265,6 +7266,7 @@ function _saveDaily(){
     while(arr.length>1500)arr.pop();   // хранение на годы (~4 г дневных метрик; было 90); старше покрывает бэкап
     localStorage.setItem('vialp_daily',JSON.stringify(arr));
     _syncPushDaily(rec);   // слой синхронизации — инертен без явного согласия (opt-in, этап 2/3)
+    try{ if(window.vialRecov) vialRecov.card(); }catch(e){}   // новая ночь → пересчёт «скорости восстановления» (recover.js)
   }catch(e){}
 }
 // Возвращает СОДЕРЖИМОЕ секции «По дням» (без заголовка — его даёт _vcSec).
@@ -15449,7 +15451,7 @@ window.vialGoSpec=function(want){
 <script src="intake.js"></script>
 <script src="therapy.js"></script><!-- «Моя терапия» (МГТ): до/после 4-8-12 недель, дневник, контрольный визит (2026-12-03) -->
 <script src="levers.js"></script>
-<script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="hypnosis.js"></script><script src="pelvic.js"></script><script src="wplan.js"></script><script src="ftest.js"></script><script src="labfollow.js"></script><script src="gut.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
+<script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="hypnosis.js"></script><script src="pelvic.js"></script><script src="wplan.js"></script><script src="ftest.js"></script><script src="recover.js"></script><script src="labfollow.js"></script><script src="gut.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
 <script src="duo.js"></script><!-- «Вдвоём» (2026-10-15): включено владельцем 2026-10-15 вместе с парой у специалиста -->
 <script src="doctor-visit.js"></script><!-- «Подготовка к визиту»: карточка к врачу, акцент на «Сегодня» (2026-11-06) -->
 <script src="sports.js"></script><!-- «Мой спорт», проверка перед тренировкой, сверка прибора и самочувствия (2026-10-11) -->
