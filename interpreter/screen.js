@@ -142,7 +142,7 @@
   document.head.appendChild(css);
 
   window.vialScreen = {
-    card: card, due: due,
+    card: card, due: due, name: function (k) { return t('n_' + k); },
     toggle: function () { open = !open; editK = ''; card(); },
     edit: function (k) { editK = k; card(); },
     save: function (k) { var e = $('sc-in'), v = e && e.value; if (v && /^\d{4}-\d{2}$/.test(v) && v <= nowYM()) { var m = marks(); m[k] = v; try { localStorage.setItem(KEY, JSON.stringify(m)); } catch (x) {} } editK = ''; card(); },
