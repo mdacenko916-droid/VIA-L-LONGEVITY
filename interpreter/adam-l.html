@@ -4535,7 +4535,7 @@ body.spec-open #specTop{display:block;}
   var tts=function(src){ var d=document.createElement('div'); d.className='rd-tts-row'; d.innerHTML='<button type="button" class="ai-tts-btn tts-btn" data-src="'+src+'" onclick="vialTtsToggle(\''+src+'\')" style="display:none;"></button>'; return d; };
   put(3,div('rdMeals')); put(3,tts('rdPlan')); put(3,div('rdPlan')); var wo=div('rdWorkout'); wo.className='wo-card'; put(3,wo); put(3,div('rdFtest')); put(3,div('rdScreen')); put(3,div('rdIntake')); put(3,div('rdFocusLine')); put(3,E.fo); put(3,E.duo); put(3,E.ex);   // «Вдвоём» — под фокусом недели (2026-10-15)
   put(4,tts('rdWhy')); put(4,div('rdWhy')); put(4,div('rdRecov'));
-  put(5,div('rdSleep')); put(5,div('rdRitual'));   // блок «Сон» (sleep.js, 2026-11-11) — над ритуалом
+  put(5,div('rdSleepReg')); put(5,div('rdSleep')); put(5,div('rdRitual'));   // блок «Сон» (sleep.js, 2026-11-11) — над ритуалом
   // метка конца шага: дочитал до неё — подсвечиваем следующий шаг
   S.forEach(function(s,i){ if(i<S.length-1){
     // «Дальше: N. Название ›» — сворачивает этот шаг и открывает следующий (после длинного шага не искать заголовок)
@@ -5318,6 +5318,7 @@ function setLang(l){
   try{ if(window.vialFtest) vialFtest.card(); }catch(e){}   // «Сила и баланс — тест раз в месяц» (ftest.js, 2026-12-14)
   try{ if(window.vialRecov) vialRecov.card(); }catch(e){}   // «Как быстро вы восстанавливаетесь» (recover.js, 2026-12-14)
   try{ if(window.vialScreen) vialScreen.card(); }catch(e){}   // «Проверки по возрасту» (screen.js, 2026-12-14)
+  try{ if(window.vialSleepReg) vialSleepReg.card(); }catch(e){}   // «Ритм сна» (sleepreg.js, 2026-12-14)
   // lang на <html> нужен переносам: hyphens:auto без него применяет английские правила
   // к русскому/немецкому и рвёт слова не по слогам. 2026-09-06.
   try{ document.documentElement.lang = l; }catch(e){}
@@ -7195,6 +7196,10 @@ function _syncPushDaily(rec, more){
       body:JSON.stringify({pid:pid,lang:lang,rec:Object.assign({},rec,_researchExtra(rec),more||{})})}).catch(function(){});   // тихо: сбой синка не должен мешать проходу
   }catch(e){}
 }
+// Окно сна прошлой ночи (2026-12-14, «Ритм сна» — sleepreg.js): {d:'YYYY-MM-DD' (утро), src, on:'HH:MM', off:'HH:MM'}.
+// Пишет healthkit-bridge.js; в запись дня уходит как swin. Health Connect и Oura пока не отдают.
+window._sleepWinSave=function(src,w){ try{ if(w&&/^\d{2}:\d{2}$/.test(w.on)&&/^\d{2}:\d{2}$/.test(w.off)) localStorage.setItem('vialp_sleep_win',JSON.stringify({d:String(w.d).slice(0,10),src:src,on:w.on,off:w.off})); }catch(e){} };
+function _sleepWinToday(){ try{ var o=JSON.parse(localStorage.getItem('vialp_sleep_win')||'null'); return (o&&o.d===_dayKey())?{on:o.on,off:o.off,src:o.src}:null; }catch(e){ return null; } }
 function _saveDaily(){
   try{
     var rec={
@@ -7211,7 +7216,7 @@ function _saveDaily(){
       // Числового слайдера «стресс X/10» в UI нет — есть только категория (name="stress": no/mild/high).
       // Раньше тут стоял getElementById('stress') на несуществующий id → всегда null, недельный/месячный
       // тренд стресса молча не считался. Мапим категорию на число (0–10), чтобы тренд снова работал.
-      stress:(function(){var v=getRadio('stress');return v==='high'?9:v==='mild'?5:v==='no'?2:null;})(), alc:getRadio('alc'),
+      stress:(function(){var v=getRadio('stress');return v==='high'?9:v==='mild'?5:v==='no'?2:null;})(), alc:getRadio('alc'), swin:(function(){ try{ return _sleepWinToday(); }catch(e){ return null; } })(),   // окно сна с прибора → «Ритм сна» (sleepreg.js)
       cmp_delta:window._cmpDeltaToday||null,   // «лучше/так же/хуже» по жалобе — из этого недельный разбор считает траекторию
       move_today:getRadio('move_today'), train_zone:_trainZones(), sore:getRadio('sore'), sore_note:(typeof _soreNote==='function'?_soreNote():''),   // движение вчера — история для «что делать сегодня»
       sl:(function(){ try{ return window.vialSleep?vialSleep.rec():null; }catch(e){ return null; } })(),   // дневник сна: легли/засыпание/встали/эффективность (sleep.js)
@@ -7235,6 +7240,7 @@ function _saveDaily(){
     localStorage.setItem('vialp_daily',JSON.stringify(arr));
     _syncPushDaily(rec);   // слой синхронизации — инертен без явного согласия (opt-in, этап 2/3)
     try{ if(window.vialRecov) vialRecov.card(); }catch(e){}   // новая ночь → пересчёт «скорости восстановления» (recover.js)
+    try{ if(window.vialSleepReg) vialSleepReg.card(); }catch(e){}   // и «Ритма сна» (sleepreg.js)
   }catch(e){}
 }
 // Возвращает СОДЕРЖИМОЕ секции «По дням» (без заголовка — его даёт _vcSec).
@@ -15348,7 +15354,7 @@ window.vialGoSpec=function(want){
 <script src="review-bridge.js"></script><!-- окно «Оцените приложение» после 3 дней с разбором (2026-10-08) -->
 <script src="intake.js"></script>
 <script src="levers.js"></script>
-<script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="ftest.js"></script><script src="recover.js"></script><script src="screen.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
+<script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="ftest.js"></script><script src="recover.js"></script><script src="screen.js"></script><script src="sleepreg.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
 <script src="duo.js"></script><!-- «Вдвоём» (2026-10-15): включено владельцем 2026-10-15 вместе с парой у специалиста -->
 <script>window.DV_SEX='male';</script><script src="doctor-visit.js"></script><!-- «Подготовка к визиту» для мужчин 40+: уролог-андролог / семейный врач (2026-11-06) -->
 <script src="sports.js"></script><!-- «Мой спорт», проверка перед тренировкой, сверка прибора и самочувствия (2026-10-11) -->
