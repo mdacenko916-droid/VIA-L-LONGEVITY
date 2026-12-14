@@ -83,11 +83,11 @@ CASA включается **только** от Google-OAuth-скоупов кл
 - **2026-08-26, тикет #7815321 (Helder, Oura Member Care):** «Your Oura developer application has
   been approved, and we've lifted the ten-user limit.» Ответ пришёл через ~45 минут после подачи
   заявки. В коде менять ничего не потребовалось — Client ID/Secret те же, роуты
-  `/oura/start|callback|metrics` работают как работали. Подробности и подача — `OURA-APP-REVIEW-SUBMISSION.md` §5–6.
+  `/oura/start|callback|metrics` работают как работали. Подробности и подача — `~/Developer/VIA-L-Исследование/партнёры/OURA-APP-REVIEW-SUBMISSION.md` §5–6.
 - **Условия Oura** (тоже из письма): работа по API Agreement; одобрение НЕ даёт прав на имя,
   марки и логотипы Oura; марки — только для атрибуции источника данных и только по Branding
   Guidelines; запрещено использовать их в имени/иконке/брендинге приложения. У нас чисто:
-  приложение «VIA·L», «Oura» встречается только как название источника. Сверка — `OURA-COMPLIANCE-REVIEW.md`.
+  приложение «VIA·L», «Oura» встречается только как название источника. Сверка — `~/Developer/VIA-L-Исследование/партнёры/OURA-COMPLIANCE-REVIEW.md`.
 - **Открытый пункт оттуда же (не закрыт):** API Agreement §4(a)(iii)/§6(g) безусловно запрещает
   использовать User Data для улучшения любых AI-моделей — а `handleResearchDay` кладёт метрики
   трекера в D1 `research_days` с колонкой `src`. Для `src='oura'` метрики трекера принимать нельзя.

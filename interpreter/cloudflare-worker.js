@@ -2689,8 +2689,8 @@ const RESEARCH_DEVICE_FIELDS = new Set(['hrv','rhr','sleepHours','deepMin','spo2
 // не исследование, а улучшение управления здоровьем: Apple 5.1.3(i) прямо выводит
 // «improving health management» из-под запрета на use-based data mining, а у Google это
 // подпадает под разрешённый сценарий «fitness, wellness and coaching».
-// Сверка с текстом правил: docs/HEALTH-RESEARCH-POLICY-CHECK.md (2026-09-03).
-// Договорный запрет Oura к сторам отношения не имеет: docs/OURA-COMPLIANCE-REVIEW.md (2026-08-26).
+// Сверка с текстом правил: ~/Developer/VIA-L-Исследование/партнёры/HEALTH-RESEARCH-POLICY-CHECK.md (2026-09-03; закрытая папка вне репо с 2026-12-14).
+// Договорный запрет Oura к сторам отношения не имеет: ~/Developer/VIA-L-Исследование/партнёры/OURA-COMPLIANCE-REVIEW.md (2026-08-26).
 // Ultrahuman добавлен 2026-09-10 из осторожности: их API Agreement (notion) не удалось прочитать при
 // подключении — пока текст не сверен, метрики кольца в синк не пускаем. Сверить и решить.
 const WEARABLE_RESEARCH_BLOCK = new Set(['oura', 'ultrahuman']);
