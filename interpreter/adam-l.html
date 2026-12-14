@@ -11210,8 +11210,8 @@ function renderBioLoad(data, score, type){
      })():null,
      hrvRaw: _seen('hrv')?(parseInt(data.hrv)||null):null,
      hrvNoBase: _seen('hrv')?(parseInt(data.hrv)&&!_hrvTileBase()):false,
-     // ВСР с кольца Ultrahuman (цифру не правили вручную) → «с кольца Ultrahuman»: их API Agreement, «Attribution» (2026-12-14)
-     note:(typeof importedData!=='undefined'&&importedData&&importedData.source==='ultrahuman'&&importedData.hrv!=null&&Math.round(importedData.hrv)===parseInt(data.hrv))?'device':'self',
+     // ВСР с прибора (цифру не правили вручную) → «с трекера»; с кольца Ultrahuman → «с кольца Ultrahuman» (их API Agreement, «Attribution»), 2026-12-14
+     note:(typeof importedData!=='undefined'&&importedData&&importedData.source&&importedData.source!=='manual'&&importedData.source!=='apple-manual'&&importedData.hrv!=null&&Math.round(importedData.hrv)===parseInt(data.hrv))?'device':'self',
      color:'#4ECCA3'},
     {label: L({ru:'Качество сна',uk:'Якість сну',en:'Sleep Quality',es:'Calidad sueño',de:'Schlafqualität',pt:'Qualidade do sono',fr:'Qualité du sommeil',pl:'Jakość snu',it:'Qualità del sonno',he:'איכות שינה',ja:'睡眠の質',ko:'수면 질'}),
      // самооценка × объективные маркёры: бар не может быть 100% при провале глубокого сна/частых пробуждениях
@@ -11255,7 +11255,7 @@ function renderBioLoad(data, score, type){
        if(r>=hi+15) return 25;
        return Math.max(25,Math.min(90,Math.round(90-((r-lo)/((hi+15)-lo))*65)));
      })():null,
-     note:(typeof importedData!=='undefined'&&importedData&&importedData.source==='ultrahuman'&&importedData.rhr!=null&&Math.round(importedData.rhr)===parseInt(data.rhr))?'device':'',   // пульс с кольца Ultrahuman — подпись источника (2026-12-14)
+     note:(typeof importedData!=='undefined'&&importedData&&importedData.source&&importedData.source!=='manual'&&importedData.source!=='apple-manual'&&importedData.rhr!=null&&Math.round(importedData.rhr)===parseInt(data.rhr))?'device':'',   // пульс с прибора → «с трекера» / «с кольца Ultrahuman» (2026-12-14)
      color:'#FF6B8A'},
   ];
   // 6-я плитка — Давление (только если клиент ввёл; сетка .rd-tiles уже на 6 колонок)
