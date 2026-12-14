@@ -1207,6 +1207,7 @@ input.oura-input::-webkit-slider-thumb{
    красный) и знаком (+10%), не цветом линии. Блок сворачивается: свёрнут — сводка _trSummary. */
 .rd-tr-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:2px;}
 .rd-tr-sub{font-size:var(--fs-cap);color:var(--t3);margin-bottom:14px;}
+.rd-tr-per{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 12px;}.rd-tr-chip{font:inherit;font-size:var(--fs-cap);padding:5px 11px;border-radius:999px;border:1px solid var(--gold-dim);background:transparent;color:var(--t3);cursor:pointer;}.rd-tr-chip.on{color:var(--gold-lt);border-color:var(--gold-lt);}
 .rd-tr-row{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.06);cursor:pointer;}
 .rd-tr-row:first-of-type{border-top:0;}
 .rd-tr-ic{width:34px;height:34px;flex-shrink:0;opacity:.9;}
@@ -11878,13 +11879,64 @@ function _trSummary(rows){
     +cell('—','#DDE0EC',same,LB.same)
     +cell('↓','#FF6B8A',wor,LB.wor)+'</div>';
 }
+// ── Период трендов (2026-12-14, долголетие — ЧТО-КАК-РЕЗУЛЬТАТ §11.7 п.2) ──
+// 30 дней — как было (последний день к среднему окна). 3/6/12 мес — кривая по недельным средним,
+// сравнение «первые 14 дней периода → последние 14 дней». Кнопка периода видна, если история покрывает ≥60% окна.
+function _trAdd(day,n){ var d=new Date(day+'T12:00:00'); d.setDate(d.getDate()+n); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+function _trDiff(a,b){ return Math.round((Date.parse(b+'T12:00:00')-Date.parse(a+'T12:00:00'))/864e5); }
+function _trLong(ser,from,end){
+  var wk={}, order=[];
+  ser.forEach(function(s){ var w=Math.floor(_trDiff(from,s.day)/7); if(!wk[w]){ wk[w]={day:_trAdd(from,w*7),sum:0,n:0}; order.push(w); } wk[w].sum+=s.v; wk[w].n++; });
+  order.sort(function(a,b){return a-b;});
+  var ws=order.map(function(w){return {day:wk[w].day,v:wk[w].sum/wk[w].n};});
+  if(ws.length<3) return null;
+  var f0=ser[0].day, a=ser.filter(function(s){return _trDiff(f0,s.day)<14;}), b=ser.filter(function(s){return _trDiff(s.day,end)<14;});
+  if(!a.length||!b.length||_trDiff(f0,b[0].day)<28) return null;   // начало и конец периода не должны перекрываться
+  var mean=function(x){return x.reduce(function(p,s){return p+s.v;},0)/x.length;};
+  return {ser:ws, base:mean(a), cur:mean(b)};
+}
+function _trSetPer(p){ window.__trPer=p; renderTrends(window.__trDay); }
+function _trTitle(per){
+  var T={30:{ru:'Тренды за 30 дней',uk:'Тренди за 30 днів',en:'30-day trends',es:'Tendencias de 30 días',de:'Trends über 30 Tage',pt:'Tendências de 30 dias',fr:'Tendances sur 30 jours',pl:'Trendy z 30 dni',it:'Tendenze a 30 giorni',he:'מגמות ב-30 יום',ja:'30日間の傾向',ko:'30일 추이'},
+    90:{ru:'Тренды за 3 месяца',uk:'Тренди за 3 місяці',en:'3-month trends',es:'Tendencias de 3 meses',de:'Trends über 3 Monate',pt:'Tendências de 3 meses',fr:'Tendances sur 3 mois',pl:'Trendy z 3 miesięcy',it:'Tendenze a 3 mesi',he:'מגמות ב-3 חודשים',ja:'3か月間の傾向',ko:'3개월 추이'},
+    180:{ru:'Тренды за 6 месяцев',uk:'Тренди за 6 місяців',en:'6-month trends',es:'Tendencias de 6 meses',de:'Trends über 6 Monate',pt:'Tendências de 6 meses',fr:'Tendances sur 6 mois',pl:'Trendy z 6 miesięcy',it:'Tendenze a 6 mesi',he:'מגמות ב-6 חודשים',ja:'6か月間の傾向',ko:'6개월 추이'},
+    365:{ru:'Тренды за 12 месяцев',uk:'Тренди за 12 місяців',en:'12-month trends',es:'Tendencias de 12 meses',de:'Trends über 12 Monate',pt:'Tendências de 12 meses',fr:'Tendances sur 12 mois',pl:'Trendy z 12 miesięcy',it:'Tendenze a 12 mesi',he:'מגמות ב-12 חודשים',ja:'12か月間の傾向',ko:'12개월 추이'}};
+  return L(T[per]||T[30]);
+}
+function _trChips(opts,per){
+  if(opts.length<2) return '';
+  var lb={30:{ru:'30 дн',uk:'30 дн',en:'30 d',es:'30 días',de:'30 Tage',pt:'30 dias',fr:'30 j',pl:'30 dni',it:'30 g',he:'30 ימים',ja:'30日',ko:'30일'},
+    90:{ru:'3 мес',uk:'3 міс',en:'3 mo',es:'3 meses',de:'3 Mon.',pt:'3 meses',fr:'3 mois',pl:'3 mies.',it:'3 mesi',he:'3 חודשים',ja:'3か月',ko:'3개월'},
+    180:{ru:'6 мес',uk:'6 міс',en:'6 mo',es:'6 meses',de:'6 Mon.',pt:'6 meses',fr:'6 mois',pl:'6 mies.',it:'6 mesi',he:'6 חודשים',ja:'6か月',ko:'6개월'},
+    365:{ru:'12 мес',uk:'12 міс',en:'12 mo',es:'12 meses',de:'12 Mon.',pt:'12 meses',fr:'12 mois',pl:'12 mies.',it:'12 mesi',he:'12 חודשים',ja:'12か月',ko:'12개월'}};
+  return '<div class="rd-tr-per">'+opts.map(function(p){ return '<button type="button" class="rd-tr-chip'+(p===per?' on':'')+'" onclick="_trSetPer('+p+')">'+_esc(L(lb[p]))+'</button>'; }).join('')+'</div>';
+}
+// Подпись долголетия под длинным периодом. Источник выносливости: Mandsager 2018, JAMA Netw Open, PMID 30646252.
+function _trLongNote(){
+  return L({ru:'Пульс покоя, ВСР и выносливость (VO₂max) меняются медленно — их честнее смотреть месяцами, а не днями. Выносливость — один из самых сильных известных признаков долгой и здоровой жизни (Mandsager, 2018), и она растёт от регулярного движения в любом возрасте.',
+    uk:'Пульс спокою, ВСР і витривалість (VO₂max) змінюються повільно — їх чесніше дивитися місяцями, а не днями. Витривалість — одна з найсильніших відомих ознак довгого й здорового життя (Mandsager, 2018), і вона зростає від регулярного руху в будь-якому віці.',
+    en:'Resting heart rate, HRV and fitness (VO₂max) change slowly — it’s fairer to look at them over months, not days. Fitness is one of the strongest known signs of a long and healthy life (Mandsager, 2018), and it improves with regular movement at any age.',
+    es:'El pulso en reposo, la VFC y la forma aeróbica (VO₂max) cambian despacio: es más justo mirarlos en meses, no en días. La forma aeróbica es uno de los signos más sólidos conocidos de una vida larga y sana (Mandsager, 2018), y mejora con movimiento regular a cualquier edad.',
+    de:'Ruhepuls, HRV und Ausdauer (VO₂max) ändern sich langsam — fairer ist der Blick über Monate statt Tage. Ausdauer ist eines der stärksten bekannten Zeichen für ein langes, gesundes Leben (Mandsager, 2018), und sie wächst mit regelmäßiger Bewegung in jedem Alter.',
+    pt:'Pulso em repouso, VFC e condicionamento (VO₂max) mudam devagar — é mais justo olhá-los em meses, não em dias. O condicionamento é um dos sinais mais fortes conhecidos de uma vida longa e saudável (Mandsager, 2018), e melhora com movimento regular em qualquer idade.',
+    fr:'Le pouls au repos, la VFC et l’endurance (VO₂max) évoluent lentement — il est plus juste de les regarder sur des mois que sur des jours. L’endurance est l’un des signes les plus solides connus d’une vie longue et en bonne santé (Mandsager, 2018), et elle progresse avec un mouvement régulier à tout âge.',
+    pl:'Tętno spoczynkowe, HRV i wydolność (VO₂max) zmieniają się powoli — uczciwiej patrzeć na nie w miesiącach, a nie dniach. Wydolność to jeden z najsilniejszych znanych sygnałów długiego i zdrowego życia (Mandsager, 2018), a rośnie dzięki regularnemu ruchowi w każdym wieku.',
+    it:'Battito a riposo, HRV e resistenza (VO₂max) cambiano lentamente — è più giusto guardarli in mesi, non in giorni. La resistenza è uno dei segnali più forti noti di una vita lunga e in salute (Mandsager, 2018), e migliora con il movimento regolare a ogni età.',
+    he:'דופק במנוחה, HRV וכושר אירובי (VO₂max) משתנים לאט — הוגן יותר להסתכל עליהם לאורך חודשים ולא ימים. כושר אירובי הוא מהסימנים החזקים ביותר הידועים לחיים ארוכים ובריאים (Mandsager, 2018), והוא משתפר עם תנועה קבועה בכל גיל.',
+    ja:'安静時心拍、HRV、持久力（VO₂max）はゆっくり変わります — 日単位ではなく月単位で見るほうが正確です。持久力は、長く健康な人生を示す最も強い指標のひとつとして知られ（Mandsager、2018）、何歳でも定期的な運動で向上します。',
+    ko:'안정 시 심박, HRV, 지구력(VO₂max)은 천천히 변해요 — 날이 아니라 달 단위로 보는 게 정확해요. 지구력은 길고 건강한 삶을 보여 주는 가장 강력한 신호 중 하나로 알려져 있고(Mandsager, 2018), 몇 살이든 꾸준히 움직이면 좋아져요.'});
+}
 function renderTrends(activeKey){
   var box=document.getElementById('rd-trends'); if(!box)return;
   window.__trDay=activeKey;
   var arr=[]; try{arr=JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[];}catch(e){}
   // окно: _TR_DAYS суток, заканчивая показанным днём (при просмотре прошлого дня тренд — на ту дату)
-  var end=activeKey||_dayKey(), from=(function(){ var d=new Date(end); d.setDate(d.getDate()-(_TR_DAYS-1));
-    return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); })();
+  var end=activeKey||_dayKey();
+  var first=arr.reduce(function(m,r){ return (r.day&&r.day<=end&&(!m||r.day<m))?r.day:m; },'');
+  var span=first?_trDiff(first,end):0;
+  var opts=[_TR_DAYS].concat([90,180,365].filter(function(p){return span>=p*0.6;}));
+  var per=window.__trPer||_TR_DAYS; if(opts.indexOf(per)<0) per=_TR_DAYS;
+  var from=_trAdd(end,-(per-1)), longP=per>_TR_DAYS, lp=null;
   var win=arr.filter(function(r){return r.day&&r.day<=end&&r.day>=from;})
              .sort(function(a,b){return a.day<b.day?-1:1;});
   var rows=[];
@@ -11892,8 +11944,9 @@ function renderTrends(activeKey){
     var ser=win.filter(function(r){return r[k]!=null&&!isNaN(r[k])&&!(k==='tempDev'&&Math.abs(r[k])<0.005);})
                .map(function(r){return {day:r.day,v:+r[k]};});
     if(ser.length<3)return;   // по двум точкам тренда нет — метрику просто не показываем
-    var vals=ser.map(function(s){return s.v;}), cur=vals[vals.length-1];
-    var avg=vals.reduce(function(a,b){return a+b;},0)/vals.length, d=cur-avg;
+    if(longP){ lp=_trLong(ser,from,end); if(!lp) return; ser=lp.ser; }
+    var vals=ser.map(function(s){return s.v;}), cur=longP?lp.cur:vals[vals.length-1];
+    var avg=longP?lp.base:vals.reduce(function(a,b){return a+b;},0)/vals.length, d=cur-avg;
     var pol=_TR_POL[k], pct=(pol===0||!avg)?null:Math.round(d/Math.abs(avg)*100);
     // цвет: улучшение — зелёный; ухудшение до 5% — янтарный («внимание»), глубже — красный
     var col='var(--t3)', txt='—', dir=0;
@@ -11904,9 +11957,11 @@ function renderTrends(activeKey){
   var collapsed=window.__trCollapsed!==false;
   var avgWord=L({ru:'к среднему',uk:'до середнього',en:'vs average',es:'vs. media',de:'zum Durchschnitt',pt:'vs. média',fr:'vs moyenne',pl:'do średniej',it:'vs media',he:'מול הממוצע',ja:'平均比',ko:'평균 대비'});
   var html='<div class="rd-tr-head" onclick="_trToggleCollapse()"><div class="rd-card-t" style="margin:0;">'
-    +_esc(L({ru:'Тренды за 30 дней',uk:'Тренди за 30 днів',en:'30-day trends',es:'Tendencias de 30 días',de:'Trends über 30 Tage',pt:'Tendências de 30 dias',fr:'Tendances sur 30 jours',pl:'Trendy z 30 dni',it:'Tendenze a 30 giorni',he:'מגמות ב-30 יום',ja:'30日間の傾向',ko:'30일 추이'}))+'</div>'
+    +_esc(_trTitle(per))+'</div>'
     +'<span class="rd-tr-chev'+(collapsed?'':' up')+'" aria-hidden="true">⌄</span>';
   html+='</div><div class="rd-tr-sub">'+_esc(L({ru:'Что улучшилось, а что требует внимания',uk:'Що покращилося, а що потребує уваги',en:'What improved and what needs attention',es:'Qué mejoró y qué requiere atención',de:'Was sich verbessert hat und was Aufmerksamkeit braucht',pt:'O que melhorou e o que precisa de atenção',fr:'Ce qui s’est amélioré et ce qui demande attention',pl:'Co się poprawiło, a co wymaga uwagi',it:'Cosa è migliorato e cosa richiede attenzione',he:'מה השתפר ומה דורש תשומת לב',ja:'改善した点と注意が必要な点',ko:'좋아진 것과 주의가 필요한 것'}))+'</div>';
+  html+=_trChips(opts,per);
+  if(longP) avgWord=L({ru:'к началу периода',uk:'до початку періоду',en:'vs start of period',es:'vs. inicio del periodo',de:'zum Periodenbeginn',pt:'vs. início do período',fr:'vs début de période',pl:'do początku okresu',it:'vs inizio periodo',he:'מול תחילת התקופה',ja:'期間の初め比',ko:'기간 초 대비'});
   if(collapsed){
     html+=_trSummary(rows);
   } else {
@@ -11923,6 +11978,7 @@ function renderTrends(activeKey){
       if(window.__trOpen===r.k) html+=_trBig(r.k,r.ser);
     });
   }
+  if(longP&&!collapsed) html+='<div class="rd-tr-sub" style="margin:12px 0 0;">'+_esc(_trLongNote())+'</div>';
   box.innerHTML=html; box.style.display='block';
 }
 function _openDay(key){
