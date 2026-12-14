@@ -4896,16 +4896,16 @@ const CHAT_PUBLIC_BASE = 'https://pub-2f2f1a44a98c46beabafa751ba849852.r2.dev';
 // GET /media/<hypnosis|sleep>/…/<файл>.m4a — аудио курсов из R2 (bucket vial-assets) с поддержкой Range.
 // Зачем через воркер: публичный r2.dev испанские провайдеры по выходным подменяют сертификатом-заглушкой
 // (блокировки трансляций LaLiga режут диапазоны Cloudflare) — 2026-11-28 на iPhone не грузился гипноз,
-// а «Сон» уходил в голос телефона. workers.dev при этом отвечал. Отдаём только эти два префикса.
+// а «Сон» уходил в голос телефона. workers.dev при этом отвечал. Отдаём только эти префиксы (sport — голос тренировок, 2026-12-14).
 async function handleMedia(request, env, path) {
   let key = '';
   try { key = decodeURIComponent(path.slice('/media/'.length)); } catch (e) {}
   // список языков с готовыми записями (R2 hypnosis/langs.json, sleep/langs.json) — язык включается заливкой файла, без сборки
-  if (key === 'hypnosis/langs.json' || key === 'sleep/langs.json') {
+  if (key === 'hypnosis/langs.json' || key === 'sleep/langs.json' || key === 'sport/langs.json') {
     const o = await env.ASSETS.get(key);
     return new Response(o ? o.body : '[]', { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=300', 'Access-Control-Allow-Origin': '*' } });
   }
-  if (!/^(hypnosis|sleep)\/[A-Za-z0-9_\/.-]+\.m4a$/.test(key) || key.includes('..')) return new Response('not found', { status: 404 });
+  if (!/^(hypnosis|sleep|sport)\/[A-Za-z0-9_\/.-]+\.m4a$/.test(key) || key.includes('..')) return new Response('not found', { status: 404 });
   const m = /^bytes=(\d*)-(\d*)$/.exec(request.headers.get('Range') || '');
   let range = null;
   if (m && m[1] !== '') range = m[2] !== '' ? { offset: +m[1], length: Math.max(0, +m[2] - +m[1] + 1) } : { offset: +m[1] };

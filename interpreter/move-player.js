@@ -156,14 +156,48 @@
     return out;
   }
   function vLen(text) { return String(text || '').length / 13; }   // ≈13 знаков в секунду — для расчёта, когда начать подсказку
-  function say(text, force) {
-    if (!voiceOn || !text) return;
-    text = spoken(text);
+  // ── записанный голос (Gemini TTS Sulafat, 2026-12-14): куски фраз в R2 sport/Sulafat/<язык>/<fnv>.m4a ──
+  // Озвучка — ~/Developer/VIA-L-HYPNOSIS/scripts/train_voice.py; куски выгружает traindump.js — резать фразы здесь
+  // так же, как там (имя файла = fnv() куска). Язык включается списком /media/sport/langs.json после заливки ВСЕХ
+  // его файлов, без сборки. Нет файла (числа кг, новый текст) или сети → этот кусок голосом телефона, дальше — записи.
+  var REC_BASE = 'https://interpreter.viaelcom.workers.dev/media/sport/Sulafat/', REC_LANGS = [];
+  (function () { function add(a) { (Array.isArray(a) ? a : []).forEach(function (x) { if (/^[a-z]{2}$/.test(x) && REC_LANGS.indexOf(x) < 0) REC_LANGS.push(x); }); }
+    try { add(JSON.parse(localStorage.getItem('vial_sport_langs') || '[]')); } catch (e) {}
+    try { fetch('https://interpreter.viaelcom.workers.dev/media/sport/langs.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (!Array.isArray(a)) return; try { localStorage.setItem('vial_sport_langs', JSON.stringify(a)); } catch (e) {} add(a); }).catch(function () {}); } catch (e) {} })();
+  function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
+  var recA = null, recOff = false;   // recOff — сети нет: до конца тренировки голос телефона, не ждём ошибок каждого куска
+  function recStop() { var a = recA; recA = null; if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} } }
+  // куски → одна строка для голоса телефона: «Дальше: …», остальные куски с точкой на конце
+  function joinParts(a) { var nx = t('next'); return a.map(function (x) { return x === nx ? x + ':' : (/[.!?…:。！？]$/.test(x) ? x : x + '.'); }).join(' '); }
+  // say(текст | [куски], force): есть записи языка — играем куски по очереди, иначе — голос телефона
+  function say(parts, force) {
+    if (!voiceOn || !parts) return;
+    if (!Array.isArray(parts)) parts = [parts];
+    parts = parts.filter(Boolean); if (!parts.length) return;
     if (speaking && !force) return;
-    var my = ++sayId, p = plug(), lc = loc();
+    if (recOff || REC_LANGS.indexOf(L()) < 0) return sayTts(spoken(parts.length > 1 ? joinParts(parts) : parts[0]), force);
+    ttsStop(); recStop();
+    var my = ++sayId, i = 0;
+    lastSpoke = Date.now(); speaking = true; vEnd = Date.now() + vLen(parts.join(' ')) * 1000 + 400;
+    (function next() {
+      if (my !== sayId) return;
+      if (i >= parts.length) { recA = null; speaking = false; return; }
+      var part = parts[i++], a = new Audio(REC_BASE + L() + '/' + fnv(part) + '.m4a'), gone = false; a.setAttribute('playsinline', ''); recA = a;
+      var fb = function () { if (gone || recA !== a || my !== sayId) return; gone = true; recA = null; if (navigator.onLine === false) recOff = true; sayTts(spoken(part), true, next, my); };
+      a.addEventListener('error', fb);
+      a.addEventListener('ended', function () { if (!gone && recA === a && my === sayId) { gone = true; next(); } });
+      var pr = a.play(); if (pr && pr.catch) pr.catch(fb);
+    })();
+  }
+  function ttsStop() { var p = plug(); if (p) p.stop().catch(function () {}); else if (window.speechSynthesis && (window.speechSynthesis.speaking || window.speechSynthesis.pending)) window.speechSynthesis.cancel(); }
+  // голос телефона; cb/myId — когда говорит кусок внутри записанной фразы (после него играем следующий кусок)
+  function sayTts(text, force, cb, myId) {
+    if (!text) { if (cb) cb(); return; }
+    if (speaking && !force) return;
+    var my = myId || ++sayId, p = plug(), lc = loc();
     lastSpoke = Date.now();
-    speaking = true; vEnd = Date.now() + vLen(text) * 1000 + 400;
-    var done = function () { if (my === sayId) speaking = false; };
+    speaking = true; vEnd = Math.max(vEnd, Date.now() + vLen(text) * 1000 + 400);
+    var done = function () { if (my !== sayId) return; if (cb) cb(); else speaking = false; };
     if (p) {
       var o = { text: text, lang: lc, rate: 0.9, category: 'playback' }; if (plugVoice >= 0) o.voice = plugVoice;
       Promise.resolve(force ? p.stop().catch(function () {}) : null)
@@ -171,11 +205,11 @@
         .then(done, done);
       return;
     }
-    var ss = window.speechSynthesis; if (!ss) { speaking = false; return; }
+    var ss = window.speechSynthesis; if (!ss) { if (cb) cb(); else speaking = false; return; }
     if (!webVoice) pickVoices();
     if (!webVoice && (ss.getVoices() || []).length === 0 && !(say._w > 8)) {   // голоса ещё не загрузились — ждём до ~2,5 с
       say._w = (say._w || 0) + 1; speaking = false;
-      setTimeout(function () { if (my === sayId) say(text, force); }, 300); return;
+      setTimeout(function () { if (my === sayId) sayTts(text, force, cb, my); }, 300); return;
     }
     say._w = 0;
     var u = new SpeechSynthesisUtterance(text); u.lang = lc; u.rate = 0.92;
@@ -186,7 +220,7 @@
     if (force && (ss.speaking || ss.pending)) { ss.cancel(); setTimeout(function () { if (my === sayId) ss.speak(u); }, 80); }
     else ss.speak(u);
   }
-  function hush() { sayId++; speaking = false; var p = plug(); if (p) p.stop().catch(function () {}); else if (window.speechSynthesis) window.speechSynthesis.cancel(); }
+  function hush() { sayId++; speaking = false; recStop(); var p = plug(); if (p) p.stop().catch(function () {}); else if (window.speechSynthesis) window.speechSynthesis.cancel(); }
 
   // ── звук: писки и музыка (WebAudio, без файлов) ──
   var AC = null, mGain = null, mNext = 0, mStep = 0, mTimer = null, musicOn = true, keepAlive = null;
@@ -279,20 +313,21 @@
   var fromRest = false, repMode = false, repsLeft = 0, repsN = 0, repEnds = [], repLastT = 0, repSaid = false, wake = null, introDone = -1;
   // вступление: какая тренировка, что приготовить, как выбрать вес (владелец 2026-10-11)
   function opening() {
-    var W = window.vialWorkouts, l = L(), o = t('sayToday') + ': ' + W.title(wid, l) + '. ';
-    var inv = W.inv ? W.inv(wid, l) : ''; if (inv) o += t('sayNeed') + ': ' + inv + '. ';
+    // куски — как в traindump.js (записи Sulafat): «Сегодня: ….», «Понадобится: ….», фразы про вес
+    var W = window.vialWorkouts, l = L(), o = [t('sayToday') + ': ' + W.title(wid, l) + '.'];
+    var inv = W.inv ? W.inv(wid, l) : ''; if (inv) o.push(t('sayNeed') + ': ' + inv + '.');
     if (W.hasDb && W.hasDb(wid)) {
       // вес по прошлому разу: «легко» → +1 кг (до 10) / +2, «тяжело» → −1; иначе — общее правило (ACSM «2 за 2», +2–10%)
       var k = W.lastKg && W.lastKg(wid), f = function (x) { return String(x).replace('.', l === 'en' || l === 'ja' || l === 'ko' || l === 'he' ? '.' : ','); };
       if (k) {
-        o += t('kgLast').replace('{kg}', f(k.kg)) + ' ';
-        o += k.feel === 'easy' ? t('kgUp').replace('{n}', f(k.kg + (k.kg < 10 ? 1 : 2)))
-           : k.feel === 'hard' && k.kg > 1 ? t('kgDown').replace('{n}', f(k.kg - 1)) : t('kgKeep');
-      } else o += t('sayWt');
+        o.push(t('kgLast').replace('{kg}', f(k.kg)));
+        o.push(k.feel === 'easy' ? t('kgUp').replace('{n}', f(k.kg + (k.kg < 10 ? 1 : 2)))
+           : k.feel === 'hard' && k.kg > 1 ? t('kgDown').replace('{n}', f(k.kg - 1)) : t('kgKeep'));
+      } else o.push(t('sayWt'));
     }
-    return o.trim();
+    return o;
   }
-  function intro(s) { return s.name + '. ' + (s.round === 1 ? (s.how || '') : ''); }   // техника — в первом круге
+  function intro(s) { return [s.name, s.round === 1 ? s.how : '']; }   // техника — в первом круге
   function busy() { return speaking || Date.now() < vEnd; }
   var ARC = 263.9;
   function restAfter(i) {
@@ -460,12 +495,12 @@
         repMode = true; repsN = repsLeft = s.reps; repEnds = c.rep; repLastT = 0;
         $('mvp-unit').textContent = t('reps'); $('mvp-sec').textContent = repsLeft;
       }
-      if (introDone !== idx) { introDone = idx; say((idx === 0 ? opening() + ' ' + t('sayStart') + ' ' : (fromRest ? t('sayGo') + ' ' : '')) + intro(s), true); }
+      if (introDone !== idx) { introDone = idx; say((idx === 0 ? opening().concat([t('sayStart')]) : (fromRest ? [t('sayGo')] : [])).concat(intro(s)), true); }
       repSaid = false; fromRest = false;
     } else {
       // отдых: что будет дальше — сразу и коротко; в конце — голосом 3-2-1 с писком, на старте «Начали!» (владелец 2026-10-11)
       fromRest = true;
-      say(t('sayRest') + ' ' + t('next') + ': ' + S[idx + 1].name + '.', true);
+      say([t('sayRest'), t('next'), S[idx + 1].name], true);
     }
   }
   function finishPhase() {
