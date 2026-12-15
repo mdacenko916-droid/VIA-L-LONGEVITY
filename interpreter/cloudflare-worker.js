@@ -4797,14 +4797,18 @@ async function handleCheckReport(request, env, corsHeaders, ctx) {
   // вопросов специалисту и выдуманные данные. Сравнение 2026-11-25 на 10 разборах: Sonnet 4.6 $0.015, Sonnet 5.5 $0.011
   // (лучше и дешевле), Haiku 5.5 $0.0005 (половина uk-разбора по-русски, ломаная ru-грамматика; es/en — чисто).
   // Решение владельца 2026-11-25: uk/ru → Sonnet 5.5, es/en → Haiku 5.5. Потолок 300 разборов/сутки.
-  const model = (lang === 'es' || lang === 'en') ? 'claude-haiku-5-5' : 'claude-sonnet-5-5';
-  // Модели 5.5 думают по умолчанию — для короткого JSON выключаем (Haiku 5.5: disabled; Sonnet 5.5: between_tools).
-  const _thinking = model === 'claude-haiku-5-5' ? { type: 'disabled' } : model === 'claude-sonnet-5-5' ? { type: 'between_tools' } : null;
+  // 2026-12-15: uk/ru → Haiku 5.5 С ДУМАНИЕМ (adaptive, effort medium) — решение владельца: «у нас не языковая школа».
+  // Тест 5 наборов × ru/uk: смысл и правила (стадия по циклу, подсказки, вопросы от её лица) — как у Sonnet; цена
+  // $0.013 → ≈$0.0013. Ноябрьский провал Haiku был с выключенным думанием. Мелкие языковые огрехи — _ukFix ниже (uk и ru).
+  // es/en — Haiku без думания, как было (там чисто). Думание тратит тот же max_tokens → запас 8000.
+  const model = 'claude-haiku-5-5';
+  const _think = lang === 'uk' || lang === 'ru';
   const _call = async (messages) => {
     const resp = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': env.CLAUDE_API_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 1400, system, messages, ...(_thinking ? { thinking: _thinking } : {}) }),
+      body: JSON.stringify({ model, max_tokens: _think ? 8000 : 1400, system, messages,
+        ...(_think ? { thinking: { type: 'adaptive' }, output_config: { effort: 'medium' } } : { thinking: { type: 'disabled' } }) }),
     });
     const r = await resp.json();
     logUsage(env, ctx, 'check-report', model, 'site', lang, r, src || null);
@@ -4828,7 +4832,13 @@ async function handleCheckReport(request, env, corsHeaders, ctx) {
   try { const m = raw.match(/\{[\s\S]*\}/); rep = JSON.parse(m ? m[0] : raw); } catch (_) {}
   if (!rep || !rep.title) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 502);
   // uk: модель пишет русское «апноэ» вместо «апное» (живой прогон 2026-11-24).
-  const _ukFix = s => lang === 'uk' ? s.replace(/апноэ/gi, 'апное').replace(/ферритин/g, 'феритин').replace(/Ферритин/g, 'Феритин') : s;
+  // 2026-12-15 (тест Haiku 5.5): «приливи» (и у Sonnet), «проверити», «Колебання», «фериритин»/«ферит ин»;
+  // ru — «Может ли мои лекарства» (модель копирует пример «Может ли мой…» из промпта).
+  const _ukFix = s => lang === 'uk'
+    ? s.replace(/апноэ/gi, 'апное').replace(/ферр?и?ритин|ферит\s+ин(?![\p{L}])/gu, 'феритин').replace(/Ферритин/g, 'Феритин')
+       .replace(/([Пп])рилив/g, '$1риплив').replace(/([Пп])роверит/g, (m, p) => (p === 'П' ? 'П' : 'п') + 'еревірит')
+       .replace(/([Кк])олебанн/g, '$1оливанн')
+    : lang === 'ru' ? s.replace(/(^|[^\p{L}])Может ли (мои|ваши|эти|такие)(?![\p{L}])/gu, '$1Могут ли $2') : s;
   const clean = s => _ukFix(_stripTimeframePromises(String(s || '').slice(0, 1200))).trim();
   const out = {
     title: _ukFix(String(rep.title).slice(0, 140)), told: clean(rep.told), looks: clean(rep.looks), exclude: clean(rep.exclude),
