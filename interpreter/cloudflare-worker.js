@@ -6783,9 +6783,24 @@ const _UK_RUSSISMS = [
   ['ощущенням', 'відчуттям'], ['ощущением', 'відчуттям'], ['ощущення', 'відчуття'], ['ощущение', 'відчуття'],
   ['паттерни', 'патерни'], ['паттернів', 'патернів'], ['паттерн', 'патерн'], ['по ранкам', 'вранці'],
 ];
+const _UK_LAT2CYR = {
+  a:'а', e:'е', o:'о', p:'р', c:'с', x:'х', y:'у', i:'і', ï:'ї',
+  A:'А', B:'В', E:'Е', K:'К', M:'М', H:'Н', O:'О', P:'Р', C:'С', T:'Т', X:'Х', I:'І',
+};
 function _ukPolish(text, env) {
   let out = String(text || ''), hit = [];
   const L = "А-Яа-яЁёІіЇїЄєҐґ'ʼ’";
+  // Латинская буква внутри кириллического слова (тест Haiku 5.5 2026-12-15: «típовий», «дихаючa», «ранковe»):
+  // на экране не видно, но ломает поиск и голос. Меняем, только если ВСЯ латиница в слове — двойники
+  // кириллицы. «típовий» — обломок испанского «típico» (p = «п», не «р»): угадать нельзя, только в лог.
+  const latLeft = [];
+  out = out.replace(/[\p{L}'ʼ’]+/gu, w => {
+    if (!/[А-Яа-яЁёІіЇїЄєҐґ]/.test(w) || !/[A-Za-zÀ-ÿ]/.test(w)) return w;
+    const lat = w.match(/[A-Za-zÀ-ÿ]/g);
+    if (!lat.every(ch => _UK_LAT2CYR[ch])) { latLeft.push(w); return w; }
+    hit.push('lat:' + w);
+    return w.replace(/[A-Za-zÀ-ÿ]/g, ch => _UK_LAT2CYR[ch]);
+  });
   for (const [ru, uk] of _UK_RUSSISMS) {
     const re = new RegExp('(^|[^' + L + '])(' + ru + ')(?=$|[^' + L + '])', 'gi');
     out = out.replace(re, (m, pre, w) => {
@@ -6796,6 +6811,7 @@ function _ukPolish(text, env) {
   // Слова с буквами ы/э/ъ/ё — тоже русские, но чем их заменить, кодом не решить: только считаем,
   // чтобы видеть, как часто это случается, прежде чем строить второй проход перевода.
   const rest = (out.match(/[А-Яа-яЁёІіЇїЄєҐґ]*[ыэъёЫЭЪЁ][А-Яа-яЁёІіЇїЄєҐґ]*/g) || []).slice(0, 5);
+  rest.push(...latLeft.slice(0, 5));
   if (hit.length || rest.length) logRiskProbe(env, null, 'uk-russism', '', 'uk', 'fixed:' + hit.join(',') + ' left:' + rest.join(','));
   return out;
 }
