@@ -360,8 +360,11 @@ document.querySelectorAll('.langs button').forEach(function(b){
 function start(){
   $('intro').hidden=true; $('chat').hidden=false; $('chat').innerHTML='';
   A={}; step=0; report=null;
-  say(L().hello); askSafety();
+  say(L().hello); ask(0);
 }
+// Проверка безопасности — после возраста, цикла и главной жалобы (2026-12-15): первой она пугала
+// («боль в груди… причинить себе вред» сразу после «Начать»). До разбора её всё равно проходят все.
+var SAFE_AT=3;
 function restart(){ step=-1; report=null; $('ctl').innerHTML=''; $('chat').innerHTML=''; $('chat').hidden=true; $('intro').hidden=false; prog(0); renderIntro(); }
 
 // Мульти/одиночный выбор. done(values[]) вызывается по «Далі» (мульти) или по клику (одиночный).
@@ -385,22 +388,25 @@ function choose(opts,multi,excl,done){
 }
 
 function askSafety(){
-  prog(0); var t=L();
+  prog(SAFE_AT); var t=L(); ev('safe');
   say(t.safetyQ);
   choose(t.safety,true,'none',function(v){
-    if(v.length===1&&v[0]==='none'){ prog(1); ask(0); return; }
+    if(v.length===1&&v[0]==='none'){ A._safe=1; prog(SAFE_AT+1); ask(SAFE_AT); return; }
+    ev('stop');
     var harm=v.indexOf('harm')>=0;
     $('ctl').innerHTML='<div class="stop"><h2>'+esc(t.stopT)+'</h2><p>'+esc(t.stopP)+'</p>'+(harm?'<p><b>'+esc(t.stopHarm)+'</b></p>':'')+'</div>';
     scrollEnd();
   });
 }
 function ask(i){
-  if(i>=STEPS.length){ askNote(); return; }
+  if(i===SAFE_AT&&!A._safe){ askSafety(); return; }
+  if(i>=STEPS.length){ ev('note'); askNote(); return; }
+  ev('q'+(i+1));   // показан вопрос N — без ответа, только номер: видно, где уходят
   var s=STEPS[i], key=s[0], q=L().q[key], opts=q[1];
   if(key==='also'){ opts={}; Object.keys(q[1]).forEach(function(k){ if(k!==A.main) opts[k]=q[1][k]; }); }  // главное не повторяем
   if(i===6) say(L().half); else if(i===STEPS.length-1) say(L().almost);
   say(q[0]);
-  choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; prog(i+2); ask(i+1); });
+  choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; prog(i<SAFE_AT?i+1:i+2); ask(i+1); });
 }
 function askNote(){
   var t=L(); say(t.noteQ);
@@ -418,7 +424,7 @@ function submit(){
   var t=L(); prog(TOTAL);
   say(t.wait);
   $('ctl').innerHTML='<div class="loading"><i></i><i></i><i></i></div>'; scrollEnd();
-  var a={}; Object.keys(A).forEach(function(k){ a[k]=A[k]; });
+  var a={}; Object.keys(A).forEach(function(k){ if(k!=='_safe') a[k]=A[k]; });
   if(Array.isArray(a.also)) a.also=a.also.filter(function(x){return x!=='none';});
   if(Array.isArray(a.about)) a.about=a.about.filter(function(x){return x!=='none';});
   fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:lang,src:SRC,a:a})})
