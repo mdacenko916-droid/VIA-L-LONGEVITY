@@ -4660,7 +4660,8 @@ function _chkList(map, arr) { return (Array.isArray(arr) ? arr : []).slice(0, 12
 // для уникальных посетителей; не больше 5 записей одного события с адреса в сутки (защита от накрутки).
 async function handleCheckEvent(request, env, corsHeaders) {
   let body = {}; try { body = JSON.parse(await request.text()); } catch (_) {}
-  const ev = ['land', 'open', 'start'].includes(body.ev) ? body.ev : null;
+  // q1…q12 — опросник показал вопрос N (2026-12-15: где уходят), safe — проверка безопасности, stop — экран «срочно к врачу», note — последний шаг
+  const ev = (['land', 'open', 'start', 'safe', 'stop', 'note'].includes(body.ev) || /^q([1-9]|1[0-2])$/.test(String(body.ev || ''))) ? body.ev : null;
   if (!ev || !env.DB) return jsonResponse({ ok: false }, corsHeaders, 400);
   // роботы, которые сами себя называют (превью ссылок Meta/Telegram/WhatsApp, безголовые браузеры) — не считаем
   if (/bot|crawl|spider|facebookexternalhit|meta-external|facebookcatalog|headless|preview|lighthouse|whatsapp|slurp|python|curl|wget/i.test(request.headers.get('User-Agent') || '')) return jsonResponse({ ok: true, skip: 1 }, corsHeaders);
