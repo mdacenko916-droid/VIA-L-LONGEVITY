@@ -715,7 +715,18 @@ function _stripAnyDoses(text) {
 // ⚠️ Границу слова здесь НЕЛЬЗЯ ставить через \b: в JS он не видит кириллицу (после «если» границы нет)
 // и правило молчит. Юникодный lookahead — единственный рабочий вариант.
 const _DANGLING_RE = /^(если|когда|хотя|поскольку|пока|чтобы|так как|при|в случае|if|when|although|because|since|while|in case)(?![\p{L}])/iu;
+// Срез дозы оставляет вводную без цифры: «…из еды. Если хотите его принимать, стандартный ориентир.»
+// (тест Haiku 5.5 2026-12-15, витамин D). Последнее предложение, кончающееся словом-подводкой к дозе,
+// без неё смысла не несёт — убираем это предложение, предыдущие оставляем.
+const _LEADIN_END_RE = /(?<![\p{L}])(?:ориентир|ориентиром|около|примерно|приблизительно|обычно|принято|доза|дозу|дозировка|норма|орієнтир|близько|приблизно|зазвичай|reference|guideline|around|about|approximately|typically|usually|dose|referencia|alrededor\s+de|aproximadamente|unos)$/iu;
+function _trimDanglingTail(head) {
+  const m = head.match(/^([\s\S]*[.!?…]\s+)([^.!?…]+)$/u);
+  const last = (m ? m[2] : head).replace(/[\s,;:—–-]+$/, '');
+  if (!_LEADIN_END_RE.test(last)) return head;
+  return m ? m[1].replace(/\s+$/, '') : '';
+}
 function _headOrDrop(head) {
+  head = _trimDanglingTail(head);
   const bare = head.replace(/^[☐•\-\s]+/, '');
   if (!/[\p{L}]{3,}/u.test(bare)) return '';
   if (bare.length < 25 || _DANGLING_RE.test(bare)) return '';
