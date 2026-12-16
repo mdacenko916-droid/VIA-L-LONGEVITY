@@ -88,6 +88,32 @@
   //   notes — предостережения под шагами из-за лекарств и состояний (тексты NOTE, ×12).
   // Пороги анализов — в канонических единицах «Анализов» (ммоль/л, %, мл/мин).
   // Предостережения под шагами (fit → notes). Фиксированный текст: без доз, без запретов вместо врача.
+  // ── Номер помощи по стране (2026-12-16) — к заметке 'phq'. Страна — по часовому поясу устройства (без геолокации).
+  // КАЖДЫЙ номер сверен с официальной страницей 2026-12-16 (список ссылок — VIA-L-Исследование/СВЕРКА-MRS.md):
+  //   ES 024 — sanidad.gob.es/linea024 · FR 3114 — info.gouv.fr · DE 0800 111 0 111 TelefonSeelsorge — familienportal.de ·
+  //   PL 116 123 — gov.pl · GB 116 123 Samaritans — samaritans.org · US 988 / 911 — samhsa.gov · KR 109 — korea.kr ·
+  //   BR 188 CVV — senado.leg.br · IL 1201 ERAN — eran.org.il · 112 — единый номер ЕС (europa.eu).
+  // Не подтверждено (IT, PT, UA, JP, RU и прочие) → номера нет, остаётся общая фраза из текста заметки.
+  // Новую страну добавлять ТОЛЬКО после проверки на официальном сайте.
+  var EU112 = /^(Europe\/(Madrid|Paris|Berlin|Busingen|Warsaw|Rome|Lisbon|Vienna|Brussels|Amsterdam|Luxembourg|Dublin|Prague|Bratislava|Budapest|Ljubljana|Zagreb|Athens|Sofia|Bucharest|Helsinki|Stockholm|Copenhagen|Tallinn|Riga|Vilnius|Malta|Nicosia)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta|Asia\/Nicosia)$/;
+  var TEL = [
+    [/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta)$/, '024'],
+    [/^Europe\/Paris$/, '3114'],
+    [/^Europe\/(Berlin|Busingen)$/, '0800 111 0 111'],
+    [/^Europe\/Warsaw$/, '116 123'],
+    [/^Europe\/London$/, '116 123'],
+    [/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Menominee|Metlakatla|Nome|Sitka|Yakutat|North_Dakota)|Pacific\/Honolulu)/, '988 · 911'],
+    [/^Asia\/Seoul$/, '109'],
+    [/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Noronha|Maceio|Araguaina|Santarem|Eirunepe)$/, '188'],
+    [/^Asia\/(Jerusalem|Tel_Aviv)$/, '1201']
+  ];
+  function crisisTel(){
+    var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+    var n = [];
+    for (var i = 0; i < TEL.length; i++) if (TEL[i][0].test(tz)) { n.push(TEL[i][1]); break; }
+    if (EU112.test(tz)) n.push('112');
+    return n.length ? ' ☎ ' + n.join(' · ') : '';
+  }
   var NOTE = {
     gluc:{ru:'Вы принимаете препараты от диабета: при новой нагрузке сахар может снижаться сильнее обычного. Держите под рукой быстрый перекус, а при слабости или дрожи остановитесь.',
       uk:'Ви приймаєте препарати від діабету: при новому навантаженні цукор може знижуватися сильніше, ніж зазвичай. Тримайте під рукою швидкий перекус, а при слабкості чи тремтінні зупиніться.',
@@ -261,7 +287,10 @@
         if (has(meds, 'bp_meds') || (age >= 70)) r.notes.push('night');
         break;
     }
-    if (num(c.phq) >= 3 && L.cover.indexOf('mood') >= 0) r.notes.push('phq');   // 2 вопроса PHQ за 2 недели ≥ 3 — к врачу (положительный скрининг)
+    // PHQ-2 (а с вопросами GAD-2 — и тревога) за 2 недели ≥ 3 — к врачу или психологу. 2026-12-16: при ЛЮБОМ шаге
+    // недели — раньше только при шаге про настроение, и заметка молчала как раз тогда, когда была нужнее.
+    // Не надоедает: _phqLast берёт ответы последних 14 дней — заметка живёт в карточке шага, а не всплывает.
+    if (num(c.phq) >= 3 || num(c.gad) >= 3) r.notes.push('phq');
     r.bonus = Math.min(b, 2);
     return r;
   }
@@ -429,7 +458,7 @@
       var skip = (Array.isArray(st.skip) && st.skip.length < L.s.length) ? st.skip : [];   // все шаги лишние — показываем как есть
       var steps = L.s.filter(function(x, i){ return skip.indexOf(i) < 0; }).map(function(x){ return line(tx(x, lang)); }).join('')
         + (st.notes || []).filter(function(k){ return NOTE[k]; }).map(function(k){
-            return '<div style="font-size:var(--fs-cap);color:var(--t2);line-height:1.5;margin-top:8px;padding-left:9px;border-left:2px solid rgba(226,185,90,.55);">' + esc(tx(NOTE[k], lang)) + '</div>';
+            return '<div style="font-size:var(--fs-cap);color:var(--t2);line-height:1.5;margin-top:8px;padding-left:9px;border-left:2px solid rgba(226,185,90,.55);">' + esc(tx(NOTE[k], lang)) + (k === 'phq' ? crisisTel() : '') + '</div>';
           }).join('');
       var tags = (st.covers && st.covers.length)
         ? '<div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:8px;"><span style="font-size:var(--fs-cap);color:var(--t3);">' + esc(T('helps')) + '</span>'

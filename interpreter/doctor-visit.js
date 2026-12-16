@@ -21,6 +21,9 @@
     why_hf:{ru:'Приливы были в {n} из последних 28 дней.',uk:'Припливи були в {n} з останніх 28 днів.',en:'You had hot flashes on {n} of the last 28 days.',es:'Has tenido sofocos {n} de los últimos 28 días.',de:'Hitzewallungen an {n} der letzten 28 Tage.',pt:'Você teve ondas de calor em {n} dos últimos 28 dias.',fr:'Des bouffées de chaleur {n} jours sur les 28 derniers.',pl:'Uderzenia gorąca w {n} z ostatnich 28 dni.',it:'Vampate in {n} degli ultimi 28 giorni.',he:'גלי חום ב־{n} מתוך 28 הימים האחרונים.',ja:'直近28日のうち{n}日にホットフラッシュがありました。',ko:'최근 28일 중 {n}일 안면홍조가 있었어요.'},
     why_cyc:{ru:'Цикл стал нерегулярным.',uk:'Цикл став нерегулярним.',en:'Your cycle has become irregular.',es:'Tu ciclo se ha vuelto irregular.',de:'Ihr Zyklus ist unregelmäßig geworden.',pt:'Seu ciclo ficou irregular.',fr:'Votre cycle est devenu irrégulier.',pl:'Cykl stał się nieregularny.',it:'Il ciclo è diventato irregolare.',he:'המחזור הפך ללא סדיר.',ja:'月経周期が不規則になっています。',ko:'생리 주기가 불규칙해졌어요.'},
     why_bp:{ru:'Давление в среднем {v} — выше домашнего ориентира 140/90.',uk:'Тиск у середньому {v} — вище домашнього орієнтира 140/90.',en:'Your average blood pressure is {v}, above the home reference of 140/90.',es:'Tu presión media es {v}, por encima de la referencia doméstica de 140/90.',de:'Ihr Blutdruck liegt im Schnitt bei {v}, über dem häuslichen Richtwert 140/90.',pt:'Sua pressão média é {v}, acima da referência doméstica de 140/90.',fr:'Votre tension moyenne est de {v}, au-dessus du repère à domicile de 140/90.',pl:'Średnie ciśnienie to {v} — powyżej domowego punktu odniesienia 140/90.',it:'La pressione media è {v}, sopra il riferimento domestico di 140/90.',he:'לחץ הדם הממוצע {v} — מעל טווח הייחוס הביתי 140/90.',ja:'血圧の平均は{v}で、家庭での目安140/90を上回っています。',ko:'평균 혈압이 {v}로 가정 기준치 140/90보다 높아요.'},
+    // Настроение за 2 недели (2026-12-16): PHQ-2 (позже и GAD-2) ≥ 3 — без цифр, без слова «депрессия», без диагноза.
+    why_mood:{ru:'Ваши ответы о настроении за последние 2 недели — повод поговорить с врачом или психологом.',uk:'Ваші відповіді про настрій за останні 2 тижні — привід поговорити з лікарем або психологом.',en:'Your answers about mood over the last 2 weeks are a reason to talk to a doctor or psychologist.',es:'Tus respuestas sobre el ánimo de las últimas 2 semanas son motivo para hablar con un médico o psicólogo.',de:'Ihre Antworten zur Stimmung der letzten 2 Wochen sind ein Grund, mit einer Ärztin, einem Arzt oder in der Psychotherapie zu sprechen.',pt:'Suas respostas sobre o humor nas últimas 2 semanas são motivo para conversar com um médico ou psicólogo.',fr:'Vos réponses sur l’humeur des 2 dernières semaines sont une raison d’en parler à un médecin ou à un psychologue.',pl:'Twoje odpowiedzi o nastroju z ostatnich 2 tygodni to powód, by porozmawiać z lekarzem lub psychologiem.',it:'Le tue risposte sull’umore delle ultime 2 settimane sono un motivo per parlarne con un medico o uno psicologo.',he:'התשובות שלך על מצב הרוח בשבועיים האחרונים הן סיבה לדבר עם רופא או פסיכולוג.',ja:'この2週間の気分についての回答から、医師や心理士に相談することをおすすめします。',ko:'지난 2주간의 기분에 대한 답변을 보면 의사나 심리 전문가와 이야기해 보시길 권합니다.'},
+    q_mood:{ru:'Последние 2 недели мне трудно с настроением — что можно сделать и к кому обратиться? Могу показать свои ответы в приложении.',uk:'Останні 2 тижні мені важко з настроєм — що можна зробити і до кого звернутися? Можу показати свої відповіді в застосунку.',en:'For the last 2 weeks my mood has been hard — what can be done, and who should I see? I can show my answers in the app.',es:'Las últimas 2 semanas me cuesta con el ánimo: ¿qué se puede hacer y a quién acudir? Puedo enseñar mis respuestas en la app.',de:'In den letzten 2 Wochen fällt mir meine Stimmung schwer — was kann man tun, und an wen kann ich mich wenden? Ich kann meine Antworten in der App zeigen.',pt:'Nas últimas 2 semanas tenho tido dificuldade com o humor — o que pode ser feito e a quem devo recorrer? Posso mostrar minhas respostas no app.',fr:'Ces 2 dernières semaines, mon humeur est difficile — que peut-on faire et vers qui me tourner\u00a0? Je peux montrer mes réponses dans l’application.',pl:'Od 2 tygodni trudno mi z nastrojem — co można zrobić i do kogo się zwrócić? Mogę pokazać swoje odpowiedzi w aplikacji.',it:'Nelle ultime 2 settimane faccio fatica con l’umore: cosa si può fare e a chi posso rivolgermi? Posso mostrare le mie risposte nell’app.',he:'בשבועיים האחרונים קשה לי עם מצב הרוח — מה אפשר לעשות ולמי לפנות? אפשר להראות את התשובות שלי באפליקציה.',ja:'この2週間、気分がすぐれません。何ができますか、どこに相談すればよいですか？アプリの回答をお見せできます。',ko:'지난 2주 동안 기분이 힘들었어요. 무엇을 할 수 있고 누구에게 가야 할까요? 앱에 기록한 답변을 보여드릴 수 있어요.'},
     open:{ru:'Открыть карточку',uk:'Відкрити картку',en:'Open the card',es:'Abrir la tarjeta',de:'Karte öffnen',pt:'Abrir o cartão',fr:'Ouvrir la fiche',pl:'Otwórz kartę',it:'Apri la scheda',he:'לפתוח את הכרטיס',ja:'カードを開く',ko:'카드 열기'},
     dismiss:{ru:'Уже была у врача',uk:'Уже була в лікаря',en:'I’ve already seen a doctor',es:'Ya he ido al médico',de:'Ich war schon beim Arzt',pt:'Já fui ao médico',fr:'J’ai déjà consulté',pl:'Byłam już u lekarza',it:'Sono già stata dal medico',he:'כבר הייתי אצל רופא',ja:'もう受診しました',ko:'이미 진료받았어요'},
     h_say:{ru:'Что сказать',uk:'Що сказати',en:'What to say',es:'Qué contar',de:'Was Sie sagen können',pt:'O que dizer',fr:'Quoi dire',pl:'Co powiedzieć',it:'Cosa dire',he:'מה לומר',ja:'伝えること',ko:'말할 내용'},
@@ -125,6 +128,7 @@
     var cs = (typeof getRadio === 'function' && getRadio('cycle_status')) || P.cycle_status || '';
     var spread = gaps.length >= 3 ? Math.max.apply(null, gaps) - Math.min.apply(null, gaps) : 0;
     var c = P.complaint || null, cItems = (c && Array.isArray(c.items)) ? c.items : [], KEYS = male ? CMP_KEYS_M : CMP_KEYS;
+    var moodTs = 0;   // когда пришли ответы с сигналом о настроении (для «Уже была у врача»)
     var cDays = (c && /^\d{4}-\d{2}-\d{2}$/.test(c.since || '')) ? Math.floor((now - new Date(c.since + 'T00:00:00')) / DAY) : 0;
     return {
       P:P, age:age, cs:cs, gaps:gaps, starts:st,
@@ -138,7 +142,16 @@
       bpAvg:(bpS != null && bpD != null) ? Math.round(bpS) + '/' + Math.round(bpD) : '',
       sleep:[avg(cur, 'sleepHours'), avg(prev, 'sleepHours')],
       rhr:[avg(cur, 'rhr'), avg(prev, 'rhr')],
-      hrv:[avg(cur, 'hrv'), avg(prev, 'hrv')]
+      hrv:[avg(cur, 'hrv'), avg(prev, 'hrv')],
+      // Настроение (2026-12-16): последние ответы PHQ-2 за 14 дней ≥ 3 (GAD-2 — поля gad_1/gad_2, когда появятся).
+      mood:(function () {
+        var since = now - 14 * DAY, last = function (x, y) {
+          var a = arr.filter(function (r) { return r && (r.ts || 0) >= since && r[x] != null && r[x] !== '' && r[y] != null && r[y] !== ''; })
+                     .sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
+          if (a.length && (+a[0][x]) + (+a[0][y]) >= 3) moodTs = Math.max(moodTs, a[0].ts || 0);
+          return a.length ? (+a[0][x]) + (+a[0][y]) : 0; };
+        return last('phq_int', 'phq_down') >= 3 || last('gad_1', 'gad_2') >= 3; })(),
+      moodTs:moodTs
     };
   }
   function reasons(d) {
@@ -148,6 +161,7 @@
     if (d.irr && d.cs !== 'absent') r.push(T('why_cyc'));
     if (d.sig && d.sig.length) r.push(T('why_cycsig'));
     if (d.bp) r.push(T('why_bp').replace('{v}', d.bp));
+    if (d.mood) r.push(T('why_mood'));
     return r;
   }
   function gynNeeded(d) { return d.long || d.hfDays >= 8 || (d.irr && d.cs !== 'absent') || !!(d.sig && d.sig.length); }   // «есть повод к профильному» (у мужчин — к урологу)
@@ -194,6 +208,7 @@
     if (gynNeeded(d)) { if (d.male) q.push(T('q1'), T('q_m2'), T('q3'), T('q_m4')); else q.push(T('q1'), T('q2'), T('q3'), T('q4')); }
     else q.push(T('q3'));
     if (d.bp) q.push(T('q_bp'));
+    if (d.mood) q.push(T('q_mood'));
     try { var sd = window.vialScreen ? vialScreen.due() : []; if (sd.length) q.push(T('q_screen').replace('{x}', sd.join(', '))); } catch (e) {}   // «Проверки по возрасту» (screen.js, 2026-12-14)
     return q;
   }
@@ -314,7 +329,10 @@
       var rd = document.querySelector('#stepResult > .rd'); if (!rd) return;
       var box = document.getElementById('rd-doctor');
       var today = (typeof _dayKey === 'function') ? _dayKey() : '';
-      var d = (!activeKey || activeKey === today) && !hidden() ? collect() : null;
+      var d = (!activeKey || activeKey === today) ? collect() : null;
+      // «Уже была у врача» прячет карточку на 90 дней — но свежий сигнал о настроении (ответы НОВЕЕ нажатия)
+      // карточку возвращает: визит мог быть по другому поводу. Остальные причины молчат до конца срока. 2026-12-16
+      if (d && hidden()) { if (d.mood && d.moodTs > (+J(K_HIDE, 0) || 0)) { d.long = false; d.hfDays = 0; d.irr = false; d.sig = []; d.bp = ''; } else d = null; }
       if (!d || !reasons(d).length) { if (box) { box.style.display = 'none'; box.innerHTML = ''; } return; }
       css();
       if (!box) {
