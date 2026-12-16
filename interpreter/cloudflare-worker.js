@@ -2677,7 +2677,12 @@ const RESEARCH_FIELDS = [
   // {ключ жалобы: целое 0–10} в день, когда человек оценил неделю. Только ключи из CMP_ITEMS и цифры —
   // заметка своими словами сюда не попадает. В сводки (buildResearchStats) не идёт: там только числа.
   'cmp_scores',
+  // «Сигналы тела» v2 (2026-12-16, подготовка к сверке с MRS): sym = {ключ: 1|2|3|null} по 4 отметкам
+  // (null = «есть, сила не указана»); qv = версия вопросов дня (нет qv → v1, до 2026-12-16).
+  // Ни sym, ни qv в сводки не идут: sym — объект, qv — метка версии, а не метрика.
+  'sym','qv',
 ];
+const RESEARCH_SYM_KEYS = new Set(['restless_mind','pulse_awareness','movement_stiff','irritable_day']);
 const RESEARCH_ENUMS = {
   lever: /^[a-z_]{2,20}$/,                 // ключ рычага из levers.js
   exp_done: /^(yes|no)$/,
@@ -2793,7 +2798,7 @@ async function buildResearchStats(env, period) {
         const all = pre + '*';
         const lang = String(row.lang || '?').slice(0, 5);
         for (const k of RESEARCH_FIELDS) {
-          if (k === 'age5') continue;                             // возраст — разрез, а не метрика
+          if (k === 'age5' || k === 'qv') continue;               // возраст — разрез, версия вопросов — метка, не метрики
           const v = d[k];
           if (typeof v !== 'number' || !isFinite(v)) continue;   // категории вида 'high' в сводку не идут
           push(src, lang, k, v);
@@ -2857,6 +2862,17 @@ function _researchPick(rec, src) {
       if (n) out[k] = o;
       continue;
     }
+    if (k === 'sym') {
+      if (typeof v !== 'object' || Array.isArray(v)) continue;
+      const o = {}; let n = 0;
+      for (const [sk, sv] of Object.entries(v)) {
+        if (!RESEARCH_SYM_KEYS.has(sk)) continue;
+        if (sv === null || sv === 1 || sv === 2 || sv === 3) { o[sk] = sv; n++; }
+      }
+      if (n) out[k] = o;
+      continue;
+    }
+    if (k === 'qv') { if (Number.isInteger(v) && v >= 1 && v <= 99) out[k] = v; continue; }
     if (RESEARCH_ENUMS[k]) { if (typeof v === 'string' && RESEARCH_ENUMS[k].test(v)) out[k] = v; continue; }
     if (typeof v === 'number') { if (isFinite(v)) out[k] = v; continue; }
     if (typeof v === 'string' && v.length <= 32) out[k] = v;   // категории вида 'high'/'mild' — длинных строк тут не бывает
@@ -8022,6 +8038,17 @@ function _moodGateBlock(data) {
       + 'Добавки не предлагай как замену разговору со специалистом. Если когда-либо появляются мысли о самоповреждении или что «лучше не жить» — немедленно на линию кризисной помощи или в скорую.');
     else if (sum >= 1) g.push('НАСТРОЕНИЕ — ЛЁГКИЕ ПРИЗНАКИ: ' + said + ' Учти в разборе настроения и сна мягко, без тревоги; если продержится — стоит обсудить со специалистом.');
   }
+  // GAD-2 (2026-12-16, официальный текст; только языки с официальной версией): тот же порог ≥ 3 из 6.
+  const ga = n(data.gad_1), gd = n(data.gad_2);
+  if (ga != null || gd != null) {
+    const gs = (ga || 0) + (gd || 0);
+    const saidG = 'клиент ответил за последние 2 недели: «нервозность/тревога/на взводе» — ' + (ga != null ? W[ga] : '—')
+      + ', «не удаётся остановить или контролировать беспокойство» — ' + (gd != null ? W[gd] : '—') + '.';
+    if (gs >= 3 || ga === 3 || gd === 3) g.push('ТРЕВОГА — СИГНАЛ: ' + saidG + ' Это повод в ближайшие дни поговорить с врачом или психологом. '
+      + 'СКАЖИ ОБЯЗАТЕЛЬНО, тёплым абзацем ближе к началу (если есть и сигнал настроения — ОДНИМ общим абзацем, не двумя): назови, что человек сам отметил, и адресата. '
+      + 'Без слов «тревожное расстройство» и без диагноза, без пугания: в перименопаузе тревога частая и поправимая, просить помощи — сильный шаг. Добавки не предлагай как замену специалисту.');
+    else if (gs >= 1) g.push('ТРЕВОГА — ЛЁГКИЕ ПРИЗНАКИ: ' + saidG + ' Учти мягко в разборе сна и напряжения; если продержится — стоит обсудить со специалистом.');
+  }
   if (pp) g.push('В ПРОШЛОМ БЫЛА ПОСЛЕРОДОВАЯ ДЕПРЕССИЯ: это признак чувствительности к гормональным колебаниям — в перименопаузе бережнее следить за настроением и раньше обращаться за поддержкой. '
     + 'Не напоминай об этом клиенту прямо и не пугай; используй как контекст, когда речь о настроении.');
   if (!g.length) return '';
@@ -8849,6 +8876,15 @@ function buildUserMessage(data, lang, tier) {
   // «очень мало глубокого сна» / «приливов нет», а не пустышку.
   const _V          = v => (v == null || v === '') ? '—' : (_NONE(v) ? 'нет' : v);
   const symptoms    = (data.symptoms || []).filter(s => !_NONE(s));
+  // «Сигналы тела» v2 (2026-12-16): сила 4 отметок {ключ: 1|2|3|null}. Дневная «Раздражительность» живёт
+  // ТОЛЬКО здесь (в data.symptoms её нет — irritability двигает индекс/тренды, версии не смешиваем).
+  const sevLine     = (() => {
+    const o = (data.sym_sev && typeof data.sym_sev === 'object' && !Array.isArray(data.sym_sev)) ? data.sym_sev : {};
+    const N = { restless_mind:'беспокойный ум', pulse_awareness:'ощутимое сердцебиение', movement_stiff:'скованность движений', irritable_day:'раздражительность' };
+    const W = ['', 'слабо', 'заметно', 'сильно'];
+    const p = Object.keys(N).filter(k => Object.prototype.hasOwnProperty.call(o, k)).map(k => N[k] + ' — ' + (W[o[k]] || 'сила не указана'));
+    return p.length ? 'Сила сигналов тела сегодня (отметил сам): ' + p.join('; ') + '\n' : '';
+  })();
   const stressHigh  = /high|выс|hoch|élevé|alto|hoog|高|높음/i.test(data.stress || '');
   const alcYes      = /yes|да|ja|oui|sí|sim|はい|네/i.test(data.alc || '');
   const tempDown    = /down|ниже|unter|bajo|abaixo|en dessous|poniżej|sotto|מתחת|低下|낮음/i.test(data.temp || '');
@@ -9665,7 +9701,8 @@ function buildUserMessage(data, lang, tier) {
     + 'Энергия: ' + SK('energy', enNorm || (energyVal + '/10')) + ' | Тревога: ' + SK('anxiety', anxietyVal + '/10') + ' | Настроение: ' + SK('mood', _V(data.mood)) + ' | Раздражительность: ' + SK('irritability', _V(data.irritability)) + '\n'
     + 'Температура ночью: ' + SK('temp', data.temp) + ' | Стресс: ' + SK('stress', data.stress) + ' | Алкоголь вчера: ' + data.alc + '\n'
     // «ничего не беспокоит» — это ОТВЕТ клиента, а не молчание: иначе ИИ читал «не указаны» и мог просить уточнить уже отвеченное.
-    + 'Симптомы: ' + (symptoms.length ? symptoms.join(', ') : ((data.symptoms || []).length ? 'нет — клиент отметил, что ничего не беспокоит' : 'не указаны')) + '\n'
+    + 'Симптомы: ' + (symptoms.length ? symptoms.join(', ') : ((data.symptoms || []).length ? 'нет — клиент отметил, что ничего не беспокоит' : (sevLine ? 'см. строку ниже' : 'не указаны'))) + '\n'
+    + sevLine
     + complaintsContext
     + bioContext + '\n'
     // Числа сессий здесь БОЛЬШЕ НЕТ намеренно. Пока оно было в промпте, модель писала «11
