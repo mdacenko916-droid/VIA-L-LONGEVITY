@@ -12590,7 +12590,8 @@ function _showResultsInner(){
     chronic_stress:getRadio('chronic_stress'),
     cortisol_symp:getChecked(['cort2','cort3','cort4','cort5','cort6','cort7']),
     phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),
-    gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'), pv:_phqVer(),   // GAD-2 и версия текста PHQ-2 (2026-12-16)
+    gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'), pv:_phqVer(),
+    crisis_tel:(function(){ try{ return window.vialCrisisNums?vialCrisisNums():''; }catch(e){ return ''; } })(),   // номер помощи по часовому поясу → строка «На что обратить внимание» (воркер)   // GAD-2 и версия текста PHQ-2 (2026-12-16)
     // bio:{} (биоимпеданс — жир/мышцы/висцеральный/ИМТ/биовозраст) убран 2026-07-15: полей ввода нет,
     // объект всегда был {fat:null,muscle:null,...} — владелец решил не восстанавливать (нечестный ручной ввод).
     // 5-й уровень нормализуем к существующим кодам движка: veryhigh→high, severe→intense (логика оценки не меняется)

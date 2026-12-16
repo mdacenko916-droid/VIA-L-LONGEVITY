@@ -107,13 +107,15 @@
     [/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Noronha|Maceio|Araguaina|Santarem|Eirunepe)$/, '188'],
     [/^Asia\/(Jerusalem|Tel_Aviv)$/, '1201']
   ];
-  function crisisTel(){
+  function crisisNums(){
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
     var n = [];
     for (var i = 0; i < TEL.length; i++) if (TEL[i][0].test(tz)) { n.push(TEL[i][1]); break; }
     if (EU112.test(tz)) n.push('112');
-    return n.length ? ' ☎ ' + n.join(' · ') : '';
+    return n.join(' · ');
   }
+  function crisisTel(){ var x = crisisNums(); return x ? ' ☎ ' + x : ''; }
+  window.vialCrisisNums = crisisNums;   // разбор: воркер дописывает номер к строке о настроении (2026-12-16)
   var NOTE = {
     gluc:{ru:'Вы принимаете препараты от диабета: при новой нагрузке сахар может снижаться сильнее обычного. Держите под рукой быстрый перекус, а при слабости или дрожи остановитесь.',
       uk:'Ви приймаєте препарати від діабету: при новому навантаженні цукор може знижуватися сильніше, ніж зазвичай. Тримайте під рукою швидкий перекус, а при слабкості чи тремтінні зупиніться.',
