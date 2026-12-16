@@ -4271,6 +4271,24 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
           <div class="chip"><input type="radio" name="phq_down" id="phq_down3" value="3"><label for="phq_down3" data-t="phq_3">🔴 Почти каждый день</label></div>
         </div>
       </div>
+      <!-- GAD-2 (2026-12-16): официальный текст, только на языках с официальной версией (_gadSync). -->
+      <div class="input-group" id="gad-block">
+        <label data-t="gad_l">Как часто Вас за последние 14 дней беспокоили следующие проблемы?</label>
+        <div class="q-prompt" data-t="gad_q1"></div>
+        <div class="chips cog-grid">
+          <div class="chip"><input type="radio" name="gad_1" id="gad_1_0" value="0"><label for="gad_1_0" data-t="gad_0"></label></div>
+          <div class="chip"><input type="radio" name="gad_1" id="gad_1_1" value="1"><label for="gad_1_1" data-t="gad_1"></label></div>
+          <div class="chip"><input type="radio" name="gad_1" id="gad_1_2" value="2"><label for="gad_1_2" data-t="gad_2"></label></div>
+          <div class="chip"><input type="radio" name="gad_1" id="gad_1_3" value="3"><label for="gad_1_3" data-t="gad_3"></label></div>
+        </div>
+        <div class="q-prompt" data-t="gad_q2"></div>
+        <div class="chips cog-grid">
+          <div class="chip"><input type="radio" name="gad_2" id="gad_2_0" value="0"><label for="gad_2_0" data-t="gad_0"></label></div>
+          <div class="chip"><input type="radio" name="gad_2" id="gad_2_1" value="1"><label for="gad_2_1" data-t="gad_1"></label></div>
+          <div class="chip"><input type="radio" name="gad_2" id="gad_2_2" value="2"><label for="gad_2_2" data-t="gad_2"></label></div>
+          <div class="chip"><input type="radio" name="gad_2" id="gad_2_3" value="3"><label for="gad_2_3" data-t="gad_3"></label></div>
+        </div>
+      </div>
       <div class="btn-row">
         <button class="btn btn-back" onclick="goTo(9)">←</button>
         <button class="btn btn-primary" onclick="showResults()"><span class="btn-label" data-t="show_result">Показать результат →</span></button>
@@ -4788,6 +4806,53 @@ const _PHQK={
   phq_3:{ru:"🔴 Почти каждый день",uk:"🔴 Майже щодня",en:"🔴 Nearly every day",es:"🔴 Casi todos los días",de:"🔴 Beinahe jeden Tag",pt:"🔴 Quase todos os dias",fr:"🔴 Presque tous les jours",pl:"🔴 Prawie codziennie",it:"🔴 Quasi ogni giorno",he:"🔴 כמעט כל יום",ja:"🔴 ほぼ毎日",ko:"🔴 거의 매일"}
 };
 Object.keys(_PHQK).forEach(function(k){Object.keys(_PHQK[k]).forEach(function(l){if(!T[l])T[l]={};T[l][k]=_PHQK[k][l];});});
+// ══ PHQ-2 и GAD-2 — ОФИЦИАЛЬНЫЕ ТЕКСТЫ (2026-12-16) ═══════════════════════════════════════════
+// Дословно из PDF phqscreeners.com (Pfizer; «no permission is required to reproduce, translate, display or
+// distribute them»). Файлы — VIA-L-Исследование/шкалы/шкалы/. Вопросы 1–2 PHQ-9 = PHQ-2, вопросы 1–2 GAD-7 = GAD-2.
+// НЕ ПРАВИТЬ СЛОВА: валидирован именно этот текст. Нет официальной версии языка → для PHQ остаётся наш
+// прежний пересказ (_PHQK, pv=1), GAD-2 не показывается. Сейчас нет: es (обе шкалы), ja (GAD-7).
+// de GAD-7 — версия «German for Austria» (для Германии файла нет).
+// Эмодзи-кружки перед ответами — только цвет, слова ответа дословные.
+var _SCALE_OFF={
+ phq:{
+  en:{s:"Over the last 2 weeks, how often have you been bothered by any of the following problems?",q:["Little interest or pleasure in doing things","Feeling down, depressed, or hopeless"],a:["Not at all","Several days","More than half the days","Nearly every day"]},
+  ru:{s:"Как часто за последние 2 недели Вас беспокоили следующие проблемы?",q:["Вам не хотелось ничего делать","У Вас было плохое настроение, Вы были подавлены или испытывали чувство безысходности"],a:["Ни разу","Несколько дней","Более недели","Почти каждый день"]},
+  uk:{s:"Як часто за останні 2 тижні Вас турбували будь-які з наступних проблем?",q:["Вам було не дуже цікаво або подобалось чимось займатись","Ви почувалися сумними, пригніченими або безнадійними"],a:["Зовсім не турбували","Декілька днів","Більш половини всіх днів","Майже щоденно"]},
+  de:{s:"Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch die folgenden Beschwerden beeinträchtigt?",q:["Wenig Interesse oder Freude an Ihren Tätigkeiten","Niedergeschlagenheit, Schwermut oder Hoffnungslosigkeit"],a:["Überhaupt nicht","An einzelnen Tagen","An mehr als der Hälfte der Tage","Beinahe jeden Tag"]},
+  fr:{s:"Au cours des 2 dernières semaines, selon quelle fréquence avez-vous été gêné(e) par les problèmes suivants ?",q:["Peu d’intérêt ou de plaisir à faire les choses","Être triste, déprimé(e) ou désespéré(e)"],a:["Jamais","Plusieurs jours","Plus de la moitié du temps","Presque tous les jours"]},
+  it:{s:"Nelle ultime 2 settimane, con quale frequenza le ha dato fastidio ciascuno dei seguenti problemi?",q:["Scarso interesse o piacere nel fare le cose","Sentirsi giù, triste o disperato/a"],a:["Mai","Alcuni giorni","Per più della metà dei giorni","Quasi ogni giorno"]},
+  pl:{s:"Jak często w ciągu ostatnich 2 tygodni dokuczały Panu/Pani następujące problemy?",q:["Niewielkie zainteresowanie lub odczuwanie przyjemności z wykonywania czynności","Uczucie smutku, przygnębienia lub beznadziejności"],a:["Wcale nie dokuczały","Kilka dni","Więcej niż połowę dni","Niemal codziennie"]},
+  pt:{s:"Durante os últimos 14 dias, em quantos foi afectado/a por algum dos seguintes problemas?",q:["Tive pouco interesse ou prazer em fazer coisas","Senti desânimo, desalento ou falta de esperança"],a:["Nunca","Em vários dias","Em mais de metade do número de dias","Em quase todos os dias"]},
+  he:{s:"במהלך השבועיים האחרונים, באיזו תדירות היית מוטרד מכל אחת מן הבעיות הבאות?",q:["עניין או הנאה מועטים מעשיית דברים","תחושת דכדוך, דיכאון, או חוסר תקווה"],a:["כלל לא","מספר ימים","ביותר ממחצית מן הימים","כמעט כל יום"]},
+  ja:{s:"この2週間、次のような問題にどのくらい頻繁に悩まされていますか?",q:["物事に対してほとんど興味がない、または楽しめない","気分が落ち込む、憂うつになる、または絶望的な気持ちになる"],a:["全くない","数日","半分以上","ほとんど毎日"]},
+  ko:{s:"지난 2주일 동안 당신은 다음의 문제들로 인해서 얼마나 자주 방해를 받았습니까?",q:["일 또는 여가 활동을 하는 데 흥미나 즐거움을 느끼지 못함","기분이 가라앉거나, 우울하거나, 희망이 없음"],a:["전혀 방해 받지 않았다","며칠 동안 방해 받았다","7일 이상 방해 받았다","거의 매일 방해 받았다"]}
+ },
+ gad:{
+  en:{s:"Over the last 2 weeks, how often have you been bothered by the following problems?",q:["Feeling nervous, anxious or on edge","Not being able to stop or control worrying"],a:["Not at all","Several days","More than half the days","Nearly every day"]},
+  ru:{s:"Как часто Вас за последние 14 дней беспокоили следующие проблемы?",q:["Вы нервничали, тревожились или испытывали сильный стресс","Вы были неспособны успокоиться или контролировать свое волнение"],a:["Ни разу","Несколько дней","Более недели","Почти каждый день"]},
+  uk:{s:"Як часто за останні 2 тижні Вас турбували наступні проблеми?",q:["Ви нервували, відчували тривогу або були дуже напружені","Ви не могли зупинити або контролювати своє хвилювання"],a:["Зовсім не турбували","Декілька днів","Більше половини усіх днів","Майже щоденно"]},
+  de:{s:"Wie oft fühlten Sie sich im Verlauf der letzten 2 Wochen durch folgende Beschwerden beeinträchtigt?",q:["Gefühle der Nervosität, Ängstlichkeit oder Anspannung","Unfähigkeit, Sorgen zu stoppen oder zu kontrollieren"],a:["Nie","An manchen Tagen","An mehr als der Hälfte der Tage","Beinahe jeden Tag"]},
+  fr:{s:"Au cours des 2 dernières semaines, selon quelle fréquence avez-vous été gêné(e) par les problèmes suivants ?",q:["Un sentiment de nervosité, d’anxiété ou de tension","Une incapacité à arrêter de s’inquiéter ou à contrôler ses inquiétudes"],a:["Jamais","Plusieurs jours","Plus de la moitié du temps","Presque tous les jours"]},
+  it:{s:"Nelle ultime 2 settimane, con quale frequenza le ha dato fastidio ciascuno dei seguenti problemi?",q:["Sentirsi nervoso/a, ansioso/a o teso/a","Non riuscire a smettere di preoccuparsi o a tenere sotto controllo le preoccupazioni"],a:["Mai","Alcuni giorni","Per oltre la metà dei giorni","Quasi ogni giorno"]},
+  pl:{s:"Jak często w ciągu ostatnich 2 tygodni dokuczały Panu(i) następujące problemy?",q:["Czuł(a) się Pan(i) podenerwowany(a), niespokojny(a), mocno spięty(a)","Nie mógł(a) Pan(i) przestać się martwić albo zapanować nad tym"],a:["Wcale nie dokuczały","Kilka dni","Więcej niż połowę dni","Niemal codziennie"]},
+  pt:{s:"Durante os últimos 14 dias, em quantos foi afectado/a pelos seguintes problemas?",q:["Senti-me nervoso/a, ansioso/a ou irritado/a","Fui incapaz de parar de me preocupar ou de controlar as preocupações"],a:["Nunca","Em vários dias","Em mais de metade do número de dias","Em quase todos os dias"]},
+  he:{s:"במהלך 14 הימים האחרונים, באיזו תדירות היית מוטרד מהבעיות הבאות?",q:["הרגשתי עצבני, חרד או מתוח מאוד","לא הייתי מסוגל להפסיק לדאוג או לשלוט בדאגה"],a:["כלל לא","כמה ימים","יותר ממחצית הימים","כמעט כל יום"]},
+  ko:{s:"지난 2주 동안 당신은 다음의 문제들로 인해서 얼마나 자주 방해를 받았습니까?",q:["초조하거나 불안하거나 조마조마하게 느낀다","걱정하는 것을 멈추거나 조절할 수가 없다"],a:["전혀 방해 받지 않았다","며칠 동안 방해 받았다","2주 중 절반 이상 방해 받았다","거의 매일 방해 받았다"]}
+ }
+};
+// Версия текста PHQ-2 в записи дня: pv=2 — официальный, pv=1 — наш пересказ (до 2026-12-16 у всех; es — пока нет оф.).
+var _SC_DOT=["🟢 ","🟡 ","🟠 ","🔴 "];
+(function(){
+  Object.keys(_SCALE_OFF.phq).forEach(function(l){ var o=_SCALE_OFF.phq[l]; if(!T[l])T[l]={};
+    T[l].phq_l=o.s; T[l].phq_q1=o.q[0]; T[l].phq_q2=o.q[1]; o.a.forEach(function(x,i){ T[l]['phq_'+i]=_SC_DOT[i]+x; }); });
+  Object.keys(_SCALE_OFF.gad).forEach(function(l){ var o=_SCALE_OFF.gad[l]; if(!T[l])T[l]={};
+    T[l].gad_l=o.s; T[l].gad_q1=o.q[0]; T[l].gad_q2=o.q[1]; o.a.forEach(function(x,i){ T[l]['gad_'+i]=_SC_DOT[i]+x; }); });
+})();
+function _phqVer(l){ return _SCALE_OFF.phq[l||lang]?2:1; }
+function _gadOn(l){ return !!_SCALE_OFF.gad[l||lang]; }
+// Блок GAD-2 — только на языке с официальным текстом; иначе прячем и снимаем ответы.
+function _gadSync(l){ var b=document.getElementById('gad-block'); if(!b) return; var on=_gadOn(l);
+  b.style.display=on?'':'none'; if(!on) b.querySelectorAll('input[type=radio]').forEach(function(x){ x.checked=false; }); }
 // ПМС-блок профиля: ключей не было в T — статика светилась по-русски на всех 12 языках
 const _PMSK={
   pms_q:{en:"How you feel before your period (PMS)",ru:"Самочувствие перед менструацией (ПМС)",uk:"Самопочуття перед менструацією (ПМС)",es:"Cómo te sientes antes de la menstruación (SPM)",de:"Wie du dich vor der Menstruation fühlst (PMS)",pt:"Como você se sente antes da menstruação (TPM)",fr:"Comment vous vous sentez avant les règles (SPM)",pl:"Samopoczucie przed miesiączką (PMS)",it:"Come ti senti prima del ciclo (SPM)",he:"איך אתם מרגישים לפני הווסת (PMS)",ja:"月経前の体調（PMS）",ko:"월경 전 컨디션 (PMS)"},
@@ -5373,6 +5438,7 @@ function setLang(l){
   try{ if(T&&T.en&&T.en.compat_note===undefined){ var _CMP={ru:'В мобильном приложении данные этих трекеров могут подключаться через Apple Health или Health Connect, если устройство синхронизируется с приложением здоровья на телефоне.',uk:'У мобільному застосунку дані цих трекерів можуть підключатися через Apple Health або Health Connect, якщо пристрій синхронізується з застосунком здоров’я на телефоні.',en:'In the mobile app, these trackers can connect via Apple Health or Health Connect if your device syncs with your phone’s health app.',es:'En la app móvil, estos rastreadores pueden conectarse mediante Apple Health o Health Connect si tu dispositivo se sincroniza con la app de salud de tu teléfono.',de:'In der mobilen App können sich diese Tracker über Apple Health oder Health Connect verbinden, wenn dein Gerät mit der Gesundheits-App deines Telefons synchronisiert.',pt:'No app móvel, esses rastreadores podem conectar via Apple Health ou Health Connect se o seu dispositivo sincronizar com o app de saúde do seu telefone.',fr:'Dans l’app mobile, ces trackers peuvent se connecter via Apple Health ou Health Connect si votre appareil se synchronise avec l’app santé de votre téléphone.',pl:'W aplikacji mobilnej te trackery mogą łączyć się przez Apple Health lub Health Connect, jeśli urządzenie synchronizuje się z aplikacją zdrowia w telefonie.',it:'Nell’app mobile, questi tracker possono collegarsi tramite Apple Health o Health Connect se il dispositivo si sincronizza con l’app salute del telefono.',he:'באפליקציה לנייד, הטרקרים האלה יכולים להתחבר דרך Apple Health או Health Connect אם המכשיר מסתנכרן עם אפליקציית הבריאות בטלפון.',ja:'モバイルアプリでは、デバイスがスマホの健康アプリと同期していれば、これらのトラッカーは Apple Health または Health Connect 経由で連携できます。',ko:'모바일 앱에서는 기기가 휴대폰의 건강 앱과 동기화되면 이 트래커들을 Apple Health 또는 Health Connect를 통해 연결할 수 있습니다.'}; Object.keys(_CMP).forEach(function(k){ if(T[k])T[k].compat_note=_CMP[k]; }); } }catch(e){}
   lang=l;
   localStorage.setItem('vial_lang', l);
+  try{ _gadSync(l); }catch(e){}   // GAD-2 — только на языке с официальным текстом (2026-12-16)
   try{ if(window.vialBottomNav) vialBottomNav.setLang(l); }catch(e){}   // нижняя строка — bottom-nav.js
   try{ if(window.vialSp) vialSp.setLang(l); }catch(e){}   // вкладка «Специалист» (specialist.js)
   try{ if(window.vialSports) vialSports.fillPass(); }catch(e){}   // «Мой спорт» в проходе (sports.js)
@@ -7290,6 +7356,8 @@ function _saveDaily(){
       // тренд стресса молча не считался. Мапим категорию на число (0–10), чтобы тренд снова работал.
       stress:(function(){var v=getRadio('stress');return v==='high'?9:v==='mild'?5:v==='no'?2:null;})(), alc:getRadio('alc'), swin:(function(){ try{ return _sleepWinToday(); }catch(e){ return null; } })(),   // окно сна с прибора → «Ритм сна» (sleepreg.js)
       sym:(typeof _symSev==='function'?_symSev():{}), qv:VIALP_Q_VER,   // 2026-12-16: 4 отметки «Сигналов тела» с силой 1–3 (null = сила не указана); qv — версия вопросов, без qv = v1
+      gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'),   // 2026-12-16: GAD-2 (официальный текст; только языки с оф. версией)
+      pv:(getRadio('phq_int')||getRadio('phq_down'))?_phqVer():null,   // версия текста PHQ-2: 2 — официальный, 1 — наш пересказ; нет pv у старых записей = 1
       phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),   // 2026-11-24: 2 вопроса PHQ (раз в 2 недели) — для заметки «к врачу» под шагами настроения
       cmp_delta:window._cmpDeltaToday||null,   // «лучше/так же/хуже» по жалобе — из этого недельный разбор считает траекторию
       move_today:getRadio('move_today'), train_zone:_trainZones(), sore:getRadio('sore'), sore_note:(typeof _soreNote==='function'?_soreNote():''),   // движение вчера — история для «что делать сегодня»
@@ -8088,6 +8156,9 @@ function _focusOpts(){
 // Всё, что известно о человеке, для подгонки фокуса (levers.js → fit): карточка (возраст, ИМТ, активность, белок,
 // состояния, лекарства, временные ограничения), привычки и состояние за 7 дней из дневных проходов, давление, анализы.
 // 2026-11-24: сумма 2 вопросов PHQ (0–6) из последнего ответа за 14 дней; ≥3 — заметка «к врачу» под шагами настроения
+// GAD-2 за 14 дней (2026-12-16) — тот же порог ≥ 3, та же заметка «к врачу или психологу» (levers.js).
+function _gadLast(){ try{ var since=Date.now()-14*86400000, a=(JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[]).filter(function(r){ return r&&(r.ts||0)>=since&&r.gad_1!=null&&r.gad_1!==''&&r.gad_2!=null&&r.gad_2!==''; });
+  if(!a.length) return null; a.sort(function(x,y){ return (y.ts||0)-(x.ts||0); }); var v=Number(a[0].gad_1)+Number(a[0].gad_2); return isFinite(v)?v:null; }catch(e){ return null; } }
 function _phqLast(){ try{ var since=Date.now()-14*86400000, a=(JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[]).filter(function(r){ return r&&(r.ts||0)>=since&&r.phq_int!=null&&r.phq_int!==''&&r.phq_down!=null&&r.phq_down!==''; });
   if(!a.length) return null; a.sort(function(x,y){ return (y.ts||0)-(x.ts||0); }); var v=Number(a[0].phq_int)+Number(a[0].phq_down); return isFinite(v)?v:null; }catch(e){ return null; } }
 function _focusCtx(){
@@ -8107,7 +8178,7 @@ function _focusCtx(){
       strength:cnt(function(r){ return r.move_today==='strength'; }),
       sedentary:cnt(function(r){ return r.move_today==='sedentary'; }),
       hf:cnt(function(r){ return r.hf_count && r.hf_count!=='none'; }), stress:avg('stress') },
-    bpSys:bpN>=2?avg('bp_sys'):null, bpDia:bpN>=2?avg('bp_dia'):null, labs:labs, phq:_phqLast()
+    bpSys:bpN>=2?avg('bp_sys'):null, bpDia:bpN>=2?avg('bp_dia'):null, labs:labs, phq:_phqLast(), gad:_gadLast()
   };
 }
 function _focusStart(lever,by,week){
@@ -9048,7 +9119,7 @@ function _completeness(){
 // именно в них). Молчаливый перенос вчерашнего состояния как сегодняшнего искажает и честность ответа
 // клиента, и вход в ИИ-разбор — та же логика, по которой день не должен получать усреднённые/чужие данные.
 // Переносим ТОЛЬКО базу; дневное состояние всегда начинается пустым — отвечать заново, без якоря на вчера.
-var _DAILY_RADIO=['temp','deep','wake','hf_count','hf_intensity','hf_wake','appetite','move_today','eating_pattern','protein_intake','memory','fog','alc','stress','chronic_stress','last_meal','caffeine_late','sore','phq_int','phq_down'];
+var _DAILY_RADIO=['temp','deep','wake','hf_count','hf_intensity','hf_wake','appetite','move_today','eating_pattern','protein_intake','memory','fog','alc','stress','chronic_stress','last_meal','caffeine_late','sore','phq_int','phq_down','gad_1','gad_2'];
 var _DAILY_VAL=['energy','stress','resp_rate','hrv','rhr','sleep_hours'];
 function _isDailyField(el){
   if(el.name&&_DAILY_RADIO.indexOf(el.name)>=0)return true;
@@ -12516,6 +12587,7 @@ function _showResultsInner(){
     chronic_stress:getRadio('chronic_stress'),
     cortisol_symp:getChecked(['cort2','cort3','cort4','cort5','cort6','cort7']),
     phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),
+    gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'), pv:_phqVer(),   // GAD-2 и версия текста PHQ-2 (2026-12-16)
     // bio:{} (биоимпеданс — жир/мышцы/висцеральный/ИМТ/биовозраст) убран 2026-07-15: полей ввода нет,
     // объект всегда был {fat:null,muscle:null,...} — владелец решил не восстанавливать (нечестный ручной ввод).
     // 5-й уровень нормализуем к существующим кодам движка: veryhigh→high, severe→intense (логика оценки не меняется)
