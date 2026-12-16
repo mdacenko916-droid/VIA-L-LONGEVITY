@@ -272,6 +272,14 @@ i.bottom-nav-icon{width:auto;height:auto;font-size:24px;line-height:1;color:inhe
 .chips.sym-grid .chip{margin:0;min-width:0;}
 .chips.sym-grid .chip label{min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:12px;font-size:var(--fs-cap);line-height:1.25;padding:6px 10px;width:100%;box-sizing:border-box;overflow-wrap:break-word;hyphens:auto;}
 .chips.sym-grid .chip.sym-full{grid-column:1 / -1;}
+/* Сила симптома после галочки (2026-12-16): имя строкой, под ним 3 равные кнопки — влезает в 320px */
+.sym-sev{margin-top:14px;}
+.sym-sev .sev-q{font-size:var(--fs-cap);color:var(--t3);margin:0 2px 2px;}
+.sym-sev .sev-row{margin-top:10px;}
+.sym-sev .sev-name{font-size:var(--fs-cap);color:var(--t2);margin:0 2px 6px;}
+.chips.sev-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.chips.sev-opts .chip{margin:0;min-width:0;}
+.chips.sev-opts .chip label{min-height:38px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-cap);padding:4px 6px;width:100%;box-sizing:border-box;}
 /* Справка ℹ на каждом блоке (порт VIO) */
 .help-btn{position:absolute!important;top:14px!important;inset-inline-end:14px!important;inset-inline-start:auto!important;z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid rgba(226,185,90,.4);background:rgba(226,185,90,.1);color:var(--gold-lt);font-size:var(--fs-body);cursor:pointer;line-height:1;font-family:inherit;}
 .help-btn:active{transform:scale(.94);}
@@ -3703,11 +3711,34 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
           <div class="chip"><input type="checkbox" id="sym4" value="mood" onchange="_symChange(this)"><label for="sym4" data-t="sym_mood">🎢 Смена настроения</label></div>
           <div class="chip"><input type="checkbox" id="sym5" value="pulse_awareness" onchange="_symChange(this)"><label for="sym5" data-t="sym_palp">💓 Ощутимое сердцебиение</label></div>
           <div class="chip"><input type="checkbox" id="sym6" value="movement_stiff" onchange="_symChange(this)"><label for="sym6" data-t="sym_joint">🦴 Скованность движений</label></div>
+          <div class="chip"><input type="checkbox" id="sym11" value="irritable_day" onchange="_symChange(this)"><label for="sym11" data-t="sym_irrit">😣 Раздражительность</label></div>
           <div class="chip"><input type="checkbox" id="sym8" value="cool_sensitivity" onchange="_symChange(this)"><label for="sym8" data-t="sym_cold">🥶 Чувствительность к прохладе</label></div>
           <div class="chip"><input type="checkbox" id="sym3" value="ice_craving" onchange="_symChange(this)"><label for="sym3" data-t="sym_ice">🧊 Необычная тяга грызть лёд</label></div>
           <div class="chip"><input type="checkbox" id="sym10" value="restless_legs" onchange="_symChange(this)"><label for="sym10" data-t="sym_rls">🦵 Беспокойные ноги</label></div>
-          <div class="chip sym-full"><input type="checkbox" id="sym9" value="sensory_shift" onchange="_symChange(this)"><label for="sym9" data-t="sym_numb">⚡ Онемение или покалывание</label></div>
+          <div class="chip"><input type="checkbox" id="sym9" value="sensory_shift" onchange="_symChange(this)"><label for="sym9" data-t="sym_numb">⚡ Онемение или покалывание</label></div>
           <div class="chip sym-full"><input type="checkbox" id="sym7" value="nothing" onchange="_symChange(this)"><label for="sym7" data-t="sym_nothing">✨ Ничего особенного</label></div>
+        </div>
+        <!-- Сила симптома (2026-12-16, вопросы v2 — VIALP_Q_VER): 4 отметки, каждая — отдельная область
+             (тревога, сердцебиение, суставы, раздражительность). Строка появляется ТОЛЬКО после галочки —
+             ежедневная отметка не длиннее. Не ответила про силу → «есть, сила не указана» (null). -->
+        <div class="sym-sev" id="sym-sev" style="display:none;">
+          <div class="sev-q" data-t="sev_q">Насколько сильно?</div>
+          <div class="sev-row" data-for="sym2" data-k="restless_mind" style="display:none;"><div class="sev-name" data-t="sym_anxiety">🌀 Беспокойный ум</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_restless_mind" id="sv2a" value="1"><label for="sv2a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_restless_mind" id="sv2b" value="2"><label for="sv2b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_restless_mind" id="sv2c" value="3"><label for="sv2c" data-t="sev_3">Сильно</label></div></div></div>
+          <div class="sev-row" data-for="sym5" data-k="pulse_awareness" style="display:none;"><div class="sev-name" data-t="sym_palp">💓 Ощутимое сердцебиение</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_pulse_awareness" id="sv5a" value="1"><label for="sv5a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_pulse_awareness" id="sv5b" value="2"><label for="sv5b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_pulse_awareness" id="sv5c" value="3"><label for="sv5c" data-t="sev_3">Сильно</label></div></div></div>
+          <div class="sev-row" data-for="sym6" data-k="movement_stiff" style="display:none;"><div class="sev-name" data-t="sym_joint">🦴 Скованность движений</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_movement_stiff" id="sv6a" value="1"><label for="sv6a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_movement_stiff" id="sv6b" value="2"><label for="sv6b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_movement_stiff" id="sv6c" value="3"><label for="sv6c" data-t="sev_3">Сильно</label></div></div></div>
+          <div class="sev-row" data-for="sym11" data-k="irritable_day" style="display:none;"><div class="sev-name" data-t="sym_irrit">😣 Раздражительность</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_irritable_day" id="sv11a" value="1"><label for="sv11a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_irritable_day" id="sv11b" value="2"><label for="sv11b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_irritable_day" id="sv11c" value="3"><label for="sv11c" data-t="sev_3">Сильно</label></div></div></div>
         </div>
       </div>
       <div class="btn-row">
@@ -4987,6 +5018,12 @@ const _SYMK={
   sym_numb:{en:"⚡ Numbness or tingling",ru:"⚡ Онемение или покалывание",uk:"⚡ Оніміння або поколювання",es:"⚡ Entumecimiento u hormigueo",de:"⚡ Taubheit oder Kribbeln",pt:"⚡ Dormência ou formigamento",fr:"⚡ Engourdissement ou picotements",pl:"⚡ Drętwienie lub mrowienie",it:"⚡ Intorpidimento o formicolio",he:"⚡ נימול או עקצוץ",ja:"⚡ しびれ・チクチク感",ko:"⚡ 저림 또는 따끔거림"},
   sym_nothing:{en:"✨ Nothing notable",ru:"✨ Ничего особенного",uk:"✨ Нічого особливого",es:"✨ Nada en especial",de:"✨ Nichts Besonderes",pt:"✨ Nada de especial",fr:"✨ Rien de notable",pl:"✨ Nic szczególnego",it:"✨ Niente di particolare",he:"✨ שום דבר מיוחד",ja:"✨ 特になし",ko:"✨ 특별한 것 없음"},
 };
+// 2026-12-16: дневная «Раздражительность» и сила 4 отметок (вопросы v2)
+_SYMK.sym_irrit={en:"😣 Irritability",ru:"😣 Раздражительность",uk:"😣 Дратівливість",es:"😣 Irritabilidad",de:"😣 Reizbarkeit",pt:"😣 Irritabilidade",fr:"😣 Irritabilité",pl:"😣 Drażliwość",it:"😣 Irritabilità",he:"😣 עצבנות",ja:"😣 イライラ",ko:"😣 짜증"};
+_SYMK.sev_q={en:"How strong?",ru:"Насколько сильно?",uk:"Наскільки сильно?",es:"¿Con qué intensidad?",de:"Wie stark?",pt:"Com que intensidade?",fr:"Avec quelle intensité\u00a0?",pl:"Jak mocno?",it:"Quanto forte?",he:"עד כמה חזק?",ja:"どのくらい強い？",ko:"얼마나 심한가요?"};
+_SYMK.sev_1={en:"Mild",ru:"Слабо",uk:"Слабко",es:"Leve",de:"Leicht",pt:"Leve",fr:"Léger",pl:"Słabo",it:"Lieve",he:"קל",ja:"軽い",ko:"약함"};
+_SYMK.sev_2={en:"Moderate",ru:"Заметно",uk:"Помітно",es:"Moderado",de:"Mittel",pt:"Moderado",fr:"Modéré",pl:"Umiarkowanie",it:"Moderato",he:"בינוני",ja:"中くらい",ko:"보통"};
+_SYMK.sev_3={en:"Strong",ru:"Сильно",uk:"Сильно",es:"Fuerte",de:"Stark",pt:"Forte",fr:"Fort",pl:"Mocno",it:"Forte",he:"חזק",ja:"強い",ko:"심함"};
 Object.keys(_SYMK).forEach(function(k){Object.keys(_SYMK[k]).forEach(function(l){if(!T[l])T[l]={};T[l][k]=_SYMK[k][l];});});
 // «Физическая активность» = VIO 1:1 (гейты: не тренируюсь → без частоты/самочувствия)
 const _ACTK={
@@ -7252,6 +7289,7 @@ function _saveDaily(){
       // Раньше тут стоял getElementById('stress') на несуществующий id → всегда null, недельный/месячный
       // тренд стресса молча не считался. Мапим категорию на число (0–10), чтобы тренд снова работал.
       stress:(function(){var v=getRadio('stress');return v==='high'?9:v==='mild'?5:v==='no'?2:null;})(), alc:getRadio('alc'), swin:(function(){ try{ return _sleepWinToday(); }catch(e){ return null; } })(),   // окно сна с прибора → «Ритм сна» (sleepreg.js)
+      sym:(typeof _symSev==='function'?_symSev():{}), qv:VIALP_Q_VER,   // 2026-12-16: 4 отметки «Сигналов тела» с силой 1–3 (null = сила не указана); qv — версия вопросов, без qv = v1
       phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),   // 2026-11-24: 2 вопроса PHQ (раз в 2 недели) — для заметки «к врачу» под шагами настроения
       cmp_delta:window._cmpDeltaToday||null,   // «лучше/так же/хуже» по жалобе — из этого недельный разбор считает траекторию
       move_today:getRadio('move_today'), train_zone:_trainZones(), sore:getRadio('sore'), sore_note:(typeof _soreNote==='function'?_soreNote():''),   // движение вчера — история для «что делать сегодня»
@@ -9016,6 +9054,7 @@ function _isDailyField(el){
   if(el.name&&_DAILY_RADIO.indexOf(el.name)>=0)return true;
   if(el.id&&_DAILY_VAL.indexOf(el.id)>=0)return true;
   if(el.id&&/^(sym|gi|cort)\d/.test(el.id))return true;   // симптомы/пищеварение/кортизол-паттерн «сегодня» (sym1-9, gi1-5, cort2-7)
+  if(el.name&&el.name.indexOf('symsev_')===0)return true;   // сила симптома «сегодня» (2026-12-16)
   if(el.id==='crav1')return true;                          // тяга к сладкому «сегодня»
   if(el.id&&el.id.indexOf('ev_')===0)return true;
   if(el.id==='sore_note')return true;                         // «где и как болит» — про сегодня
@@ -9304,6 +9343,37 @@ function setEnergy(n){
 function _symChange(inp){
   if(inp.value==='nothing'){ if(inp.checked){ document.querySelectorAll('#s3-sym input[type=checkbox]').forEach(function(c){ if(c!==inp)c.checked=false; }); } }
   else if(inp.checked){ var nb=document.getElementById('sym7'); if(nb)nb.checked=false; }
+  _symSevSync();
+}
+// ══ СИЛА СИМПТОМА + ВЕРСИЯ ВОПРОСОВ (2026-12-16) ══════════════════════════════════════════════
+// Подготовка к сверке с MRS (VIA-L-Исследование/СВЕРКА-MRS.md): 4 области, каждая — отдельная отметка
+// со своей силой 1–3. Версии вопросов «Сигналы тела»:
+//   v1 (до 2026-12-16) — тревога/сердцебиение/скованность только галочкой; раздражительности в дне нет;
+//       в vialp_daily симптомов не было вовсе.
+//   v2 (с 2026-12-16) — + «Раздражительность» в дне; у 4 отметок сила 1–3 (null = «есть, сила не указана»).
+// Пишется в каждую дневную запись (qv). Старые записи без qv = v1; их «да» в силу НЕ превращаем.
+// history.anxiety намеренно осталось 7/1 по галочке — недельные/квартальные тренды не смешивают версии.
+var VIALP_Q_VER=2;
+var _SEV_IDS={sym2:'restless_mind',sym5:'pulse_awareness',sym6:'movement_stiff',sym11:'irritable_day'};
+function _symSevSync(){
+  var box=document.getElementById('sym-sev'); if(!box) return;
+  var any=false;
+  box.querySelectorAll('.sev-row').forEach(function(r){
+    var c=document.getElementById(r.getAttribute('data-for')), on=!!(c&&c.checked);
+    r.style.display=on?'':'none'; if(on) any=true;
+    if(!on) r.querySelectorAll('input[type=radio]').forEach(function(x){ x.checked=false; });   // снятая галочка — сила не остаётся
+  });
+  box.style.display=any?'':'none';
+}
+// {ключ: 1|2|3|null} — только отмеченные из 4; пустой объект = ни одной из 4 сегодня.
+function _symSev(){
+  var o={};
+  Object.keys(_SEV_IDS).forEach(function(id){
+    var c=document.getElementById(id); if(!c||!c.checked) return;
+    var k=_SEV_IDS[id], v=getRadio('symsev_'+k);
+    o[k]=(v==='1'||v==='2'||v==='3')?+v:null;
+  });
+  return o;
 }
 // «Движение вчера» = силовая → спросить, какие мышцы работали (правило «вчера → сегодня нельзя»).
 // Не силовая — прячем подвопрос и снимаем отметки, чтобы в разбор не ушла зона без тренировки. 2026-09-18
@@ -12381,6 +12451,9 @@ function _showResultsInner(){
     deep:getRadio('deep'),wake:getRadio('wake'),
     rhr:+document.getElementById('rhr').value,   // rhr_comp удалён 2026-07-17 вместе со шкалой (15-сек модель)
     symptoms:getChecked(['sym1','sym2','sym3','sym4','sym5','sym6','sym7','sym8','sym9','sym10']),
+    // Сила 4 отметок + версия вопросов (2026-12-16). sym11 «Раздражительность» в symptoms НЕ кладём: воркер
+    // этот код не знает, а symptoms считает индекс (sc) — см. irritability_day ниже.
+    sym_sev:(typeof _symSev==='function'?_symSev():{}), qv:VIALP_Q_VER,
     sleep_breathing:getChecked(['slb1','slb2','slb3']),
     energy:+document.getElementById('energy').value,
     energy_source:(window.__normalFlag&&window.__normalFlag['energy'])||null,
@@ -12453,8 +12526,13 @@ function _showResultsInner(){
     resp_rate:+document.getElementById('resp_rate').value,
     // производные из чеклиста «Сигналы тела» (отдельных инпутов mood/anxiety в PRO нет)
     mood:(document.getElementById('sym4')&&document.getElementById('sym4').checked)?'swings':'stable',
+    // anxiety остаётся 7/1 по галочке и при вопросах v2 (2026-12-16): оно копится в vialp_history и в трендах
+    // недели/месяца/квартала — сменить шкалу значит сравнить старые ответы с новыми. Сила — в sym_sev.
     anxiety:(document.getElementById('sym2')&&document.getElementById('sym2').checked)?7:1,
     irritability:(document.getElementById('hmy_irrit')&&document.getElementById('hmy_irrit').checked)?'high':'none',
+    // Дневная «Раздражительность» (sym11, вопросы v2) — ОТДЕЛЬНОЕ поле: irritability двигает индекс и qol, а они
+    // копятся в vialp_history → тренды сравнили бы дни до и после 2026-12-16. Воркер это поле пока не читает.
+    irritability_day:(document.getElementById('sym11')&&document.getElementById('sym11').checked)?'yes':null,
     cycle_status:getRadio('cycle_status'),
     heavy_period:(getRadio('cycle_status')==='absent'?null:getRadio('heavy_period')),
     last_period:(function(){var ci=cycleInfo();if(ci)return ci.daysSince>365?'year':ci.daysSince>90?'months':'recent';var ph=getRadio('phase');return ph==='post'?'year':ph==='meno'?'months':'recent';})(),
