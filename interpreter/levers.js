@@ -95,10 +95,13 @@
   //   ES 024 — sanidad.gob.es/linea024 · FR 3114 — info.gouv.fr · DE 0800 111 0 111 TelefonSeelsorge — familienportal.de ·
   //   PL 116 123 — gov.pl · GB 116 123 Samaritans — samaritans.org · US 988 / 911 — samhsa.gov · KR 109 — korea.kr ·
   //   BR 188 CVV — senado.leg.br · IL 1201 ERAN — eran.org.il · 112 — единый номер ЕС (europa.eu).
-  // Не подтверждено (IT, PT, UA, JP, RU и прочие) → своего номера нет: в ЕС — только 112, вне ЕС — общая фраза.
+  // Не подтверждено (IT, PT, UA, JP, RU и прочие) → своего номера нет: в ЕС и в Украине — только 112, иначе общая фраза.
+  // Украина: 7333 Lifeline Ukraine есть в официальных списках, но на lifelineukraine.com объявление о приостановке
+  // работы (2026-12-16) → не добавляем; перепроверка — tasks/TODO.md. 112 в Украине — единый номер экстренной помощи.
   // Новую страну добавлять ТОЛЬКО после проверки на официальном сайте.
   var NUM = { ES:'024', FR:'3114', DE:'0800 111 0 111', PL:'116 123', GB:'116 123', US:'988 · 911', KR:'109', BR:'188', IL:'1201' };
   var LIST = ['ES','FR','DE','PL','GB','US','KR','BR','IL'];   // страны со сверенным номером — для выбора в профиле
+  var N112 = ['UA'];   // вне ЕС, но 112 работает (владелец 2026-12-16)
   var EU = ['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GR','HR','HU','IE','IT','LT','LU','LV','MT','NL','PL','PT','RO','SE','SI','SK'];
   // Часовой пояс → страна. Все пояса каждой страны, включая старые имена-синонимы (Europe/Kiev, Asia/Tel_Aviv, US/*, Brazil/*).
   var TZ = {
@@ -141,7 +144,7 @@
   function crisisNums(){
     var c = country(), n = [];
     if (NUM[c]) n.push(NUM[c]);
-    if (c === 'EU' || EU.indexOf(c) >= 0) n.push('112');
+    if (c === 'EU' || EU.indexOf(c) >= 0 || N112.indexOf(c) >= 0) n.push('112');
     return n.join(' · ');
   }
   function crisisTel(){ var x = crisisNums(); return x ? ' ☎ ' + x : ''; }
