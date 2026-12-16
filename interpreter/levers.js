@@ -88,34 +88,90 @@
   //   notes — предостережения под шагами из-за лекарств и состояний (тексты NOTE, ×12).
   // Пороги анализов — в канонических единицах «Анализов» (ммоль/л, %, мл/мин).
   // Предостережения под шагами (fit → notes). Фиксированный текст: без доз, без запретов вместо врача.
-  // ── Номер помощи по стране (2026-12-16) — к заметке 'phq'. Страна — по часовому поясу устройства (без геолокации).
+  // ── Номер помощи по стране (2026-12-16) — к заметке 'phq' и к строке о настроении в «На что обратить внимание».
+  // СТРАНА ≠ ЯЗЫК. Порядок: 1) выбор человека в профиле (localStorage vial_country); 2) часовой пояс устройства;
+  // 3) регион телефона (ru-ES → ES) — только если пояс не географический (UTC). Пояс раньше региона: регион часто совпадает с языком (ru-RU у живущей в Испании).
   // КАЖДЫЙ номер сверен с официальной страницей 2026-12-16 (список ссылок — VIA-L-Исследование/СВЕРКА-MRS.md):
   //   ES 024 — sanidad.gob.es/linea024 · FR 3114 — info.gouv.fr · DE 0800 111 0 111 TelefonSeelsorge — familienportal.de ·
   //   PL 116 123 — gov.pl · GB 116 123 Samaritans — samaritans.org · US 988 / 911 — samhsa.gov · KR 109 — korea.kr ·
   //   BR 188 CVV — senado.leg.br · IL 1201 ERAN — eran.org.il · 112 — единый номер ЕС (europa.eu).
-  // Не подтверждено (IT, PT, UA, JP, RU и прочие) → номера нет, остаётся общая фраза из текста заметки.
+  // Не подтверждено (IT, PT, UA, JP, RU и прочие) → своего номера нет: в ЕС — только 112, вне ЕС — общая фраза.
   // Новую страну добавлять ТОЛЬКО после проверки на официальном сайте.
-  var EU112 = /^(Europe\/(Madrid|Paris|Berlin|Busingen|Warsaw|Rome|Lisbon|Vienna|Brussels|Amsterdam|Luxembourg|Dublin|Prague|Bratislava|Budapest|Ljubljana|Zagreb|Athens|Sofia|Bucharest|Helsinki|Stockholm|Copenhagen|Tallinn|Riga|Vilnius|Malta|Nicosia)|Atlantic\/(Canary|Madeira|Azores)|Africa\/Ceuta|Asia\/Nicosia)$/;
-  var TEL = [
-    [/^(Europe\/Madrid|Atlantic\/Canary|Africa\/Ceuta)$/, '024'],
-    [/^Europe\/Paris$/, '3114'],
-    [/^Europe\/(Berlin|Busingen)$/, '0800 111 0 111'],
-    [/^Europe\/Warsaw$/, '116 123'],
-    [/^Europe\/London$/, '116 123'],
-    [/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Menominee|Metlakatla|Nome|Sitka|Yakutat|North_Dakota)|Pacific\/Honolulu)/, '988 · 911'],
-    [/^Asia\/Seoul$/, '109'],
-    [/^America\/(Sao_Paulo|Bahia|Fortaleza|Recife|Belem|Manaus|Cuiaba|Campo_Grande|Porto_Velho|Boa_Vista|Rio_Branco|Noronha|Maceio|Araguaina|Santarem|Eirunepe)$/, '188'],
-    [/^Asia\/(Jerusalem|Tel_Aviv)$/, '1201']
-  ];
-  function crisisNums(){
+  var NUM = { ES:'024', FR:'3114', DE:'0800 111 0 111', PL:'116 123', GB:'116 123', US:'988 · 911', KR:'109', BR:'188', IL:'1201' };
+  var LIST = ['ES','FR','DE','PL','GB','US','KR','BR','IL'];   // страны со сверенным номером — для выбора в профиле
+  var EU = ['AT','BE','BG','CY','CZ','DE','DK','EE','ES','FI','FR','GR','HR','HU','IE','IT','LT','LU','LV','MT','NL','PL','PT','RO','SE','SI','SK'];
+  // Часовой пояс → страна. Все пояса каждой страны, включая старые имена-синонимы (Europe/Kiev, Asia/Tel_Aviv, US/*, Brazil/*).
+  var TZ = {
+    ES:['Europe/Madrid','Atlantic/Canary','Africa/Ceuta'],
+    FR:['Europe/Paris'], DE:['Europe/Berlin','Europe/Busingen'], PL:['Europe/Warsaw','Poland'],
+    GB:['Europe/London','Europe/Belfast','GB','GB-Eire'],
+    US:['America/New_York','America/Chicago','America/Denver','America/Phoenix','America/Los_Angeles','America/Anchorage','America/Adak',
+        'America/Detroit','America/Boise','America/Juneau','America/Sitka','America/Yakutat','America/Nome','America/Metlakatla','America/Menominee',
+        'America/Indianapolis','America/Fort_Wayne','America/Knox_IN','America/Louisville','America/Atka','America/Shiprock','Navajo','Pacific/Honolulu',
+        'EST5EDT','CST6CDT','MST7MDT','PST8PDT'],
+    KR:['Asia/Seoul','ROK'],
+    BR:['America/Sao_Paulo','America/Bahia','America/Fortaleza','America/Recife','America/Belem','America/Manaus','America/Cuiaba','America/Campo_Grande',
+        'America/Porto_Velho','America/Boa_Vista','America/Rio_Branco','America/Noronha','America/Maceio','America/Araguaina','America/Santarem',
+        'America/Eirunepe','America/Porto_Acre'],
+    IL:['Asia/Jerusalem','Asia/Tel_Aviv','Israel'],
+    UA:['Europe/Kyiv','Europe/Kiev','Europe/Uzhgorod','Europe/Zaporozhye','Europe/Simferopol'],
+    IT:['Europe/Rome'], PT:['Europe/Lisbon','Atlantic/Madeira','Atlantic/Azores','Portugal'], AT:['Europe/Vienna'], BE:['Europe/Brussels'],
+    NL:['Europe/Amsterdam'], LU:['Europe/Luxembourg'], IE:['Europe/Dublin','Eire'], CZ:['Europe/Prague'], SK:['Europe/Bratislava'],
+    HU:['Europe/Budapest'], SI:['Europe/Ljubljana'], HR:['Europe/Zagreb'], GR:['Europe/Athens'], BG:['Europe/Sofia'], RO:['Europe/Bucharest'],
+    FI:['Europe/Helsinki'], SE:['Europe/Stockholm'], DK:['Europe/Copenhagen'], EE:['Europe/Tallinn'], LV:['Europe/Riga'], LT:['Europe/Vilnius'],
+    MT:['Europe/Malta'], CY:['Asia/Nicosia','Europe/Nicosia','Asia/Famagusta']
+  };
+  var TZPRE = [[/^America\/(Indiana|Kentucky|North_Dakota)\//,'US'], [/^US\//,'US'], [/^Brazil\//,'BR']];   // группы поясов целиком
+  function tzCountry(tz){
+    for (var c in TZ) if (TZ[c].indexOf(tz) >= 0) return c;
+    for (var i = 0; i < TZPRE.length; i++) if (TZPRE[i][0].test(tz)) return TZPRE[i][1];
+    return '';
+  }
+  function autoCountry(){
     var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-    var n = [];
-    for (var i = 0; i < TEL.length; i++) if (TEL[i][0].test(tz)) { n.push(TEL[i][1]); break; }
-    if (EU112.test(tz)) n.push('112');
+    var c = tzCountry(tz); if (c) return c;
+    // Регион телефона — ТОЛЬКО если пояс ни о чём не говорит (UTC/Etc/пусто). Географический пояс другой страны
+    // (Europe/Moscow) — это страна без сверенного номера, а не повод взять регион (en-US в Москве дал бы 988).
+    if (tz && !/^(Etc\/|UTC$|GMT$|Universal$|Zulu$)/.test(tz)) return '';
+    try { var m = /^[a-z]{2,3}[-_]([A-Z]{2})\b/.exec(navigator.language || ''); if (m) return m[1]; } catch (e) {}
+    return '';
+  }
+  function chosenCountry(){ try { return localStorage.getItem('vial_country') || ''; } catch (e) { return ''; } }
+  function country(){ return chosenCountry() || autoCountry(); }   // 'EU' = другая страна ЕС, 'XX' = другая страна
+  function crisisNums(){
+    var c = country(), n = [];
+    if (NUM[c]) n.push(NUM[c]);
+    if (c === 'EU' || EU.indexOf(c) >= 0) n.push('112');
     return n.join(' · ');
   }
   function crisisTel(){ var x = crisisNums(); return x ? ' ☎ ' + x : ''; }
-  window.vialCrisisNums = crisisNums;   // разбор: воркер дописывает номер к строке о настроении (2026-12-16)
+  window.vialCrisisNums = crisisNums;   // разбор: строка о настроении в «На что обратить внимание» + воркер
+  window.vialTzCountry = tzCountry;      // для проверки поясов
+  // Выбор страны в «Профиль → Изменить профиль» (#prof-country). Названия стран — Intl.DisplayNames на языке приложения.
+  var CUI = {
+    lbl:{ru:'Страна для номеров помощи',uk:'Країна для номерів допомоги',en:'Country for helpline numbers',es:'País para los teléfonos de ayuda',de:'Land für Hilfe-Telefonnummern',pt:'País para os números de ajuda',fr:'Pays pour les numéros d’aide',pl:'Kraj dla numerów pomocy',it:'Paese per i numeri di aiuto',he:'מדינה למספרי עזרה',ja:'相談窓口の国',ko:'도움 전화번호 국가'},
+    auto:{ru:'Автоматически',uk:'Автоматично',en:'Automatic',es:'Automático',de:'Automatisch',pt:'Automático',fr:'Automatique',pl:'Automatycznie',it:'Automatico',he:'אוטומטי',ja:'自動',ko:'자동'},
+    none:{ru:'не определена',uk:'не визначено',en:'not detected',es:'no detectado',de:'nicht erkannt',pt:'não detectado',fr:'non détecté',pl:'nie wykryto',it:'non rilevato',he:'לא זוהתה',ja:'未判定',ko:'감지 안 됨'},
+    eu:{ru:'Другая страна ЕС',uk:'Інша країна ЄС',en:'Another EU country',es:'Otro país de la UE',de:'Anderes EU-Land',pt:'Outro país da UE',fr:'Autre pays de l’UE',pl:'Inny kraj UE',it:'Altro paese UE',he:'מדינה אחרת באיחוד האירופי',ja:'その他のEU加盟国',ko:'기타 EU 국가'},
+    xx:{ru:'Другая страна',uk:'Інша країна',en:'Another country',es:'Otro país',de:'Anderes Land',pt:'Outro país',fr:'Autre pays',pl:'Inny kraj',it:'Altro paese',he:'מדינה אחרת',ja:'その他の国',ko:'기타 국가'}
+  };
+  function cName(c, lang){
+    try { return new Intl.DisplayNames([lang], { type:'region' }).of(c) || c; } catch (e) { return c; }
+  }
+  function countryUI(lang){
+    var el = document.getElementById('prof-country'); if (!el) return;
+    lang = lang || 'en';
+    var a = autoCountry(), cur = chosenCountry();
+    var o = '<option value="">' + esc(tx(CUI.auto, lang) + ' — ' + (a ? cName(a, lang) : tx(CUI.none, lang))) + '</option>'
+      + LIST.map(function(c){ return '<option value="' + c + '">' + esc(cName(c, lang) + ' · ' + NUM[c]) + '</option>'; }).join('')
+      + '<option value="EU">' + esc(tx(CUI.eu, lang)) + ' · 112</option>'
+      + '<option value="XX">' + esc(tx(CUI.xx, lang)) + '</option>';
+    el.innerHTML = '<label class="manual-label" for="prof-country-sel">' + esc(tx(CUI.lbl, lang)) + '</label>'
+      + '<select id="prof-country-sel" class="manual-input" style="width:100%;text-align:left;letter-spacing:0;text-transform:none;" '
+      + 'onchange="try{if(this.value)localStorage.setItem(\'vial_country\',this.value);else localStorage.removeItem(\'vial_country\');}catch(e){}">' + o + '</select>';
+    el.querySelector('select').value = cur;
+  }
+  window.vialCountryUI = countryUI;
   var NOTE = {
     gluc:{ru:'Вы принимаете препараты от диабета: при новой нагрузке сахар может снижаться сильнее обычного. Держите под рукой быстрый перекус, а при слабости или дрожи остановитесь.',
       uk:'Ви приймаєте препарати від діабету: при новому навантаженні цукор може знижуватися сильніше, ніж зазвичай. Тримайте під рукою швидкий перекус, а при слабкості чи тремтінні зупиніться.',

@@ -17,6 +17,8 @@
      блока, и только потом появлялась утренняя карточка. Прячем эти две поверхности до маршрутизации;
      класс снимается в _start (и по страховочному таймеру, если скрипт упал — иначе экран пустой). -->
 <style>body.booting main,body.booting .hero{visibility:hidden !important;}</style>
+<!-- Разбор: направление по тексту, не по языку интерфейса (см. _renderAnalysis, 2026-12-16) -->
+<style>.an-bidi p,.an-bidi li,.an-bidi div,.an-bidi h1,.an-bidi h2,.an-bidi h3,.an-bidi h4,.an-bidi summary,.an-bidi blockquote{unicode-bidi:plaintext;text-align:start;}</style>
 <!-- PWA (устанавливаемость на телефон до нативной сборки; service worker ОБЩИЙ с EXPERT —
      scope /interpreter/ один на двоих, второй воркер вытеснил бы первый) -->
 <link rel="manifest" href="via-l.webmanifest">
@@ -3350,6 +3352,8 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
         </div>
       </div>
       <div id="prof-err" style="font-size:var(--fs-cap);color:var(--alert);margin-top:8px;display:none;" data-t="prof_err">Укажите возраст, вес и рост</div>
+      <!-- Страна для номеров помощи (2026-12-16): не язык. Заполняет levers.js (vialCountryUI), хранится только на устройстве. -->
+      <div id="prof-country" class="manual-field" style="margin-top:12px;"></div>
       </div><!-- /карточка «Ваш профиль» -->
 
   </div>
@@ -5441,6 +5445,7 @@ function setLang(l){
   try{ if(T&&T.en&&T.en.compat_note===undefined){ var _CMP={ru:'В мобильном приложении данные этих трекеров могут подключаться через Apple Health или Health Connect, если устройство синхронизируется с приложением здоровья на телефоне.',uk:'У мобільному застосунку дані цих трекерів можуть підключатися через Apple Health або Health Connect, якщо пристрій синхронізується з застосунком здоров’я на телефоні.',en:'In the mobile app, these trackers can connect via Apple Health or Health Connect if your device syncs with your phone’s health app.',es:'En la app móvil, estos rastreadores pueden conectarse mediante Apple Health o Health Connect si tu dispositivo se sincroniza con la app de salud de tu teléfono.',de:'In der mobilen App können sich diese Tracker über Apple Health oder Health Connect verbinden, wenn dein Gerät mit der Gesundheits-App deines Telefons synchronisiert.',pt:'No app móvel, esses rastreadores podem conectar via Apple Health ou Health Connect se o seu dispositivo sincronizar com o app de saúde do seu telefone.',fr:'Dans l’app mobile, ces trackers peuvent se connecter via Apple Health ou Health Connect si votre appareil se synchronise avec l’app santé de votre téléphone.',pl:'W aplikacji mobilnej te trackery mogą łączyć się przez Apple Health lub Health Connect, jeśli urządzenie synchronizuje się z aplikacją zdrowia w telefonie.',it:'Nell’app mobile, questi tracker possono collegarsi tramite Apple Health o Health Connect se il dispositivo si sincronizza con l’app salute del telefono.',he:'באפליקציה לנייד, הטרקרים האלה יכולים להתחבר דרך Apple Health או Health Connect אם המכשיר מסתנכרן עם אפליקציית הבריאות בטלפון.',ja:'モバイルアプリでは、デバイスがスマホの健康アプリと同期していれば、これらのトラッカーは Apple Health または Health Connect 経由で連携できます。',ko:'모바일 앱에서는 기기가 휴대폰의 건강 앱과 동기화되면 이 트래커들을 Apple Health 또는 Health Connect를 통해 연결할 수 있습니다.'}; Object.keys(_CMP).forEach(function(k){ if(T[k])T[k].compat_note=_CMP[k]; }); } }catch(e){}
   lang=l;
   localStorage.setItem('vial_lang', l);
+  try{ if(window.vialCountryUI) vialCountryUI(l); }catch(e){}   // страна для номеров помощи — подписи на языке приложения
   try{ _gadSync(l); }catch(e){}   // GAD-2 — только на языке с официальным текстом (2026-12-16)
   try{ if(window.vialBottomNav) vialBottomNav.setLang(l); }catch(e){}   // нижняя строка — bottom-nav.js
   try{ if(window.vialSp) vialSp.setLang(l); }catch(e){}   // вкладка «Специалист» (specialist.js)
@@ -15079,7 +15084,11 @@ function _splitActions(det){
   return {act:act.join('\n').trim(), rest:out.join('\n').trim()};
 }
 
-function _renderAnalysis(raw){
+// Направление текста разбора — по самому тексту, а не по языку интерфейса (2026-12-16): при иврите в интерфейсе
+// русский разбор шёл справа налево, точка вставала в начало строки. dir="auto" на обёртке + unicode-bidi:plaintext
+// на каждом абзаце — каждый абзац сам выбирает направление по своим буквам (иврит → справа, кириллица → слева).
+function _renderAnalysis(raw){ return '<div dir="auto" class="an-bidi">'+_renderAnalysisDir(raw)+'</div>'; }
+function _renderAnalysisDir(raw){
   // Пробный разбор помечаем в САМОМ рендере: так пометка появляется везде, где показывается текст
   // (карточка разбора, лента дня, глава «Разбор дня», печать) — без правки каждого места. 2026-09-17.
   if(typeof _isTrial==='function' && _isTrial()) return _renderAnalysisInner(raw)+_trialOffer();   // 1-й пробный день — карточка предложения, дальше короткая строка
@@ -15660,6 +15669,7 @@ window.vialGoSpec=function(want){
 <script src="intake.js"></script>
 <script src="therapy.js"></script><!-- «Моя терапия» (МГТ): до/после 4-8-12 недель, дневник, контрольный визит (2026-12-03) -->
 <script src="levers.js"></script>
+<script>try{ if(window.vialCountryUI) vialCountryUI(typeof lang!=='undefined'?lang:'en'); }catch(e){}</script>
 <script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="hypnosis.js"></script><script src="pelvic.js"></script><script src="wplan.js"></script><script src="ftest.js"></script><script src="recover.js"></script><script src="screen.js"></script><script src="cycles.js"></script><script src="sleepreg.js"></script><script src="year.js"></script><script src="labfollow.js"></script><script src="gut.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
 <script src="duo.js"></script><!-- «Вдвоём» (2026-10-15): включено владельцем 2026-10-15 вместе с парой у специалиста -->
 <script src="doctor-visit.js"></script><!-- «Подготовка к визиту»: карточка к врачу, акцент на «Сегодня» (2026-11-06) -->
