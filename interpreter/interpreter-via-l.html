@@ -17,8 +17,6 @@
      блока, и только потом появлялась утренняя карточка. Прячем эти две поверхности до маршрутизации;
      класс снимается в _start (и по страховочному таймеру, если скрипт упал — иначе экран пустой). -->
 <style>body.booting main,body.booting .hero{visibility:hidden !important;}</style>
-<!-- Разбор: направление по тексту, не по языку интерфейса (см. _renderAnalysis, 2026-12-16) -->
-<style>.an-bidi p,.an-bidi li,.an-bidi div,.an-bidi h1,.an-bidi h2,.an-bidi h3,.an-bidi h4,.an-bidi summary,.an-bidi blockquote{unicode-bidi:plaintext;text-align:start;}</style>
 <!-- PWA (устанавливаемость на телефон до нативной сборки; service worker ОБЩИЙ с EXPERT —
      scope /interpreter/ один на двоих, второй воркер вытеснил бы первый) -->
 <link rel="manifest" href="via-l.webmanifest">
@@ -2373,7 +2371,7 @@ body.card-open #langDropdown{display:none;}
 .rd-step.open .rd-meal.now{color:var(--gold-lt);}
 /* шаг 2: заголовок всего шага — «На что это похоже», внутренний «Разбор дня от VIA-L» не нужен; фигура — только пока идёт разбор */
 #rdSB2 .rd-analysis:not(.ai-scanning) .rd-analysis-fig{display:none;}   /* 2026-10-15 владелец: пока разбор готовится — мерцающий силуэт виден, готов — уходит */
-#rdSB2 .ai-intro-head>.ai-subh:first-child{display:none;}
+#rdSB2 .ai-intro-head>.ai-subh:first-child,#rdSB2 .ai-intro-head>div>.ai-subh:first-child{display:none;}   /* абзацы разбора теперь в <div dir="auto"> (2026-12-16) */
 #rdSB2 .rd-analysis .rd-card-t .rd-ct-ic,#rdSB2 .rd-analysis .rd-card-t>span[data-t="rd_analysis_title"]{display:none;}
 #rdSB2 .rd-analysis .rd-card-t{display:flex;justify-content:flex-end;margin-bottom:4px;min-height:0;}
 .rd-end{display:block;height:1px;}
@@ -5716,7 +5714,7 @@ function _rdPlanBuild(box){
       // начало совета до « — » (или первое предложение) — жирной строкой, остальное «зачем» (2026-11-01)
       var _k=tx.indexOf(' — '); if(_k<8||_k>90){ _k=tx.search(/[.!?](\s|$)/); if(_k>=8&&_k<=90) _k++; else _k=-1; }
       var _t=_k>0?tx.slice(0,_k).replace(/[.:]$/,''):'', _r=_k>0?tx.slice(_k).replace(/^\s*—\s*/,'').trim():tx;
-      items.push('<div class="rd-plan-it"><div class="rd-plan-tx"><span>'+(_t?'<b class="rd-plan-t">'+_esc(_t)+'</b> ':'')+_esc(_r)+'</span></div></div>');
+      items.push('<div class="rd-plan-it"><div class="rd-plan-tx"><span dir="auto">'+(_t?'<b class="rd-plan-t">'+_esc(_t)+'</b> ':'')+_esc(_r)+'</span></div></div>');
     });
     act.remove();
     var more=sec.querySelector('.ai-sec-more');
@@ -15084,16 +15082,16 @@ function _splitActions(det){
   return {act:act.join('\n').trim(), rest:out.join('\n').trim()};
 }
 
-// Направление текста разбора — по самому тексту, а не по языку интерфейса (2026-12-16): при иврите в интерфейсе
-// русский разбор шёл справа налево, точка вставала в начало строки. dir="auto" на обёртке + unicode-bidi:plaintext
-// на каждом абзаце — каждый абзац сам выбирает направление по своим буквам (иврит → справа, кириллица → слева).
-function _renderAnalysis(raw){ return '<div dir="auto" class="an-bidi">'+_renderAnalysisDir(raw)+'</div>'; }
-function _renderAnalysisDir(raw){
+function _renderAnalysis(raw){
   // Пробный разбор помечаем в САМОМ рендере: так пометка появляется везде, где показывается текст
   // (карточка разбора, лента дня, глава «Разбор дня», печать) — без правки каждого места. 2026-09-17.
   if(typeof _isTrial==='function' && _isTrial()) return _renderAnalysisInner(raw)+_trialOffer();   // 1-й пробный день — карточка предложения, дальше короткая строка
   return _renderAnalysisInner(raw);
 }
+// Абзацы разбора — dir="auto" (2026-12-16): направление по буквам самого текста, а не по языку интерфейса
+// (при иврите русский разбор шёл справа налево, точка в начале строки). Только на текст: кнопки и шапки
+// остаются в направлении страницы (обёртка dir="auto" на весь блок увела кнопки влево).
+function _mdDir(t){ return '<div dir="auto">'+_mdOnly(t)+'</div>'; }
 function _renderAnalysisInner(raw){
   var text=(typeof _wl==='function')?_wl(String(raw==null?'':raw)):String(raw==null?'':raw);
   // Хвост [[T]] — триаж, собранный воркером. В приложении его показывает свой блок «На что
@@ -15103,7 +15101,7 @@ function _renderAnalysisInner(raw){
   // так триаж и потерялся у клиента 25.08). В сохранённом тексте и в кабинете строки остаются.
   var _t=text.indexOf('[[T]]'); if(_t>=0) text=text.slice(0,_t).replace(/\s+$/,'');
   text=text.replace(/\[\[(?![SDT]\]\])[A-Z][A-Z0-9_-]*\]\]/g,'');   // ИИ изредка выдумывает свои метки ([[D-END]] у владельца 2026-12-15) — клиенту не показываем
-  if(text.indexOf('[[S]]')<0) return _mdOnly(text);   // старый/неструктурный → обычный рендер (обратная совместимость)
+  if(text.indexOf('[[S]]')<0) return _mdDir(text);   // старый/неструктурный → обычный рендер (обратная совместимость)
   var parts=text.split(/\n?\[\[S\]\]\s*/), intro=parts.shift(), secs=[], html='';
   for(var i=0;i<parts.length;i++){
     var ds=parts[i].split(/\n?\[\[D\]\]\s*\n?/), headsum=ds[0]||'', det=(ds[1]||'').trim();
@@ -15136,7 +15134,7 @@ function _renderAnalysisInner(raw){
   var _sp=_introFull.search(/\n\s*(\*\*|#{1,3}\s|—\s|Общая карт|Загальна карт|General pict|Big pict)/i);
   if(_sp<0) _sp=_introFull.indexOf('\n\n');
   if(_sp>0){ _introHead=_introFull.slice(0,_sp).trim(); _introRest=_introFull.slice(_sp).trim(); }
-  if(_introHead) html+='<div class="ai-intro ai-intro-head">'+_mdOnly(_introHead)+'</div>';
+  if(_introHead) html+='<div class="ai-intro ai-intro-head">'+_mdDir(_introHead)+'</div>';
   var _themesHtml='';
   for(var k=0;k<secs.length;k++){
     var s=secs[k], detail=s.det, title=s.ti, icon=s.ic;
@@ -15148,16 +15146,16 @@ function _renderAnalysisInner(raw){
     // а не полотно. Раньше блок действий висел раскрытым всегда и карточка занимала два экрана.
     var _hasDet=!!(_act||_rest);
     _themesHtml+='<div class="ai-sec'+(_hasDet?' has-det':'')+(_ti?(' ai-th-'+_ti):'')+'" onclick="_secTap(this,event)">'+(pill?('<div class="ai-sec-pill-row">'+pill+'</div>'):'')+'<div class="ai-sec-h" onclick="_secHeadTap(this,event)">'+iconHtml+'<span style="flex:1;min-width:0;">'+_esc(title)+'</span>'+(_hasDet?'<i class="ph ph-caret-down ai-sec-chev" aria-hidden="true"></i>':'')+'</div>'
-      +'<div class="ai-sec-sum">'+_mdOnly(s.sum)+'</div>';
+      +'<div class="ai-sec-sum">'+_mdDir(s.sum)+'</div>';
     if(_hasDet) _themesHtml+='<button type="button" class="ai-sec-more" onclick="_toggleDetail(this,event)">'+_esc(_act?_actLbl():_moreLblTxt())+' <i class="ph ph-caret-down" aria-hidden="true"></i></button>'
       +'<div class="ai-sec-det-wrap"><div class="ai-sec-det">'
-      +(_act?('<div class="ai-sec-act">'+_mdOnly(_act)+'</div>'):'')
-      +(_rest?('<div class="ai-sec-why-h">'+_esc(_moreLblTxt())+'</div>'+_mdOnly(_rest)):'')
+      +(_act?('<div class="ai-sec-act">'+_mdDir(_act)+'</div>'):'')
+      +(_rest?('<div class="ai-sec-why-h">'+_esc(_moreLblTxt())+'</div>'+_mdDir(_rest)):'')
       +'<button type="button" class="ai-sec-coll" onclick="_secCollapse(this,event)">'+_esc(_collLbl())+' <i class="ph ph-caret-up" aria-hidden="true"></i></button></div></div>';
     _themesHtml+='</div>';
   }
   // Под кнопкой «Подробнее о разборе» — остаток вступления (Общая картина) + все темы. По умолчанию свёрнуто.
-  var _collapsed=(_introRest?'<div class="ai-intro">'+_mdOnly(_introRest)+'</div>':'')+_themesHtml;
+  var _collapsed=(_introRest?'<div class="ai-intro">'+_mdDir(_introRest)+'</div>':'')+_themesHtml;
   if(_collapsed){
     var _moreAll=L({ru:'Подробнее о разборе',uk:'Докладніше про розбір',en:'More on the analysis',es:'Más sobre el análisis',de:'Mehr zur Analyse',pt:'Mais sobre a análise',fr:'Plus sur l’analyse',pl:'Więcej o analizie',it:'Altro sull’analisi',he:'עוד על הניתוח',ja:'分析の詳細',ko:'분석 자세히'});
     html+='<div class="ai-themes-box"><button type="button" class="ai-more-all" onclick="this.parentNode.classList.toggle(\'open\')">'+_esc(_moreAll)+' <i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="ai-themes"><div class="ai-themes-in">'+_collapsed+'<div class="ai-coll-all-wrap"><button type="button" class="ai-coll-all" onclick="_collapseThemes(this,event)">'+_esc(_collLbl())+' <i class="ph ph-caret-up" aria-hidden="true"></i></button></div></div></div></div>';
