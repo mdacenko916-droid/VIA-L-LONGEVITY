@@ -24,6 +24,9 @@
     // Настроение за 2 недели (2026-12-16): PHQ-2 (позже и GAD-2) ≥ 3 — без цифр, без слова «депрессия», без диагноза.
     why_mood:{ru:'Ваши ответы о настроении за последние 2 недели — повод поговорить с врачом или психологом.',uk:'Ваші відповіді про настрій за останні 2 тижні — привід поговорити з лікарем або психологом.',en:'Your answers about mood over the last 2 weeks are a reason to talk to a doctor or psychologist.',es:'Tus respuestas sobre el ánimo de las últimas 2 semanas son motivo para hablar con un médico o psicólogo.',de:'Ihre Antworten zur Stimmung der letzten 2 Wochen sind ein Grund, mit einer Ärztin, einem Arzt oder in der Psychotherapie zu sprechen.',pt:'Suas respostas sobre o humor nas últimas 2 semanas são motivo para conversar com um médico ou psicólogo.',fr:'Vos réponses sur l’humeur des 2 dernières semaines sont une raison d’en parler à un médecin ou à un psychologue.',pl:'Twoje odpowiedzi o nastroju z ostatnich 2 tygodni to powód, by porozmawiać z lekarzem lub psychologiem.',it:'Le tue risposte sull’umore delle ultime 2 settimane sono un motivo per parlarne con un medico o uno psicologo.',he:'התשובות שלך על מצב הרוח בשבועיים האחרונים הן סיבה לדבר עם רופא או פסיכולוג.',ja:'この2週間の気分についての回答から、医師や心理士に相談することをおすすめします。',ko:'지난 2주간의 기분에 대한 답변을 보면 의사나 심리 전문가와 이야기해 보시길 권합니다.'},
     q_mood:{ru:'Последние 2 недели мне трудно с настроением — что можно сделать и к кому обратиться? Могу показать свои ответы в приложении.',uk:'Останні 2 тижні мені важко з настроєм — що можна зробити і до кого звернутися? Можу показати свої відповіді в застосунку.',en:'For the last 2 weeks my mood has been hard — what can be done, and who should I see? I can show my answers in the app.',es:'Las últimas 2 semanas me cuesta con el ánimo: ¿qué se puede hacer y a quién acudir? Puedo enseñar mis respuestas en la app.',de:'In den letzten 2 Wochen fällt mir meine Stimmung schwer — was kann man tun, und an wen kann ich mich wenden? Ich kann meine Antworten in der App zeigen.',pt:'Nas últimas 2 semanas tenho tido dificuldade com o humor — o que pode ser feito e a quem devo recorrer? Posso mostrar minhas respostas no app.',fr:'Ces 2 dernières semaines, mon humeur est difficile — que peut-on faire et vers qui me tourner\u00a0? Je peux montrer mes réponses dans l’application.',pl:'Od 2 tygodni trudno mi z nastrojem — co można zrobić i do kogo się zwrócić? Mogę pokazać swoje odpowiedzi w aplikacji.',it:'Nelle ultime 2 settimane faccio fatica con l’umore: cosa si può fare e a chi posso rivolgermi? Posso mostrare le mie risposte nell’app.',he:'בשבועיים האחרונים קשה לי עם מצב הרוח — מה אפשר לעשות ולמי לפנות? אפשר להראות את התשובות שלי באפליקציה.',ja:'この2週間、気分がすぐれません。何ができますか、どこに相談すればよいですか？アプリの回答をお見せできます。',ko:'지난 2주 동안 기분이 힘들었어요. 무엇을 할 수 있고 누구에게 가야 할까요? 앱에 기록한 답변을 보여드릴 수 있어요.'},
+    // Мочеполовые вопросы раз в 2 недели (2026-12-17): сухость или мочевой пузырь «заметно/сильно» два раза подряд. Без диагнозов.
+    why_ug:{"ru": "Два раза подряд вы отметили заметную сухость или симптомы со стороны мочевого пузыря — это стоит обсудить с гинекологом.", "uk": "Двічі поспіль ви позначили помітну сухість або симптоми з боку сечового міхура — це варто обговорити з гінекологом.", "en": "Twice in a row you marked noticeable dryness or bladder symptoms — worth discussing with a gynaecologist.", "es": "Dos veces seguidas marcaste sequedad o síntomas de vejiga notables: vale la pena comentarlo con un ginecólogo.", "de": "Zweimal hintereinander haben Sie deutliche Trockenheit oder Blasenbeschwerden angegeben — das lohnt sich, gynäkologisch zu besprechen.", "pt": "Duas vezes seguidas assinalou secura ou sintomas da bexiga notórios — vale a pena falar sobre isso com o ginecologista.", "fr": "Deux fois de suite, vous avez indiqué une sécheresse ou des symptômes urinaires nets — cela vaut la peine d’en parler à un gynécologue.", "pl": "Dwa razy z rzędu zaznaczono wyraźną suchość lub objawy ze strony pęcherza — warto omówić to z ginekologiem.", "it": "Due volte di seguito hai indicato secchezza o sintomi alla vescica evidenti: vale la pena parlarne con il ginecologo.", "he": "פעמיים ברציפות סימנת יובש או תסמינים בשלפוחית במידה מורגשת — כדאי לדבר על כך עם רופא/ת נשים.", "ja": "2回続けて、はっきりした乾燥や膀胱の症状を記録しました。婦人科で相談する価値があります。", "ko": "두 번 연속으로 뚜렷한 건조감이나 방광 증상을 표시했습니다 — 산부인과에서 상의해 볼 만합니다."},
+    q_ug:{"ru": "Последние недели меня беспокоят сухость или мочевой пузырь — что можно с этим сделать?", "uk": "Останні тижні мене турбують сухість або сечовий міхур — що можна з цим зробити?", "en": "For the last few weeks I’ve been bothered by dryness or bladder symptoms — what can be done about it?", "es": "Las últimas semanas me molestan la sequedad o la vejiga: ¿qué se puede hacer?", "de": "Seit einigen Wochen machen mir Trockenheit oder die Blase zu schaffen — was kann man dagegen tun?", "pt": "Nas últimas semanas incomodam-me a secura ou a bexiga — o que se pode fazer?", "fr": "Depuis quelques semaines, la sécheresse ou la vessie me gênent — que peut-on faire ?", "pl": "Od kilku tygodni dokucza mi suchość lub pęcherz — co można z tym zrobić?", "it": "Nelle ultime settimane mi danno fastidio la secchezza o la vescica: cosa si può fare?", "he": "בשבועות האחרונים מטרידים אותי יובש או השלפוחית — מה אפשר לעשות?", "ja": "ここ数週間、乾燥や膀胱の症状が気になっています。どうすればよいでしょうか？", "ko": "최근 몇 주 동안 건조감이나 방광 증상이 신경 쓰입니다 — 어떻게 하면 좋을까요?"},
     open:{ru:'Открыть карточку',uk:'Відкрити картку',en:'Open the card',es:'Abrir la tarjeta',de:'Karte öffnen',pt:'Abrir o cartão',fr:'Ouvrir la fiche',pl:'Otwórz kartę',it:'Apri la scheda',he:'לפתוח את הכרטיס',ja:'カードを開く',ko:'카드 열기'},
     dismiss:{ru:'Уже была у врача',uk:'Уже була в лікаря',en:'I’ve already seen a doctor',es:'Ya he ido al médico',de:'Ich war schon beim Arzt',pt:'Já fui ao médico',fr:'J’ai déjà consulté',pl:'Byłam już u lekarza',it:'Sono già stata dal medico',he:'כבר הייתי אצל רופא',ja:'もう受診しました',ko:'이미 진료받았어요'},
     h_say:{ru:'Что сказать',uk:'Що сказати',en:'What to say',es:'Qué contar',de:'Was Sie sagen können',pt:'O que dizer',fr:'Quoi dire',pl:'Co powiedzieć',it:'Cosa dire',he:'מה לומר',ja:'伝えること',ko:'말할 내용'},
@@ -151,7 +154,13 @@
           if (a.length && (+a[0][x]) + (+a[0][y]) >= 3) moodTs = Math.max(moodTs, a[0].ts || 0);
           return a.length ? (+a[0][x]) + (+a[0][y]) : 0; };
         return last('phq_int', 'phq_down') >= 3 || last('gad_1', 'gad_2') >= 3; })(),
-      moodTs:moodTs
+      moodTs:moodTs,
+      // Сухость или мочевой пузырь ≥ 2 («заметно/сильно») в ДВУХ последних ответах подряд (за 45 дней).
+      // «Не хочу отвечать» (ug_skip) — не ответ: его не считаем ни за, ни против.
+      ug:!male && ['dry', 'bladder'].some(function (k) {
+        var a = arr.filter(function (r) { return r && (r.ts || 0) >= now - 45 * DAY && r.ug && typeof r.ug === 'object' && r.ug[k] != null; })
+                   .sort(function (p, q) { return (q.ts || 0) - (p.ts || 0); });
+        return a.length >= 2 && +a[0].ug[k] >= 2 && +a[1].ug[k] >= 2; })
     };
   }
   function reasons(d) {
@@ -162,9 +171,10 @@
     if (d.sig && d.sig.length) r.push(T('why_cycsig'));
     if (d.bp) r.push(T('why_bp').replace('{v}', d.bp));
     if (d.mood) r.push(T('why_mood'));
+    if (d.ug) r.push(T('why_ug'));
     return r;
   }
-  function gynNeeded(d) { return d.long || d.hfDays >= 8 || (d.irr && d.cs !== 'absent') || !!(d.sig && d.sig.length); }   // «есть повод к профильному» (у мужчин — к урологу)
+  function gynNeeded(d) { return d.ug || d.long || d.hfDays >= 8 || (d.irr && d.cs !== 'absent') || !!(d.sig && d.sig.length); }   // «есть повод к профильному» (у мужчин — к урологу)
   // ── куда идти (2026-11-07, слово владельца): в госсистеме любой страны к профильному врачу направляет семейный,
   // частно в любой стране можно сразу к любому специалисту. Поэтому всегда семейный врач + строка «частно — напрямую»;
   // таблиц стран нет (было по часовому поясу — снято).
@@ -209,6 +219,7 @@
     else q.push(T('q3'));
     if (d.bp) q.push(T('q_bp'));
     if (d.mood) q.push(T('q_mood'));
+    if (d.ug) q.push(T('q_ug'));
     try { var sd = window.vialScreen ? vialScreen.due() : []; if (sd.length) q.push(T('q_screen').replace('{x}', sd.join(', '))); } catch (e) {}   // «Проверки по возрасту» (screen.js, 2026-12-14)
     return q;
   }
@@ -332,7 +343,7 @@
       var d = (!activeKey || activeKey === today) ? collect() : null;
       // «Уже была у врача» прячет карточку на 90 дней — но свежий сигнал о настроении (ответы НОВЕЕ нажатия)
       // карточку возвращает: визит мог быть по другому поводу. Остальные причины молчат до конца срока. 2026-12-16
-      if (d && hidden()) { if (d.mood && d.moodTs > (+J(K_HIDE, 0) || 0)) { d.long = false; d.hfDays = 0; d.irr = false; d.sig = []; d.bp = ''; } else d = null; }
+      if (d && hidden()) { if (d.mood && d.moodTs > (+J(K_HIDE, 0) || 0)) { d.long = false; d.hfDays = 0; d.irr = false; d.sig = []; d.bp = ''; d.ug = false; } else d = null; }
       if (!d || !reasons(d).length) { if (box) { box.style.display = 'none'; box.innerHTML = ''; } return; }
       css();
       if (!box) {

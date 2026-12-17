@@ -17,6 +17,7 @@
      блока, и только потом появлялась утренняя карточка. Прячем эти две поверхности до маршрутизации;
      класс снимается в _start (и по страховочному таймеру, если скрипт упал — иначе экран пустой). -->
 <style>body.booting main,body.booting .hero{visibility:hidden !important;}</style>
+<style>body:has(input[name=gender][value=male]:checked) #ug-block{display:none;}</style><!-- мочеполовые вопросы — только женщинам (2026-12-17) -->
 <!-- PWA (устанавливаемость на телефон до нативной сборки; service worker ОБЩИЙ с EXPERT —
      scope /interpreter/ один на двоих, второй воркер вытеснил бы первый) -->
 <link rel="manifest" href="via-l.webmanifest">
@@ -4291,6 +4292,19 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
           <div class="chip"><input type="radio" name="gad_2" id="gad_2_3" value="3"><label for="gad_2_3" data-t="gad_3"></label></div>
         </div>
       </div>
+      <!-- Интимное здоровье (2026-12-17): 3 вопроса раз в 2 недели, свои слова (НЕ текст MRS — права у ZEG Berlin).
+           Необязательно: блок можно пропустить целиком; «не хочу отвечать» хранится отдельно (ug_skip), не как 0.
+           Только для женщин (VIA-L): у мужчин блок скрыт через :has по полю gender. -->
+      <div class="input-group" id="ug-block">
+        <label data-t="ug_l">Интимное здоровье — по желанию</label>
+        <div class="q-prompt" data-t="ug_hint" style="opacity:.75">Можно пропустить весь блок. Вопросы раз в 2 недели.</div>
+        <div class="q-prompt" data-t="ug_q_sex">Интимная жизнь за последние 2 недели: снизились интерес или удовлетворённость?</div>
+        <div class="chips cog-grid"><div class="chip"><input type="radio" name="ug_sex" id="ug_sex_0" value="0"><label for="ug_sex_0" data-t="ug_0">Нет</label></div><div class="chip"><input type="radio" name="ug_sex" id="ug_sex_1" value="1"><label for="ug_sex_1" data-t="ug_1">Слабо</label></div><div class="chip"><input type="radio" name="ug_sex" id="ug_sex_2" value="2"><label for="ug_sex_2" data-t="ug_2">Заметно</label></div><div class="chip"><input type="radio" name="ug_sex" id="ug_sex_3" value="3"><label for="ug_sex_3" data-t="ug_3">Сильно</label></div><div class="chip" style="grid-column:1/-1"><input type="radio" name="ug_sex" id="ug_sex_skip" value="skip"><label for="ug_sex_skip" data-t="ug_skip">Не хочу отвечать</label></div></div>
+        <div class="q-prompt" data-t="ug_q_bl">Мочевой пузырь за последние 2 недели: частые позывы или подтекание?</div>
+        <div class="chips cog-grid"><div class="chip"><input type="radio" name="ug_bladder" id="ug_bladder_0" value="0"><label for="ug_bladder_0" data-t="ug_0">Нет</label></div><div class="chip"><input type="radio" name="ug_bladder" id="ug_bladder_1" value="1"><label for="ug_bladder_1" data-t="ug_1">Слабо</label></div><div class="chip"><input type="radio" name="ug_bladder" id="ug_bladder_2" value="2"><label for="ug_bladder_2" data-t="ug_2">Заметно</label></div><div class="chip"><input type="radio" name="ug_bladder" id="ug_bladder_3" value="3"><label for="ug_bladder_3" data-t="ug_3">Сильно</label></div><div class="chip" style="grid-column:1/-1"><input type="radio" name="ug_bladder" id="ug_bladder_skip" value="skip"><label for="ug_bladder_skip" data-t="ug_skip">Не хочу отвечать</label></div></div>
+        <div class="q-prompt" data-t="ug_q_dry">Сухость влагалища за последние 2 недели?</div>
+        <div class="chips cog-grid"><div class="chip"><input type="radio" name="ug_dry" id="ug_dry_0" value="0"><label for="ug_dry_0" data-t="ug_0">Нет</label></div><div class="chip"><input type="radio" name="ug_dry" id="ug_dry_1" value="1"><label for="ug_dry_1" data-t="ug_1">Слабо</label></div><div class="chip"><input type="radio" name="ug_dry" id="ug_dry_2" value="2"><label for="ug_dry_2" data-t="ug_2">Заметно</label></div><div class="chip"><input type="radio" name="ug_dry" id="ug_dry_3" value="3"><label for="ug_dry_3" data-t="ug_3">Сильно</label></div><div class="chip" style="grid-column:1/-1"><input type="radio" name="ug_dry" id="ug_dry_skip" value="skip"><label for="ug_dry_skip" data-t="ug_skip">Не хочу отвечать</label></div></div>
+      </div>
       <div class="btn-row">
         <button class="btn btn-back" onclick="goTo(9)">←</button>
         <button class="btn btn-primary" onclick="showResults()"><span class="btn-label" data-t="show_result">Показать результат →</span></button>
@@ -5095,6 +5109,8 @@ _SYMK.sev_q={en:"How strong?",ru:"Насколько сильно?",uk:"Наск
 _SYMK.sev_1={en:"Mild",ru:"Слабо",uk:"Слабко",es:"Leve",de:"Leicht",pt:"Leve",fr:"Léger",pl:"Słabo",it:"Lieve",he:"קל",ja:"軽い",ko:"약함"};
 _SYMK.sev_2={en:"Moderate",ru:"Заметно",uk:"Помітно",es:"Moderado",de:"Mittel",pt:"Moderado",fr:"Modéré",pl:"Umiarkowanie",it:"Moderato",he:"בינוני",ja:"中くらい",ko:"보통"};
 _SYMK.sev_3={en:"Strong",ru:"Сильно",uk:"Сильно",es:"Fuerte",de:"Stark",pt:"Forte",fr:"Fort",pl:"Mocno",it:"Forte",he:"חזק",ja:"強い",ko:"심함"};
+// 2026-12-17: мочеполовые вопросы раз в 2 недели (свои слова, не текст MRS), шаг 10, необязательные
+Object.assign(_SYMK,{"ug_l": {"ru": "Интимное здоровье — по желанию", "uk": "Інтимне здоровʼя — за бажанням", "en": "Intimate health — optional", "es": "Salud íntima — opcional", "de": "Intime Gesundheit — freiwillig", "pt": "Saúde íntima — opcional", "fr": "Santé intime — facultatif", "pl": "Zdrowie intymne — dobrowolnie", "it": "Salute intima — facoltativo", "he": "בריאות אינטימית — לפי בחירה", "ja": "デリケートな健康 — 任意", "ko": "성 건강 — 선택"}, "ug_hint": {"ru": "Можно пропустить весь блок. Вопросы раз в 2 недели.", "uk": "Можна пропустити весь блок. Питання раз на 2 тижні.", "en": "You can skip this whole block. Asked every 2 weeks.", "es": "Puedes saltarte todo el bloque. Se pregunta cada 2 semanas.", "de": "Sie können den ganzen Block überspringen. Alle 2 Wochen.", "pt": "Pode saltar todo o bloco. Pergunta-se a cada 2 semanas.", "fr": "Vous pouvez passer tout ce bloc. Toutes les 2 semaines.", "pl": "Możesz pominąć cały blok. Pytania co 2 tygodnie.", "it": "Puoi saltare tutto il blocco. Ogni 2 settimane.", "he": "אפשר לדלג על כל החלק. נשאל אחת לשבועיים.", "ja": "このブロックはすべてスキップできます。2週間に1回の質問です。", "ko": "이 블록 전체를 건너뛸 수 있습니다. 2주에 한 번 묻습니다."}, "ug_q_sex": {"ru": "Интимная жизнь за последние 2 недели: снизились интерес или удовлетворённость?", "uk": "Інтимне життя за останні 2 тижні: знизилися інтерес або задоволеність?", "en": "Intimate life over the last 2 weeks: less interest or satisfaction?", "es": "Vida íntima en las últimas 2 semanas: ¿menos interés o satisfacción?", "de": "Intimleben in den letzten 2 Wochen: weniger Lust oder Zufriedenheit?", "pt": "Vida íntima nas últimas 2 semanas: menos interesse ou satisfação?", "fr": "Vie intime ces 2 dernières semaines : moins d’envie ou de satisfaction ?", "pl": "Życie intymne w ostatnich 2 tygodniach: mniejsza ochota lub satysfakcja?", "it": "Vita intima nelle ultime 2 settimane: meno interesse o soddisfazione?", "he": "חיים אינטימיים בשבועיים האחרונים: ירידה בעניין או בסיפוק?", "ja": "この2週間の性生活：関心や満足感が下がりましたか？", "ko": "지난 2주 성생활: 관심이나 만족감이 줄었나요?"}, "ug_q_bl": {"ru": "Мочевой пузырь за последние 2 недели: частые позывы или подтекание?", "uk": "Сечовий міхур за останні 2 тижні: часті позиви або підтікання?", "en": "Bladder over the last 2 weeks: frequent urges or leaking?", "es": "Vejiga en las últimas 2 semanas: ¿ganas frecuentes de orinar o pérdidas?", "de": "Blase in den letzten 2 Wochen: häufiger Harndrang oder Urinverlust?", "pt": "Bexiga nas últimas 2 semanas: vontade frequente de urinar ou perdas?", "fr": "Vessie ces 2 dernières semaines : envies fréquentes ou fuites ?", "pl": "Pęcherz w ostatnich 2 tygodniach: częste parcie lub popuszczanie?", "it": "Vescica nelle ultime 2 settimane: stimolo frequente o perdite?", "he": "שלפוחית השתן בשבועיים האחרונים: דחיפות תכופה או דליפה?", "ja": "この2週間の膀胱：頻繁な尿意や尿もれはありましたか？", "ko": "지난 2주 방광: 잦은 요의나 소변이 새는 증상이 있었나요?"}, "ug_q_dry": {"ru": "Сухость влагалища за последние 2 недели?", "uk": "Сухість піхви за останні 2 тижні?", "en": "Vaginal dryness over the last 2 weeks?", "es": "¿Sequedad vaginal en las últimas 2 semanas?", "de": "Scheidentrockenheit in den letzten 2 Wochen?", "pt": "Secura vaginal nas últimas 2 semanas?", "fr": "Sécheresse vaginale ces 2 dernières semaines ?", "pl": "Suchość pochwy w ostatnich 2 tygodniach?", "it": "Secchezza vaginale nelle ultime 2 settimane?", "he": "יובש בנרתיק בשבועיים האחרונים?", "ja": "この2週間、腟の乾燥はありましたか？", "ko": "지난 2주 동안 질 건조가 있었나요?"}, "ug_0": {"ru": "Нет", "uk": "Ні", "en": "None", "es": "No", "de": "Nein", "pt": "Não", "fr": "Non", "pl": "Nie", "it": "No", "he": "לא", "ja": "なし", "ko": "없음"}, "ug_1": {"ru": "Слабо", "uk": "Слабко", "en": "Mild", "es": "Leve", "de": "Leicht", "pt": "Leve", "fr": "Léger", "pl": "Słabo", "it": "Lieve", "he": "קל", "ja": "弱い", "ko": "약함"}, "ug_2": {"ru": "Заметно", "uk": "Помітно", "en": "Noticeable", "es": "Notable", "de": "Deutlich", "pt": "Notório", "fr": "Net", "pl": "Wyraźnie", "it": "Evidente", "he": "מורגש", "ja": "はっきり", "ko": "뚜렷함"}, "ug_3": {"ru": "Сильно", "uk": "Сильно", "en": "Strong", "es": "Fuerte", "de": "Stark", "pt": "Forte", "fr": "Fort", "pl": "Mocno", "it": "Forte", "he": "חזק", "ja": "強い", "ko": "심함"}, "ug_skip": {"ru": "Не хочу отвечать", "uk": "Не хочу відповідати", "en": "I’d rather not answer", "es": "Prefiero no responder", "de": "Möchte ich nicht beantworten", "pt": "Prefiro não responder", "fr": "Je préfère ne pas répondre", "pl": "Wolę nie odpowiadać", "it": "Preferisco non rispondere", "he": "מעדיפה לא לענות", "ja": "答えたくない", "ko": "답하고 싶지 않음"}});
 Object.keys(_SYMK).forEach(function(k){Object.keys(_SYMK[k]).forEach(function(l){if(!T[l])T[l]={};T[l][k]=_SYMK[k][l];});});
 // «Физическая активность» = VIO 1:1 (гейты: не тренируюсь → без частоты/самочувствия)
 const _ACTK={
@@ -7392,6 +7408,8 @@ function _saveDaily(){
       // тренд стресса молча не считался. Мапим категорию на число (0–10), чтобы тренд снова работал.
       stress:(function(){var v=getRadio('stress');return v==='high'?9:v==='mild'?5:v==='no'?2:null;})(), alc:getRadio('alc'), swin:(function(){ try{ return _sleepWinToday(); }catch(e){ return null; } })(),   // окно сна с прибора → «Ритм сна» (sleepreg.js)
       sym:(typeof _symSev==='function'?_symSev():{}), qv:VIALP_Q_VER,   // 2026-12-16: 4 отметки «Сигналов тела» с силой 1–3 (null = сила не указана); qv — версия вопросов, без qv = v1
+      ug:(function(){ var o=_ugAns(); return Object.keys(o).length?o:null; })(), ug_skip:(function(){ var a=_ugSkip(); return a.length?a:null; })(),
+      ugv:(Object.keys(_ugAns()).length||_ugSkip().length)?VIALP_UG_VER:null,   // 2026-12-17: мочеполовые вопросы раз в 2 недели; отказ — в ug_skip, не 0
       gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'),   // 2026-12-16: GAD-2 (официальный текст; только языки с оф. версией)
       pv:(getRadio('phq_int')||getRadio('phq_down'))?_phqVer():null,   // версия текста PHQ-2: 2 — официальный, 1 — наш пересказ; нет pv у старых записей = 1
       phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),   // 2026-11-24: 2 вопроса PHQ (раз в 2 недели) — для заметки «к врачу» под шагами настроения
@@ -8193,6 +8211,11 @@ function _focusOpts(){
 // состояния, лекарства, временные ограничения), привычки и состояние за 7 дней из дневных проходов, давление, анализы.
 // 2026-11-24: сумма 2 вопросов PHQ (0–6) из последнего ответа за 14 дней; ≥3 — заметка «к врачу» под шагами настроения
 // GAD-2 за 14 дней (2026-12-16) — тот же порог ≥ 3, та же заметка «к врачу или психологу» (levers.js).
+// Мочеполовые вопросы (2026-12-17). VIALP_UG_VER — версия формулировок (смена текста → +1).
+var VIALP_UG_VER=1, _UG_KEYS={sex:'ug_sex',bladder:'ug_bladder',dry:'ug_dry'};
+function _ugMale(){ return getRadio('gender')==='male'; }
+function _ugAns(){ var o={}; if(_ugMale()) return o; Object.keys(_UG_KEYS).forEach(function(k){ var v=getRadio(_UG_KEYS[k]); if(v!=null&&v!==''&&v!=='skip'&&!isNaN(+v)) o[k]=+v; }); return o; }   // только отвеченные 0–3
+function _ugSkip(){ var a=[]; if(_ugMale()) return a; Object.keys(_UG_KEYS).forEach(function(k){ if(getRadio(_UG_KEYS[k])==='skip') a.push(k); }); return a; }   // «не хочу отвечать» — отдельно, не 0
 function _gadLast(){ try{ var since=Date.now()-14*86400000, a=(JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[]).filter(function(r){ return r&&(r.ts||0)>=since&&r.gad_1!=null&&r.gad_1!==''&&r.gad_2!=null&&r.gad_2!==''; });
   if(!a.length) return null; a.sort(function(x,y){ return (y.ts||0)-(x.ts||0); }); var v=Number(a[0].gad_1)+Number(a[0].gad_2); return isFinite(v)?v:null; }catch(e){ return null; } }
 function _phqLast(){ try{ var since=Date.now()-14*86400000, a=(JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[]).filter(function(r){ return r&&(r.ts||0)>=since&&r.phq_int!=null&&r.phq_int!==''&&r.phq_down!=null&&r.phq_down!==''; });
@@ -9155,7 +9178,7 @@ function _completeness(){
 // именно в них). Молчаливый перенос вчерашнего состояния как сегодняшнего искажает и честность ответа
 // клиента, и вход в ИИ-разбор — та же логика, по которой день не должен получать усреднённые/чужие данные.
 // Переносим ТОЛЬКО базу; дневное состояние всегда начинается пустым — отвечать заново, без якоря на вчера.
-var _DAILY_RADIO=['temp','deep','wake','hf_count','hf_intensity','hf_wake','appetite','move_today','eating_pattern','protein_intake','memory','fog','alc','stress','chronic_stress','last_meal','caffeine_late','sore','phq_int','phq_down','gad_1','gad_2'];
+var _DAILY_RADIO=['temp','deep','wake','hf_count','hf_intensity','hf_wake','appetite','move_today','eating_pattern','protein_intake','memory','fog','alc','stress','chronic_stress','last_meal','caffeine_late','sore','phq_int','phq_down','gad_1','gad_2','ug_sex','ug_bladder','ug_dry'];
 var _DAILY_VAL=['energy','stress','resp_rate','hrv','rhr','sleep_hours'];
 function _isDailyField(el){
   if(el.name&&_DAILY_RADIO.indexOf(el.name)>=0)return true;
@@ -12645,6 +12668,7 @@ function _showResultsInner(){
     cortisol_symp:getChecked(['cort2','cort3','cort4','cort5','cort6','cort7']),
     phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),
     gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'), pv:_phqVer(),
+    ug:(function(){ var o=_ugAns(); return Object.keys(o).length?o:null; })(),   // мочеполовые 0–3, только отвеченные; «не хочу отвечать» в разбор не уходит (2026-12-17)
     crisis_tel:(function(){ try{ return window.vialCrisisNums?vialCrisisNums():''; }catch(e){ return ''; } })(),   // номер помощи по часовому поясу → строка «На что обратить внимание» (воркер)   // GAD-2 и версия текста PHQ-2 (2026-12-16)
     // bio:{} (биоимпеданс — жир/мышцы/висцеральный/ИМТ/биовозраст) убран 2026-07-15: полей ввода нет,
     // объект всегда был {fat:null,muscle:null,...} — владелец решил не восстанавливать (нечестный ручной ввод).
