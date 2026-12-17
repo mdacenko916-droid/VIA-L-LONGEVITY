@@ -8917,7 +8917,15 @@ function buildUserMessage(data, lang, tier) {
     const N = { restless_mind:'беспокойный ум', pulse_awareness:'ощутимое сердцебиение', movement_stiff:'скованность движений', irritable_day:'раздражительность' };
     const W = ['', 'слабо', 'заметно', 'сильно'];
     const p = Object.keys(N).filter(k => Object.prototype.hasOwnProperty.call(o, k)).map(k => N[k] + ' — ' + (W[o[k]] || 'сила не указана'));
-    return p.length ? 'Сила сигналов тела сегодня (отметил сам): ' + p.join('; ') + '\n' : '';
+    // Мочеполовые вопросы раз в 2 недели (2026-12-17), необязательные: ug = {sex|bladder|dry: 0–3}, только
+    // отвеченные. «Не хочу отвечать» сюда не приходит вовсе (клиент не шлёт) — модель о нём не знает и не переспрашивает.
+    const u = (data.ug && typeof data.ug === 'object' && !Array.isArray(data.ug)) ? data.ug : {};
+    const UN = { sex:'интимная жизнь (снижение интереса или удовлетворённости)', bladder:'мочевой пузырь (частые позывы, подтекание)', dry:'сухость влагалища' };
+    const UW = ['нет', 'слабо', 'заметно', 'сильно'];
+    const up = Object.keys(UN).filter(k => Number.isInteger(u[k]) && u[k] >= 0 && u[k] <= 3).map(k => UN[k] + ' — ' + UW[u[k]]);
+    return (p.length ? 'Сила сигналов тела сегодня (отметил сам): ' + p.join('; ') + '\n' : '')
+      + (up.length ? 'Интимное здоровье за 2 недели (необязательный блок, ответил сам): ' + up.join('; ')
+        + '. Деликатно, без диагнозов и без нажима; «заметно/сильно» по сухости или мочевому пузырю — можно мягко предложить обсудить с гинекологом.\n' : '');
   })();
   const stressHigh  = /high|выс|hoch|élevé|alto|hoog|高|높음/i.test(data.stress || '');
   const alcYes      = /yes|да|ja|oui|sí|sim|はい|네/i.test(data.alc || '');
