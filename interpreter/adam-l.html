@@ -2422,7 +2422,7 @@ body.card-open #langDropdown{display:none;}
 .rd-step.open .rd-meal.now{color:var(--gold-lt);}
 /* шаг 2: заголовок всего шага — «На что это похоже», внутренний «Разбор дня от VIA-L» не нужен; фигура — только пока идёт разбор */
 #rdSB2 .rd-analysis:not(.ai-scanning) .rd-analysis-fig{display:none;}   /* 2026-10-15 владелец: пока разбор готовится — мерцающий силуэт виден, готов — уходит */
-#rdSB2 .ai-intro-head>.ai-subh:first-child{display:none;}
+#rdSB2 .ai-intro-head>.ai-subh:first-child,#rdSB2 .ai-intro-head>div>.ai-subh:first-child{display:none;}   /* абзацы разбора теперь в <div dir="auto"> (2026-12-16) */
 #rdSB2 .rd-analysis .rd-card-t .rd-ct-ic,#rdSB2 .rd-analysis .rd-card-t>span[data-t="rd_analysis_title"]{display:none;}
 #rdSB2 .rd-analysis .rd-card-t{display:flex;justify-content:flex-end;margin-bottom:4px;min-height:0;}
 .rd-end{display:block;height:1px;}
@@ -3463,6 +3463,8 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
         </div>
       </div>
       <div id="prof-err" style="font-size:var(--fs-cap);color:var(--alert);margin-top:8px;display:none;" data-t="prof_err">Укажите возраст, вес и рост</div>
+      <!-- Страна для номеров помощи (2026-12-16): не язык. Заполняет levers.js (vialCountryUI), хранится только на устройстве. -->
+      <div id="prof-country" class="manual-field" style="margin-top:12px;"></div>
       </div><!-- /карточка «Ваш профиль» -->
 
   </div>
@@ -5313,6 +5315,7 @@ function setLang(l){
   try{ if(T&&T.en&&T.en.compat_note===undefined){ var _CMP={ru:'В мобильном приложении данные этих трекеров могут подключаться через Apple Health или Health Connect, если устройство синхронизируется с приложением здоровья на телефоне.',uk:'У мобільному застосунку дані цих трекерів можуть підключатися через Apple Health або Health Connect, якщо пристрій синхронізується з застосунком здоров’я на телефоні.',en:'In the mobile app, these trackers can connect via Apple Health or Health Connect if your device syncs with your phone’s health app.',es:'En la app móvil, estos rastreadores pueden conectarse mediante Apple Health o Health Connect si tu dispositivo se sincroniza con la app de salud de tu teléfono.',de:'In der mobilen App können sich diese Tracker über Apple Health oder Health Connect verbinden, wenn dein Gerät mit der Gesundheits-App deines Telefons synchronisiert.',pt:'No app móvel, esses rastreadores podem conectar via Apple Health ou Health Connect se o seu dispositivo sincronizar com o app de saúde do seu telefone.',fr:'Dans l’app mobile, ces trackers peuvent se connecter via Apple Health ou Health Connect si votre appareil se synchronise avec l’app santé de votre téléphone.',pl:'W aplikacji mobilnej te trackery mogą łączyć się przez Apple Health lub Health Connect, jeśli urządzenie synchronizuje się z aplikacją zdrowia w telefonie.',it:'Nell’app mobile, questi tracker possono collegarsi tramite Apple Health o Health Connect se il dispositivo si sincronizza con l’app salute del telefono.',he:'באפליקציה לנייד, הטרקרים האלה יכולים להתחבר דרך Apple Health או Health Connect אם המכשיר מסתנכרן עם אפליקציית הבריאות בטלפון.',ja:'モバイルアプリでは、デバイスがスマホの健康アプリと同期していれば、これらのトラッカーは Apple Health または Health Connect 経由で連携できます。',ko:'모바일 앱에서는 기기가 휴대폰의 건강 앱과 동기화되면 이 트래커들을 Apple Health 또는 Health Connect를 통해 연결할 수 있습니다.'}; Object.keys(_CMP).forEach(function(k){ if(T[k])T[k].compat_note=_CMP[k]; }); } }catch(e){}
   lang=l;
   localStorage.setItem('vial_lang', l);
+  try{ if(window.vialCountryUI) vialCountryUI(l); }catch(e){}   // страна для номеров помощи — подписи на языке приложения
   try{ if(window.vialBottomNav) vialBottomNav.setLang(l); }catch(e){}   // нижняя строка — bottom-nav.js
   try{ if(window.vialSp) vialSp.setLang(l); }catch(e){}   // вкладка «Специалист» (specialist.js)
   try{ if(window.vialSleep) vialSleep.relang(); }catch(e){}   // блок «Сон» (sleep.js)
@@ -5577,7 +5580,7 @@ function _rdPlanBuild(box){
       // начало совета до « — » (или первое предложение) — жирной строкой, остальное «зачем» (2026-11-01)
       var _k=tx.indexOf(' — '); if(_k<8||_k>90){ _k=tx.search(/[.!?](\s|$)/); if(_k>=8&&_k<=90) _k++; else _k=-1; }
       var _t=_k>0?tx.slice(0,_k).replace(/[.:]$/,''):'', _r=_k>0?tx.slice(_k).replace(/^\s*—\s*/,'').trim():tx;
-      items.push('<div class="rd-plan-it"><div class="rd-plan-tx"><span>'+(_t?'<b class="rd-plan-t">'+_esc(_t)+'</b> ':'')+_esc(_r)+'</span></div></div>');
+      items.push('<div class="rd-plan-it"><div class="rd-plan-tx"><span dir="auto">'+(_t?'<b class="rd-plan-t">'+_esc(_t)+'</b> ':'')+_esc(_r)+'</span></div></div>');
     });
     act.remove();
     var more=sec.querySelector('.ai-sec-more');
@@ -12041,6 +12044,13 @@ function _showDailyDoneGate(){
 }
 // Триаж-раскрывашка (safe-режим, выбор владельца): ТОЛЬКО собственные ИЗМЕРЕНИЯ клиента вне ориентира —
 // голый факт + референс, без медицинских выводов/диагноза. Симптомы-ощущения сюда НЕ попадают.
+// Настроение/тревога за 2 недели: PHQ-2 или GAD-2 ≥ 3 (или любой ответ «почти каждый день»). Тот же порог, что в воркере (_triageLines).
+function _moodHigh(data){
+  if(!data) return false;
+  var q=function(v){ return (v===''||v==null||isNaN(+v))?null:Math.max(0,Math.min(3,+v)); };
+  var h=function(a,b){ return (a!=null||b!=null)&&((a||0)+(b||0)>=3||a===3||b===3); };
+  return h(q(data.phq_int),q(data.phq_down))||h(q(data.gad_1),q(data.gad_2));
+}
 function _docSignals(data){
   var out=[]; if(!data) return out;
   var dev=data.device||{};
@@ -12068,6 +12078,13 @@ function _docSignals(data){
       out.push(_bpL+' '+_bs+'/'+_bd+' ('+ref+' < 140/90)');
     }
   }
+  // НАСТРОЕНИЕ (2026-12-16): PHQ-2 или GAD-2 ≥ 3 (или любой ответ «почти каждый день»). Строку воркера [[T]]
+  // клиент вырезает (см. _renderAnalysisInner), поэтому сигнал живёт здесь — тот же порог, что в воркере.
+  // Ответы есть только в день, когда их заполнили (раз в 2 недели) → строка не повторяется каждый день.
+  if(_moodHigh(data)){
+    var _tel=String(data.crisis_tel||''); if(!_tel){ try{ _tel=window.vialCrisisNums?vialCrisisNums():''; }catch(e){} }
+    out.push(L({ru:'Ваши ответы о настроении за последние 2 недели — повод в ближайшие дни поговорить с врачом или психологом. Если появляются мысли причинить себе вред — сразу звоните в экстренную службу.',uk:'Ваші відповіді про настрій за останні 2 тижні — привід найближчими днями поговорити з лікарем або психологом. Якщо зʼявляються думки заподіяти собі шкоду — одразу телефонуйте до екстреної служби.',en:'Your answers about mood over the last 2 weeks are a reason to talk to a doctor or psychologist in the coming days. If you have thoughts of harming yourself, call emergency services right away.',es:'Tus respuestas sobre el ánimo de las últimas 2 semanas son motivo para hablar con un médico o psicólogo en los próximos días. Si aparecen pensamientos de hacerte daño, llama a emergencias de inmediato.',de:'Ihre Antworten zur Stimmung der letzten 2 Wochen sind ein Grund, in den nächsten Tagen mit einer Ärztin, einem Arzt oder in der Psychotherapie zu sprechen. Wenn Gedanken auftauchen, sich selbst zu schaden, rufen Sie sofort den Notruf an.',pt:'Suas respostas sobre o humor nas últimas 2 semanas são motivo para conversar com um médico ou psicólogo nos próximos dias. Se surgirem pensamentos de se machucar, ligue para a emergência imediatamente.',fr:'Vos réponses sur l’humeur des 2 dernières semaines sont une raison d’en parler à un médecin ou à un psychologue dans les prochains jours. Si des pensées de vous faire du mal apparaissent, appelez immédiatement les urgences.',pl:'Twoje odpowiedzi o nastroju z ostatnich 2 tygodni to powód, by w najbliższych dniach porozmawiać z lekarzem lub psychologiem. Jeśli pojawiają się myśli o zrobieniu sobie krzywdy — od razu dzwoń na numer alarmowy.',it:'Le tue risposte sull’umore delle ultime 2 settimane sono un motivo per parlarne con un medico o uno psicologo nei prossimi giorni. Se compaiono pensieri di farti del male, chiama subito i servizi di emergenza.',he:'התשובות שלך על מצב הרוח בשבועיים האחרונים הן סיבה לדבר עם רופא או פסיכולוג בימים הקרובים. אם עולות מחשבות לפגוע בעצמך — התקשרו מיד לשירותי החירום.',ja:'この2週間の気分についての回答から、近いうちに医師や心理士に相談することをおすすめします。自分を傷つけたいという考えが浮かんだら、すぐに救急に電話してください。',ko:'지난 2주간의 기분에 대한 답변을 보면 며칠 안에 의사나 심리 전문가와 이야기해 보시길 권합니다. 스스로를 해치고 싶은 생각이 들면 바로 응급 서비스에 전화하세요.'})+(/^[0-9][0-9 ·]{1,40}$/.test(_tel)?' ☎ '+_tel:''));
+  }
   return out;
 }
 // Единая отрисовка блока «На что обратить внимание». Зовётся и живым разбором, и снимком дня
@@ -12090,6 +12107,9 @@ function _renderDoctorAlert(data, docFlag, reasons){
     // Теперь называем ИМЕННО то, что отметил сам клиент, и предлагаем понаблюдать — это его же данные,
     // а не вывод о здоровье. Вопрос «что это значит» адресуем AI-советнику, он уже в приложении.
     document.getElementById('doctorText').textContent=' '+L({ru:'Это не диагноз и не список проблем — это сигнал: за отмеченным стоит понаблюдать несколько дней.',uk:'Це не діагноз і не перелік проблем — це сигнал: за відміченим варто поспостерігати кілька днів.',en:'This is not a diagnosis or a list of problems — it’s a signal: what you noted is worth watching for a few days.',es:'No es un diagnóstico ni una lista de problemas — es una señal: conviene observar unos días lo que anotaste.',de:'Das ist keine Diagnose und keine Liste von Problemen — es ist ein Hinweis: Beobachten Sie das Notierte ein paar Tage.',pt:'Isto não é um diagnóstico nem uma lista de problemas — é um sinal: vale observar por alguns dias o que você anotou.',fr:'Ce n’est ni un diagnostic ni une liste de problèmes — c’est un signal : ce que vous avez noté mérite quelques jours d’observation.',pl:'To nie diagnoza ani lista problemów — to sygnał: to, co zaznaczyłeś, warto poobserwować przez kilka dni.',it:'Non è una diagnosi né un elenco di problemi — è un segnale: ciò che hai indicato vale la pena osservarlo per qualche giorno.',he:'זו לא אבחנה ולא רשימת בעיות — זה סימן: כדאי לעקוב כמה ימים אחרי מה שציינת.',ja:'これは診断でも問題のリストでもなく、サインです。記録した内容を数日ようすを見てみましょう。',ko:'이것은 진단도 문제 목록도 아닙니다 — 신호입니다. 표시한 내용을 며칠 지켜보세요.'});
+    // Сигнал настроения: общий текст «понаблюдайте несколько дней» ему противоречит (ответы за 2 недели, ждать не надо). 2026-12-16.
+    var _moodSig=(typeof _moodHigh==='function')&&_moodHigh(data);
+    if(_moodSig) document.getElementById('doctorText').textContent=' '+L({ru:'Это не диагноз — это ваши ответы за 2 недели, о которых стоит рассказать врачу или психологу.',uk:'Це не діагноз — це ваші відповіді за 2 тижні, про які варто розповісти лікарю або психологу.',en:'This is not a diagnosis — these are your answers over 2 weeks, worth sharing with a doctor or psychologist.',es:'No es un diagnóstico: son tus respuestas de 2 semanas, que vale la pena contar a un médico o psicólogo.',de:'Das ist keine Diagnose — es sind Ihre Antworten aus 2 Wochen, die Sie einer Ärztin, einem Arzt oder in der Psychotherapie erzählen sollten.',pt:'Isto não é um diagnóstico — são suas respostas de 2 semanas, que vale a pena contar a um médico ou psicólogo.',fr:'Ce n’est pas un diagnostic — ce sont vos réponses sur 2 semaines, qui méritent d’être partagées avec un médecin ou un psychologue.',pl:'To nie diagnoza — to Twoje odpowiedzi z 2 tygodni, o których warto powiedzieć lekarzowi lub psychologowi.',it:'Non è una diagnosi — sono le tue risposte di 2 settimane, di cui vale la pena parlare con un medico o uno psicologo.',he:'זו לא אבחנה — אלה התשובות שלך משבועיים, שכדאי לספר עליהן לרופא או לפסיכולוג.',ja:'これは診断ではありません。2週間分のあなたの回答で、医師や心理士に伝える価値があります。',ko:'이것은 진단이 아닙니다 — 2주간의 답변으로, 의사나 심리 전문가에게 이야기해 볼 만합니다.'});
     try{
       var _oldDD=document.getElementById('docDetails'); if(_oldDD)_oldDD.remove();
       var _sigs=(typeof _docSignals==='function')?_docSignals(data):[];
@@ -12123,6 +12143,10 @@ function _renderDoctorAlert(data, docFlag, reasons){
       }
       // Единственная нейтральная оговорка — внизу и мелким, а не заголовком блока: не пугает, но честна.
       var _foot=L({ru:'ADAM-L помогает наблюдать за самочувствием и не заменяет врача. Если что-то беспокоит — обратитесь к врачу.',uk:'ADAM-L допомагає спостерігати за самопочуттям і не замінює лікаря. Якщо щось турбує — зверніться до лікаря.',en:'ADAM-L helps you observe how you feel and does not replace a doctor. If something worries you, see a doctor.',es:'ADAM-L te ayuda a observar cómo te sientes y no sustituye al médico. Si algo te preocupa, acude a un médico.',de:'ADAM-L hilft Ihnen, Ihr Befinden zu beobachten, und ersetzt keinen Arzt. Wenn Sie etwas beunruhigt, wenden Sie sich an einen Arzt.',pt:'O ADAM-L ajuda a observar como você se sente e não substitui um médico. Se algo preocupar, procure um médico.',fr:'ADAM-L vous aide à observer votre ressenti et ne remplace pas un médecin. Si quelque chose vous inquiète, consultez un médecin.',pl:'ADAM-L pomaga obserwować samopoczucie i nie zastępuje lekarza. Jeśli coś Cię niepokoi — zgłoś się do lekarza.',it:'ADAM-L ti aiuta a osservare come stai e non sostituisce il medico. Se qualcosa ti preoccupa, rivolgiti a un medico.',he:'ADAM-L עוזרת לעקוב אחרי איך אתם מרגישים ואינה מחליפה רופא. אם משהו מדאיג — פנו לרופא.',ja:'ADAM-L は体調を観察する助けであり、医師の代わりではありません。気になることがあれば医師にご相談ください。',ko:'ADAM-L은 컨디션을 관찰하도록 돕는 도구이며 의사를 대신하지 않습니다. 걱정되는 점이 있으면 의사를 만나세요.'});
+      if(_moodSig){
+        _meanB=L({ru:'Такие состояния частые и поддаются помощи.',uk:'Такі стани часті й піддаються допомозі.',en:'States like this are common, and help works.',es:'Estos estados son frecuentes y tienen ayuda.',de:'Solche Zustände sind häufig, und Hilfe wirkt.',pt:'Estados assim são comuns e têm ajuda.',fr:'Ces états sont fréquents, et on peut être aidé.',pl:'Takie stany są częste i można w nich pomóc.',it:'Stati così sono frequenti e si possono aiutare.',he:'מצבים כאלה נפוצים, ויש להם עזרה.',ja:'こうした状態はよくあることで、支援によって良くなります。',ko:'이런 상태는 흔하며 도움을 받으면 나아집니다.'});
+        _doB=L({ru:'Можно показать врачу свои ответы — они собраны в карточке «Подготовка к визиту».',uk:'Можна показати лікарю свої відповіді — вони зібрані в картці «Підготовка до візиту».',en:'You can show your answers to the doctor — they are gathered in the “Getting ready for your appointment” card.',es:'Puedes enseñar tus respuestas al médico: están reunidas en la tarjeta «Prepara tu consulta».',de:'Sie können Ihre Antworten zeigen — sie sind in der Karte „Vorbereitung auf den Arzttermin“ gesammelt.',pt:'Você pode mostrar suas respostas ao médico — elas estão reunidas no cartão «Preparação para a consulta».',fr:'Vous pouvez montrer vos réponses au médecin — elles sont réunies dans la carte « Préparer votre rendez-vous ».',pl:'Możesz pokazać lekarzowi swoje odpowiedzi — są zebrane w karcie „Przygotowanie do wizyty”.',it:'Puoi mostrare le tue risposte al medico — sono raccolte nella scheda «Prepararsi alla visita».',he:'אפשר להראות לרופא את התשובות שלך — הן מרוכזות בכרטיס «הכנה לביקור אצל הרופא».',ja:'回答を医師に見せることができます。「受診の準備」カードにまとめてあります。',ko:'답변을 의사에게 보여 줄 수 있습니다 — 「진료 준비」 카드에 모아 두었습니다.'});
+      }
       var _dd=document.createElement('div'); _dd.id='docDetails';
       // Список «что именно» — сразу на виду (не под раскрывашкой): именно его отсутствие пугало клиента.
       _dd.innerHTML=_body
@@ -12329,6 +12353,7 @@ function _showResultsInner(){
     chronic_stress:getRadio('chronic_stress'),
     cortisol_symp:getChecked(['cort2','cort3','cort4','cort5','cort6','cort7']),
     phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),
+    crisis_tel:(function(){ try{ return window.vialCrisisNums?vialCrisisNums():''; }catch(e){ return ''; } })(),   // номер помощи по часовому поясу → строка «На что обратить внимание» (воркер)   // GAD-2 и версия текста PHQ-2 (2026-12-16)
     // bio:{} (биоимпеданс — жир/мышцы/висцеральный/ИМТ/биовозраст) убран 2026-07-15: полей ввода нет,
     // объект всегда был {fat:null,muscle:null,...} — владелец решил не восстанавливать (нечестный ручной ввод).
     // 5-й уровень нормализуем к существующим кодам движка: veryhigh→high, severe→intense (логика оценки не меняется)
@@ -14793,6 +14818,10 @@ function _renderAnalysis(raw){
   if(typeof _isTrial==='function' && _isTrial()) return _renderAnalysisInner(raw)+_trialOffer();   // 1-й пробный день — карточка предложения, дальше короткая строка
   return _renderAnalysisInner(raw);
 }
+// Абзацы разбора — dir="auto" (2026-12-16): направление по буквам самого текста, а не по языку интерфейса
+// (при иврите русский разбор шёл справа налево, точка в начале строки). Только на текст: кнопки и шапки
+// остаются в направлении страницы (обёртка dir="auto" на весь блок увела кнопки влево).
+function _mdDir(t){ return '<div dir="auto">'+_mdOnly(t)+'</div>'; }
 function _renderAnalysisInner(raw){
   var text=(typeof _wl==='function')?_wl(String(raw==null?'':raw)):String(raw==null?'':raw);
   // Хвост [[T]] — триаж, собранный воркером. В приложении его показывает свой блок «На что
@@ -14802,7 +14831,7 @@ function _renderAnalysisInner(raw){
   // так триаж и потерялся у клиента 25.08). В сохранённом тексте и в кабинете строки остаются.
   var _t=text.indexOf('[[T]]'); if(_t>=0) text=text.slice(0,_t).replace(/\s+$/,'');
   text=text.replace(/\[\[(?![SDT]\]\])[A-Z][A-Z0-9_-]*\]\]/g,'');   // ИИ изредка выдумывает свои метки ([[D-END]] у владельца 2026-12-15) — клиенту не показываем
-  if(text.indexOf('[[S]]')<0) return _mdOnly(text);   // старый/неструктурный → обычный рендер (обратная совместимость)
+  if(text.indexOf('[[S]]')<0) return _mdDir(text);   // старый/неструктурный → обычный рендер (обратная совместимость)
   var parts=text.split(/\n?\[\[S\]\]\s*/), intro=parts.shift(), secs=[], html='';
   for(var i=0;i<parts.length;i++){
     var ds=parts[i].split(/\n?\[\[D\]\]\s*\n?/), headsum=ds[0]||'', det=(ds[1]||'').trim();
@@ -14835,7 +14864,7 @@ function _renderAnalysisInner(raw){
   var _sp=_introFull.search(/\n\s*(\*\*|#{1,3}\s|—\s|Общая карт|Загальна карт|General pict|Big pict)/i);
   if(_sp<0) _sp=_introFull.indexOf('\n\n');
   if(_sp>0){ _introHead=_introFull.slice(0,_sp).trim(); _introRest=_introFull.slice(_sp).trim(); }
-  if(_introHead) html+='<div class="ai-intro ai-intro-head">'+_mdOnly(_introHead)+'</div>';
+  if(_introHead) html+='<div class="ai-intro ai-intro-head">'+_mdDir(_introHead)+'</div>';
   var _themesHtml='';
   for(var k=0;k<secs.length;k++){
     var s=secs[k], detail=s.det, title=s.ti, icon=s.ic;
@@ -14847,16 +14876,16 @@ function _renderAnalysisInner(raw){
     // а не полотно. Раньше блок действий висел раскрытым всегда и карточка занимала два экрана.
     var _hasDet=!!(_act||_rest);
     _themesHtml+='<div class="ai-sec'+(_hasDet?' has-det':'')+(_ti?(' ai-th-'+_ti):'')+'" onclick="_secTap(this,event)">'+(pill?('<div class="ai-sec-pill-row">'+pill+'</div>'):'')+'<div class="ai-sec-h" onclick="_secHeadTap(this,event)">'+iconHtml+'<span style="flex:1;min-width:0;">'+_esc(title)+'</span>'+(_hasDet?'<i class="ph ph-caret-down ai-sec-chev" aria-hidden="true"></i>':'')+'</div>'
-      +'<div class="ai-sec-sum">'+_mdOnly(s.sum)+'</div>';
+      +'<div class="ai-sec-sum">'+_mdDir(s.sum)+'</div>';
     if(_hasDet) _themesHtml+='<button type="button" class="ai-sec-more" onclick="_toggleDetail(this,event)">'+_esc(_act?_actLbl():_moreLblTxt())+' <i class="ph ph-caret-down" aria-hidden="true"></i></button>'
       +'<div class="ai-sec-det-wrap"><div class="ai-sec-det">'
-      +(_act?('<div class="ai-sec-act">'+_mdOnly(_act)+'</div>'):'')
-      +(_rest?('<div class="ai-sec-why-h">'+_esc(_moreLblTxt())+'</div>'+_mdOnly(_rest)):'')
+      +(_act?('<div class="ai-sec-act">'+_mdDir(_act)+'</div>'):'')
+      +(_rest?('<div class="ai-sec-why-h">'+_esc(_moreLblTxt())+'</div>'+_mdDir(_rest)):'')
       +'<button type="button" class="ai-sec-coll" onclick="_secCollapse(this,event)">'+_esc(_collLbl())+' <i class="ph ph-caret-up" aria-hidden="true"></i></button></div></div>';
     _themesHtml+='</div>';
   }
   // Под кнопкой «Подробнее о разборе» — остаток вступления (Общая картина) + все темы. По умолчанию свёрнуто.
-  var _collapsed=(_introRest?'<div class="ai-intro">'+_mdOnly(_introRest)+'</div>':'')+_themesHtml;
+  var _collapsed=(_introRest?'<div class="ai-intro">'+_mdDir(_introRest)+'</div>':'')+_themesHtml;
   if(_collapsed){
     var _moreAll=L({ru:'Подробнее о разборе',uk:'Докладніше про розбір',en:'More on the analysis',es:'Más sobre el análisis',de:'Mehr zur Analyse',pt:'Mais sobre a análise',fr:'Plus sur l’analyse',pl:'Więcej o analizie',it:'Altro sull’analisi',he:'עוד על הניתוח',ja:'分析の詳細',ko:'분석 자세히'});
     html+='<div class="ai-themes-box"><button type="button" class="ai-more-all" onclick="this.parentNode.classList.toggle(\'open\')">'+_esc(_moreAll)+' <i class="ph ph-caret-down" aria-hidden="true"></i></button><div class="ai-themes"><div class="ai-themes-in">'+_collapsed+'<div class="ai-coll-all-wrap"><button type="button" class="ai-coll-all" onclick="_collapseThemes(this,event)">'+_esc(_collLbl())+' <i class="ph ph-caret-up" aria-hidden="true"></i></button></div></div></div></div>';
@@ -15361,6 +15390,7 @@ window.vialGoSpec=function(want){
 <script src="review-bridge.js"></script><!-- окно «Оцените приложение» после 3 дней с разбором (2026-10-08) -->
 <script src="intake.js"></script>
 <script src="levers.js"></script>
+<script>try{ if(window.vialCountryUI) vialCountryUI(typeof lang!=='undefined'?lang:'en'); }catch(e){}</script>
 <script src="day-tasks.js"></script><script src="sleep-phrases.js"></script><script src="sleep.js"></script><script src="ftest.js"></script><script src="recover.js"></script><script src="screen.js"></script><script src="sleepreg.js"></script><script src="year.js"></script><!-- блок «Сон»: дневник в шаге «Сон», ритуал перед сном (2026-11-11, docs/SLEEP-MODULE-MODEL.md) --><!-- «Напоминания на сегодня»: пул и выбор двух на день (2026-11-10) -->
 <script src="duo.js"></script><!-- «Вдвоём» (2026-10-15): включено владельцем 2026-10-15 вместе с парой у специалиста -->
 <script>window.DV_SEX='male';</script><script src="doctor-visit.js"></script><!-- «Подготовка к визиту» для мужчин 40+: уролог-андролог / семейный врач (2026-11-06) -->
