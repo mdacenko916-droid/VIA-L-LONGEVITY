@@ -276,11 +276,7 @@ resFind:{ru:'Поиск: сон, приливы, кофе…',uk:'Пошук: с
         + arts.map(function (k) { return row('data-art="' + esc(k) + '"', d[k].t, d[k].min, '›'); }).join('') : '')
       + (hits.length ? '<div class="art-hcap">' + esc(tx(UI.findRes, lang)) + ' · ' + hits.length + '</div>'
         + hits.map(function (x) { return row('data-res="' + esc(x.id) + '"', x.title, tx(TOPIC[x.topic], lang) + ' · ' + resKind(x, lang), lock); }).join('') : '');
-    var qk = String(q || '').trim().toLowerCase();   // пусто → «Попросить добавить эту тему», как на полке разборов (2026-12-17)
-    var none = '<p class="art-sh-s">' + esc(tx(resAsked[qk] ? (resAsked[qk] === 'err' ? UI.resAskErr : UI.resAsked) : UI.resNone, lang)) + '</p>'
-      + (resCat && !resAsked[qk] ? '<button type="button" class="as-usual" id="artSheetAsk" onclick="vialLibrary.resAsk(\'' + esc(lang) + '\',1)">'
-        + '<i class="ph ph-paper-plane-tilt" aria-hidden="true"></i>' + esc(tx(UI.resAsk, lang)) + '</button>' : '');
-    box.innerHTML = html || none;
+    box.innerHTML = html || '<p class="art-sh-s">' + esc(tx(UI.resNone, lang)) + '</p>';
     [].forEach.call(box.querySelectorAll('[data-art],[data-res]'), function (b) {
       b.onclick = function () {
         var k = b.getAttribute('data-art'), id = b.getAttribute('data-res'); sheetClose();
@@ -524,18 +520,14 @@ resFind:{ru:'Поиск: сон, приливы, кофе…',uk:'Пошук: с
       resQ = ''; resMenu = false; resTopic = t ? (isMale() && TOPIC['m_' + t] ? 'm_' + t : t) : '';
       if (typeof window._cardOpen === 'function') window._cardOpen('research');
     },
-    resAsk: function (lang, sheet) {   // sheet=1 — из общего поиска (шторка), иначе с полки разборов
-      var f = document.getElementById('artSheetQ');
-      var q = sheet ? String((f && f.value) || '').trim().toLowerCase() : resQ; if (!q || q.length < 2 || resAsked[q]) return;
-      var b = document.getElementById(sheet ? 'artSheetAsk' : 'vialResAsk'); if (b) b.disabled = true;
+    resAsk: function (lang) {
+      var q = resQ; if (!q || resAsked[q]) return;
+      var b = document.getElementById('vialResAsk'); if (b) b.disabled = true;
       fetch(API + '/library/ask', { method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ q: q, lang: lang, platform: (typeof window.iapPlatform === 'function') ? window.iapPlatform() : '' }) })
         .then(function (r) { resAsked[q] = r.ok ? 'ok' : 'err'; })
         .catch(function () { resAsked[q] = 'err'; })
-        .then(function () {
-          if (sheet) { var g = document.getElementById('artSheetQ'); if (g) findRender(g.value, lang); }
-          else if (resQ === q) resListRender(lang);
-        });
+        .then(function () { if (resQ === q) resListRender(lang); });
     },
     researchItemHtml: function (id, lang) {
       css(); setTimeout(function () { resCatalog(lang, function (err) { if (err) resFill('vialResItem', '<p class="art-p">' + esc(tx(UI.resErr, lang)) + '</p>'); else resLoadItem(id, lang); }); }, 0);
