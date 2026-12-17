@@ -7120,7 +7120,7 @@ async function genMonthlyReport(){
   try{
     var res=await fetch('https://interpreter.viaelcom.workers.dev/weekly-report',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({summary:summary,daily:_aiDaily(daily),lang:lang,code:code,period:'month',ctx:_condProf()})});
+      body:JSON.stringify({summary:summary,daily:_aiDaily(daily),lang:lang,code:code,period:'month',ctx:_aiData(_condProf())})});
     var json=await res.json();
     if(!json.report) throw new Error('no report');
     localStorage.setItem('vialp_monthly_text',json.report);
@@ -7209,7 +7209,7 @@ async function genQuarterlyReport(){
   try{
     var res=await fetch('https://interpreter.viaelcom.workers.dev/weekly-report',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({summary:summary,daily:_aiDaily(daily),lang:lang,code:code,period:'quarter',ctx:_condProf()})});
+      body:JSON.stringify({summary:summary,daily:_aiDaily(daily),lang:lang,code:code,period:'quarter',ctx:_aiData(_condProf())})});
     var json=await res.json();
     if(!json.report) throw new Error('no report');
     localStorage.setItem('vialp_quarterly_text',json.report);
@@ -7240,7 +7240,7 @@ async function genAiMemory(summary,daily){
     var code=(window.sessionStorage&&sessionStorage.getItem('vialp_code'))||'';
     var res=await fetch('https://interpreter.viaelcom.workers.dev/ai-memory',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({profile:prof,summary:summary,daily:daily,prevMemory:prev,lang:lang,code:code,tier:'pro'})});
+      body:JSON.stringify({profile:prof,summary:summary,daily:_aiDaily(daily),prevMemory:prev,lang:lang,code:code,tier:'pro'})});
     var json=await res.json();
     if(json&&(Array.isArray(json.memory)||Array.isArray(json.focus))){
       localStorage.setItem('vialp_ai_memory',JSON.stringify({memory:json.memory||[],focus:json.focus||[],updated:_dayKey()}));
@@ -8654,7 +8654,7 @@ async function genWeeklyReport(){
   try{
     const res=await fetch('https://interpreter.viaelcom.workers.dev/weekly-report',{
       method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({summary,daily:_aiDaily(daily),lang,code,exp,ctx:(typeof _condProf==='function'?_condProf():null)})});
+      body:JSON.stringify({summary,daily:_aiDaily(daily),lang,code,exp,ctx:(typeof _condProf==='function'?_aiData(_condProf()):null)})});
     const json=await res.json();
     if(!json.report) throw new Error('no report');
     // Служебный хвост [[EXP]] режем и заводим новый эксперимент (со снимком личной базы за 7 дней до).
