@@ -2681,7 +2681,16 @@ const RESEARCH_FIELDS = [
   // (null = «есть, сила не указана»); qv = версия вопросов дня (нет qv → v1, до 2026-12-16).
   // Ни sym, ни qv в сводки не идут: sym — объект, qv — метка версии, а не метрика.
   'sym','qv',
+  // Согласие v2 (2026-12-17): текст «Помочь улучшить» прямо называет силу сигналов тела и мочеполовые
+  // вопросы. rcv = версия согласия на устройстве (нет → 1). sym и ug* принимаются ТОЛЬКО при rcv ≥ 2
+  // (RESEARCH_CONSENT_V2): до 17.12 sym принимался от людей со старым текстом, где симптомов нет, —
+  // уже полученное вычищено из research_days 2026-12-17.
+  // ug = {sex|bladder|dry: 0–3} — только отвеченные; ug_skip = ключи «не хочу отвечать» (не 0 — иначе
+  // исказятся средние); ugv = версия мочеполовых вопросов. В сводки не идут: объекты и метки.
+  'rcv','ug','ug_skip','ugv',
 ];
+const RESEARCH_CONSENT_V2 = new Set(['sym','ug','ug_skip','ugv']);
+const RESEARCH_UG_KEYS = new Set(['sex','bladder','dry']);
 const RESEARCH_SYM_KEYS = new Set(['restless_mind','pulse_awareness','movement_stiff','irritable_day']);
 const RESEARCH_ENUMS = {
   lever: /^[a-z_]{2,20}$/,                 // ключ рычага из levers.js
@@ -2798,7 +2807,7 @@ async function buildResearchStats(env, period) {
         const all = pre + '*';
         const lang = String(row.lang || '?').slice(0, 5);
         for (const k of RESEARCH_FIELDS) {
-          if (k === 'age5' || k === 'qv') continue;               // возраст — разрез, версия вопросов — метка, не метрики
+          if (k === 'age5' || k === 'qv' || k === 'rcv' || k === 'ugv') continue;   // возраст — разрез, версии — метки, не метрики
           const v = d[k];
           if (typeof v !== 'number' || !isFinite(v)) continue;   // категории вида 'high' в сводку не идут
           push(src, lang, k, v);
@@ -2851,6 +2860,21 @@ function _researchPick(rec, src) {
     if (dropDevice && RESEARCH_DEVICE_FIELDS.has(k)) continue;   // самооценки остаются: это наши данные, не вендорские
     const v = rec[k];
     if (v == null || v === '') continue;
+    if (RESEARCH_CONSENT_V2.has(k) && !(Number.isInteger(rec.rcv) && rec.rcv >= 2)) continue;   // нет согласия v2 → не принимаем
+    if (k === 'rcv' || k === 'ugv') { if (Number.isInteger(v) && v >= 1 && v <= 99) out[k] = v; continue; }
+    if (k === 'ug') {
+      if (typeof v !== 'object' || Array.isArray(v)) continue;
+      const o = {}; let n = 0;
+      for (const [uk, uv] of Object.entries(v)) if (RESEARCH_UG_KEYS.has(uk) && Number.isInteger(uv) && uv >= 0 && uv <= 3) { o[uk] = uv; n++; }
+      if (n) out[k] = o;
+      continue;
+    }
+    if (k === 'ug_skip') {
+      if (!Array.isArray(v)) continue;
+      const a = [...new Set(v.filter(x => RESEARCH_UG_KEYS.has(x)))];
+      if (a.length) out[k] = a;
+      continue;
+    }
     if (k === 'age5') { if (typeof v === 'number' && v >= 18 && v <= 99 && v % 5 === 0) out[k] = v; continue; }
     if (k === 'cmp_scores') {
       if (typeof v !== 'object' || Array.isArray(v)) continue;
