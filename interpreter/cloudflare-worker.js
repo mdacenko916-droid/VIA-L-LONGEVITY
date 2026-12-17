@@ -1559,6 +1559,7 @@ export default {
       if (path === '/cabinet/my-password')     return handleCabinetMyPassword(request, env, corsHeaders);           // специалист меняет свой пароль (D2)
       if (path === '/labs/parse')             return handleLabsParse(request, env, corsHeaders);                   // распознавание бланка анализов (EXPERT)
       if (path === '/client/erase')            return handleClientErase(request, env, corsHeaders);                 // удаление данных о здоровье
+      if (path === '/account/delete')          return handleAccountDelete(request, env, corsHeaders);               // «Удалить всё» в приложении (Apple 5.1.1(v))
       if (path === '/service-act')             return handleServiceAct(request, env, corsHeaders);                 // акт по клиенту (D3)
       if (path === '/cabinet/reassign')        return handleCabinetReassign(request, env, corsHeaders);             // передать клиента другому специалисту (B3)
       if (path === '/cabinet/expert-users')    return handleCabinetExpertUsers(request, env, corsHeaders);        // счётчик и сверка пользователей EXPERT
@@ -7111,7 +7112,7 @@ const EMAIL_T = {
 };
 
 async function sendEmail(env, to, subject, bodyHtml) {
-  if (!env.BREVO_API_KEY || !to) return { ok: false };
+  if (!env.BREVO_API_KEY || !env.BREVO_SENDER || !to) return { ok: false };
   try {
     const res = await fetch('https://api.brevo.com/v3/smtp/email', {
       method: 'POST',
@@ -7120,7 +7121,7 @@ async function sendEmail(env, to, subject, bodyHtml) {
         'api-key': env.BREVO_API_KEY,
       },
       body: JSON.stringify({
-        sender: { name: 'VIA-L Longevity', email: 'viaelcom@gmail.com' },
+        sender: { name: 'VIA-L Longevity', email: env.BREVO_SENDER },   // адрес отправителя — секрет BREVO_SENDER (2026-12-17), не в коде
         to:      [{ email: to }],
         subject,
         htmlContent: `<div style="font-family:sans-serif;max-width:560px;margin:0 auto;color:#1A1008;line-height:1.7">`
@@ -12776,6 +12777,58 @@ async function handleClientErase(request, env, corsHeaders){
   await env.DB.prepare('UPDATE clients SET data=?, updated_at=datetime(\'now\') WHERE upper(code)=?')
     .bind(JSON.stringify(d), code).run();
   return jsonResponse({ok:true, erased:kept}, corsHeaders);
+}
+
+// POST /account/delete {code?, pid?} — «Удалить всё» из приложения VIA-L / ADAM-L (2026-12-17).
+// Apple 5.1.1(v): если человек оставил почту и имя (связка со специалистом, разбор специалиста),
+// удалить их надо кнопкой в приложении, а не письмом. В отличие от /client/erase карточку удаляем
+// целиком: почту, имя, согласие, переписку, анализы, файлы чата в R2, code_owner/ipstate в KV, пуши.
+// Остаётся только нужное бухгалтерии (решение владельца): строка покупки разбора в review_orders —
+// номер транзакции, магазин, дата, статус; связь с человеком (rc_user, card_code) обнуляем.
+// Журналы grants / client_payments / offer_acceptances — бухгалтерия и акцепт оферты EXPERT, без имени.
+// pid — обезличенный вклад «Помочь улучшить» (research_days). Авторизация — знание кода/pid,
+// как у /client/erase и /specialist/unlink: код карточки знает только сам клиент.
+async function handleAccountDelete(request, env, corsHeaders){
+  if(!env.DB) return jsonResponse({ok:false,error:'d1_missing'}, corsHeaders, 500);
+  let b={}; try{ b = await request.json(); }catch(_){}
+  const code = String(b.code||'').trim().toUpperCase().slice(0, 32);
+  const pid  = String(b.pid||'').trim().slice(0, 64);
+  if(!code && !pid) return jsonResponse({ok:false,error:'bad_input'}, corsHeaders, 400);
+  const done = { card:false, files:0, research:0, orders:0 };
+
+  if(code && /^[A-Z0-9]+$/.test(code)){
+    const row = await env.DB.prepare('SELECT code FROM clients WHERE upper(code)=?').bind(code).first();
+    const c = row ? row.code : code;
+    if(env.ASSETS){
+      try{
+        let cursor;
+        do{
+          const l = await env.ASSETS.list({ prefix:'chat/'+c+'/', cursor });
+          const keys = (l.objects||[]).map(o => o.key);
+          if(keys.length){ await env.ASSETS.delete(keys); done.files += keys.length; }
+          cursor = l.truncated ? l.cursor : undefined;
+        } while(cursor);
+      }catch(_){}
+    }
+    if(env.EXPERT_DRAFTS){
+      try{ await env.EXPERT_DRAFTS.delete('code_owner:'+c); }catch(_){}
+      try{ await env.EXPERT_DRAFTS.delete('ipstate:'+c); }catch(_){}
+    }
+    const q = async (sql, ...a) => { try{ return await env.DB.prepare(sql).bind(...a).run(); }catch(_){ return null; } };
+    // card_code NOT NULL в схеме → метка 'erased'; открытый заказ закрываем, иначе ежечасный обход будил бы специалиста.
+    const r = await q("UPDATE review_orders SET rc_user='erased', card_code='erased', status=CASE WHEN status='open' THEN 'deleted' ELSE status END WHERE card_code=?", c);
+    done.orders = (r && r.meta && r.meta.changes) || 0;
+    await q('DELETE FROM push_subs WHERE code=?', c);
+    await q('DELETE FROM app_push WHERE code=?', c);
+    await q('DELETE FROM complaints WHERE card_code=?', c);
+    const d = await q('DELETE FROM clients WHERE code=?', c);
+    done.card = !!(d && d.meta && d.meta.changes);
+  }
+  if(pid){
+    const r = await (async()=>{ try{ return await env.DB.prepare('DELETE FROM research_days WHERE pid=?').bind(pid).run(); }catch(_){ return null; } })();
+    done.research = (r && r.meta && r.meta.changes) || 0;
+  }
+  return jsonResponse({ok:true, deleted:done}, corsHeaders);
 }
 
 
