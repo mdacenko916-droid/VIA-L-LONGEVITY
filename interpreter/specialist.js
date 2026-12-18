@@ -165,6 +165,10 @@ input.in.err{border-color:var(--alert)}
 #chatView.fixed .chatbar,#chatView.fixed .chatrec,#chatView.fixed .formerr{flex:0 0 auto}
 .msg img{display:block;max-width:220px;width:100%;border-radius:10px;margin-top:2px}
 .msg audio{display:block;width:230px;max-width:100%;margin-top:2px}
+.msg .rccard{display:block;white-space:normal}
+.msg .rccard b{display:block;font-weight:600}
+.msg .rccard span{display:block;font-size:var(--fs-cap);color:var(--t3);margin:2px 0 8px}
+.msg .rccard button{background:#234E4B;color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:var(--fs-body);font-family:inherit;cursor:pointer}
 .chatrow textarea{flex:1;min-height:44px;max-height:120px;resize:vertical;border:1px solid var(--b1);border-radius:12px;padding:11px 12px;font-family:inherit;font-size:var(--fs-body);background:#fff;color:var(--t1)}
 .chatbadge{display:inline-block;min-width:19px;padding:0 5px;margin-left:7px;border-radius:50px;background:var(--alert);color:#fff;font-size:var(--fs-cap);line-height:19px;text-align:center}
 .catback{background:none;border:none;color:#EEAF54;font-family:inherit;font-size:var(--fs-body);font-weight:600;cursor:pointer;padding:6px 0;}
@@ -767,8 +771,13 @@ function _renderChat(){
   if(!_chatMsgs.length){
     box.innerHTML='<p class="intro" style="text-align:left;margin:0;">'+esc(tr('chat_empty'))+'</p>';
   } else {
-    box.innerHTML=_chatMsgs.map(m=>{
+    box.innerHTML=_chatMsgs.map((m,i)=>{
       const who = m.dir==='out' ? (_specDisp(link)||tr('spec_prefix')) : tr('chat_you');
+      // Лист «Персональные рекомендации» из кабинета — карточкой, открывается целиком (2026-12-18).
+      if(m.type==='recs' && m.recs){
+        const cnt=(m.recs.sections||[]).reduce((a,s)=>a+((s.items||[]).length),0);
+        return '<div class="msg out"><span class="who">'+esc(who)+' · '+esc(m.date||'')+'</span><span class="rccard"><b>📋 '+esc((m.recs.L&&m.recs.L.title)||'')+'</b><span>'+cnt+' · '+esc(_rcT('items'))+'</span><button type="button" onclick="vialSp._openRecs('+i+')">'+esc(_rcT('open'))+'</button></span></div>';
+      }
       // Фото — картинкой, голосовое — плеером (раньше были значки-ссылки, открывавшие файл в браузере).
       const media = m.url ? (m.type==='image'
           ? '<a href="'+esc(m.url)+'" target="_blank" rel="noopener"><img src="'+esc(m.url)+'" alt="" onload="vialSp._chatStick()"></a>'
@@ -1130,6 +1139,58 @@ function specCard(s, idx, inCatalog){
   </div>`;
 }
 // Фото специалиста целиком — поверх страницы (вне shadow DOM), закрытие по нажатию в любом месте.
+// ── Лист «Персональные рекомендации» (2026-12-18) ──
+// Специалист собирает его в кабинете (cabinet/index.html, вкладка «Рекомендации»); здесь — тот же вид, что
+// у PDF из кабинета: CSS и разметка ниже — копия RC_SHEET_CSS / rcSheetHtml оттуда, менять в обоих местах.
+// Свой теневой DOM у окна: стили приложения (.card, !important) внутрь не протекают.
+const _RC_T={
+  open:{ru:"Открыть",uk:"Відкрити",en:"Open",es:"Abrir",de:"Öffnen",pt:"Abrir",fr:"Ouvrir",pl:"Otwórz",it:"Apri",he:"פתיחה",ja:"開く",ko:"열기"},
+  items:{ru:"пунктов",uk:"пунктів",en:"items",es:"puntos",de:"Punkte",pt:"pontos",fr:"points",pl:"punktów",it:"punti",he:"סעיפים",ja:"項目",ko:"항목"},
+  close:{ru:"Закрыть",uk:"Закрити",en:"Close",es:"Cerrar",de:"Schließen",pt:"Fechar",fr:"Fermer",pl:"Zamknij",it:"Chiudi",he:"סגירה",ja:"閉じる",ko:"닫기"}
+};
+function _rcT(k){ const e=_RC_T[k]||{}; return e[lang]||e.en||k; }
+const _RC_LOC={ru:'ru-RU',uk:'uk-UA',en:'en-US',es:'es-ES',de:'de-DE',pt:'pt-BR',fr:'fr-FR',pl:'pl-PL',it:'it-IT',he:'he-IL',ja:'ja-JP',ko:'ko-KR'};
+const _RC_CSS = `*{box-sizing:border-box}
+.rcs{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#222;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rcs .hd{background:#234E4B;color:#fff;padding:34px 44px 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:6px solid #C4963C}
+.rcs .logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:44px;line-height:1;white-space:nowrap}
+.rcs .logo small{display:block;font-family:Arial,sans-serif;font-weight:400;font-size:12px;letter-spacing:6px;color:#C4963C;margin-top:12px}
+.rcs .ttl{text-align:end;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25}
+.rcs .tag{font-family:Arial,sans-serif;font-size:12px;color:#C4963C;margin-top:14px}
+.rcs main{padding:22px 44px 6px}
+.rcs .cl{font-size:12px;color:#C4963C;letter-spacing:.5px;text-transform:uppercase}
+.rcs .nm{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:30px;color:#234E4B;margin:2px 0 2px}
+.rcs .dt{font-size:12px;color:#7d8784}
+.rcs h2{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;color:#234E4B;margin:22px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #C4963C;break-after:avoid;page-break-after:avoid}
+.rcs .it{display:flex;gap:14px;align-items:flex-start;background:#E6EEEB;border-inline-start:3px solid #C4963C;padding:14px 18px 14px 14px;margin-bottom:6px;break-inside:avoid;page-break-inside:avoid;font-size:14.5px;line-height:1.55}
+.rcs .no{flex:0 0 30px;height:30px;border-radius:50%;background:#234E4B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rcs .tx{white-space:pre-line;min-width:0;overflow-wrap:anywhere}
+.rcs .nt{color:#7d8784;margin-top:2px}
+.rcs .ft{border-top:1px solid #C4963C;margin:26px 44px 0;padding:8px 0 22px;font-size:11.5px;color:#6b7572}
+.rcs .ft .d{font-size:10.5px;margin-top:4px}
+@media (max-width:600px){.rcs .hd{padding:22px 18px 18px}.rcs .logo{font-size:32px}.rcs .logo small{font-size:10px;letter-spacing:4px}.rcs .ttl{font-size:18px}.rcs main{padding:16px 14px 4px}.rcs .nm{font-size:24px}.rcs .it{padding:12px 12px 12px 10px;gap:10px;font-size:15px}.rcs .no{flex-basis:26px;height:26px;font-size:13px}.rcs .ft{margin:20px 14px 0}}`;
+function _rcFmt(s){ return esc(s||'').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+function _rcSheetHtml(p){
+  const L=p.L||{}; let n=0;
+  let dt=p.date||''; try{ dt=new Date(p.date+'T12:00:00').toLocaleDateString(_RC_LOC[p.lang]||'en-US',{day:'numeric',month:'long',year:'numeric'}); }catch(e){}
+  const body=(p.sections||[]).map(s=>'<h2>'+esc(s.title||'')+'</h2>'+(s.items||[]).map(it=>{ n++; return '<div class="it"><span class="no">'+n+'</span><div class="tx">'+(it.h?'<b>'+_rcFmt(it.h)+'</b> ':'')+_rcFmt(it.t)+(it.n?'<div class="nt">'+_rcFmt(it.n)+'</div>':'')+'</div></div>'; }).join('')).join('');
+  const foot=[p.spec,'VIA-L Longevity','via-l.com'].filter(Boolean).map(x=>esc(x)).join(' · ');
+  return '<div class="rcs" dir="'+(p.lang==='he'?'rtl':'ltr')+'"><div class="hd"><div class="logo">VIA–L<small>LONGEVITY</small></div><div class="ttl">'+esc(L.title||'')+'<div class="tag">'+esc(L.tag||'')+'</div></div></div>'
+    +'<main>'+(p.client?'<div class="cl">'+esc(L.client||'')+'</div><div class="nm">'+esc(p.client)+'</div>':'')+'<div class="dt">'+esc(dt)+'</div>'+body+'</main>'
+    +'<div class="ft">'+foot+'<div class="d">'+esc(L.disc||'')+'</div></div></div>';
+}
+function _openRecs(i){
+  const m=_chatMsgs[i]; if(!m||!m.recs) return;
+  const o=document.createElement('div');
+  o.setAttribute('style','position:fixed;inset:0;z-index:2147483000;background:#fff;');
+  const sh=o.attachShadow({mode:'open'});
+  sh.innerHTML='<style>'+_RC_CSS+'.wrap{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom,0px)}'
+    +'.x{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-end:12px;z-index:2;background:rgba(20,40,38,.85);color:#fff;border:1px solid rgba(196,150,60,.6);border-radius:20px;padding:8px 16px;font-size:15px;font-family:inherit;cursor:pointer}'
+    +'.rcs .hd{padding-top:calc(54px + env(safe-area-inset-top,0px))}</style>'
+    +'<button type="button" class="x">'+esc(_rcT('close'))+' ×</button><div class="wrap">'+_rcSheetHtml(m.recs)+'</div>';
+  sh.querySelector('.x').onclick=function(){ o.remove(); };
+  document.body.appendChild(o);
+}
 function _photoZoom(src){
   if(!src) return;
   const o=document.createElement('div');
@@ -1534,7 +1595,7 @@ window.vialSp = {
   _photoTap: _photoTap, _chatSync: _chatSync, toggleVoice: toggleVoice, sendMsg: sendMsg,
   closeReview: closeReview, buyReview: buyReview, closeCatalog: closeCatalog, _catLangChanged: _catLangChanged,
   openQuiz: openQuiz, closeQuiz: closeQuiz, submitQuiz: submitQuiz, _rvDiagTap: _rvDiagTap,
-  _chatStick: _chatStick, _toggleSpecMore: _toggleSpecMore, _pickSpecialist: _pickSpecialist, _photoZoom: _photoZoom,
+  _chatStick: _chatStick, _openRecs: _openRecs, _toggleSpecMore: _toggleSpecMore, _pickSpecialist: _pickSpecialist, _photoZoom: _photoZoom,
   openCatalog: openCatalog, _carScroll: _carScroll, setCatFilter: setCatFilter, _setQuizNeed: _setQuizNeed
 };
 })();

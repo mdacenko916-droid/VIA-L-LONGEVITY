@@ -5108,6 +5108,7 @@ async function handleExpertThread(request, env, corsHeaders, ctx){
     const dir = m.dir === 'out' ? 'out' : 'in';
     let text = String(m.text || '');
     // Переводим ТОЛЬКО ответы нутрициолога (out) и ТОЛЬКО при разных языках. Кэш в m.tr[<lang>].
+    if(m.type === 'recs' && m.recs){ out.push({ dir, date: m.date || '', text, type: 'recs', url: '', recs: m.recs }); continue; }   // лист рекомендаций — без перевода
     if(dir === 'out' && clientLang && spLang && clientLang !== spLang && text){
       if(m.tr && m.tr[clientLang]){ text = m.tr[clientLang]; }
       else {
@@ -11372,7 +11373,10 @@ async function handleCabinetChatSend(request, env, corsHeaders, ctx){
   if(!env.DB) return jsonResponse({ok:false,error:'d1_missing'}, corsHeaders, 500);
   let body={}; try{ body=await request.json(); }catch(_){}
   const code = String(body.code||'').trim();
-  const text = String(body.text||'').trim().slice(0,4000);
+  let text = String(body.text||'').trim().slice(0,4000);
+  const recs = body.type==='recs' ? _recsClean(body.recs) : null;   // лист «Персональные рекомендации» (2026-12-18)
+  if(body.type==='recs' && !recs) return jsonResponse({ok:false,error:'recs_empty'}, corsHeaders, 400);
+  if(recs) text = _recsText(recs);   // текстом — для старых версий приложения, где карточки листа ещё нет
   const mtype = (body.type==='image'||body.type==='audio') ? body.type : '';
   const murl  = String(body.url||'').slice(0,500);
   if(!code || (!text && !(mtype && murl))) return jsonResponse({ok:false,error:'missing_fields'}, corsHeaders, 400);
@@ -11384,12 +11388,42 @@ async function handleCabinetChatSend(request, env, corsHeaders, ctx){
   const date = new Date().toISOString().slice(0,10);
   const outMsg = { dir:'out', date, text, source:'cabinet' };
   if(mtype && murl){ outMsg.type = mtype; outMsg.url = murl; }
+  if(recs){ recs.date = date; outMsg.type = 'recs'; outMsg.recs = recs; }
   d.messages.push(outMsg);
   if(d.messages.length>300) d.messages=d.messages.slice(-300);
   if(d.review && d.review.unanswered) delete d.review.unanswered;   // на вопрос последнего дня ответили — метку снимаем
   await env.DB.prepare('UPDATE clients SET data=?, updated_at=? WHERE code=?').bind(JSON.stringify(d), Date.now(), code).run();
   if(ctx) ctx.waitUntil(_appPush(env, code));   // пуш клиенту в приложение: «Ваш наставник ответил» (2026-09-27)
-  return jsonResponse({ ok:true, date }, corsHeaders);
+  return jsonResponse({ ok:true, date, msg: recs ? outMsg : undefined }, corsHeaders);
+}
+
+// Лист «Персональные рекомендации» из кабинета (2026-12-18). Специалист пишет его на языке клиента —
+// машинного перевода нет (дозы). Чистим и режем всё, что пришло: в приложении лист рисуется из этих полей.
+function _recsClean(r){
+  if(!r || typeof r !== 'object') return null;
+  const s = (v, n) => String(v == null ? '' : v).trim().slice(0, n);
+  const L = (r.L && typeof r.L === 'object') ? r.L : {};
+  const sections = (Array.isArray(r.sections) ? r.sections : []).slice(0, 20).map(x => ({
+    title: s(x && x.title, 200),
+    items: (Array.isArray(x && x.items) ? x.items : []).slice(0, 40)
+      .map(it => ({ h: s(it && it.h, 300), t: s(it && it.t, 3000), n: s(it && it.n, 1500) }))
+      .filter(it => it.h || it.t || it.n)
+  })).filter(x => x.items.length);
+  if(!sections.length) return null;
+  const lang = /^[a-z]{2}$/.test(String(r.lang||'')) ? String(r.lang) : 'ru';
+  return { v:1, lang, client: s(r.client, 120), spec: s(r.spec, 120),
+    L: { title: s(L.title, 120), tag: s(L.tag, 120), client: s(L.client, 60), disc: s(L.disc, 400) }, sections };
+}
+function _recsText(r){
+  let n = 0;
+  const out = [(r.L.title || '') + (r.client ? ' — ' + r.client : '')];
+  for(const sec of r.sections){
+    out.push('');
+    if(sec.title) out.push(sec.title.toUpperCase());
+    for(const it of sec.items){ n++; out.push(n + '. ' + [it.h, it.t].filter(Boolean).join(' ') + (it.n ? '\n   ' + it.n : '')); }
+  }
+  if(r.L.disc) out.push('', r.L.disc);
+  return out.join('\n').replace(/\*\*/g, '').slice(0, 8000);
 }
 
 
