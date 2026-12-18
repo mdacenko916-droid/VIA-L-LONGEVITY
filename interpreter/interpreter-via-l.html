@@ -6177,9 +6177,10 @@ async function vlDeleteAll(){
   var code='', pid='';
   try{ var _l=JSON.parse(localStorage.getItem('vial_spec_link')||'null'); if(_l&&_l.code) code=String(_l.code); }catch(e){}
   try{ pid=localStorage.getItem('vialp_pid')||''; }catch(e){}
-  if(code||pid){
+  var duo=''; try{ duo=localStorage.getItem('vialp_duo_id')||''; }catch(e){}   // «Вдвоём»: сервер выводит из пары и стирает запись (2026-12-18)
+  if(code||pid||duo){
     var ok=false;
-    try{ var r=await fetch(AI_WORKER+'/account/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,pid:pid})}); var j=await r.json(); ok=!!(j&&j.ok); }catch(e){}
+    try{ var r=await fetch(AI_WORKER+'/account/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,pid:pid,duo:duo})}); var j=await r.json(); ok=!!(j&&j.ok); }catch(e){}
     if(!ok){ alert(L({"ru": "Не удалось связаться с сервером — ничего не удалено. Проверьте интернет и попробуйте ещё раз.", "uk": "Не вдалося зв’язатися із сервером — нічого не видалено. Перевірте інтернет і спробуйте ще раз.", "en": "Could not reach the server — nothing was deleted. Check your connection and try again.", "es": "No se pudo conectar con el servidor: no se eliminó nada. Comprueba la conexión e inténtalo de nuevo.", "de": "Server nicht erreichbar – nichts wurde gelöscht. Prüfen Sie die Verbindung und versuchen Sie es erneut.", "pt": "Não foi possível contatar o servidor — nada foi excluído. Verifique a conexão e tente de novo.", "fr": "Impossible de joindre le serveur — rien n’a été supprimé. Vérifiez la connexion et réessayez.", "pl": "Nie udało się połączyć z serwerem — nic nie usunięto. Sprawdź połączenie i spróbuj ponownie.", "it": "Impossibile raggiungere il server: non è stato eliminato nulla. Controlla la connessione e riprova.", "he": "לא הצלחנו להתחבר לשרת — שום דבר לא נמחק. בדקו את החיבור ונסו שוב.", "ja": "サーバーに接続できませんでした。何も削除されていません。接続を確認してもう一度お試しください。", "ko": "서버에 연결할 수 없어 아무것도 삭제되지 않았습니다. 연결을 확인하고 다시 시도하세요."})); return; }
   }
   try{
