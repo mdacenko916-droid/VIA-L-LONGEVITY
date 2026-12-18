@@ -234,6 +234,26 @@ html,body{height:100%;background:var(--dark);color:var(--t1);font-family:'DM San
 }
 .add-row-btn:hover{border-color:var(--gold);color:var(--gold);}
 
+/* ── ЛИСТ РЕКОМЕНДАЦИЙ (2026-12-18) ───────────── */
+.rc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:10px;}
+.rc-sec{border:1px solid var(--b1);border-radius:14px;padding:12px;margin-bottom:14px;background:var(--surface);}
+.rc-sec-head{display:flex;gap:6px;align-items:center;margin-bottom:8px;border-bottom:1px solid var(--gold);padding-bottom:6px;}
+.rc-sec-head .rc-sec-title{font-family:'Playfair Display',serif;font-size:var(--fs-title);color:var(--t1);}
+.rc-item{display:flex;gap:10px;align-items:flex-start;border-left:3px solid var(--gold);background:rgba(35,78,75,.05);border-radius:0 10px 10px 0;padding:8px 8px 8px 10px;margin-bottom:6px;}
+.rc-num{flex:0 0 26px;height:26px;border-radius:50%;background:#234E4B;color:#fff;font-size:var(--fs-cap);font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:2px;}
+.rc-fields{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0;}
+.rc-fields .proto-input{font-size:var(--fs-body);}
+.rc-fields textarea.proto-input{resize:vertical;line-height:1.5;border-bottom:1px dashed var(--b1);font-family:'DM Sans',sans-serif;}
+.rc-fields .rc-h{font-weight:600;color:var(--t1);}
+.rc-fields .rc-n{color:var(--t3);}
+.rc-tools{display:flex;flex-direction:column;gap:2px;}
+.rc-tools button,.rc-sec-head button.rc-mv{background:none;border:none;cursor:pointer;color:var(--t3);font-size:var(--fs-body);padding:2px 4px;line-height:1;}
+.rc-tools button:hover,.rc-sec-head button.rc-mv:hover{color:var(--t1);}
+.rc-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 16px;font-size:var(--fs-cap);color:var(--t3);}
+.rc-chips button{border:1px dashed var(--b2);background:none;border-radius:20px;padding:6px 12px;cursor:pointer;color:var(--t2);font-size:var(--fs-cap);font-family:'DM Sans',sans-serif;}
+.rc-chips button:hover{border-color:var(--gold);color:var(--gold);}
+.rc-hist{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--b1);font-size:var(--fs-cap);color:var(--t2);}
+
 /* ── LABS ─────────────────────────────────────── */
 .labs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;}
 .lab-card{
@@ -599,6 +619,7 @@ html,body{height:100%;background:var(--dark);color:var(--t1);font-family:'DM San
         <div class="tabs" id="tabsEl">
           <div class="tab active" onclick="switchTab('overview')" data-i18n="tab_overview">Обзор</div>
           <div class="tab" onclick="switchTab('protocol')" data-i18n="tab_protocol">Протокол</div>
+          <div class="tab" onclick="switchTab('recs')" data-i18n="tab_recs">Рекомендации</div>
           <div class="tab" onclick="switchTab('labs')" data-i18n="tab_labs">Анализы</div>
           <div class="tab" onclick="switchTab('notes')" data-i18n="tab_notes">Заметки</div>
           <div class="tab" onclick="switchTab('anketa')" data-i18n="tab_anketa">Анкета</div>
@@ -1091,7 +1112,7 @@ function dataBadge(c){
 function phaseLabel(p){ if(!p) return ''; const v=t('phase_'+p); return v==='phase_'+p ? p : v; }
 // Вид под профиль: нутрициолог видит все вкладки; остальные специалисты — без
 // нутри-вкладок «Протокол»/«Анализы» (настраивается тут). Скрытие по специальности ВОШЕДШЕГО.
-const TAB_NAMES = ['overview','protocol','labs','notes','anketa','biometrics','schedule','breakdowns','messages'];
+const TAB_NAMES = ['overview','protocol','recs','labs','notes','anketa','biometrics','schedule','breakdowns','messages'];
 function hiddenTabsFor(sp){ return sp === 'nutritionist' ? [] : ['protocol','labs']; }
 function applyTabProfile(){
   const hide = hiddenTabsFor(mySpecialty);
@@ -1654,6 +1675,43 @@ const T = {
   dp_n_sleep_f:{ru:"Сон, стресс, ПМС",uk:"Сон, стрес, ПМС",en:"Sleep, stress, PMS",es:"Sueño, estrés, SPM",de:"Schlaf, Stress, PMS",pt:"Sono, estresse, TPM",fr:"Sommeil, stress, SPM",pl:"Sen, stres, PMS",it:"Sonno, stress, SPM",he:"שינה, מתח, תסמונת קדם-וסתית",ja:"睡眠・ストレス・PMS",ko:"수면, 스트레스, PMS"},
   dp_n_thyroid:{ru:"Щитовидная, репродуктивное",uk:"Щитоподібна, репродуктивне",en:"Thyroid, reproductive",es:"Tiroides, reproductivo",de:"Schilddrüse, Reproduktion",pt:"Tireoide, reprodutivo",fr:"Thyroïde, reproduction",pl:"Tarczyca, rozród",it:"Tiroide, riproduzione",he:"בלוטת התריס, רבייה",ja:"甲状腺・生殖",ko:"갑상선, 생식"},
   dp_n_lowhrv:{ru:"Низкий HRV — стресс, кортизол",uk:"Низький HRV — стрес, кортизол",en:"Low HRV — stress, cortisol",es:"HRV bajo — estrés, cortisol",de:"Niedrige HRV — Stress, Cortisol",pt:"HRV baixo — estresse, cortisol",fr:"HRV bas — stress, cortisol",pl:"Niski HRV — stres, kortyzol",it:"HRV basso — stress, cortisolo",he:"HRV נמוך — מתח, קורטיזול",ja:"低HRV — ストレス・コルチゾール",ko:"낮은 HRV — 스트레스, 코르티솔"},
+  // — Лист «Персональные рекомендации» (2026-12-18): интерфейс вкладки —
+  tab_recs:{ru:"Рекомендации",uk:"Рекомендації",en:"Recommendations",es:"Recomendaciones",de:"Empfehlungen",pt:"Recomendações",fr:"Recommandations",pl:"Zalecenia",it:"Raccomandazioni",he:"המלצות",ja:"推奨事項",ko:"권장 사항"},
+  rc_title:{ru:"Лист рекомендаций",uk:"Аркуш рекомендацій",en:"Recommendation sheet",es:"Hoja de recomendaciones",de:"Empfehlungsblatt",pt:"Folha de recomendações",fr:"Fiche de recommandations",pl:"Karta zaleceń",it:"Scheda di raccomandazioni",he:"דף המלצות",ja:"推奨シート",ko:"권장 사항 시트"},
+  rc_hint:{ru:"Лист уходит клиенту в переписку карточкой и открывается в приложении в этом же виде. Автоперевода нет — пишите на языке клиента. **Двойные звёздочки** — жирный шрифт.",uk:"Аркуш іде клієнту в переписку карткою і відкривається в застосунку в такому ж вигляді. Автоперекладу немає — пишіть мовою клієнта. **Подвійні зірочки** — жирний шрифт.",en:"The sheet goes to the client’s chat as a card and opens in the app looking exactly like this. There is no machine translation — write in the client’s language. **Double asterisks** make bold text.",es:"La hoja llega al chat del cliente como tarjeta y se abre en la app con este mismo aspecto. No hay traducción automática: escribe en el idioma del cliente. **Dobles asteriscos** = negrita.",de:"Das Blatt geht als Karte in den Chat des Klienten und öffnet sich in der App genau so. Keine maschinelle Übersetzung — schreib in der Sprache des Klienten. **Doppelte Sternchen** = fett.",pt:"A folha vai para o chat do cliente como cartão e abre na app com este mesmo aspeto. Não há tradução automática — escreva no idioma do cliente. **Asteriscos duplos** = negrito.",fr:"La fiche arrive dans la messagerie du client sous forme de carte et s’ouvre dans l’app telle quelle. Pas de traduction automatique : écrivez dans la langue du client. **Doubles astérisques** = gras.",pl:"Karta trafia do czatu klienta jako kafelek i otwiera się w aplikacji w takim samym wyglądzie. Bez tłumaczenia maszynowego — pisz w języku klienta. **Podwójne gwiazdki** = pogrubienie.",it:"La scheda arriva nella chat del cliente come card e si apre nell’app con lo stesso aspetto. Nessuna traduzione automatica: scrivi nella lingua del cliente. **Doppi asterischi** = grassetto.",he:"הדף נשלח לצ׳אט של הלקוח ככרטיס ונפתח באפליקציה בדיוק כך. אין תרגום אוטומטי — כתבו בשפת הלקוח. **כוכביות כפולות** — טקסט מודגש.",ja:"シートはカードとしてクライアントのチャットに届き、アプリでもこのままの見た目で開きます。機械翻訳はありません。クライアントの言語で書いてください。**二重アスタリスク**で太字。",ko:"시트는 카드 형태로 고객 채팅에 전달되며 앱에서도 이 모습 그대로 열립니다. 자동 번역은 없습니다 — 고객의 언어로 작성하세요. **별표 두 개** = 굵게."},
+  rc_lang:{ru:"Язык листа",uk:"Мова аркуша",en:"Sheet language",es:"Idioma de la hoja",de:"Sprache des Blatts",pt:"Idioma da folha",fr:"Langue de la fiche",pl:"Język karty",it:"Lingua della scheda",he:"שפת הדף",ja:"シートの言語",ko:"시트 언어"},
+  rc_sec_ph:{ru:"Название раздела",uk:"Назва розділу",en:"Section title",es:"Título de la sección",de:"Abschnittstitel",pt:"Título da secção",fr:"Titre de la section",pl:"Tytuł sekcji",it:"Titolo della sezione",he:"כותרת המקטע",ja:"セクション名",ko:"섹션 제목"},
+  rc_h_ph:{ru:"Заголовок пункта (жирным)",uk:"Заголовок пункту (жирним)",en:"Item heading (bold)",es:"Título del punto (en negrita)",de:"Überschrift (fett)",pt:"Título do ponto (negrito)",fr:"Titre du point (en gras)",pl:"Nagłówek punktu (pogrubiony)",it:"Titolo del punto (grassetto)",he:"כותרת הסעיף (מודגש)",ja:"項目の見出し（太字）",ko:"항목 제목 (굵게)"},
+  rc_t_ph:{ru:"Текст рекомендации",uk:"Текст рекомендації",en:"Recommendation text",es:"Texto de la recomendación",de:"Empfehlungstext",pt:"Texto da recomendação",fr:"Texte de la recommandation",pl:"Treść zalecenia",it:"Testo della raccomandazione",he:"טקסט ההמלצה",ja:"推奨内容",ko:"권장 내용"},
+  rc_n_ph:{ru:"Пояснение серым (необязательно)",uk:"Пояснення сірим (необов’язково)",en:"Grey note (optional)",es:"Nota en gris (opcional)",de:"Grauer Hinweis (optional)",pt:"Nota a cinzento (opcional)",fr:"Note en gris (facultatif)",pl:"Uwaga szarym (opcjonalnie)",it:"Nota in grigio (facoltativa)",he:"הערה באפור (לא חובה)",ja:"灰色の補足（任意）",ko:"회색 메모 (선택)"},
+  rc_add_item:{ru:"+ Пункт",uk:"+ Пункт",en:"+ Item",es:"+ Punto",de:"+ Punkt",pt:"+ Ponto",fr:"+ Point",pl:"+ Punkt",it:"+ Punto",he:"+ סעיף",ja:"+ 項目",ko:"+ 항목"},
+  rc_add_sec:{ru:"Добавить раздел:",uk:"Додати розділ:",en:"Add a section:",es:"Añadir sección:",de:"Abschnitt hinzufügen:",pt:"Adicionar secção:",fr:"Ajouter une section :",pl:"Dodaj sekcję:",it:"Aggiungi sezione:",he:"הוספת מקטע:",ja:"セクションを追加：",ko:"섹션 추가:"},
+  rc_custom:{ru:"Свой раздел",uk:"Свій розділ",en:"Custom section",es:"Sección propia",de:"Eigener Abschnitt",pt:"Secção própria",fr:"Section libre",pl:"Własna sekcja",it:"Sezione libera",he:"מקטע משלי",ja:"独自のセクション",ko:"직접 만든 섹션"},
+  rc_preview:{ru:"Просмотр / PDF",uk:"Перегляд / PDF",en:"Preview / PDF",es:"Vista previa / PDF",de:"Vorschau / PDF",pt:"Pré-visualizar / PDF",fr:"Aperçu / PDF",pl:"Podgląd / PDF",it:"Anteprima / PDF",he:"תצוגה / PDF",ja:"プレビュー / PDF",ko:"미리보기 / PDF"},
+  rc_print:{ru:"Печать / сохранить PDF",uk:"Друк / зберегти PDF",en:"Print / save as PDF",es:"Imprimir / guardar PDF",de:"Drucken / als PDF speichern",pt:"Imprimir / guardar PDF",fr:"Imprimer / enregistrer en PDF",pl:"Drukuj / zapisz PDF",it:"Stampa / salva PDF",he:"הדפסה / שמירה כ-PDF",ja:"印刷 / PDFで保存",ko:"인쇄 / PDF로 저장"},
+  rc_send:{ru:"Отправить клиенту",uk:"Надіслати клієнту",en:"Send to client",es:"Enviar al cliente",de:"An Klient senden",pt:"Enviar ao cliente",fr:"Envoyer au client",pl:"Wyślij klientowi",it:"Invia al cliente",he:"שליחה ללקוח",ja:"クライアントに送信",ko:"고객에게 보내기"},
+  rc_confirm:{ru:"Отправить лист клиенту в переписку?",uk:"Надіслати аркуш клієнту в переписку?",en:"Send the sheet to the client’s chat?",es:"¿Enviar la hoja al chat del cliente?",de:"Blatt in den Chat des Klienten senden?",pt:"Enviar a folha para o chat do cliente?",fr:"Envoyer la fiche dans la messagerie du client ?",pl:"Wysłać kartę do czatu klienta?",it:"Inviare la scheda nella chat del cliente?",he:"לשלוח את הדף לצ׳אט של הלקוח?",ja:"シートをクライアントのチャットに送信しますか？",ko:"시트를 고객 채팅으로 보낼까요?"},
+  rc_sent:{ru:"Отправлено",uk:"Надіслано",en:"Sent",es:"Enviado",de:"Gesendet",pt:"Enviado",fr:"Envoyé",pl:"Wysłano",it:"Inviato",he:"נשלח",ja:"送信済み",ko:"보냄"},
+  rc_changed:{ru:"изменён после отправки",uk:"змінено після надсилання",en:"changed since it was sent",es:"modificada tras el envío",de:"seit dem Senden geändert",pt:"alterada após o envio",fr:"modifiée depuis l’envoi",pl:"zmieniona po wysłaniu",it:"modificata dopo l’invio",he:"שונה אחרי השליחה",ja:"送信後に変更あり",ko:"보낸 뒤 변경됨"},
+  rc_draft:{ru:"Черновик — клиент его не видит",uk:"Чернетка — клієнт її не бачить",en:"Draft — the client can’t see it",es:"Borrador: el cliente no lo ve",de:"Entwurf — der Klient sieht ihn nicht",pt:"Rascunho — o cliente não o vê",fr:"Brouillon — le client ne le voit pas",pl:"Szkic — klient go nie widzi",it:"Bozza — il cliente non la vede",he:"טיוטה — הלקוח לא רואה אותה",ja:"下書き — クライアントには見えません",ko:"초안 — 고객에게 보이지 않음"},
+  rc_empty:{ru:"Добавьте хотя бы один пункт.",uk:"Додайте хоча б один пункт.",en:"Add at least one item.",es:"Añade al menos un punto.",de:"Füge mindestens einen Punkt hinzu.",pt:"Adicione pelo menos um ponto.",fr:"Ajoutez au moins un point.",pl:"Dodaj co najmniej jeden punkt.",it:"Aggiungi almeno un punto.",he:"הוסיפו לפחות סעיף אחד.",ja:"少なくとも1項目を追加してください。",ko:"항목을 하나 이상 추가하세요."},
+  rc_history:{ru:"Отправленные листы",uk:"Надіслані аркуші",en:"Sent sheets",es:"Hojas enviadas",de:"Gesendete Blätter",pt:"Folhas enviadas",fr:"Fiches envoyées",pl:"Wysłane karty",it:"Schede inviate",he:"דפים שנשלחו",ja:"送信済みシート",ko:"보낸 시트"},
+  rc_items:{ru:"пунктов",uk:"пунктів",en:"items",es:"puntos",de:"Punkte",pt:"pontos",fr:"points",pl:"punktów",it:"punti",he:"סעיפים",ja:"項目",ko:"항목"},
+  rc_open:{ru:"Открыть",uk:"Відкрити",en:"Open",es:"Abrir",de:"Öffnen",pt:"Abrir",fr:"Ouvrir",pl:"Otwórz",it:"Apri",he:"פתיחה",ja:"開く",ko:"열기"},
+  rc_reuse:{ru:"Взять за основу",uk:"Взяти за основу",en:"Use as a base",es:"Usar como base",de:"Als Vorlage nehmen",pt:"Usar como base",fr:"Reprendre comme base",pl:"Użyj jako bazy",it:"Usa come base",he:"להשתמש כבסיס",ja:"下書きに使う",ko:"기본으로 사용"},
+  rc_reuse_confirm:{ru:"Заменить текущий черновик этим листом?",uk:"Замінити поточну чернетку цим аркушем?",en:"Replace the current draft with this sheet?",es:"¿Sustituir el borrador actual por esta hoja?",de:"Aktuellen Entwurf durch dieses Blatt ersetzen?",pt:"Substituir o rascunho atual por esta folha?",fr:"Remplacer le brouillon actuel par cette fiche ?",pl:"Zastąpić bieżący szkic tą kartą?",it:"Sostituire la bozza attuale con questa scheda?",he:"להחליף את הטיוטה הנוכחית בדף הזה?",ja:"現在の下書きをこのシートで置き換えますか？",ko:"현재 초안을 이 시트로 바꿀까요?"},
+  rc_del_sec_confirm:{ru:"Удалить раздел вместе с пунктами?",uk:"Видалити розділ разом із пунктами?",en:"Delete the section with all its items?",es:"¿Eliminar la sección con todos sus puntos?",de:"Abschnitt samt Punkten löschen?",pt:"Eliminar a secção com todos os pontos?",fr:"Supprimer la section et tous ses points ?",pl:"Usunąć sekcję razem z punktami?",it:"Eliminare la sezione con tutti i punti?",he:"למחוק את המקטע עם כל הסעיפים?",ja:"項目ごとセクションを削除しますか？",ko:"항목과 함께 섹션을 삭제할까요?"},
+  // — Лист: тексты самого листа (на языке листа, не интерфейса) —
+  rs_title:{ru:"Персональные рекомендации",uk:"Персональні рекомендації",en:"Personal recommendations",es:"Recomendaciones personales",de:"Persönliche Empfehlungen",pt:"Recomendações pessoais",fr:"Recommandations personnelles",pl:"Zalecenia indywidualne",it:"Raccomandazioni personali",he:"המלצות אישיות",ja:"パーソナル推奨事項",ko:"개인 맞춤 권장 사항"},
+  rs_tag:{ru:"Наука. Забота. Только вы.",uk:"Наука. Турбота. Тільки ви.",en:"Science. Care. Only you.",es:"Ciencia. Cuidado. Solo tú.",de:"Wissenschaft. Fürsorge. Nur Sie.",pt:"Ciência. Cuidado. Só você.",fr:"Science. Attention. Rien que vous.",pl:"Nauka. Troska. Tylko Ty.",it:"Scienza. Cura. Solo tu.",he:"מדע. אכפתיות. רק את/ה.",ja:"科学。ケア。あなただけに。",ko:"과학. 돌봄. 오직 당신."},
+  rs_client:{ru:"Клиент",uk:"Клієнт",en:"Client",es:"Cliente",de:"Klient",pt:"Cliente",fr:"Client",pl:"Klient",it:"Cliente",he:"לקוח",ja:"クライアント",ko:"고객"},
+  rs_disc:{ru:"Образовательные рекомендации. Решения о лекарственной и гормональной терапии принимаются совместно с лечащим врачом.",uk:"Освітні рекомендації. Рішення щодо лікарської та гормональної терапії ухвалюються разом із лікуючим лікарем.",en:"Educational recommendations. Decisions about medication and hormone therapy are made together with your doctor.",es:"Recomendaciones educativas. Las decisiones sobre medicación y terapia hormonal se toman junto con tu médico.",de:"Edukative Empfehlungen. Entscheidungen über Medikamente und Hormontherapie werden gemeinsam mit Ihrer Ärztin oder Ihrem Arzt getroffen.",pt:"Recomendações educativas. As decisões sobre medicação e terapia hormonal são tomadas em conjunto com o seu médico.",fr:"Recommandations éducatives. Les décisions concernant les médicaments et le traitement hormonal se prennent avec votre médecin.",pl:"Zalecenia edukacyjne. Decyzje o lekach i terapii hormonalnej podejmuje się wspólnie z lekarzem prowadzącym.",it:"Raccomandazioni educative. Le decisioni su farmaci e terapia ormonale si prendono insieme al medico curante.",he:"המלצות חינוכיות. החלטות על תרופות וטיפול הורמונלי מתקבלות יחד עם הרופא/ה המטפל/ת.",ja:"教育目的の推奨事項です。薬物療法やホルモン療法の判断は主治医と一緒に行ってください。",ko:"교육용 권장 사항입니다. 약물 및 호르몬 치료에 관한 결정은 담당 의사와 함께 내립니다."},
+  rs_sec_labs:{ru:"Анализы и контроль",uk:"Аналізи та контроль",en:"Tests and monitoring",es:"Análisis y control",de:"Laborwerte und Kontrolle",pt:"Análises e controlo",fr:"Analyses et suivi",pl:"Badania i kontrola",it:"Esami e controlli",he:"בדיקות ומעקב",ja:"検査と経過観察",ko:"검사 및 모니터링"},
+  rs_sec_hrt:{ru:"Гормональная терапия и контрацепция",uk:"Гормональна терапія та контрацепція",en:"Hormone therapy and contraception",es:"Terapia hormonal y anticoncepción",de:"Hormontherapie und Verhütung",pt:"Terapia hormonal e contraceção",fr:"Traitement hormonal et contraception",pl:"Terapia hormonalna i antykoncepcja",it:"Terapia ormonale e contraccezione",he:"טיפול הורמונלי ואמצעי מניעה",ja:"ホルモン療法と避妊",ko:"호르몬 치료 및 피임"},
+  rs_sec_supp:{ru:"Добавки",uk:"Добавки",en:"Supplements",es:"Suplementos",de:"Nahrungsergänzung",pt:"Suplementos",fr:"Compléments",pl:"Suplementy",it:"Integratori",he:"תוספים",ja:"サプリメント",ko:"보충제"},
+  rs_sec_move:{ru:"Нагрузки",uk:"Навантаження",en:"Exercise",es:"Ejercicio",de:"Bewegung",pt:"Exercício",fr:"Activité physique",pl:"Aktywność fizyczna",it:"Attività fisica",he:"פעילות גופנית",ja:"運動",ko:"운동"},
+  rs_sec_food:{ru:"Питание",uk:"Харчування",en:"Nutrition",es:"Alimentación",de:"Ernährung",pt:"Alimentação",fr:"Alimentation",pl:"Odżywianie",it:"Alimentazione",he:"תזונה",ja:"食事",ko:"식사"},
+  rs_sec_sleep:{ru:"Сон и восстановление",uk:"Сон і відновлення",en:"Sleep and recovery",es:"Sueño y recuperación",de:"Schlaf und Erholung",pt:"Sono e recuperação",fr:"Sommeil et récupération",pl:"Sen i regeneracja",it:"Sonno e recupero",he:"שינה והתאוששות",ja:"睡眠と回復",ko:"수면 및 회복"},
 };
 let uiLang = localStorage.getItem('vial_cabinet_uilang') || 'ru';
 function t(k){ const e = T[k]; return e ? (e[uiLang] || e.ru || k) : k; }
@@ -2655,7 +2713,7 @@ function renderClientDetail(){
 function switchTab(tab){
   currentTab = tab;
   document.querySelectorAll('.tab').forEach((t,i)=>{
-    const names=['overview','protocol','labs','notes','anketa','biometrics','schedule','breakdowns','messages'];
+    const names=['overview','protocol','recs','labs','notes','anketa','biometrics','schedule','breakdowns','messages'];
     t.classList.toggle('active', names[i]===tab);
   });
   renderTabContent();
@@ -2673,6 +2731,7 @@ function renderTabContent(){
   const el = document.getElementById('tabContent');
   if(currentTab==='overview') el.innerHTML = renderOverview(c);
   else if(currentTab==='protocol') el.innerHTML = renderProtocol(c);
+  else if(currentTab==='recs') el.innerHTML = renderRecs(c);
   else if(currentTab==='labs') el.innerHTML = renderLabs(c);
   else if(currentTab==='notes') el.innerHTML = renderNotes(c);
   else if(currentTab==='anketa') el.innerHTML = renderAnketa(c);
@@ -2771,7 +2830,8 @@ function chatBubblesHtml(msgs){
     const bd = isIn ? '#cfd8f5' : '#bfe6cb';
     const who = isIn ? t('msg_in_label') : t('msg_out_label');
     const whoClr = isIn ? '#1565c0' : '#2e7d32';
-    const body = (m.type==='image'&&m.url) ? `<img src="${esc(m.url)}" style="max-width:220px;border-radius:8px;display:block;cursor:zoom-in;" loading="lazy" onclick="openPhotoViewer(this.src)" alt="">`
+    const body = (m.type==='recs'&&m.recs) ? `<div style="font-size:var(--fs-body);font-weight:600;">📋 ${esc((m.recs.L&&m.recs.L.title)||t('rc_title'))}</div><div style="font-size:var(--fs-cap);color:#666;margin:2px 0 6px;">${(m.recs.sections||[]).reduce((a,s)=>a+(s.items||[]).length,0)} ${t('rc_items')}</div><button class="topbtn" style="font-size:var(--fs-cap);" onclick="rcOpenMsg(${i})">${t('rc_open')}</button>`
+               : (m.type==='image'&&m.url) ? `<img src="${esc(m.url)}" style="max-width:220px;border-radius:8px;display:block;cursor:zoom-in;" loading="lazy" onclick="openPhotoViewer(this.src)" alt="">`
                : (m.type==='audio'&&m.url) ? `<audio controls preload="none" src="${esc(m.url)}" style="width:220px;max-width:100%;"></audio>`
                : `<div style="font-size:var(--fs-body);white-space:pre-wrap;line-height:1.45;">${linkify(esc(m.text||''))}</div>`;
     // Перевод входящего — прямо под сообщением (владелец 2026-11-19: общий блок над чатом был непонятен)
@@ -3569,6 +3629,176 @@ function addDefaultProtocol(){
   const hrv=lastBio?parseInt(lastBio.hrv):0;
   if(hrv && hrv<40) base.push({name:t('dp_ashwa'),dose:'300 mg',timing:t('dp_morning'),notes:t('dp_n_lowhrv')});
   c.protocol = base; saveData(); renderTabContent();
+}
+
+// ── ЛИСТ «ПЕРСОНАЛЬНЫЕ РЕКОМЕНДАЦИИ» (2026-12-18) ─────────────────────────
+// Образец — лист Марины (скрин/1/Via_L_Рекомендации_…pdf): разделы → пункты с общей нумерацией,
+// у пункта жирный заголовок, текст и серое пояснение. Черновик — c.recs (в досье карточки);
+// «Отправить» кладёт лист в переписку сообщением type:'recs' (воркер /cabinet/chat-send), клиент
+// открывает его в приложении (specialist.js). Автоперевода нет — дозы. Тексты самого листа
+// (шапка, оговорка, названия разделов) — на языке листа rcLang, интерфейс — на языке кабинета.
+const RC_PRESETS = ['rs_sec_labs','rs_sec_hrt','rs_sec_supp','rs_sec_move','rs_sec_food','rs_sec_sleep'];
+function _rc(c){
+  if(!c.recs || typeof c.recs!=='object') c.recs = {};
+  const r = c.recs;
+  if(!Array.isArray(r.sections)) r.sections = [];
+  if(!Array.isArray(r.sent)) r.sent = [];
+  if(!r.lang || !PDF_LOCALE[r.lang]) r.lang = PDF_LOCALE[c.lang] ? c.lang : (PDF_LOCALE[uiLang] ? uiLang : 'ru');
+  return r;
+}
+function _rcCur(){ const c=clients.find(x=>x.id===selectedId); return c ? [c,_rc(c)] : [null,null]; }
+let _rcTimer = null;
+function _rcSaveSoon(){   // сохраняем с паузой (не на каждую букву) и именно ту карточку, в которой печатали
+  const id = selectedId; clearTimeout(_rcTimer);
+  _rcTimer = setTimeout(()=>{ _rcTimer=null; const c=clients.find(x=>x.id===id); if(c && !c._light) api('/cabinet/save',{client:c}).then(j=>{ if(j&&j.ok===false&&j.error==='client_too_large') alert(t('save_too_large')); }).catch(()=>{}); }, 700);
+}
+function _rcTouch(r){ if(r.sent_at) r.changed = true; _rcSaveSoon(); }
+function renderRecs(c){
+  const r = _rc(c), L = r.lang;
+  let n = 0;
+  const secs = r.sections.map((s,si)=>{
+    const items = (s.items||[]).map((it,ii)=>{ n++; return `
+      <div class="rc-item">
+        <div class="rc-num">${n}</div>
+        <div class="rc-fields">
+          <input class="proto-input rc-h" value="${esc(it.h)}" placeholder="${esc(t('rc_h_ph'))}" oninput="rcSet(${si},${ii},'h',this.value)">
+          <textarea class="proto-input rc-t" rows="2" placeholder="${esc(t('rc_t_ph'))}" oninput="rcSet(${si},${ii},'t',this.value)">${esc(it.t)}</textarea>
+          <textarea class="proto-input rc-n" rows="1" placeholder="${esc(t('rc_n_ph'))}" oninput="rcSet(${si},${ii},'n',this.value)">${esc(it.n)}</textarea>
+        </div>
+        <div class="rc-tools"><button onclick="rcMove(${si},${ii},-1)" title="↑">↑</button><button onclick="rcMove(${si},${ii},1)" title="↓">↓</button><button class="proto-del" onclick="rcDelItem(${si},${ii})">×</button></div>
+      </div>`; }).join('');
+    return `<div class="rc-sec">
+      <div class="rc-sec-head">
+        <input class="proto-input rc-sec-title" value="${esc(s.title)}" placeholder="${esc(t('rc_sec_ph'))}" oninput="rcSecSet(${si},this.value)">
+        <button class="rc-mv" onclick="rcSecMove(${si},-1)">↑</button><button class="rc-mv" onclick="rcSecMove(${si},1)">↓</button><button class="proto-del" onclick="rcDelSec(${si})">×</button>
+      </div>
+      ${items}
+      <button class="add-row-btn" onclick="rcAddItem(${si})">${t('rc_add_item')}</button>
+    </div>`;
+  }).join('');
+  const have = new Set(r.sections.map(s=>s.title));
+  const chips = RC_PRESETS.filter(k=>!have.has(tl(k,L))).map(k=>`<button onclick="rcAddSec('${k}')">+ ${esc(tl(k,L))}</button>`).join('')
+    + `<button onclick="rcAddSec('')">+ ${esc(t('rc_custom'))}</button>`;
+  const langOpts = Object.keys(PDF_LOCALE).map(l=>`<option value="${l}" ${l===L?'selected':''}>${l.toUpperCase()}</option>`).join('');
+  const status = r.sent_at ? `✓ ${t('rc_sent')} ${esc(r.sent_at)}${r.changed?' · '+t('rc_changed'):''}` : t('rc_draft');
+  const hist = r.sent.map((p,hi)=>{ const cnt=(p.sections||[]).reduce((a,s)=>a+(s.items||[]).length,0); return `
+    <div class="rc-hist"><span>${esc(p.date||'')}</span><span style="color:var(--t3);">${cnt} ${t('rc_items')}</span>
+      <button class="topbtn" style="font-size:var(--fs-cap);" onclick="rcOpenSent(${hi})">${t('rc_open')}</button>
+      <button class="topbtn" style="font-size:var(--fs-cap);" onclick="rcReuse(${hi})">${t('rc_reuse')}</button></div>`; }).join('');
+  return `
+    <div class="section-title">${t('rc_title')}</div>
+    <div class="rc-top">
+      <label style="font-size:var(--fs-cap);color:var(--t3);">${t('rc_lang')} <select onchange="rcLang(this.value)">${langOpts}</select></label>
+      <span id="rcStatus" style="font-size:var(--fs-cap);color:${r.sent_at&&!r.changed?'#2e7d32':'var(--t3)'};">${status}</span>
+    </div>
+    <div style="font-size:var(--fs-cap);color:var(--t3);line-height:1.6;margin-bottom:12px;">${esc(t('rc_hint')).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}</div>
+    ${secs}
+    <div class="rc-chips"><span>${t('rc_add_sec')}</span>${chips}</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="topbtn" onclick="rcPreview()">${t('rc_preview')}</button>
+      <button class="topbtn primary" onclick="rcSend()">${t('rc_send')}</button>
+    </div>
+    ${hist?`<div class="section-title" style="margin-top:26px;">${t('rc_history')}</div>${hist}`:''}`;
+}
+function rcSet(si,ii,f,v){ const [c,r]=_rcCur(); if(!r||!r.sections[si]||!r.sections[si].items[ii]) return; r.sections[si].items[ii][f]=v; _rcTouch(r); }
+function rcSecSet(si,v){ const [c,r]=_rcCur(); if(!r||!r.sections[si]) return; r.sections[si].title=v; _rcTouch(r); }
+function rcAddItem(si){ const [c,r]=_rcCur(); if(!r||!r.sections[si]) return; r.sections[si].items.push({h:'',t:'',n:''}); _rcTouch(r); renderTabContent(); }
+function rcAddSec(k){ const [c,r]=_rcCur(); if(!r) return; r.sections.push({title:k?tl(k,r.lang):'',items:[{h:'',t:'',n:''}]}); _rcTouch(r); renderTabContent(); }
+function rcDelItem(si,ii){ const [c,r]=_rcCur(); if(!r||!r.sections[si]) return; r.sections[si].items.splice(ii,1); _rcTouch(r); renderTabContent(); }
+function rcDelSec(si){
+  const [c,r]=_rcCur(); if(!r||!r.sections[si]) return;
+  const filled = r.sections[si].items.some(it=>it.h||it.t||it.n);
+  if(filled && !confirm(t('rc_del_sec_confirm'))) return;
+  r.sections.splice(si,1); _rcTouch(r); renderTabContent();
+}
+function rcMove(si,ii,d){
+  const [c,r]=_rcCur(); if(!r||!r.sections[si]) return;
+  const a=r.sections[si].items, j=ii+d;
+  if(j>=0 && j<a.length){ [a[ii],a[j]]=[a[j],a[ii]]; }
+  else if(r.sections[si+d]){ const it=a.splice(ii,1)[0]; const b=r.sections[si+d].items; if(d<0) b.push(it); else b.unshift(it); }   // через край — в соседний раздел
+  else return;
+  _rcTouch(r); renderTabContent();
+}
+function rcSecMove(si,d){ const [c,r]=_rcCur(); if(!r) return; const j=si+d; if(j<0||j>=r.sections.length) return; [r.sections[si],r.sections[j]]=[r.sections[j],r.sections[si]]; _rcTouch(r); renderTabContent(); }
+function rcLang(l){ const [c,r]=_rcCur(); if(!r||!PDF_LOCALE[l]) return; r.lang=l; _rcTouch(r); renderTabContent(); }
+// Лист в том виде, в каком он уйдёт клиенту (пустые пункты и разделы выкидываем).
+function rcPayload(c,r){
+  const L=r.lang, tr=s=>String(s||'').trim();
+  const sections=r.sections.map(s=>({title:tr(s.title), items:(s.items||[]).map(it=>({h:tr(it.h),t:tr(it.t),n:tr(it.n)})).filter(it=>it.h||it.t||it.n)})).filter(s=>s.items.length);
+  return { v:1, lang:L, client:c.name||'', date:new Date().toISOString().slice(0,10), spec:myName||'',
+    L:{ title:tl('rs_title',L), tag:tl('rs_tag',L), client:tl('rs_client',L), disc:tl('rs_disc',L) }, sections };
+}
+function rcPreview(){ const [c,r]=_rcCur(); if(!r) return; const p=rcPayload(c,r); if(!p.sections.length){ alert(t('rc_empty')); return; } rcOpenDoc(p); }
+function rcOpenSent(hi){ const [c,r]=_rcCur(); if(r && r.sent[hi]) rcOpenDoc(r.sent[hi]); }
+function rcReuse(hi){
+  const [c,r]=_rcCur(); if(!r||!r.sent[hi]) return;
+  if(r.sections.some(s=>(s.items||[]).some(it=>it.h||it.t||it.n)) && !confirm(t('rc_reuse_confirm'))) return;
+  const p=r.sent[hi];
+  r.sections = JSON.parse(JSON.stringify(p.sections||[])); r.lang = PDF_LOCALE[p.lang]?p.lang:r.lang;
+  _rcTouch(r); renderTabContent();
+}
+async function rcSend(){
+  const [c,r]=_rcCur(); if(!r) return;
+  const p=rcPayload(c,r);
+  if(!p.sections.length){ alert(t('rc_empty')); return; }
+  if(!confirm(t('rc_confirm'))) return;
+  const st=document.getElementById('rcStatus'); if(st) st.textContent=t('msg_sending');
+  try{
+    const j=await api('/cabinet/chat-send',{code:c.code||c.id,type:'recs',recs:p});
+    if(!(j&&j.ok)){ if(st) st.textContent=t('err_prefix')+((j&&j.error)||t('err_unknown')); return; }
+    p.date=j.date||p.date;
+    r.sent.unshift(p); if(r.sent.length>10) r.sent.length=10;
+    r.sent_at=p.date; r.changed=false;
+    // Сообщение уже в переписке на сервере. Досье сохраняется целиком — без свежей переписки
+    // сохранение затёрло бы только что отправленный лист старым списком сообщений.
+    let fresh=false;
+    try{ const k=await api('/cabinet/client',{code:c.code||c.id}); if(k&&k.ok&&k.client){ c.messages=k.client.messages||[]; fresh=true; } }catch(_){}
+    if(!fresh && j.msg){ if(!Array.isArray(c.messages)) c.messages=[]; c.messages.push(j.msg); }
+    clearTimeout(_rcTimer); _rcTimer=null; saveData(); renderTabContent();
+  }catch(e){ if(st) st.textContent=t('err_net'); }
+}
+function rcOpenMsg(i){ const c=clients.find(x=>x.id===selectedId); const m=c&&(c.messages||[])[i]; if(m&&m.recs) rcOpenDoc(m.recs); }
+// Сам лист — HTML-страница в дизайне образца. Её же (тот же CSS) рисует приложение клиента в specialist.js.
+function rcFmt(s){ return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'); }
+const RC_SHEET_CSS = `*{box-sizing:border-box}
+.rcs{font-family:-apple-system,'Segoe UI',Roboto,Arial,sans-serif;color:#222;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rcs .hd{background:#234E4B;color:#fff;padding:34px 44px 28px;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;border-bottom:6px solid #C4963C}
+.rcs .logo{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:44px;line-height:1;white-space:nowrap}
+.rcs .logo small{display:block;font-family:Arial,sans-serif;font-weight:400;font-size:12px;letter-spacing:6px;color:#C4963C;margin-top:12px}
+.rcs .ttl{text-align:end;font-family:Georgia,'Times New Roman',serif;font-size:24px;line-height:1.25}
+.rcs .tag{font-family:Arial,sans-serif;font-size:12px;color:#C4963C;margin-top:14px}
+.rcs main{padding:22px 44px 6px}
+.rcs .cl{font-size:12px;color:#C4963C;letter-spacing:.5px;text-transform:uppercase}
+.rcs .nm{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:30px;color:#234E4B;margin:2px 0 2px}
+.rcs .dt{font-size:12px;color:#7d8784}
+.rcs h2{font-family:Georgia,'Times New Roman',serif;font-size:20px;font-weight:700;color:#234E4B;margin:22px 0 8px;padding-bottom:4px;border-bottom:1.5px solid #C4963C;break-after:avoid;page-break-after:avoid}
+.rcs .it{display:flex;gap:14px;align-items:flex-start;background:#E6EEEB;border-inline-start:3px solid #C4963C;padding:14px 18px 14px 14px;margin-bottom:6px;break-inside:avoid;page-break-inside:avoid;font-size:14.5px;line-height:1.55}
+.rcs .no{flex:0 0 30px;height:30px;border-radius:50%;background:#234E4B;color:#fff;font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rcs .tx{white-space:pre-line;min-width:0;overflow-wrap:anywhere}
+.rcs .nt{color:#7d8784;margin-top:2px}
+.rcs .ft{border-top:1px solid #C4963C;margin:26px 44px 0;padding:8px 0 22px;font-size:11.5px;color:#6b7572}
+.rcs .ft .d{font-size:10.5px;margin-top:4px}
+@media (max-width:600px){.rcs .hd{padding:22px 18px 18px}.rcs .logo{font-size:32px}.rcs .logo small{font-size:10px;letter-spacing:4px}.rcs .ttl{font-size:18px}.rcs main{padding:16px 14px 4px}.rcs .nm{font-size:24px}.rcs .it{padding:12px 12px 12px 10px;gap:10px;font-size:15px}.rcs .no{flex-basis:26px;height:26px;font-size:13px}.rcs .ft{margin:20px 14px 0}}`;
+function rcSheetHtml(p){
+  const L=p.L||{}; let n=0;
+  const dt=(()=>{ try{ return new Date(p.date+'T12:00:00').toLocaleDateString(PDF_LOCALE[p.lang]||'en-US',{day:'numeric',month:'long',year:'numeric'}); }catch(_){ return p.date||''; } })();
+  const body=(p.sections||[]).map(s=>`<h2>${esc(s.title)}</h2>`+(s.items||[]).map(it=>{ n++; return `<div class="it"><span class="no">${n}</span><div class="tx">${it.h?`<b>${rcFmt(it.h)}</b> `:''}${rcFmt(it.t)}${it.n?`<div class="nt">${rcFmt(it.n)}</div>`:''}</div></div>`; }).join('')).join('');
+  const foot=[p.spec,'VIA-L Longevity','via-l.com'].filter(Boolean).map(esc).join(' · ');
+  return `<div class="rcs" dir="${p.lang==='he'?'rtl':'ltr'}">
+    <div class="hd"><div class="logo">VIA–L<small>LONGEVITY</small></div><div class="ttl">${esc(L.title||'')}<div class="tag">${esc(L.tag||'')}</div></div></div>
+    <main>${p.client?`<div class="cl">${esc(L.client||'')}</div><div class="nm">${esc(p.client)}</div>`:''}<div class="dt">${esc(dt)}</div>${body}</main>
+    <div class="ft">${foot}<div class="d">${esc(L.disc||'')}</div></div></div>`;
+}
+function rcOpenDoc(p){
+  const w=window.open('','_blank'); if(!w) return;
+  w.document.write(`<!DOCTYPE html><html lang="${esc(p.lang||'ru')}"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>${esc((p.L&&p.L.title)||'')}${p.client?' — '+esc(p.client):''}</title>
+  <style>@page{size:A4;margin:12mm 0}@page:first{margin-top:0}body{margin:0;background:#fff}
+  .bar{position:sticky;top:0;z-index:2;background:#f3f1ec;border-bottom:1px solid #ddd;padding:10px;text-align:center}
+  .bar button{background:#234E4B;color:#fff;border:none;border-radius:20px;padding:9px 20px;font-size:14px;cursor:pointer}
+  @media print{.bar{display:none}}
+  ${RC_SHEET_CSS}</style></head><body><div class="bar"><button onclick="window.print()">🖨 ${esc(t('rc_print'))}</button></div>${rcSheetHtml(p)}</body></html>`);
+  w.document.close();
 }
 
 // ── LABS TAB ──────────────────────────────────────────────
