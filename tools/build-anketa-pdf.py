@@ -356,6 +356,8 @@ LANG = sys.argv[1] if len(sys.argv) > 1 else 'ru'
 if LANG not in S: sys.exit('язык: ru | uk')
 L = S[LANG]
 D, YN = L['D'], L['YN']
+if '--json' in sys.argv:  # данные для tools/build-anketa-docx.js
+    import json; print(json.dumps(L, ensure_ascii=False)); sys.exit(0)
 OUT = os.path.join(ROOT, 'book', 'anketa', 'via-l-anketa-zdorovya' + ('' if LANG == 'ru' else '-' + LANG) + '.pdf')
 
 e = html.escape
