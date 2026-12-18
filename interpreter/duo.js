@@ -142,11 +142,10 @@
   function dots(m) {
     return '<div style="display:flex;gap:6px;margin-top:8px;">' + (m || []).slice(0, 7).map(function (v) {
       var c = v === 'yes' ? 'var(--gold)' : v === 'no' ? 'rgba(255,255,255,.25)' : 'transparent';
-      if (isM()) {   // ADAM-L (2026-12-18): серебро «да» и серое «нет» почти не различаются — плюс значок ✓ / ✗ (и для слабого зрения)
-        var g = v === 'yes' ? '✓' : v === 'no' ? '✗' : '', fc = v === 'yes' ? '#10141C' : '#fff';
-        return '<span aria-label="' + (v || '-') + '" style="width:16px;height:16px;border-radius:50%;border:1px solid rgba(200,202,216,.55);background:' + c + ';display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;font-weight:700;color:' + fc + ';">' + g + '</span>';
-      }
-      return '<span style="width:14px;height:14px;border-radius:50%;border:1px solid rgba(226,185,90,.5);background:' + c + ';display:inline-block;"></span>';
+      // Значок ✓ / ✗ к цвету (2026-12-18: ADAM-L, затем и VIA-L) — «получилось» и «не вышло» различимы не только яркостью
+      var g = v === 'yes' ? '✓' : v === 'no' ? '✗' : '', fc = v === 'yes' ? (isM() ? '#10141C' : '#1A1226') : '#fff';
+      var bc = isM() ? 'rgba(200,202,216,.55)' : 'rgba(226,185,90,.5)';
+      return '<span aria-label="' + (v || '-') + '" style="width:16px;height:16px;border-radius:50%;border:1px solid ' + bc + ';background:' + c + ';display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;font-weight:700;color:' + fc + ';">' + g + '</span>';
     }).join('') + '</div>';
   }
 

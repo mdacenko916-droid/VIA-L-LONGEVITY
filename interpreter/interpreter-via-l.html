@@ -17,7 +17,13 @@
      блока, и только потом появлялась утренняя карточка. Прячем эти две поверхности до маршрутизации;
      класс снимается в _start (и по страховочному таймеру, если скрипт упал — иначе экран пустой). -->
 <style>body.booting main,body.booting .hero{visibility:hidden !important;}</style>
-<style>body:has(input[name=gender][value=male]:checked) #ug-block{display:none;}</style><!-- мочеполовые вопросы — только женщинам (2026-12-17) -->
+<style>body:has(input[name=gender][value=male]:checked) #ug-block{display:none;}</style>
+<style>/* «Мужчина» (2026-12-18): новым анкетам не показываем; у кого уже выбран — чип виден и плашка ADAM-L */
+body:not(:has(#gm:checked)) #gm-chip:not(.gm-keep){display:none!important;}   /* gm-keep — «Мужчина» уже выбирали: можно вернуться */
+#adam-hint{display:none;margin-top:10px;padding:10px 12px;border:1px solid var(--b1);border-radius:12px;background:rgba(255,255,255,.04);font-size:13px;line-height:1.45;color:var(--t2);}
+body:has(#gm:checked) #adam-hint{display:block;}
+#adam-hint b{display:block;color:var(--t1);margin-bottom:3px;}
+#adam-hint a{display:inline-block;margin-top:6px;color:var(--t1);text-decoration:underline;}</style><!-- мочеполовые вопросы — только женщинам (2026-12-17) -->
 <!-- PWA (устанавливаемость на телефон до нативной сборки; service worker ОБЩИЙ с EXPERT —
      scope /interpreter/ один на двоих, второй воркер вытеснил бы первый) -->
 <link rel="manifest" href="via-l.webmanifest">
@@ -3324,8 +3330,9 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
             <label data-t="s_prof_l1">Пол</label>
             <div class="chips">
               <div class="chip"><input type="radio" name="gender" id="gf" value="female"><label for="gf" data-t="gender_f">👩 Женщина</label></div>
-              <div class="chip"><input type="radio" name="gender" id="gm" value="male"><label for="gm" data-t="gender_m">👨 Мужчина</label></div>
+              <div class="chip" id="gm-chip"><input type="radio" name="gender" id="gm" value="male"><label for="gm" data-t="gender_m">👨 Мужчина</label></div>
             </div>
+            <div id="adam-hint"><b data-t="adam_h">Для мужчин — ADAM-L</b><span data-t="adam_b">VIA-L создан для женщин. Для мужчин есть отдельное приложение ADAM-L — с мужскими вопросами и шагами. Здесь всё продолжит работать как прежде.</span><br><a id="adam-link" href="https://apps.apple.com/app/id6828101783" target="_blank" rel="noopener" data-t="adam_go">Открыть ADAM-L</a></div>
           </div>
         </div>
       </div>
@@ -4729,6 +4736,28 @@ const LANG_FLAGS={'uk':'🇺🇦 UK','ru':'🇷🇺 RU','en':'🇬🇧 EN','es':
   imp_device_t:{ru:'Синхронизация устройства',uk:'Синхронізація пристрою',en:'Sync your device',es:'Sincronizar dispositivo',de:'Gerät synchronisieren',pt:'Sincronizar dispositivo',fr:"Synchroniser l'appareil",pl:'Synchronizuj urządzenie',it:'Sincronizza dispositivo',he:'סנכרון המכשיר',ja:'デバイスを同期',ko:'기기 동기화'},
   imp_device_s:{ru:'Oura · Ultrahuman · Polar · Withings',uk:'Oura · Ultrahuman · Polar · Withings',en:'Oura · Ultrahuman · Polar · Withings',es:'Oura · Ultrahuman · Polar · Withings',de:'Oura · Ultrahuman · Polar · Withings',pt:'Oura · Ultrahuman · Polar · Withings',fr:'Oura · Ultrahuman · Polar · Withings',pl:'Oura · Ultrahuman · Polar · Withings',it:'Oura · Ultrahuman · Polar · Withings',he:'Oura · Ultrahuman · Polar · Withings',ja:'Oura · Ultrahuman · Polar · Withings',ko:'Oura · Ultrahuman · Polar · Withings'}
 };Object.keys(c).forEach(function(k){Object.keys(c[k]).forEach(function(l){if(T[l])T[l][k]=c[k][l];});});})();
+;(function(){var c={   // плашка «Для мужчин — ADAM-L» (2026-12-18)
+ adam_h:{ru:'Для мужчин — ADAM-L',uk:'Для чоловіків — ADAM-L',en:'For men — ADAM-L',es:'Para hombres — ADAM-L',de:'Für Männer — ADAM-L',pt:'Para homens — ADAM-L',fr:'Pour les hommes — ADAM-L',pl:'Dla mężczyzn — ADAM-L',it:'Per gli uomini — ADAM-L',he:'לגברים — ADAM-L',ja:'男性の方へ — ADAM-L',ko:'남성용 — ADAM-L'},
+ adam_b:{ru:'VIA-L создан для женщин. Для мужчин есть отдельное приложение ADAM-L — с мужскими вопросами и шагами. Здесь всё продолжит работать как прежде.',
+  uk:'VIA-L створено для жінок. Для чоловіків є окремий застосунок ADAM-L — з чоловічими питаннями та кроками. Тут усе працюватиме як і раніше.',
+  en:'VIA-L is made for women. For men there is a separate app, ADAM-L, with questions and steps for men. Everything here will keep working as before.',
+  es:'VIA-L está pensada para mujeres. Para hombres existe una app aparte, ADAM-L, con preguntas y pasos para hombres. Aquí todo seguirá funcionando como hasta ahora.',
+  de:'VIA-L ist für Frauen gemacht. Für Männer gibt es die eigene App ADAM-L mit Fragen und Schritten für Männer. Hier funktioniert alles weiter wie bisher.',
+  pt:'A VIA-L foi criada para mulheres. Para homens existe uma app própria, a ADAM-L, com perguntas e passos para homens. Aqui tudo continua a funcionar como antes.',
+  fr:'VIA-L est conçue pour les femmes. Pour les hommes, il existe une app distincte, ADAM-L, avec des questions et des étapes pour hommes. Ici, tout continue de fonctionner comme avant.',
+  pl:'VIA-L powstała dla kobiet. Dla mężczyzn jest osobna aplikacja ADAM-L — z pytaniami i krokami dla mężczyzn. Tutaj wszystko będzie działać jak dotąd.',
+  it:'VIA-L è pensata per le donne. Per gli uomini c’è un’app a parte, ADAM-L, con domande e passi per uomini. Qui tutto continuerà a funzionare come prima.',
+  he:'VIA-L נוצרה לנשים. לגברים יש אפליקציה נפרדת, ADAM-L, עם שאלות וצעדים לגברים. כאן הכול ימשיך לעבוד כמו קודם.',
+  ja:'VIA-Lは女性向けに作られています。男性には、男性向けの質問とステップがある別アプリ「ADAM-L」があります。ここではこれまでどおりすべて使えます。',
+  ko:'VIA-L은 여성을 위해 만들어졌습니다. 남성을 위한 별도 앱 ADAM-L이 있으며, 남성용 질문과 단계가 담겨 있습니다. 여기서는 모든 기능이 지금처럼 계속 작동합니다.'},
+ adam_go:{ru:'Открыть ADAM-L',uk:'Відкрити ADAM-L',en:'Open ADAM-L',es:'Abrir ADAM-L',de:'ADAM-L öffnen',pt:'Abrir a ADAM-L',fr:'Ouvrir ADAM-L',pl:'Otwórz ADAM-L',it:'Apri ADAM-L',he:'לפתוח את ADAM-L',ja:'ADAM-Lを開く',ko:'ADAM-L 열기'}
+};Object.keys(c).forEach(function(k){Object.keys(c[k]).forEach(function(l){if(T[l])T[l][k]=c[k][l];});});
+// iPhone → App Store; Android и браузер → веб-версия ADAM-L (в Play её пока нет)
+try{ var _pl=(window.Capacitor&&window.Capacitor.getPlatform&&window.Capacitor.getPlatform())||''; var _ios=_pl==='ios'||(!_pl&&/iPhone|iPad|iPod/.test(navigator.userAgent||''));
+  var _a=document.getElementById('adam-link'); if(_a) _a.href=_ios?'https://apps.apple.com/app/id6828101783':'https://via-l.com/interpreter/adam-l.html'; }catch(e){}
+try{ var _gm=document.getElementById('gm'), _keep=function(){ try{ localStorage.setItem('vialp_was_male','1'); }catch(e){} var c=document.getElementById('gm-chip'); if(c) c.classList.add('gm-keep'); };
+  if(localStorage.getItem('vialp_was_male')==='1') _keep(); if(_gm) _gm.addEventListener('change',function(){ if(_gm.checked) _keep(); }); }catch(e){}
+})();
 ;(function(){var c={ allergy_ph:{ru:'На что? (орехи, лактоза, глютен…)',uk:'На що? (горіхи, лактоза, глютен…)',en:'To what? (nuts, lactose, gluten…)',es:'¿A qué? (frutos secos, lactosa, gluten…)',de:'Worauf? (Nüsse, Laktose, Gluten…)',pt:'A quê? (nozes, lactose, glúten…)',fr:'À quoi ? (noix, lactose, gluten…)',pl:'Na co? (orzechy, laktoza, gluten…)',it:'A cosa? (noci, lattosio, glutine…)',he:'למה? (אגוזים, לקטוז, גלוטן…)',ja:'何に？（ナッツ、乳糖、グルテン…）',ko:'무엇에? (견과류, 유당, 글루텐…)'} };Object.keys(c).forEach(function(k){Object.keys(c[k]).forEach(function(l){if(T[l])T[l][k]=c[k][l];});});})();
 // Подписи 9 показателей трекера в карточке — человеческим языком, на 12 языках
 const _GLAB={
