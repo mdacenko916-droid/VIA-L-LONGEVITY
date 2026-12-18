@@ -8294,15 +8294,19 @@ function _ugSkip(){ var a=[]; if(_ugMale()) return a; Object.keys(_UG_KEYS).forE
 // и интимный комфорт» (gsm), «Снижение желания близости» (libido_low / intimacy_rhythm) и жалоба «Либидо и близость».
 // На устройстве всё остаётся (карточка «Подготовка к визиту» считается локально, без сети).
 function _intimOk(){ try{ return localStorage.getItem('vialp_consent_intim')==='1'; }catch(e){ return false; } }
+// Мужской набор (если в анкете выбрано «Мужчина», 2026-12-18, как в ADAM-L): эрекция (stamina_trend) и 4 пункта
+// про мочеиспускание (night_waking, fluid_flow, pelvic_tone, daytime_hydration) — тоже только со 2-й галочкой.
+var _INTIM_KEYS=['libido_low','intimacy_rhythm','stamina_trend','night_waking','fluid_flow','pelvic_tone','daytime_hydration'];
 function _aiData(d){
   if(!d || typeof d!=='object' || _intimOk()) return d;
-  var x=Object.assign({},d), drop=function(o){ if(!o||typeof o!=='object') return o; var y=Object.assign({},o); delete y.libido_low; delete y.intimacy_rhythm; return y; };
+  var x=Object.assign({},d), drop=function(o){ if(!o||typeof o!=='object'||Array.isArray(o)) return o; var y=Object.assign({},o); _INTIM_KEYS.forEach(function(k){ delete y[k]; }); return y; };
   x.ug=null; x.gsm=[]; x.horm_female=drop(x.horm_female); x.horm_male=drop(x.horm_male);
-  if(Array.isArray(x.symptoms)) x.symptoms=x.symptoms.filter(function(k){ return k!=='libido_low' && k!=='intimacy_rhythm'; });
+  if(Array.isArray(x.symptoms)) x.symptoms=x.symptoms.filter(function(k){ return _INTIM_KEYS.indexOf(k)<0; });
   if(x.complaint && typeof x.complaint==='object'){ var _nl=function(a){ return Array.isArray(a)?a.filter(function(k){ return k!=='libido'; }):a; }; x.complaint=Object.assign({},x.complaint,{items:_nl(x.complaint.items),also:_nl(x.complaint.also)}); }
   return x;
 }
-function _aiDaily(a){ if(!Array.isArray(a) || _intimOk()) return a; return a.map(function(r){ if(!r||typeof r!=='object') return r; var y=Object.assign({},r); delete y.ug; delete y.ug_skip; delete y.ugv; return y; }); }
+// «Не хочу отвечать» (ug_skip) в ИИ не уходит никогда — и со 2-й галочкой тоже (2026-12-18, как в ADAM-L).
+function _aiDaily(a){ if(!Array.isArray(a)) return a; var ok=_intimOk(); return a.map(function(r){ if(!r||typeof r!=='object') return r; var y=Object.assign({},r); delete y.ug_skip; if(!ok){ delete y.ug; delete y.ugv; } return y; }); }
 function _gadLast(){ try{ var since=Date.now()-14*86400000, a=(JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[]).filter(function(r){ return r&&(r.ts||0)>=since&&r.gad_1!=null&&r.gad_1!==''&&r.gad_2!=null&&r.gad_2!==''; });
   if(!a.length) return null; a.sort(function(x,y){ return (y.ts||0)-(x.ts||0); }); var v=Number(a[0].gad_1)+Number(a[0].gad_2); return isFinite(v)?v:null; }catch(e){ return null; } }
 function _phqLast(){ try{ var since=Date.now()-14*86400000, a=(JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[]).filter(function(r){ return r&&(r.ts||0)>=since&&r.phq_int!=null&&r.phq_int!==''&&r.phq_down!=null&&r.phq_down!==''; });
