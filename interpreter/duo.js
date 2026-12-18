@@ -8,6 +8,22 @@
   var K_ID = 'vialp_duo_id', K_ST = 'vialp_duo', K_PUSH = 'vialp_duo_push';
   var APPSTORE = 'https://apps.apple.com/app/via-l-midlife-explained/id6807062006';
   var PLAY = 'https://play.google.com/store/apps/details?id=com.viael.vial';
+  // ADAM-L (window.DV_SEX='male', 2026-12-18): приглашение ведёт на ADAM-L. В Google Play ADAM-L пока нет —
+  // на Android ссылка на веб-версию ADAM-L; когда выйдет в Play, заменить ADAM_ANDROID на страницу Play.
+  var ADAM_APPSTORE = 'https://apps.apple.com/app/id6828101783';
+  var ADAM_ANDROID = 'https://via-l.com/interpreter/adam-l.html';
+  function isM() { return window.DV_SEX === 'male'; }
+  // Перед вступлением в пару (владелец 2026-12-18): партнёр видит НАЗВАНИЕ шага — оно само может говорить о симптоме.
+  // Пример — настоящее название шага на языке человека: VIA-L — «приливы» (hfcbt), ADAM-L — силовая (strength).
+  var WARN = {"ru": "Партнёр увидит название вашего шага, например «{x}», и ваши отметки. Данных о здоровье он не увидит.", "uk": "Партнер побачить назву вашого кроку, наприклад «{x}», і ваші позначки. Даних про здоровʼя він не побачить.", "en": "Your partner will see the name of your step, for example “{x}”, and your check-ins. They will not see any health data.", "es": "La otra persona verá el nombre de tu paso, por ejemplo «{x}», y tus marcas. No verá datos de salud.", "de": "Die andere Person sieht den Namen deines Schritts, zum Beispiel „{x}“, und deine Häkchen. Gesundheitsdaten sieht sie nicht.", "pt": "A outra pessoa verá o nome do seu passo, por exemplo «{x}», e as suas marcações. Dados de saúde ela não verá.", "fr": "L’autre personne verra le nom de votre étape, par exemple « {x} », et vos coches. Elle ne verra aucune donnée de santé.", "pl": "Druga osoba zobaczy nazwę Twojego kroku, na przykład „{x}”, i Twoje odhaczenia. Danych o zdrowiu nie zobaczy.", "it": "L’altra persona vedrà il nome del tuo passo, per esempio «{x}», e le tue spunte. Non vedrà dati di salute.", "he": "האדם השני יראה את שם הצעד שלך, למשל „{x}”, ואת הסימונים שלך. נתוני בריאות הוא לא יראה.", "ja": "相手には、あなたの一歩の名前（例：「{x}」）とチェックが表示されます。健康データは表示されません。", "ko": "상대는 내 한 걸음의 이름(예: 「{x}」)과 체크를 보게 됩니다. 건강 데이터는 보이지 않습니다."};
+  // Партнёр вышел или удалил всё (2026-12-18): не ошибка, а спокойная строка «пара завершена».
+  var ENDED = {"ru": "{n} больше не в паре с вами.", "uk": "{n} більше не в парі з вами.", "en": "{n} is no longer in a pair with you.", "es": "{n} ya no forma dúo contigo.", "de": "{n} ist nicht mehr mit dir verbunden.", "pt": "{n} já não está em dupla com você.", "fr": "{n} n’est plus en duo avec vous.", "pl": "{n} nie jest już z Tobą w parze.", "it": "{n} non è più in coppia con te.", "he": "{n} כבר לא בזוג איתך.", "ja": "{n}さんとのペアは終了しました。", "ko": "{n}님과의 페어가 끝났습니다."};
+  function lg() { return (typeof lang !== 'undefined' && lang) || 'en'; }
+  function warnText() {
+    var ex = ''; try { var t = window.vialLevers && window.vialLevers.text(isM() ? 'strength' : 'hfcbt', lg()); ex = t ? t.title : ''; } catch (e) {}
+    return (WARN[lg()] || WARN.en).replace('{x}', ex || '…');
+  }
+  var M_INTRO = {"ru": "Идите шагом недели вместе с близким человеком — женой, партнёршей, другом, братом, сыном. Вы будете видеть шаг и отметки друг друга. Данные о здоровье не видны.", "uk": "Ідіть кроком тижня разом із близькою людиною — дружиною, партнеркою, другом, братом, сином. Ви бачитимете крок і позначки одне одного. Дані про здоровʼя не видно.", "en": "Take your weekly step together with someone close — your wife, partner, a friend, your brother or son. You will see each other’s step and check-ins. No health data is shared.", "es": "Da tu paso de la semana junto a alguien cercano: tu esposa, tu pareja, un amigo, tu hermano o tu hijo. Veréis el paso y las marcas de la otra persona. No se comparten datos de salud.", "de": "Geh deinen Wochenschritt gemeinsam mit einem nahen Menschen – Ehefrau, Partnerin, Freund, Bruder oder Sohn. Ihr seht Schritt und Häkchen des anderen. Gesundheitsdaten bleiben privat.", "pt": "Faça o passo da semana junto com alguém próximo — esposa, parceira, amigo, irmão ou filho. Vocês veem o passo e as marcações um do outro. Dados de saúde não são compartilhados.", "fr": "Faites votre étape de la semaine avec une personne proche — épouse, partenaire, ami, frère ou fils. Vous verrez l’étape et les coches de l’autre. Aucune donnée de santé n’est partagée.", "pl": "Idź krokiem tygodnia razem z bliską osobą — żoną, partnerką, przyjacielem, bratem lub synem. Zobaczycie nawzajem swój krok i odhaczenia. Dane o zdrowiu nie są udostępniane.", "it": "Fai il passo della settimana insieme a una persona cara — moglie, compagna, amico, fratello o figlio. Vedrete il passo e le spunte dell’altra persona. Nessun dato di salute viene condiviso.", "he": "לך את צעד השבוע יחד עם אדם קרוב — אישה, בת זוג, חבר, אח או בן. תראו זה את הצעד והסימונים של זה. נתוני בריאות לא משותפים.", "ja": "身近な人（妻、パートナー、友人、兄弟、息子）と一緒に今週の一歩に取り組みましょう。お互いの一歩とチェックだけが見えます。健康データは共有されません。", "ko": "가까운 사람(아내, 파트너, 친구, 형제, 아들)과 함께 이번 주 한 걸음을 해 보세요. 서로의 한 걸음과 체크만 보입니다. 건강 데이터는 공유되지 않습니다."};   // мужской круг близких (владелец 2026-12-18)
   var peerCache = null, peerTs = 0, uiMode = '', lastCheck = 0;
 
   var S = {
@@ -24,7 +40,11 @@
     ja:{t:'ふたりで',intro:'身近な人（パートナー、友だち、母、娘）と一緒に今週の一歩に取り組みましょう。お互いの一歩とチェックだけが見えます。健康データは共有されません。',inv:'招待する',join:'コードを持っている',name:'相手に表示する名前は？',code:'あなたのコード：{c}。7日間有効です。送ってください。',send:'招待を送る',copied:'招待をコピーしました',enter:'招待のコードを入力',ok:'完了',bad:'コードが合わないか、使用済みです',with:'{n}さんとふたりで',choosing:'{n}さんは今週の一歩を選んでいます',day:'7日中{d}日目',leave:'ペアを解除',leaveQ:'ペアを解除しますか？{n}さんにあなたの一歩が見えなくなります。',note:'共有されるのは今週の一歩とチェックだけ。健康データは共有されません。',cancel:'キャンセル',msg:'一緒にやろう：VIA-Lは週にひとつの一歩、7日後に効果があったかわかる。ペアのコード：{c}',partner:'パートナー',sp:'専門家にふたりであることを知らせる',spHint:'専門家はすでにおふたりを別々に見ています。ふたりともオンにし、同じ専門家であれば、ペアであることがわかり、カードを並べて見られます。お互いのデータは引き続き見えません。',spBoth:'専門家はおふたりを一緒に見ています',spWait:'{n}さん：まだオンになっていません'},
     ko:{t:'함께',intro:'가까운 사람(배우자, 친구, 엄마, 딸)과 함께 이번 주 한 걸음을 해 보세요. 서로의 한 걸음과 체크만 보입니다. 건강 데이터는 공유되지 않습니다.',inv:'초대하기',join:'코드가 있어요',name:'상대에게 보일 이름은?',code:'내 코드: {c}. 7일간 유효해요 — 보내 주세요.',send:'초대 보내기',copied:'초대가 복사되었습니다',enter:'초대 코드 입력',ok:'완료',bad:'코드가 맞지 않거나 이미 사용되었습니다',with:'{n} 님과 함께',choosing:'{n} 님이 이번 주 한 걸음을 고르는 중',day:'7일 중 {d}일째',leave:'짝 해제',leaveQ:'짝을 해제할까요? {n} 님이 더 이상 내 한 걸음을 보지 못합니다.',note:'이번 주 한 걸음과 체크만 공유됩니다. 건강 데이터는 공유되지 않습니다.',cancel:'취소',msg:'함께해요: VIA-L은 매주 한 걸음, 7일 뒤 도움이 됐는지 보여 줘요. 짝 코드: {c}',partner:'짝',sp:'전문가에게 우리가 짝이라고 알리기',spHint:'전문가는 이미 두 분을 각각 보고 있습니다. 두 분 모두 켜고 같은 전문가라면, 짝임을 알고 카드를 나란히 볼 수 있습니다. 서로의 데이터는 여전히 보이지 않습니다.',spBoth:'전문가가 두 분을 함께 봅니다',spWait:'{n} 님: 아직 켜지 않음'}
   };
-  function L() { var l = (typeof lang !== 'undefined' && lang) || 'en'; return S[l] || S.en; }
+  function L() {
+    var l = (typeof lang !== 'undefined' && lang) || 'en', o = S[l] || S.en;
+    if (!isM()) return o;
+    return Object.assign({}, o, { intro: M_INTRO[l] || M_INTRO.en, msg: o.msg.replace(/VIA[·‑-]L/g, 'ADAM-L') });
+  }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]; }); }
   function W() { return (typeof AI_WORKER !== 'undefined' && AI_WORKER) || ''; }
   function myId() {
@@ -70,7 +90,7 @@
     if (!force && peerCache && Date.now() - peerTs < 10 * 60000) return peerCache;
     try {
       var j = await call('peer');
-      if (j && j.ok && !j.peer) { s.paired = false; stSet(s); peerCache = null; return null; }   // партнёр вышел
+      if (j && j.ok && !j.peer) { s.ended = (peerCache && peerCache.name) || s.peerName || L().partner; s.paired = false; delete s.peerName; stSet(s); peerCache = null; return null; }   // партнёр вышел / удалил всё → «пара завершена»
       peerCache = j && j.peer; peerTs = Date.now();
     } catch (e) {}
     return peerCache;
@@ -122,6 +142,10 @@
   function dots(m) {
     return '<div style="display:flex;gap:6px;margin-top:8px;">' + (m || []).slice(0, 7).map(function (v) {
       var c = v === 'yes' ? 'var(--gold)' : v === 'no' ? 'rgba(255,255,255,.25)' : 'transparent';
+      if (isM()) {   // ADAM-L (2026-12-18): серебро «да» и серое «нет» почти не различаются — плюс значок ✓ / ✗ (и для слабого зрения)
+        var g = v === 'yes' ? '✓' : v === 'no' ? '✗' : '', fc = v === 'yes' ? '#10141C' : '#fff';
+        return '<span aria-label="' + (v || '-') + '" style="width:16px;height:16px;border-radius:50%;border:1px solid rgba(200,202,216,.55);background:' + c + ';display:inline-flex;align-items:center;justify-content:center;font-size:11px;line-height:1;font-weight:700;color:' + fc + ';">' + g + '</span>';
+      }
       return '<span style="width:14px;height:14px;border-radius:50%;border:1px solid rgba(226,185,90,.5);background:' + c + ';display:inline-block;"></span>';
     }).join('') + '</div>';
   }
@@ -131,7 +155,7 @@
     var focusOn = fb && fb.style.display !== 'none' && fb.innerHTML;
     var s = st(), T = L(), h = head();
     if (!s.paired && s.code && Date.now() - lastCheck > 60000) { lastCheck = Date.now(); window.vialDuo.check(); }   // код отправлен — не принят ли уже
-    if (!focusOn && !s.paired) { box.style.display = 'none'; box.innerHTML = ''; return; }
+    if (!focusOn && !s.paired && !s.ended) { box.style.display = 'none'; box.innerHTML = ''; return; }
     if (s.paired) {
       push(false);
       var p = await loadPeer(false); s = st();
@@ -154,13 +178,15 @@
       }
     }
     // не в паре
+    if (s.ended) h += '<div style="font-size:var(--fs-body);color:var(--t1);line-height:1.55;margin-bottom:8px;">' + esc((ENDED[lg()] || ENDED.en).replace('{n}', s.ended)) + '</div>';
     h += '<div style="font-size:var(--fs-body);color:var(--t2);line-height:1.55;">' + esc(T.intro) + '</div>';
     if (uiMode === 'invite' && s.code) {
       h += '<div style="font-size:var(--fs-body);color:var(--t1);margin-top:10px;">' + esc(T.code.replace('{c}', s.code)) + '</div>'
         + '<div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap;"><button type="button" style="' + BTN_ON + '" onclick="vialDuo.share()">' + esc(T.send) + '</button>'
         + '<button type="button" style="' + BTN + '" onclick="vialDuo.mode(\'\')">' + esc(T.ok) + '</button></div>';
     } else if (uiMode === 'invite' || uiMode === 'join') {
-      h += '<div style="font-size:var(--fs-cap);color:var(--t2);margin-top:10px;">' + esc(T.name) + '</div><input id="duo-name" maxlength="30" style="' + INP + '" value="' + esc(s.myName || '') + '">';
+      h += '<div style="font-size:var(--fs-cap);color:var(--t1);line-height:1.5;margin-top:10px;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);">ⓘ ' + esc(warnText()) + '</div>'
+        + '<div style="font-size:var(--fs-cap);color:var(--t2);margin-top:10px;">' + esc(T.name) + '</div><input id="duo-name" maxlength="30" style="' + INP + '" value="' + esc(s.myName || '') + '">';
       if (uiMode === 'join') h += '<div style="font-size:var(--fs-cap);color:var(--t2);margin-top:8px;">' + esc(T.enter) + '</div><input id="duo-code" maxlength="6" autocapitalize="characters" style="' + INP + 'letter-spacing:3px;text-transform:uppercase;">';
       h += '<div id="duo-err" style="font-size:var(--fs-cap);color:var(--alert);margin-top:6px;display:none;"></div>'
         + '<div style="display:flex;gap:7px;margin-top:8px;"><button type="button" style="' + BTN_ON + '" onclick="vialDuo.' + (uiMode === 'join' ? 'join' : 'invite') + '()">' + esc(uiMode === 'join' ? T.join : T.inv) + '</button>'
@@ -179,7 +205,7 @@
     info: info,
     push: function () { push(true); },
     spec: async function (on) { var s = st(); s.specShare = !!on; stSet(s); await push(true); peerCache = null; render(); },
-    mode: function (m) { uiMode = m; render(); },
+    mode: function (m) { var s = st(); if (m && s.ended) { delete s.ended; stSet(s); } uiMode = m; render(); },
     invite: async function () {
       var s = st(), nm = nameVal(); if (!nm) { err(L().name); return; }
       try { var j = await call('invite', { name:nm }); if (!j || !j.ok) { err(L().bad); return; } s.myName = nm; s.code = j.code; stSet(s); uiMode = 'invite'; render(); }
@@ -196,7 +222,7 @@
       } catch (e) { err(L().bad); }
     },
     share: async function () {
-      var s = st(), T = L(), text = T.msg.replace('{c}', s.code || '') + '\nApp Store: ' + APPSTORE + '\nGoogle Play: ' + PLAY;
+      var s = st(), T = L(), text = T.msg.replace('{c}', s.code || '') + (isM() ? '\nApp Store: ' + ADAM_APPSTORE + '\nAndroid: ' + ADAM_ANDROID : '\nApp Store: ' + APPSTORE + '\nGoogle Play: ' + PLAY);
       try { if (navigator.share) { await navigator.share({ text:text }); return; } } catch (e) { return; }
       try { await navigator.clipboard.writeText(text); alert(T.copied); } catch (e) { prompt('', text); }
     },

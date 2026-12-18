@@ -2689,8 +2689,12 @@ const RESEARCH_FIELDS = [
   // ug = {sex|bladder|dry: 0–3} — только отвеченные; ug_skip = ключи «не хочу отвечать» (не 0 — иначе
   // исказятся средние); ugv = версия мочеполовых вопросов. В сводки не идут: объекты и метки.
   'rcv','ug','ug_skip','ugv',
+  // ADAM-L «Мужское здоровье» (2026-12-17, сверка AMS п. 6): am = {ключ: 0–3} — только отвеченные; am_skip =
+  // «не хочу отвечать» (не 0); amv — версия блока. Только при rcv ≥ 2 (мужской пункт v2 на research-consent.html?app=adam).
+  'am','am_skip','amv',
 ];
-const RESEARCH_CONSENT_V2 = new Set(['sym','ug','ug_skip','ugv']);
+const RESEARCH_CONSENT_V2 = new Set(['sym','ug','ug_skip','ugv','am','am_skip','amv']);
+const RESEARCH_AM_KEYS = new Set(['sweat','strength','drained','peak','beard','erect','morning','libido']);
 const RESEARCH_UG_KEYS = new Set(['sex','bladder','dry']);
 const RESEARCH_SYM_KEYS = new Set(['restless_mind','pulse_awareness','movement_stiff','irritable_day']);
 const RESEARCH_ENUMS = {
@@ -2808,7 +2812,7 @@ async function buildResearchStats(env, period) {
         const all = pre + '*';
         const lang = String(row.lang || '?').slice(0, 5);
         for (const k of RESEARCH_FIELDS) {
-          if (k === 'age5' || k === 'qv' || k === 'rcv' || k === 'ugv') continue;   // возраст — разрез, версии — метки, не метрики
+          if (k === 'age5' || k === 'qv' || k === 'rcv' || k === 'ugv' || k === 'amv') continue;   // возраст — разрез, версии — метки, не метрики
           const v = d[k];
           if (typeof v !== 'number' || !isFinite(v)) continue;   // категории вида 'high' в сводку не идут
           push(src, lang, k, v);
@@ -2862,7 +2866,20 @@ function _researchPick(rec, src) {
     const v = rec[k];
     if (v == null || v === '') continue;
     if (RESEARCH_CONSENT_V2.has(k) && !(Number.isInteger(rec.rcv) && rec.rcv >= 2)) continue;   // нет согласия v2 → не принимаем
-    if (k === 'rcv' || k === 'ugv') { if (Number.isInteger(v) && v >= 1 && v <= 99) out[k] = v; continue; }
+    if (k === 'rcv' || k === 'ugv' || k === 'amv') { if (Number.isInteger(v) && v >= 1 && v <= 99) out[k] = v; continue; }
+    if (k === 'am') {
+      if (typeof v !== 'object' || Array.isArray(v)) continue;
+      const o = {}; let n = 0;
+      for (const [ak, av] of Object.entries(v)) if (RESEARCH_AM_KEYS.has(ak) && Number.isInteger(av) && av >= 0 && av <= 3) { o[ak] = av; n++; }
+      if (n) out[k] = o;
+      continue;
+    }
+    if (k === 'am_skip') {
+      if (!Array.isArray(v)) continue;
+      const a = [...new Set(v.filter(x => RESEARCH_AM_KEYS.has(x)))];
+      if (a.length) out[k] = a;
+      continue;
+    }
     if (k === 'ug') {
       if (typeof v !== 'object' || Array.isArray(v)) continue;
       const o = {}; let n = 0;
@@ -4302,6 +4319,20 @@ function buildWeeklyUserMessage(summary, daily, lang, period, exp) {
       let bp = `- Blood pressure (home measurement at rest): ${daily.bpSys}/${daily.bpDia} average over ${daily.bpDays || '?'} measurement(s)`;
       if (daily.bpPrevSys != null && daily.bpPrevDia != null) bp += `; ${lastP} it was ${daily.bpPrevSys}/${daily.bpPrevDia}`;
       d.push(bp);
+    }
+    // «Мужское здоровье» ADAM-L (2026-12-17): последний ответ блока в окне и предыдущий. Интимное приходит только
+    // со второй галочкой «Важно». Самоотчёт 0–3, не диагноз; «лучшие годы позади» — без выводов о депрессии.
+    if (daily.amLast && typeof daily.amLast === 'object') {
+      const AN = { sweat:'sweating without exertion or heat', strength:'less strength in arms and legs', drained:'feeling drained',
+        peak:'thought that the best in life has already happened', beard:'stubble growing slower or less dense (3 months)',
+        erect:'harder to achieve or maintain an erection', morning:'fewer morning erections', libido:'less sexual desire' };
+      const W = ['none', 'mild', 'moderate', 'strong'];
+      const pv = (daily.amPrev && typeof daily.amPrev === 'object') ? daily.amPrev : {};
+      const rows = Object.keys(AN).filter(k => Number.isInteger(daily.amLast[k]) && daily.amLast[k] >= 0 && daily.amLast[k] <= 3)
+        .map(k => AN[k] + ': ' + W[daily.amLast[k]] + (Number.isInteger(pv[k]) && pv[k] >= 0 && pv[k] <= 3 ? ' (previous answer: ' + W[pv[k]] + ')' : ''));
+      if (rows.length) d.push('- Men\'s health block (optional, self-reported every 2 weeks; NOT a diagnosis — never name a condition): ' + rows.join('; ')
+        + '. Intimate items: discreetly, no pressure. If "best in life already happened" is strong: no diagnosis or conclusions about depression; '
+        + 'gently suggest answering the two mood questions; do not add a helpline yourself.');
     }
     if (d.length) out += '\n\nDaily detail logged ' + thisP + ':\n' + d.join('\n');
     { const _su = _sleepUseText(daily.sleep, lastP); if (_su) out += '\n\n' + _su; }   // блок «Сон» (2026-11-11)
@@ -8924,7 +8955,23 @@ function buildUserMessage(data, lang, tier) {
     const UN = { sex:'интимная жизнь (снижение интереса или удовлетворённости)', bladder:'мочевой пузырь (частые позывы, подтекание)', dry:'сухость влагалища' };
     const UW = ['нет', 'слабо', 'заметно', 'сильно'];
     const up = Object.keys(UN).filter(k => Number.isInteger(u[k]) && u[k] >= 0 && u[k] <= 3).map(k => UN[k] + ' — ' + UW[u[k]]);
-    return (p.length ? 'Сила сигналов тела сегодня (отметил сам): ' + p.join('; ') + '\n' : '')
+    // «Мужское здоровье» ADAM-L (2026-12-17, сверка AMS п. 6): am = {ключ: 0–3}, только отвеченные, раз в 2 недели
+    // (борода — раз в 3 месяца). «Не хочу отвечать» не приходит. Эрекция/утренние/желание клиент шлёт ТОЛЬКО со
+    // второй галочкой «Важно» — нет ключа = не отвечал или не разрешил, не переспрашивать.
+    const m = (data.am && typeof data.am === 'object' && !Array.isArray(data.am)) ? data.am : {};
+    const AN = { sweat:'потливость без нагрузки и жары', strength:'меньше силы в руках и ногах', drained:'чувство опустошённости',
+      peak:'мысль, что всё лучшее в жизни уже было', beard:'щетина растёт медленнее или стала менее густой (за 3 месяца)',
+      erect:'труднее достигать или удерживать эрекцию', morning:'утренние эрекции реже', libido:'меньше сексуального желания' };
+    const mp = Object.keys(AN).filter(k => Number.isInteger(m[k]) && m[k] >= 0 && m[k] <= 3).map(k => AN[k] + ' — ' + UW[m[k]]);
+    const peakHi = Number.isInteger(m.peak) && m.peak === 3;
+    const amLine = mp.length ? 'Мужское здоровье за 2 недели (необязательный блок, ответил сам, шкала нет/слабо/заметно/сильно): ' + mp.join('; ')
+      + '. Это самоотчёт, НЕ диагноз: не называй состояний и болезней, не пиши «андропауза/дефицит тестостерона подтверждается». '
+      + 'Интимные ответы — деликатно и без нажима; «заметно/сильно» по эрекции — можно мягко предложить обсудить с урологом или андрологом '
+      + '(это ещё и повод проверить сердце и сосуды). '
+      + (peakHi ? 'На вопрос «всё лучшее уже было» ответ «сильно»: НЕ ставь диагнозов и не делай выводов о депрессии; одной тёплой фразой '
+        + 'предложи ответить на два вопроса о настроении в шаге «Стресс и восстановление», если они ещё не отвечены. Номер помощи сам не добавляй — '
+        + 'его показывает приложение по правилу вопросов о настроении.' : '') + '\n' : '';
+    return amLine + (p.length ? 'Сила сигналов тела сегодня (отметил сам): ' + p.join('; ') + '\n' : '')
       + (up.length ? 'Интимное здоровье за 2 недели (необязательный блок, ответил сам): ' + up.join('; ')
         + '. Деликатно, без диагнозов и без нажима; «заметно/сильно» по сухости или мочевому пузырю — можно мягко предложить обсудить с гинекологом.\n' : '');
   })();
@@ -11423,6 +11470,18 @@ async function _duoSyncSpec(env, id){
   }
   await clear(me.spec_code); if (p) await clear(p.spec_code);
 }
+// Выйти из пары и стереть свою запись «Вдвоём» (имя, шаг, отметки) и свои приглашения. Партнёр при следующем
+// /duo/peer получает peer:null и видит «пара завершена». Зовут /duo/leave и «Удалить всё» (/account/delete). 2026-12-18
+async function _duoErase(env, id){
+  const me = await _duoGet(env, id); if (!me) return false;
+  if (me.spec_code) await env.DB.prepare('UPDATE clients SET duo_code=NULL WHERE code=? OR duo_code=?').bind(me.spec_code, me.spec_code).run();
+  await env.DB.batch([
+    env.DB.prepare('UPDATE duo_m SET peer=NULL, upd=? WHERE id=? AND peer=?').bind(Date.now(), me.peer || '', id),
+    env.DB.prepare('DELETE FROM duo_inv WHERE a=?').bind(id),
+    env.DB.prepare('DELETE FROM duo_m WHERE id=?').bind(id),
+  ]);
+  return true;
+}
 async function handleDuo(path, request, env, corsHeaders){
   if (!env.DB) return jsonResponse({ ok:false, error:'db_missing' }, corsHeaders, 500);
   let b = {}; try { b = await request.json(); } catch (e) {}
@@ -11478,11 +11537,7 @@ async function handleDuo(path, request, env, corsHeaders){
     return jsonResponse({ ok:true, peer:{ name:p.name || '', lever:p.lever || null, day:p.day || 0, marks, upd:p.upd || 0, spec_share: !!p.spec_share } }, corsHeaders);
   }
   if (op === 'leave') {
-    if (me.spec_code) await env.DB.prepare('UPDATE clients SET duo_code=NULL WHERE code=? OR duo_code=?').bind(me.spec_code, me.spec_code).run();
-    await env.DB.batch([
-      env.DB.prepare('UPDATE duo_m SET peer=NULL, upd=? WHERE id=(SELECT peer FROM duo_m WHERE id=?) AND peer=?').bind(now, id, id),
-      env.DB.prepare('UPDATE duo_m SET peer=NULL, upd=? WHERE id=?').bind(now, id),
-    ]);
+    await _duoErase(env, id);   // 2026-12-18: выход из пары стирает запись целиком (политика: «хранится, только пока вы в паре»)
     return jsonResponse({ ok:true }, corsHeaders);
   }
   return jsonResponse({ ok:false, error:'unknown_op' }, corsHeaders, 404);
@@ -12793,8 +12848,10 @@ async function handleAccountDelete(request, env, corsHeaders){
   let b={}; try{ b = await request.json(); }catch(_){}
   const code = String(b.code||'').trim().toUpperCase().slice(0, 32);
   const pid  = String(b.pid||'').trim().slice(0, 64);
-  if(!code && !pid) return jsonResponse({ok:false,error:'bad_input'}, corsHeaders, 400);
-  const done = { card:false, files:0, research:0, orders:0 };
+  const duo  = _duoId(b.duo);   // «Вдвоём» (2026-12-18): сначала выйти из пары, потом стереть запись
+  if(!code && !pid && !duo) return jsonResponse({ok:false,error:'bad_input'}, corsHeaders, 400);
+  const done = { card:false, files:0, research:0, orders:0, duo:false };
+  if(duo){ try{ done.duo = await _duoErase(env, duo); }catch(_){} }
 
   if(code && /^[A-Z0-9]+$/.test(code)){
     const row = await env.DB.prepare('SELECT code FROM clients WHERE upper(code)=?').bind(code).first();

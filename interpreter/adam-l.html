@@ -330,6 +330,14 @@ i.bottom-nav-icon{width:auto;height:auto;font-size:24px;line-height:1;color:inhe
 .chips.sym-grid .chip{margin:0;min-width:0;}
 .chips.sym-grid .chip label{min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;text-align:center;border-radius:12px;font-size:var(--fs-cap);line-height:1.25;padding:6px 10px;width:100%;box-sizing:border-box;overflow-wrap:break-word;hyphens:auto;}
 .chips.sym-grid .chip.sym-full{grid-column:1 / -1;}
+/* Сила симптома после галочки (2026-12-16): имя строкой, под ним 3 равные кнопки — влезает в 320px */
+.sym-sev{margin-top:14px;}
+.sym-sev .sev-q{font-size:var(--fs-cap);color:var(--t3);margin:0 2px 2px;}
+.sym-sev .sev-row{margin-top:10px;}
+.sym-sev .sev-name{font-size:var(--fs-cap);color:var(--t2);margin:0 2px 6px;}
+.chips.sev-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;}
+.chips.sev-opts .chip{margin:0;min-width:0;}
+.chips.sev-opts .chip label{min-height:38px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:var(--fs-cap);padding:4px 6px;width:100%;box-sizing:border-box;}
 /* Справка ℹ на каждом блоке (порт VIO) */
 .help-btn{position:absolute!important;top:14px!important;inset-inline-end:14px!important;inset-inline-start:auto!important;z-index:5;width:30px;height:30px;border-radius:50%;border:1px solid rgba(200,202,216,.4);background:rgba(200,202,216,.1);color:var(--gold-lt);font-size:var(--fs-body);cursor:pointer;line-height:1;font-family:inherit;}
 .help-btn:active{transform:scale(.94);}
@@ -3691,11 +3699,34 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
           <div class="chip"><input type="checkbox" id="sym4" value="mood" onchange="_symChange(this)"><label for="sym4" data-t="sym_mood">🎢 Смена настроения</label></div>
           <div class="chip"><input type="checkbox" id="sym5" value="pulse_awareness" onchange="_symChange(this)"><label for="sym5" data-t="sym_palp">💓 Ощутимое сердцебиение</label></div>
           <div class="chip"><input type="checkbox" id="sym6" value="movement_stiff" onchange="_symChange(this)"><label for="sym6" data-t="sym_joint">🦴 Скованность движений</label></div>
+          <div class="chip"><input type="checkbox" id="sym11" value="irritable_day" onchange="_symChange(this)"><label for="sym11" data-t="sym_irrit">😣 Раздражительность</label></div>
           <div class="chip"><input type="checkbox" id="sym8" value="cool_sensitivity" onchange="_symChange(this)"><label for="sym8" data-t="sym_cold">🥶 Чувствительность к прохладе</label></div>
           <div class="chip"><input type="checkbox" id="sym3" value="ice_craving" onchange="_symChange(this)"><label for="sym3" data-t="sym_ice">🧊 Необычная тяга грызть лёд</label></div>
           <div class="chip"><input type="checkbox" id="sym10" value="restless_legs" onchange="_symChange(this)"><label for="sym10" data-t="sym_rls">🦵 Беспокойные ноги</label></div>
           <div class="chip sym-full"><input type="checkbox" id="sym9" value="sensory_shift" onchange="_symChange(this)"><label for="sym9" data-t="sym_numb">⚡ Онемение или покалывание</label></div>
           <div class="chip sym-full"><input type="checkbox" id="sym7" value="nothing" onchange="_symChange(this)"><label for="sym7" data-t="sym_nothing">✨ Ничего особенного</label></div>
+        </div>
+        <!-- Сила симптома (2026-12-16, вопросы v2 — VIALP_Q_VER): 4 отметки, каждая — отдельная область
+             (тревога, сердцебиение, суставы, раздражительность). Строка появляется ТОЛЬКО после галочки —
+             ежедневная отметка не длиннее. Не ответила про силу → «есть, сила не указана» (null). -->
+        <div class="sym-sev" id="sym-sev" style="display:none;">
+          <div class="sev-q" data-t="sev_q">Насколько сильно?</div>
+          <div class="sev-row" data-for="sym2" data-k="restless_mind" style="display:none;"><div class="sev-name" data-t="sym_anxiety">🌀 Беспокойный ум</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_restless_mind" id="sv2a" value="1"><label for="sv2a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_restless_mind" id="sv2b" value="2"><label for="sv2b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_restless_mind" id="sv2c" value="3"><label for="sv2c" data-t="sev_3">Сильно</label></div></div></div>
+          <div class="sev-row" data-for="sym5" data-k="pulse_awareness" style="display:none;"><div class="sev-name" data-t="sym_palp">💓 Ощутимое сердцебиение</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_pulse_awareness" id="sv5a" value="1"><label for="sv5a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_pulse_awareness" id="sv5b" value="2"><label for="sv5b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_pulse_awareness" id="sv5c" value="3"><label for="sv5c" data-t="sev_3">Сильно</label></div></div></div>
+          <div class="sev-row" data-for="sym6" data-k="movement_stiff" style="display:none;"><div class="sev-name" data-t="sym_joint">🦴 Скованность движений</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_movement_stiff" id="sv6a" value="1"><label for="sv6a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_movement_stiff" id="sv6b" value="2"><label for="sv6b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_movement_stiff" id="sv6c" value="3"><label for="sv6c" data-t="sev_3">Сильно</label></div></div></div>
+          <div class="sev-row" data-for="sym11" data-k="irritable_day" style="display:none;"><div class="sev-name" data-t="sym_irrit">😣 Раздражительность</div><div class="chips sev-opts">
+            <div class="chip"><input type="radio" name="symsev_irritable_day" id="sv11a" value="1"><label for="sv11a" data-t="sev_1">Слабо</label></div>
+            <div class="chip"><input type="radio" name="symsev_irritable_day" id="sv11b" value="2"><label for="sv11b" data-t="sev_2">Заметно</label></div>
+            <div class="chip"><input type="radio" name="symsev_irritable_day" id="sv11c" value="3"><label for="sv11c" data-t="sev_3">Сильно</label></div></div></div>
         </div>
       </div>
       <div class="btn-row">
@@ -4202,6 +4233,47 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
           <div class="chip"><input type="checkbox" id="cort5" value="irritable" onchange="_giNone(this,'cort-list')"><label for="cort5" data-t="cort_irr">😣 Раздражительность</label></div>
           <div class="chip"><input type="checkbox" id="cort6" value="second_wind" onchange="_giNone(this,'cort-list')"><label for="cort6" data-t="cort_wind">⚡ Второе дыхание вечером</label></div>
           <div class="chip"><input type="checkbox" id="cort7" value="none_cort" onchange="_giNone(this,'cort-list')"><label for="cort7" data-t="cort_none">✨ Ничего из этого</label></div>
+        </div>
+      </div>
+      <!-- Мужское здоровье (2026-12-17, пункт 6 сверки AMS): раз в 2 недели вместе с шагом 10; свои слова,
+           НЕ текст AMS (права у ZEG Berlin). Необязательно: «не хочу отвечать» хранится отдельно (am_skip), не как 0.
+           Борода — раз в 3 месяца (_amBeardDue). Эрекция/утренние/желание — интимное: в ИИ только со 2-й галочкой «Важно». -->
+      <div class="input-group" id="am-block">
+        <label data-t="am_l"></label>
+        <div class="q-prompt" data-t="am_hint" style="opacity:.75"></div>
+        <div class="am-row" id="am-row-sweat">
+          <div class="q-prompt" data-t="am_q_sweat"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_sweat" id="am_sweat_0" value="0"><label for="am_sweat_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_sweat" id="am_sweat_1" value="1"><label for="am_sweat_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_sweat" id="am_sweat_2" value="2"><label for="am_sweat_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_sweat" id="am_sweat_3" value="3"><label for="am_sweat_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_sweat" id="am_sweat_skip" value="skip"><label for="am_sweat_skip" data-t="am_skip"></label></div></div>
+        </div>
+        <div class="am-row" id="am-row-strength">
+          <div class="q-prompt" data-t="am_q_strength"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_strength" id="am_strength_0" value="0"><label for="am_strength_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_strength" id="am_strength_1" value="1"><label for="am_strength_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_strength" id="am_strength_2" value="2"><label for="am_strength_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_strength" id="am_strength_3" value="3"><label for="am_strength_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_strength" id="am_strength_skip" value="skip"><label for="am_strength_skip" data-t="am_skip"></label></div></div>
+        </div>
+        <div class="am-row" id="am-row-drained">
+          <div class="q-prompt" data-t="am_q_drained"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_drained" id="am_drained_0" value="0"><label for="am_drained_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_drained" id="am_drained_1" value="1"><label for="am_drained_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_drained" id="am_drained_2" value="2"><label for="am_drained_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_drained" id="am_drained_3" value="3"><label for="am_drained_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_drained" id="am_drained_skip" value="skip"><label for="am_drained_skip" data-t="am_skip"></label></div></div>
+        </div>
+        <div class="am-row" id="am-row-peak">
+          <div class="q-prompt" data-t="am_q_peak"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_peak" id="am_peak_0" value="0"><label for="am_peak_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_peak" id="am_peak_1" value="1"><label for="am_peak_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_peak" id="am_peak_2" value="2"><label for="am_peak_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_peak" id="am_peak_3" value="3"><label for="am_peak_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_peak" id="am_peak_skip" value="skip"><label for="am_peak_skip" data-t="am_skip"></label></div></div>
+          <div id="am-peak-hint" data-t="am_peak_hint" style="display:none;font-size:var(--fs-cap);color:var(--gold-lt);line-height:1.5;margin:6px 0 10px;padding:8px 10px;border-radius:10px;background:rgba(200,202,216,.08);border:1px solid rgba(200,202,216,.35);"></div>
+        </div>
+        <div class="am-row" id="am-row-beard">
+          <div class="q-prompt" data-t="am_q_beard"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_beard" id="am_beard_0" value="0"><label for="am_beard_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_beard" id="am_beard_1" value="1"><label for="am_beard_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_beard" id="am_beard_2" value="2"><label for="am_beard_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_beard" id="am_beard_3" value="3"><label for="am_beard_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_beard" id="am_beard_skip" value="skip"><label for="am_beard_skip" data-t="am_skip"></label></div></div>
+        </div>
+        <div class="intim-hint" data-for="am"></div>
+        <div class="am-row" id="am-row-erect">
+          <div class="q-prompt" data-t="am_q_erect"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_erect" id="am_erect_0" value="0"><label for="am_erect_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_erect" id="am_erect_1" value="1"><label for="am_erect_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_erect" id="am_erect_2" value="2"><label for="am_erect_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_erect" id="am_erect_3" value="3"><label for="am_erect_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_erect" id="am_erect_skip" value="skip"><label for="am_erect_skip" data-t="am_skip"></label></div></div>
+        </div>
+        <div class="am-row" id="am-row-morning">
+          <div class="q-prompt" data-t="am_q_morning"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_morning" id="am_morning_0" value="0"><label for="am_morning_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_morning" id="am_morning_1" value="1"><label for="am_morning_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_morning" id="am_morning_2" value="2"><label for="am_morning_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_morning" id="am_morning_3" value="3"><label for="am_morning_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_morning" id="am_morning_skip" value="skip"><label for="am_morning_skip" data-t="am_skip"></label></div></div>
+        </div>
+        <div class="am-row" id="am-row-libido">
+          <div class="q-prompt" data-t="am_q_libido"></div>
+          <div class="chips cog-grid"><div class="chip"><input type="radio" name="am_libido" id="am_libido_0" value="0"><label for="am_libido_0" data-t="am_0"></label></div><div class="chip"><input type="radio" name="am_libido" id="am_libido_1" value="1"><label for="am_libido_1" data-t="am_1"></label></div><div class="chip"><input type="radio" name="am_libido" id="am_libido_2" value="2"><label for="am_libido_2" data-t="am_2"></label></div><div class="chip"><input type="radio" name="am_libido" id="am_libido_3" value="3"><label for="am_libido_3" data-t="am_3"></label></div><div class="chip"><input type="radio" name="am_libido" id="am_libido_skip" value="skip"><label for="am_libido_skip" data-t="am_skip"></label></div></div>
         </div>
       </div>
       <div class="input-group">
@@ -5038,6 +5110,12 @@ const _SYMK={
   sym_numb:{en:"⚡ Numbness or tingling",ru:"⚡ Онемение или покалывание",uk:"⚡ Оніміння або поколювання",es:"⚡ Entumecimiento u hormigueo",de:"⚡ Taubheit oder Kribbeln",pt:"⚡ Dormência ou formigamento",fr:"⚡ Engourdissement ou picotements",pl:"⚡ Drętwienie lub mrowienie",it:"⚡ Intorpidimento o formicolio",he:"⚡ נימול או עקצוץ",ja:"⚡ しびれ・チクチク感",ko:"⚡ 저림 또는 따끔거림"},
   sym_nothing:{en:"✨ Nothing notable",ru:"✨ Ничего особенного",uk:"✨ Нічого особливого",es:"✨ Nada en especial",de:"✨ Nichts Besonderes",pt:"✨ Nada de especial",fr:"✨ Rien de notable",pl:"✨ Nic szczególnego",it:"✨ Niente di particolare",he:"✨ שום דבר מיוחד",ja:"✨ 特になし",ko:"✨ 특별한 것 없음"},
 };
+_SYMK.sym_irrit={en:"😣 Irritability",ru:"😣 Раздражительность",uk:"😣 Дратівливість",es:"😣 Irritabilidad",de:"😣 Reizbarkeit",pt:"😣 Irritabilidade",fr:"😣 Irritabilité",pl:"😣 Drażliwość",it:"😣 Irritabilità",he:"😣 עצבנות",ja:"😣 イライラ",ko:"😣 짜증"};
+_SYMK.sev_q={en:"How strong?",ru:"Насколько сильно?",uk:"Наскільки сильно?",es:"¿Con qué intensidad?",de:"Wie stark?",pt:"Com que intensidade?",fr:"Avec quelle intensité\u00a0?",pl:"Jak mocno?",it:"Quanto forte?",he:"עד כמה חזק?",ja:"どのくらい強い？",ko:"얼마나 심한가요?"};
+_SYMK.sev_1={en:"Mild",ru:"Слабо",uk:"Слабко",es:"Leve",de:"Leicht",pt:"Leve",fr:"Léger",pl:"Słabo",it:"Lieve",he:"קל",ja:"軽い",ko:"약함"};
+_SYMK.sev_2={en:"Moderate",ru:"Заметно",uk:"Помітно",es:"Moderado",de:"Mittel",pt:"Moderado",fr:"Modéré",pl:"Umiarkowanie",it:"Moderato",he:"בינוני",ja:"中くらい",ko:"보통"};
+_SYMK.sev_3={en:"Strong",ru:"Сильно",uk:"Сильно",es:"Fuerte",de:"Stark",pt:"Forte",fr:"Fort",pl:"Mocno",it:"Forte",he:"חזק",ja:"強い",ko:"심함"};
+Object.assign(_SYMK,{"am_l": {"ru": "Мужское здоровье — по желанию", "uk": "Чоловіче здоровʼя — за бажанням", "en": "Men’s health — optional", "es": "Salud masculina — opcional", "de": "Männergesundheit — freiwillig", "pt": "Saúde masculina — opcional", "fr": "Santé masculine — facultatif", "pl": "Zdrowie mężczyzny — opcjonalnie", "it": "Salute maschile — facoltativo", "he": "בריאות הגבר — לפי רצונכם", "ja": "男性の健康 — 任意", "ko": "남성 건강 — 선택"}, "am_hint": {"ru": "За последние 2 недели. Все вопросы необязательны — можно оставить без ответа.", "uk": "За останні 2 тижні. Усі запитання необовʼязкові — можна залишити без відповіді.", "en": "Over the last 2 weeks. All questions are optional — you can leave them unanswered.", "es": "En las últimas 2 semanas. Todas las preguntas son opcionales: puedes dejarlas sin responder.", "de": "In den letzten 2 Wochen. Alle Fragen sind freiwillig – Sie können sie unbeantwortet lassen.", "pt": "Nas últimas 2 semanas. Todas as perguntas são opcionais — pode deixá-las sem resposta.", "fr": "Ces 2 dernières semaines. Toutes les questions sont facultatives : vous pouvez les laisser sans réponse.", "pl": "W ostatnich 2 tygodniach. Wszystkie pytania są opcjonalne — możesz zostawić je bez odpowiedzi.", "it": "Nelle ultime 2 settimane. Tutte le domande sono facoltative: puoi lasciarle senza risposta.", "he": "בשבועיים האחרונים. כל השאלות אינן חובה — אפשר להשאיר אותן בלי תשובה.", "ja": "この2週間について。どの質問も任意です。回答しなくてもかまいません。", "ko": "지난 2주 동안. 모든 질문은 선택 사항이며 답하지 않아도 됩니다."}, "am_q_sweat": {"ru": "Бросало ли вас в пот без нагрузки и жары — днём или ночью?", "uk": "Чи кидало вас у піт без навантаження та спеки — вдень чи вночі?", "en": "Have you broken into a sweat without exertion or heat — by day or at night?", "es": "¿Has tenido episodios de sudor sin esfuerzo ni calor, de día o de noche?", "de": "Sind Sie ohne Anstrengung und ohne Hitze ins Schwitzen gekommen — tagsüber oder nachts?", "pt": "Teve episódios de suor sem esforço nem calor — de dia ou à noite?", "fr": "Vous est-il arrivé de transpirer sans effort ni chaleur, le jour ou la nuit ?", "pl": "Czy oblewał cię pot bez wysiłku i upału — w dzień lub w nocy?", "it": "Ti è capitato di sudare senza sforzo né caldo, di giorno o di notte?", "he": "האם הזעתם בלי מאמץ ובלי חום — ביום או בלילה?", "ja": "運動や暑さと関係なく、汗が噴き出すことがありましたか（昼・夜を問わず）？", "ko": "운동이나 더위와 관계없이 땀이 쏟아진 적이 있나요(낮이나 밤)?"}, "am_q_strength": {"ru": "Стало ли меньше силы в руках и ногах — тяжелее нести, подниматься, тянуть?", "uk": "Чи стало менше сили в руках і ногах — важче нести, підніматися, тягнути?", "en": "Do you have less strength in your arms and legs — is it harder to carry, climb or pull?", "es": "¿Notas menos fuerza en brazos y piernas: te cuesta más cargar, subir o tirar de algo?", "de": "Haben Sie weniger Kraft in Armen und Beinen — fällt Tragen, Steigen oder Ziehen schwerer?", "pt": "Sente menos força nos braços e nas pernas — é mais difícil carregar, subir ou puxar?", "fr": "Avez-vous moins de force dans les bras et les jambes — plus de mal à porter, monter ou tirer ?", "pl": "Czy masz mniej siły w rękach i nogach — trudniej nosić, wchodzić, ciągnąć?", "it": "Hai meno forza nelle braccia e nelle gambe — è più faticoso portare pesi, salire o tirare?", "he": "האם יש לכם פחות כוח בידיים וברגליים — קשה יותר לסחוב, לעלות או למשוך?", "ja": "腕や脚の力が弱くなりましたか（物を運ぶ、上る、引っぱるのがつらいなど）？", "ko": "팔다리의 힘이 줄었나요(물건 나르기, 오르기, 당기기가 더 힘든가요)?"}, "am_q_drained": {"ru": "Бывало ли чувство опустошённости, будто внутренний запас на нуле?", "uk": "Чи бувало відчуття спустошеності, ніби внутрішній запас на нулі?", "en": "Have you felt drained, as if your inner reserves were at zero?", "es": "¿Has sentido un vacío, como si tu reserva interior estuviera a cero?", "de": "Hatten Sie das Gefühl, leer zu sein, als wären Ihre inneren Reserven bei null?", "pt": "Sentiu-se esvaziado, como se a reserva interior estivesse a zero?", "fr": "Vous êtes-vous senti vidé, comme si vos réserves intérieures étaient à zéro ?", "pl": "Czy miałeś poczucie pustki, jakby wewnętrzne zasoby były na zerze?", "it": "Ti sei sentito svuotato, come se le tue riserve interiori fossero a zero?", "he": "האם הייתה תחושת ריקנות, כאילו המאגר הפנימי על אפס?", "ja": "内側の余力がゼロになったような、空っぽの感覚がありましたか？", "ko": "내면의 여력이 바닥난 것 같은 공허함을 느낀 적이 있나요?"}, "am_q_peak": {"ru": "Появлялась ли мысль, что всё лучшее в жизни уже было?", "uk": "Чи зʼявлялася думка, що все найкраще в житті вже було?", "en": "Have you had the thought that the best things in life have already happened?", "es": "¿Te ha venido la idea de que lo mejor de tu vida ya pasó?", "de": "Kam Ihnen der Gedanke, dass das Beste im Leben schon vorbei ist?", "pt": "Surgiu o pensamento de que o melhor da vida já passou?", "fr": "Avez-vous eu la pensée que le meilleur de la vie a déjà eu lieu ?", "pl": "Czy pojawiała się myśl, że to, co najlepsze w życiu, już było?", "it": "Ti è venuto il pensiero che il meglio della vita sia già passato?", "he": "האם עלתה המחשבה שכל הטוב בחיים כבר היה?", "ja": "人生の良いことはもう全部終わった、という考えが浮かびましたか？", "ko": "인생의 좋은 일은 이미 다 지나갔다는 생각이 든 적이 있나요?"}, "am_peak_hint": {"ru": "Если такие мысли приходят часто, ответьте на два вопроса о настроении ниже — так будет понятнее, не нужна ли поддержка.", "uk": "Якщо такі думки приходять часто, дайте відповідь на два запитання про настрій нижче — так буде зрозуміліше, чи не потрібна підтримка.", "en": "If such thoughts come often, answer the two mood questions below — it will help show whether some support would be useful.", "es": "Si estos pensamientos aparecen a menudo, responde a las dos preguntas sobre el estado de ánimo que hay más abajo: así se verá mejor si te vendría bien apoyo.", "de": "Wenn solche Gedanken oft kommen, beantworten Sie bitte die zwei Fragen zur Stimmung weiter unten — so lässt sich besser einschätzen, ob Unterstützung hilfreich wäre.", "pt": "Se esses pensamentos aparecem com frequência, responda às duas perguntas sobre o humor mais abaixo — assim fica mais claro se algum apoio seria útil.", "fr": "Si ces pensées reviennent souvent, répondez aux deux questions sur l’humeur ci-dessous : cela aidera à voir si un soutien serait utile.", "pl": "Jeśli takie myśli przychodzą często, odpowiedz na dwa pytania o nastrój poniżej — łatwiej będzie ocenić, czy przyda się wsparcie.", "it": "Se questi pensieri arrivano spesso, rispondi alle due domande sull’umore qui sotto: aiuterà a capire se un sostegno potrebbe esserti utile.", "he": "אם מחשבות כאלה עולות לעיתים קרובות, ענו על שתי השאלות על מצב הרוח למטה — כך יהיה ברור יותר אם תמיכה יכולה לעזור.", "ja": "そうした考えがよく浮かぶ場合は、下にある気分についての2つの質問に答えてください。サポートが役立つかどうかが分かりやすくなります。", "ko": "이런 생각이 자주 든다면 아래의 기분에 관한 두 질문에 답해 주세요. 도움이 필요한지 판단하는 데 도움이 됩니다."}, "am_q_beard": {"ru": "За последние 3 месяца: стала ли щетина расти медленнее или стала менее густой, чем раньше?", "uk": "За останні 3 місяці: чи стала щетина рости повільніше або стала рідшою, ніж раніше?", "en": "Over the last 3 months: has your stubble been growing more slowly or become less dense than before?", "es": "En los últimos 3 meses: ¿notas que la barba te crece más despacio o menos poblada que antes?", "de": "In den letzten 3 Monaten: Wächst Ihr Bart langsamer oder ist er weniger dicht als früher?", "pt": "Nos últimos 3 meses: a barba passou a crescer mais devagar ou ficou menos densa do que antes?", "fr": "Ces 3 derniers mois : votre barbe pousse-t-elle plus lentement ou est-elle moins fournie qu’avant ?", "pl": "W ostatnich 3 miesiącach: czy zarost rośnie wolniej lub stał się mniej gęsty niż wcześniej?", "it": "Negli ultimi 3 mesi: la barba cresce più lentamente o è meno folta di prima?", "he": "בשלושת החודשים האחרונים: האם הזקן צומח לאט יותר או נעשה פחות סמיך מבעבר?", "ja": "この3か月で、ひげの伸びが遅くなった、または薄くなったと感じますか？", "ko": "지난 3개월 동안 수염이 더 느리게 자라거나 숱이 줄었나요?"}, "am_q_erect": {"ru": "Стало ли труднее достигать или удерживать эрекцию?", "uk": "Чи стало важче досягати або утримувати ерекцію?", "en": "Has it become harder to achieve or maintain an erection?", "es": "¿Te resulta más difícil conseguir o mantener una erección?", "de": "Ist es schwieriger geworden, eine Erektion zu erreichen oder aufrechtzuerhalten?", "pt": "Ficou mais difícil obter ou manter uma ereção?", "fr": "Est-il devenu plus difficile d’obtenir ou de maintenir une érection ?", "pl": "Czy trudniej jest uzyskać lub utrzymać erekcję?", "it": "È diventato più difficile ottenere o mantenere un’erezione?", "he": "האם נעשה קשה יותר להגיע לזקפה או לשמור עליה?", "ja": "勃起を得ること、または維持することが難しくなりましたか？", "ko": "발기를 이루거나 유지하기가 더 어려워졌나요?"}, "am_q_morning": {"ru": "Стали ли утренние эрекции случаться реже, чем раньше?", "uk": "Чи стали ранкові ерекції траплятися рідше, ніж раніше?", "en": "Have morning erections been occurring less often than before?", "es": "¿Son menos frecuentes que antes las erecciones matutinas?", "de": "Treten morgendliche Erektionen seltener auf als früher?", "pt": "As ereções matinais passaram a ocorrer com menos frequência do que antes?", "fr": "Les érections matinales sont-elles moins fréquentes qu’avant ?", "pl": "Czy poranne erekcje występują rzadziej niż wcześniej?", "it": "Le erezioni mattutine sono meno frequenti di prima?", "he": "האם זקפות בוקר מופיעות בתדירות נמוכה יותר מבעבר?", "ja": "朝の勃起の回数が以前より減りましたか？", "ko": "아침 발기의 횟수가 예전보다 줄었나요?"}, "am_q_libido": {"ru": "Стало ли меньше сексуального желания?", "uk": "Чи стало менше сексуального бажання?", "en": "Has your sexual desire decreased?", "es": "¿Ha disminuido tu deseo sexual?", "de": "Hat Ihr sexuelles Verlangen abgenommen?", "pt": "O seu desejo sexual diminuiu?", "fr": "Votre désir sexuel a-t-il diminué ?", "pl": "Czy zmniejszył się twój popęd seksualny?", "it": "Il tuo desiderio sessuale è diminuito?", "he": "האם החשק המיני ירד?", "ja": "性欲が低下しましたか？", "ko": "성욕이 감소했나요?"}, "am_0": {"ru": "Нет", "uk": "Ні", "en": "No", "es": "No", "de": "Nein", "pt": "Não", "fr": "Non", "pl": "Nie", "it": "No", "he": "לא", "ja": "なし", "ko": "없음"}, "am_1": {"ru": "Слабо", "uk": "Слабко", "en": "Mild", "es": "Leve", "de": "Leicht", "pt": "Leve", "fr": "Léger", "pl": "Słabo", "it": "Lieve", "he": "קל", "ja": "軽い", "ko": "약함"}, "am_2": {"ru": "Заметно", "uk": "Помітно", "en": "Moderate", "es": "Moderado", "de": "Mittel", "pt": "Moderado", "fr": "Modéré", "pl": "Umiarkowanie", "it": "Moderato", "he": "בינוני", "ja": "中くらい", "ko": "보통"}, "am_3": {"ru": "Сильно", "uk": "Сильно", "en": "Strong", "es": "Fuerte", "de": "Stark", "pt": "Forte", "fr": "Fort", "pl": "Mocno", "it": "Forte", "he": "חזק", "ja": "強い", "ko": "심함"}, "am_skip": {"ru": "Не хочу отвечать", "uk": "Не хочу відповідати", "en": "Prefer not to answer", "es": "Prefiero no responder", "de": "Möchte ich nicht beantworten", "pt": "Prefiro não responder", "fr": "Je préfère ne pas répondre", "pl": "Wolę nie odpowiadać", "it": "Preferisco non rispondere", "he": "מעדיף לא לענות", "ja": "答えたくない", "ko": "답하고 싶지 않음"}});   // «Мужское здоровье — по желанию» (2026-12-17, свои слова, не текст AMS — права у ZEG Berlin)
 Object.keys(_SYMK).forEach(function(k){Object.keys(_SYMK[k]).forEach(function(l){if(!T[l])T[l]={};T[l][k]=_SYMK[k][l];});});
 // «Физическая активность» = VIO 1:1 (гейты: не тренируюсь → без частоты/самочувствия)
 const _ACTK={
@@ -5391,7 +5469,8 @@ function setLang(l){
   lang=l;
   localStorage.setItem('vial_lang', l);
   try{ if(window.vialCountryUI) vialCountryUI(l); }catch(e){}   // страна для номеров помощи — подписи на языке приложения
-  try{ _gadSync(l); }catch(e){}   // GAD-2 — только на языке с официальным текстом (2026-12-16)
+  try{ _gadSync(l); }catch(e){}
+  try{ _intimHints(); _amSync(); }catch(e){}   // «Мужское здоровье»: подсказка о передаче и вопрос о бороде (2026-12-17)   // GAD-2 — только на языке с официальным текстом (2026-12-16)
   try{ if(window.vialBottomNav) vialBottomNav.setLang(l); }catch(e){}   // нижняя строка — bottom-nav.js
   try{ if(window.vialSp) vialSp.setLang(l); }catch(e){}   // вкладка «Специалист» (specialist.js)
   try{ if(window.vialSleep) vialSleep.relang(); }catch(e){}   // блок «Сон» (sleep.js)
@@ -6086,9 +6165,10 @@ async function vlDeleteAll(){
   var code='', pid='';
   try{ var _l=JSON.parse(localStorage.getItem('vial_spec_link')||'null'); if(_l&&_l.code) code=String(_l.code); }catch(e){}
   try{ pid=localStorage.getItem('vialp_pid')||''; }catch(e){}
-  if(code||pid){
+  var duo=''; try{ duo=localStorage.getItem('vialp_duo_id')||''; }catch(e){}   // «Вдвоём»: сервер выводит из пары и стирает запись (2026-12-18)
+  if(code||pid||duo){
     var ok=false;
-    try{ var r=await fetch(AI_WORKER+'/account/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,pid:pid})}); var j=await r.json(); ok=!!(j&&j.ok); }catch(e){}
+    try{ var r=await fetch(AI_WORKER+'/account/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code,pid:pid,duo:duo})}); var j=await r.json(); ok=!!(j&&j.ok); }catch(e){}
     if(!ok){ alert(L({"ru": "Не удалось связаться с сервером — ничего не удалено. Проверьте интернет и попробуйте ещё раз.", "uk": "Не вдалося зв’язатися із сервером — нічого не видалено. Перевірте інтернет і спробуйте ще раз.", "en": "Could not reach the server — nothing was deleted. Check your connection and try again.", "es": "No se pudo conectar con el servidor: no se eliminó nada. Comprueba la conexión e inténtalo de nuevo.", "de": "Server nicht erreichbar – nichts wurde gelöscht. Prüfen Sie die Verbindung und versuchen Sie es erneut.", "pt": "Não foi possível contatar o servidor — nada foi excluído. Verifique a conexão e tente de novo.", "fr": "Impossible de joindre le serveur — rien n’a été supprimé. Vérifiez la connexion et réessayez.", "pl": "Nie udało się połączyć z serwerem — nic nie usunięto. Sprawdź połączenie i spróbuj ponownie.", "it": "Impossibile raggiungere il server: non è stato eliminato nulla. Controlla la connessione e riprova.", "he": "לא הצלחנו להתחבר לשרת — שום דבר לא נמחק. בדקו את החיבור ונסו שוב.", "ja": "サーバーに接続できませんでした。何も削除されていません。接続を確認してもう一度お試しください。", "ko": "서버에 연결할 수 없어 아무것도 삭제되지 않았습니다. 연결을 확인하고 다시 시도하세요."})); return; }
   }
   try{
@@ -7227,6 +7307,7 @@ var VIALP_SCHEMA_VER=1, VIALP_WEIGHTS_VER='2026-08-03';   // 2026-08-03: смя�
 function _vialpUuid(){ try{ if(typeof crypto!=='undefined'&&crypto.randomUUID) return crypto.randomUUID(); }catch(e){} return 'r-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,10); }
 function _vialpPid(){ try{ var p=localStorage.getItem('vialp_pid'); if(!p){ p=_vialpUuid(); localStorage.setItem('vialp_pid',p); } return p; }catch(e){ return null; } }   // псевдонимный id установки, НЕ связан с email/аккаунтом (разделение личных и health-данных)
 function _researchConsent(){ try{ return localStorage.getItem('vialp_research_consent')==='1'; }catch(e){ return false; } }   // default OFF — согласие даётся явно (этап 2 плана, UI ещё нет)
+function _researchConsentV(){ try{ return localStorage.getItem('vialp_research_consent_v')==='2'?2:1; }catch(e){ return 1; } }   // 2 — подтвердил текст с мужским пунктом (сила сигналов, «Мужское здоровье»); без v2 сервер эти поля не принимает (2026-12-17)
 // Слой синхронизации — ОТКЛЮЧЁН. Пуш возможен только при явном согласии пользователя (opt-in).
 // Сервер-эндпоинт добавляется на этапе 3: анонимно, health-данные отдельно от аккаунта,
 // с удалением по запросу (GDPR/законы штатов). Сейчас — инертный шов, чтобы включить без переделки.
@@ -7277,6 +7358,29 @@ function _rcAskAnswer(on){
 setTimeout(_rcAskMaybe,3000);
 // «Фокус недели» и грубый профиль для сводок метода (2026-10-05). Только ключи из закрытых списков —
 // сервер всё равно проверит каждое поле (RESEARCH_ENUMS). Возраст — пятилетками, текста жалобы нет.
+// Согласие v2 (2026-12-17): тем, кто включил передачу на старом тексте, — один раз сказать, что текст
+// обновился. Без подтверждения ничего нового не уходит (сервер: rcv ≥ 2). Подтверждение — только на
+// полной странице согласия: согласие без текста согласием не считается.
+function _rcV2Maybe(){
+  try{
+    if(localStorage.getItem('vialp_research_consent')!=='1' || _researchConsentV()===2 || localStorage.getItem('vialp_rc_v2_told')) return;
+    if(document.getElementById('rcAskModal')||document.getElementById('rcV2Modal')||document.body.classList.contains('consent-open')){ setTimeout(_rcV2Maybe,5000); return; }
+    localStorage.setItem('vialp_rc_v2_told','1');
+  }catch(e){ return; }
+  var tx=L({"ru": {"t": "Мы обновили, что передаётся", "b": "В «Помочь улучшить ADAM-L» добавились сила отмеченных сигналов тела и необязательные вопросы раз в 2 недели. Пока вы не подтвердите новый текст, передаётся только прежнее.", "go": "Посмотреть", "keep": "Оставить как есть"}, "uk": {"t": "Ми оновили, що передається", "b": "У «Допомогти покращити ADAM-L» додалися сила позначених сигналів тіла та необовʼязкові питання раз на 2 тижні. Поки ви не підтвердите новий текст, передається лише попереднє.", "go": "Переглянути", "keep": "Залишити як є"}, "en": {"t": "We updated what is sent", "b": "“Help improve ADAM-L” now includes the strength of the body signals you mark and optional questions every 2 weeks. Until you confirm the new text, only what you agreed to before is sent.", "go": "Take a look", "keep": "Keep as it is"}, "es": {"t": "Hemos actualizado lo que se envía", "b": "En «Ayudar a mejorar ADAM-L» se han añadido la intensidad de las señales del cuerpo que marcas y preguntas opcionales cada 2 semanas. Hasta que confirmes el nuevo texto, solo se envía lo anterior.", "go": "Ver", "keep": "Dejarlo como está"}, "de": {"t": "Wir haben aktualisiert, was gesendet wird", "b": "„ADAM-L verbessern helfen“ umfasst jetzt die Stärke markierter Körpersignale und optionale Fragen alle 2 Wochen. Bis Sie den neuen Text bestätigen, wird nur das Bisherige gesendet.", "go": "Ansehen", "keep": "So lassen"}, "pt": {"t": "Atualizámos o que é enviado", "b": "Em «Ajudar a melhorar o ADAM-L» foram acrescentadas a intensidade dos sinais do corpo que assinala e perguntas opcionais a cada 2 semanas. Até confirmar o novo texto, só é enviado o anterior.", "go": "Ver", "keep": "Deixar como está"}, "fr": {"t": "Nous avons mis à jour ce qui est envoyé", "b": "« Aider à améliorer ADAM-L » inclut désormais l’intensité des signaux corporels cochés et des questions facultatives toutes les 2 semaines. Tant que vous ne confirmez pas le nouveau texte, seul l’ancien périmètre est envoyé.", "go": "Voir", "keep": "Laisser tel quel"}, "pl": {"t": "Zaktualizowaliśmy, co jest przesyłane", "b": "W „Pomóż ulepszyć ADAM-L” doszły nasilenie zaznaczonych sygnałów ciała i nieobowiązkowe pytania co 2 tygodnie. Dopóki nie potwierdzisz nowego tekstu, przesyłane jest tylko to, co wcześniej.", "go": "Zobacz", "keep": "Zostaw jak jest"}, "it": {"t": "Abbiamo aggiornato cosa viene inviato", "b": "In «Aiuta a migliorare ADAM-L» si aggiungono l’intensità dei segnali del corpo che indichi e domande facoltative ogni 2 settimane. Finché non confermi il nuovo testo, viene inviato solo ciò che c’era prima.", "go": "Guarda", "keep": "Lascia così"}, "he": {"t": "עדכנו מה נשלח", "b": "ב„לעזור לשפר את ADAM-L” נוספו עוצמת אותות הגוף שסימנת ושאלות רשות אחת לשבועיים. עד שתאשרי את הטקסט החדש, נשלח רק מה שנשלח קודם.", "go": "לצפייה", "keep": "להשאיר כך"}, "ja": {"t": "送信される内容を更新しました", "b": "「ADAM-Lの改善に協力する」に、記録した体のサインの強さと、2週間に1回の任意の質問が加わりました。新しい文面を確認するまでは、これまでの内容のみ送信されます。", "go": "確認する", "keep": "このままにする"}, "ko": {"t": "전송 항목을 업데이트했습니다", "b": "「ADAM-L 개선에 참여하기」에 표시한 몸 신호의 강도와 2주에 한 번 선택 질문이 추가되었습니다. 새 문구를 확인하기 전까지는 이전 항목만 전송됩니다.", "go": "보기", "keep": "그대로 두기"}});
+  var btn='flex:1;padding:12px;border-radius:11px;border:1px solid rgba(226,185,90,.45);background:rgba(226,185,90,.10);color:var(--gold-lt);font-size:var(--fs-body);font-weight:600;cursor:pointer;font-family:inherit;';
+  var m=document.createElement('div'); m.id='rcV2Modal';
+  m.style.cssText='position:fixed;inset:0;z-index:950;background:rgba(8,10,16,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;';
+  m.innerHTML='<div style="width:100%;max-width:560px;background:linear-gradient(160deg,#222a37,#161c26);border:1px solid rgba(226,185,90,.28);border-radius:20px 20px 0 0;padding:18px 18px calc(22px + env(safe-area-inset-bottom));">'
+    +'<div style="font-family:Playfair Display,serif;font-size:var(--fs-title);color:#fff;margin-bottom:8px;">'+_esc(tx.t)+'</div>'
+    +'<div style="font-size:var(--fs-body);color:var(--t2);line-height:1.6;margin-bottom:16px;">'+_esc(tx.b)+'</div>'
+    +'<div style="display:flex;gap:10px;">'
+      +'<button type="button" onclick="var m=document.getElementById(\'rcV2Modal\');if(m)m.remove();" style="'+btn+'">'+_esc(tx.keep)+'</button>'
+      +'<button type="button" onclick="location.href=\'./research-consent.html?app=adam\'" style="'+btn+'">'+_esc(tx.go)+'</button>'
+    +'</div></div>';
+  document.body.appendChild(m);
+}
+setTimeout(_rcV2Maybe,4000);
 function _researchExtra(rec){
   var x={};
   try{
@@ -7304,7 +7408,7 @@ function _syncPushDaily(rec, more){
     if(!_researchConsent()) return;
     var pid=_vialpPid(); if(!pid||!rec||!rec.day) return;
     fetch(AI_WORKER+'/research/day',{method:'POST',headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({pid:pid,lang:lang,rec:Object.assign({},rec,_researchExtra(rec),more||{})})}).catch(function(){});   // тихо: сбой синка не должен мешать проходу
+      body:JSON.stringify({pid:pid,lang:lang,rec:Object.assign({},rec,_researchExtra(rec),more||{},{rcv:_researchConsentV()})})}).catch(function(){});   // тихо: сбой синка не должен мешать проходу
   }catch(e){}
 }
 // Окно сна прошлой ночи (2026-12-14, «Ритм сна» — sleepreg.js): {d:'YYYY-MM-DD' (утро), src, on:'HH:MM', off:'HH:MM'}.
@@ -7328,6 +7432,9 @@ function _saveDaily(){
       // Раньше тут стоял getElementById('stress') на несуществующий id → всегда null, недельный/месячный
       // тренд стресса молча не считался. Мапим категорию на число (0–10), чтобы тренд снова работал.
       stress:(function(){var v=getRadio('stress');return v==='high'?9:v==='mild'?5:v==='no'?2:null;})(), alc:getRadio('alc'), swin:(function(){ try{ return _sleepWinToday(); }catch(e){ return null; } })(),   // окно сна с прибора → «Ритм сна» (sleepreg.js)
+      sym:(typeof _symSev==='function'?_symSev():{}), qv:VIALP_Q_VER,   // 2026-12-17: сила 4 отметок «Сигналов тела» 1–3 (null = сила не указана); qv — версия вопросов дня
+      am:(function(){ var o=_amAns(); return Object.keys(o).length?o:null; })(), am_skip:(function(){ var a=_amSkip(); return a.length?a:null; })(),
+      amv:(Object.keys(_amAns()).length||_amSkip().length)?VIALP_AM_VER:null,   // 2026-12-17: «Мужское здоровье» раз в 2 недели (борода — раз в 3 мес.); отказ — в am_skip, не 0
       gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'),   // 2026-12-16: GAD-2 (официальный текст; только языки с оф. версией)
       pv:(getRadio('phq_int')||getRadio('phq_down'))?_phqVer():null,   // версия текста PHQ-2: 2 — официальный, 1 — наш пересказ; нет pv у старых записей = 1
       phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),   // 2026-11-24: 2 вопроса PHQ (раз в 2 недели) — для заметки «к врачу» под шагами настроения
@@ -7892,6 +7999,8 @@ function _weeklyDaily(win){
     tempDev:avg('tempDev'), spo2:avg('spo2'), stress:avg('stress'),
     memory:avg('memory'), fogDays:cnt('fog',function(x){return x!=null&&+x>0;}),
     alcDays:cnt('alc',function(x){return x!=null&&+x>0;}),
+    amLast:(function(){ try{ var m=_amWin(wk,arr); return m?m.last:null; }catch(e){ return null; } })(),   // «Мужское здоровье»: последний ответ в окне
+    amPrev:(function(){ try{ var m=_amWin(wk,arr); return m?m.prev:null; }catch(e){ return null; } })(),   // и предыдущий до него — для динамики
     sleep:(function(){ try{ return window.vialSleep&&vialSleep.stats?vialSleep.stats(win):null; }catch(e){ return null; } })(),   // блок «Сон»: ритуал, дневник, эффективность против прошлого окна (2026-11-11)
     complaint:(function(){
       var c=P.complaint||null; if(!c) return null;
@@ -9105,7 +9214,8 @@ var _DAILY_VAL=['energy','stress','resp_rate','hrv','rhr','sleep_hours'];
 function _isDailyField(el){
   if(el.name&&_DAILY_RADIO.indexOf(el.name)>=0)return true;
   if(el.id&&_DAILY_VAL.indexOf(el.id)>=0)return true;
-  if(el.id&&/^(sym|gi|cort)\d/.test(el.id))return true;   // симптомы/пищеварение/кортизол-паттерн «сегодня» (sym1-9, gi1-5, cort2-7)
+  if(el.id&&/^(sym|gi|cort)\d/.test(el.id))return true;
+  if(el.name&&(el.name.indexOf('symsev_')===0||el.name.indexOf('am_')===0))return true;   // сила симптома «сегодня» и блок «Мужское здоровье» (2026-12-17)   // симптомы/пищеварение/кортизол-паттерн «сегодня» (sym1-9, gi1-5, cort2-7)
   if(el.id==='crav1')return true;                          // тяга к сладкому «сегодня»
   if(el.id&&el.id.indexOf('ev_')===0)return true;
   if(el.id==='sore_note')return true;                         // «где и как болит» — про сегодня
@@ -9342,6 +9452,89 @@ function setEnergy(n){
 function _symChange(inp){
   if(inp.value==='nothing'){ if(inp.checked){ document.querySelectorAll('#s3-sym input[type=checkbox]').forEach(function(c){ if(c!==inp)c.checked=false; }); } }
   else if(inp.checked){ var nb=document.getElementById('sym7'); if(nb)nb.checked=false; }
+  _symSevSync();
+}
+// ══ СИЛА СИМПТОМА + ВЕРСИЯ ВОПРОСОВ (2026-12-16) ══════════════════════════════════════════════
+// Перенос из VIA-L в ADAM-L 2026-12-17 (сверка AMS): 4 области, каждая — отдельная отметка
+// со своей силой 1–3. Версии вопросов «Сигналы тела»:
+//   v1 (до 2026-12-16) — тревога/сердцебиение/скованность только галочкой; раздражительности в дне нет;
+//       в vialp_daily симптомов не было вовсе.
+//   v2 (с 2026-12-16) — + «Раздражительность» в дне; у 4 отметок сила 1–3 (null = «есть, сила не указана»).
+// Пишется в каждую дневную запись (qv). Старые записи без qv = v1; их «да» в силу НЕ превращаем.
+// history.anxiety намеренно осталось 7/1 по галочке — недельные/квартальные тренды не смешивают версии.
+var VIALP_Q_VER=2;
+var _SEV_IDS={sym2:'restless_mind',sym5:'pulse_awareness',sym6:'movement_stiff',sym11:'irritable_day'};
+function _symSevSync(){
+  var box=document.getElementById('sym-sev'); if(!box) return;
+  var any=false;
+  box.querySelectorAll('.sev-row').forEach(function(r){
+    var c=document.getElementById(r.getAttribute('data-for')), on=!!(c&&c.checked);
+    r.style.display=on?'':'none'; if(on) any=true;
+    if(!on) r.querySelectorAll('input[type=radio]').forEach(function(x){ x.checked=false; });   // снятая галочка — сила не остаётся
+  });
+  box.style.display=any?'':'none';
+}
+// {ключ: 1|2|3|null} — только отмеченные из 4; пустой объект = ни одной из 4 сегодня.
+function _symSev(){
+  var o={};
+  Object.keys(_SEV_IDS).forEach(function(id){
+    var c=document.getElementById(id); if(!c||!c.checked) return;
+    var k=_SEV_IDS[id], v=getRadio('symsev_'+k);
+    o[k]=(v==='1'||v==='2'||v==='3')?+v:null;
+  });
+  return o;
+}
+// ══ МУЖСКОЕ ЗДОРОВЬЕ — ПО ЖЕЛАНИЮ (2026-12-17, сверка AMS п. 6) ══════════════════════════════════
+// am = {ключ: 0–3} — только отвеченные; am_skip = ключи «не хочу отвечать» (НЕ 0 — иначе исказятся средние);
+// amv — версия вопросов блока. Борода — раз в 3 месяца (84 дня с последнего ответа/отказа, как квартальный гейт).
+// Интимное (_AM_INTIM) уходит в ИИ только со второй галочкой «Важно» (_aiData/_aiDaily).
+var VIALP_AM_VER=1, _AM_KEYS=['sweat','strength','drained','peak','beard','erect','morning','libido'], _AM_INTIM=['erect','morning','libido'];
+function _amAns(){ var o={}; _AM_KEYS.forEach(function(k){ var v=getRadio('am_'+k); if(v!=null&&v!==''&&v!=='skip'&&!isNaN(+v)) o[k]=+v; }); return o; }
+function _amSkip(){ var a=[]; _AM_KEYS.forEach(function(k){ if(getRadio('am_'+k)==='skip') a.push(k); }); return a; }
+function _amBeardDue(){
+  try{ var arr=JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[], now=Date.now(), day=_dayKey();
+    return !arr.some(function(r){ return r && r.ts && r.day!==day && (now-r.ts)<84*86400000
+      && ((r.am && r.am.beard!=null) || (Array.isArray(r.am_skip) && r.am_skip.indexOf('beard')>=0)); });
+  }catch(e){ return true; }
+}
+function _amSync(){
+  var b=document.getElementById('am-row-beard');
+  if(b){ var due=_amBeardDue(); b.style.display=due?'':'none'; if(!due) b.querySelectorAll('input[type=radio]').forEach(function(x){ x.checked=false; }); }
+  var h=document.getElementById('am-peak-hint'); if(h) h.style.display=(getRadio('am_peak')==='3')?'':'none';
+}
+// Убрать интимные ответы блока из объекта (запись дня / сводка), если вторая галочка «Важно» выключена.
+function _amStrip(o){
+  if(!o||typeof o!=='object') return o; var y=Object.assign({},o);
+  if(y.am&&typeof y.am==='object'){ var a=Object.assign({},y.am); _AM_INTIM.forEach(function(k){ delete a[k]; }); y.am=Object.keys(a).length?a:null; }
+  if(Array.isArray(y.am_skip)){ var s=y.am_skip.filter(function(k){ return _AM_INTIM.indexOf(k)<0; }); y.am_skip=s.length?s:null; }
+  ['amLast','amPrev'].forEach(function(n){ if(y[n]&&typeof y[n]==='object'){ var a=Object.assign({},y[n]); _AM_INTIM.forEach(function(k){ delete a[k]; }); y[n]=Object.keys(a).length?a:null; } });
+  return y;
+}
+// Для недельного/месячного/квартального: последний ответ блока в окне и предыдущий до него.
+function _amWin(wk,arr){
+  var has=function(r){ return r&&r.am&&typeof r.am==='object'&&Object.keys(r.am).length; };
+  var inW=wk.filter(has).sort(function(a,b){ return b.ts-a.ts; }); if(!inW.length) return null;
+  var last=inW[0], prev=arr.filter(function(r){ return has(r)&&r.ts<last.ts; }).sort(function(a,b){ return b.ts-a.ts; })[0]||null;
+  var md=function(r){ var o=Object.assign({},r.am); if(o.beard==null){ var b=arr.filter(function(x){ return x&&x.am&&x.am.beard!=null&&x.ts<=r.ts; }).sort(function(a,b){ return b.ts-a.ts; })[0]; if(b) o.beard=b.am.beard; } return o; };
+  return { last:md(last), prev:prev?md(prev):null };
+}
+document.addEventListener('change',function(e){ var x=e.target; if(x && x.name && x.name.indexOf('am_')===0) _amSync(); });
+// Подсказка «включите передачу интимных ответов» со ссылкой (как в VIA-L). В ADAM-L — у блока «Мужское здоровье».
+function _intimHintHtml(key,lbl){
+  var p=t('nav_profile_w'), l=t('card_legal'), raw=t(key).replace('{x}',lbl||'');
+  raw=raw.replace(/\{p\}\s*[→←]\s*\{l\}/,'\u0001');
+  var lk='<a href="#" onclick="_goLegalIntim();return false;" style="color:var(--gold-lt);text-decoration:underline;">'+_esc(lang==='he'?(p+' ← '+l):(p+' → '+l))+'</a>';
+  return '<div class="intim-hint-box" style="font-size:var(--fs-cap);color:var(--gold-lt);line-height:1.5;margin:6px 0 8px;padding:8px 10px;border-radius:10px;background:rgba(226,185,90,.08);border:1px solid rgba(226,185,90,.25);">ⓘ '+_esc(raw).replace('\u0001',lk)+'</div>';
+}
+function _goLegalIntim(){
+  try{ navTo('card'); _cardOpen(''); }catch(e){}
+  setTimeout(function(){ var el=document.getElementById('vc-intim-tgl'); if(!el) return; var d=el.closest('details'); if(d) d.open=true;
+    try{ el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){ el.scrollIntoView(); } },150);
+}
+function _intimHints(){
+  try{ var on=(typeof _intimOk==='function'&&_intimOk());
+    document.querySelectorAll('.intim-hint').forEach(function(b){ b.innerHTML=(!on && b.getAttribute('data-for')==='am')?_intimHintHtml('intim_hint_gen'):''; });
+  }catch(e){}
 }
 // «Движение вчера» = силовая → спросить, какие мышцы работали (правило «вчера → сегодня нельзя»).
 // Не силовая — прячем подвопрос и снимаем отметки, чтобы в разбор не ушла зона без тренировки. 2026-09-18
@@ -10220,14 +10413,19 @@ function _consentToggle(){var cb=document.getElementById('consent-cb'),b=documen
 var _INTIM_KEYS=['intimacy_rhythm','stamina_trend','night_waking','fluid_flow','pelvic_tone','daytime_hydration','libido_low'];
 function _intimOk(){ try{ return localStorage.getItem('vialp_consent_intim')==='1'; }catch(e){ return false; } }
 function _aiData(d){
-  if(!d || typeof d!=='object' || _intimOk()) return d;
+  if(d && typeof d==='object' && _intimOk()) return _aiNoSkip(d);
+  if(!d || typeof d!=='object') return d;
   var x=Object.assign({},d), drop=function(o){ if(!o||typeof o!=='object'||Array.isArray(o)) return o; var y=Object.assign({},o); _INTIM_KEYS.forEach(function(k){ delete y[k]; }); return y; };
   if(x.horm_male) x.horm_male=drop(x.horm_male); if(x.horm_female) x.horm_female=drop(x.horm_female);
   if(Array.isArray(x.symptoms)) x.symptoms=x.symptoms.filter(function(k){ return _INTIM_KEYS.indexOf(k)<0; });
+  x=_aiNoSkip(_amStrip(x));   // «Мужское здоровье»: эрекция/утренние/желание — только со второй галочкой (2026-12-17)
   if(x.complaint && typeof x.complaint==='object'){ var _nl=function(a){ return Array.isArray(a)?a.filter(function(k){ return k!=='libido'; }):a; }; x.complaint=Object.assign({},x.complaint,{items:_nl(x.complaint.items),also:_nl(x.complaint.also)}); }
   return x;
 }
-function _aiDaily(a){ return a; }   // в записях дня ADAM-L интимных полей нет; точка расширения (как в VIA-L)
+// Записи дня (память ИИ) и сводки недели/месяца/квартала: интимное из блока «Мужское здоровье» — только со 2-й галочкой (2026-12-17)
+// «Не хочу отвечать» (am_skip) в ИИ не уходит никогда — ни в разбор, ни в память (2026-12-18, владелец).
+function _aiNoSkip(o){ if(!o||typeof o!=='object'||Array.isArray(o)||!('am_skip' in o)) return o; var y=Object.assign({},o); delete y.am_skip; return y; }
+function _aiDaily(a){ if(!a) return a; var f=function(o){ o=_aiNoSkip(o); return _intimOk()?o:_amStrip(o); }; if(Array.isArray(a)) return a.map(f); return (typeof a==='object')?f(a):a; }
 function _consentAccept(){
   var cb=document.getElementById('consent-cb');if(!cb||!cb.checked)return;
   try{localStorage.setItem('vialp_consent','1');localStorage.setItem('vialp_consent_v','2');var _ci=document.getElementById('consent-intim');localStorage.setItem('vialp_consent_intim',(_ci&&_ci.checked)?'1':'0');}catch(e){}   // v2 — текст с передачей данных о здоровье ИИ-провайдеру (2026-12-17)
@@ -12483,6 +12681,8 @@ function _showResultsInner(){
     cortisol_symp:getChecked(['cort2','cort3','cort4','cort5','cort6','cort7']),
     phq_int:getRadio('phq_int'), phq_down:getRadio('phq_down'),
     gad_1:getRadio('gad_1'), gad_2:getRadio('gad_2'), pv:_phqVer(),
+    sym_sev:(typeof _symSev==='function'?_symSev():{}), qv:VIALP_Q_VER,
+    am:(function(){ var o=_amAns(); return Object.keys(o).length?o:null; })(),   // только отвеченные 0–3; «не хочу отвечать» в разбор не уходит; интимное режет _aiData
     crisis_tel:(function(){ try{ return window.vialCrisisNums?vialCrisisNums():''; }catch(e){ return ''; } })(),   // номер помощи по часовому поясу → строка «На что обратить внимание» (воркер)   // GAD-2 и версия текста PHQ-2 (2026-12-16)
     // bio:{} (биоимпеданс — жир/мышцы/висцеральный/ИМТ/биовозраст) убран 2026-07-15: полей ввода нет,
     // объект всегда был {fat:null,muscle:null,...} — владелец решил не восстанавливать (нечестный ручной ввод).
