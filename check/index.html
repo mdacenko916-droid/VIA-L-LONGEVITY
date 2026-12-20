@@ -321,8 +321,15 @@ var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function L(){return T[lang];}
 function prog(n){ $('prog').style.width=Math.round(100*n/TOTAL)+'%'; }
-function say(text,me){ var d=document.createElement('div'); d.className='msg'+(me?' me':''); d.textContent=text; $('chat').appendChild(d); return d; }
-function scrollEnd(){ setTimeout(function(){ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); },30); }
+// Прокрутка (2026-12-20, владелец): к началу нового вопроса (первая реплика после ответа), а не к низу страницы —
+// иначе вопрос уезжал под шапку и приходилось листать вверх. Разбор и экран «срочно» — к их началу.
+var ANCHOR=null, TURN=true;
+function say(text,me){ var d=document.createElement('div'); d.className='msg'+(me?' me':''); d.textContent=text; $('chat').appendChild(d);
+  if(me) TURN=true; else if(TURN){ ANCHOR=d; TURN=false; } return d; }
+function scrollEnd(el){ setTimeout(function(){ var a=el||ANCHOR;
+  if(!a){ window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}); return; }
+  var h=(document.querySelector('header')||{}).offsetHeight||0;
+  window.scrollTo({top:Math.max(0,a.getBoundingClientRect().top+window.pageYOffset-h-12),behavior:'smooth'}); },30); }
 // Воронка «Безкоштовний розбір»: open — открыл опросник, start — нажал «Почати» (метка источника, без личных данных).
 var EVSENT={};
 // Счётчик воронки — только живые: первый жест (касание, прокрутка, клавиша) или 4 с видимой страницы. Роботы-проверяльщики ссылок (Instagram/Meta) открывают и уходят за 1–2 с без жестов.
@@ -359,7 +366,7 @@ document.querySelectorAll('.langs button').forEach(function(b){
 
 function start(){
   $('intro').hidden=true; $('chat').hidden=false; $('chat').innerHTML='';
-  A={}; step=0; report=null;
+  A={}; step=0; report=null; TURN=true; ANCHOR=null;
   say(L().hello); ask(0);
 }
 // Проверка безопасности — после возраста, цикла и главной жалобы (2026-12-15): первой она пугала
@@ -395,7 +402,7 @@ function askSafety(){
     ev('stop');
     var harm=v.indexOf('harm')>=0;
     $('ctl').innerHTML='<div class="stop"><h2>'+esc(t.stopT)+'</h2><p>'+esc(t.stopP)+'</p>'+(harm?'<p><b>'+esc(t.stopHarm)+'</b></p>':'')+'</div>';
-    scrollEnd();
+    scrollEnd($('ctl').firstChild);
   });
 }
 function ask(i){
@@ -466,7 +473,7 @@ function showReport(r){
     (t.faq?'<div class="faq"><h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join('')+'</div>':'')+
     '</div>';
   $('dl').onclick=download; $('ag').onclick=restart;
-  scrollEnd();
+  scrollEnd($('rep'));
 }
 function download(){
   if(!report) return; var t=L(), r=report, d=new Date().toISOString().slice(0,10);
