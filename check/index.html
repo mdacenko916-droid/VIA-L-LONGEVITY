@@ -50,10 +50,12 @@
   .get li{position:relative;padding:4px 0 4px 26px;font-size:18px;color:var(--text-mid)}
   .get li::before{content:'✓';position:absolute;left:2px;top:4px;color:var(--gold);font-weight:700}
   .intro p.core{font-size:15px;color:var(--text-lt);margin:16px 0 0}
+  .intro p.kick{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}  /* 2026-12-20: «Для женщин 35+» — мелко над заголовком */
   /* 2026-12-20 (владелец + отзыв): на телефоне кнопка «Начать разбор» должна быть видна без прокрутки, в т. ч. во встроенном браузере Instagram */
   @media (max-width:600px){
     main{padding-top:10px}
-    .intro h1{font-size:23px;line-height:1.28;margin:8px 0 10px}
+    .intro h1{font-size:23px;line-height:1.28;margin:4px 0 10px}
+    .intro p.kick{font-size:13px;margin:8px 0 0;color:var(--gold)}
     .intro p{font-size:16px;line-height:1.45;margin-bottom:6px;color:var(--text-mid)}
     .intro p.fine{opacity:1}
     .intro p.geth{margin:12px 0 4px}
@@ -128,6 +130,7 @@ var SRC=(function(){ try{ return (new URLSearchParams(location.search).get('src'
 // ── Тексты ×4 (uk, ru, es, en; es — на «tú», как в приложении). es/en: вместо знакомства и клуба — письменная консультация в приложении (решение владельца 2026-11-24). Ключи вариантов = коды воркера (_CHK в cloudflare-worker.js).
 var T={
 uk:{
+  kick:'Для жінок 35+',
   title:'Тобі 35+? Стала гірше спати, змінився цикл, бракує сил і часто змінюється настрій?',
   lead:'Дай відповідь на 12 коротких питань — це займе лише близько хвилини. Безкоштовно, без пошти та реєстрації.',
   getH:'Ти дізнаєшся:',
@@ -179,6 +182,7 @@ uk:{
   file:'VIA-L-rozbir'
 },
 ru:{
+  kick:'Для женщин 35+',
   title:'Тебе 35+? Стала хуже спать, изменился цикл, не хватает сил и часто меняется настроение?',
   lead:'Ответь на 12 коротких вопросов — это займёт всего около минуты. Бесплатно, без почты и регистрации.',
   getH:'Ты узнаешь:',
@@ -230,6 +234,7 @@ ru:{
   file:'VIA-L-razbor'
 },
 es:{
+  kick:'Para mujeres de 35+',
   title:'¿Tienes 35+? ¿Duermes peor, ha cambiado tu ciclo, te falta energía y tu ánimo cambia a menudo?',
   lead:'Responde 12 preguntas cortas — solo te llevará cerca de un minuto. Gratis, sin email ni registro.',
   getH:'Descubrirás:',
@@ -279,6 +284,7 @@ es:{
   file:'VIA-L-analisis'
 },
 en:{
+  kick:'For women 35+',
   title:'35+? Sleeping worse, your cycle changing, low on energy and your mood often up and down?',
   lead:'Answer 12 short questions — it takes only about a minute. Free, no email, no sign-up.',
   getH:'You’ll find out:',
@@ -379,7 +385,7 @@ function renderIntro(){
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L();
   // 2026-12-20 (владелец): с проблемы, простым языком, на «ты»; что получишь — списком; ядро VIA-L — под кнопкой
-  $('intro').innerHTML='<h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+
+  $('intro').innerHTML='<p class="kick">'+esc(t.kick)+'</p><h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+
     '</ul><button class="btn" id="go">'+esc(t.start)+'</button>'+
     (LAST?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
     '<p class="core">'+esc(t.core)+'</p><p class="fine">'+esc(t.fine)+'</p>';
