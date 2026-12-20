@@ -149,11 +149,11 @@ uk:{
   ready:'Готово. Ось ваш розбір:',
   hTold:'Що ви розповіли', hLooks:'На що це схоже', hExcl:'Що фахівець зазвичай хоче виключити', hNow:'Що можна зробити вже зараз', hAsk:'Що запитати у фахівця',
   disc:'Це не діагноз і не заміна візиту до лікаря.',
-  dl:'Завантажити розбір', again:'Пройти ще раз',
+  dl:'Завантажити розбір', again:'Пройти ще раз', mine:'Відкрити мій розбір від ',
   nextH:'Що далі',
   appT:'Застосунок VIA-L', appP:'Відстежувати це щодня: щоденний розбір вашого стану і один фокус на тиждень. 3 дні безкоштовно.',
   appDev:'Ваше кільце чи годинник уже збирає дані — VIA-L пояснить, що вони кажуть про ваш стан.',
-  calT:'Знайомство з Мариною', calP:'Мультидисциплінарний спеціаліст для жінок 35+ і чоловіків 40+. 15 хвилин безкоштовно — обговорити ваш розбір і з чого почати.', calB:'Записатися',
+  calT:'Знайомство з Мариною', calP:'Мультидисциплінарний спеціаліст для жінок 35+ і чоловіків 40+. 15 хвилин безкоштовно — обговорити ваш розбір і з чого почати. Розбір сам підставиться в нотатку до запису — Марина прочитає його заздалегідь.', calB:'Записатися',
   clubT:'Клуб VIA-L у Telegram', clubP:'Безкоштовно: розбори досліджень про перименопаузу й менопаузу, питання фахівцям.', clubB:'Приєднатися',
   errLimit:'Сьогодні з цього пристрою вже отримано 3 розбори. Спробуйте завтра.',
   errDay:'Сьогодні розборів забагато — спробуйте, будь ласка, завтра.',
@@ -198,11 +198,11 @@ ru:{
   ready:'Готово. Вот ваш разбор:',
   hTold:'Что вы рассказали', hLooks:'На что это похоже', hExcl:'Что специалист обычно хочет исключить', hNow:'Что можно сделать уже сейчас', hAsk:'Что спросить у специалиста',
   disc:'Это не диагноз и не замена визита к врачу.',
-  dl:'Скачать разбор', again:'Пройти ещё раз',
+  dl:'Скачать разбор', again:'Пройти ещё раз', mine:'Открыть мой разбор от ',
   nextH:'Что дальше',
   appT:'Приложение VIA-L', appP:'Отслеживать это каждый день: ежедневный разбор вашего состояния и один фокус на неделю. 3 дня бесплатно.',
   appDev:'Ваше кольцо или часы уже собирают данные — VIA-L объяснит, что они говорят о вашем состоянии.',
-  calT:'Знакомство с Мариной', calP:'Мультидисциплинарный специалист для женщин 35+ и мужчин 40+. 15 минут бесплатно — обсудить ваш разбор и с чего начать.', calB:'Записаться',
+  calT:'Знакомство с Мариной', calP:'Мультидисциплинарный специалист для женщин 35+ и мужчин 40+. 15 минут бесплатно — обсудить ваш разбор и с чего начать. Разбор сам подставится в заметку к записи — Марина прочитает его заранее.', calB:'Записаться',
   clubT:'Клуб VIA-L в Telegram', clubP:'Бесплатно: разборы исследований о перименопаузе и менопаузе, вопросы специалистам.', clubB:'Присоединиться',
   errLimit:'Сегодня с этого устройства уже получено 3 разбора. Попробуйте завтра.',
   errDay:'Сегодня разборов слишком много — попробуйте, пожалуйста, завтра.',
@@ -246,7 +246,7 @@ es:{
   ready:'Listo. Aquí tienes tu análisis:',
   hTold:'Lo que nos contaste', hLooks:'A qué se parece', hExcl:'Qué suele querer descartar un especialista', hNow:'Qué puedes hacer ya', hAsk:'Qué preguntar al especialista',
   disc:'No es un diagnóstico ni sustituye la visita al médico.',
-  dl:'Descargar análisis', again:'Repetir',
+  dl:'Descargar análisis', again:'Repetir', mine:'Abrir mi análisis del ',
   nextH:'Y ahora',
   appT:'App VIA-L', appP:'Seguirlo cada día: un análisis diario de tu estado y un foco por semana. 3 días gratis.',
   appDev:'Tu anillo o reloj ya recoge datos — VIA-L te explica qué dicen sobre tu estado.',
@@ -293,7 +293,7 @@ en:{
   ready:'Done. Here is your report:',
   hTold:'What you told us', hLooks:'What this looks like', hExcl:'What a specialist usually wants to rule out', hNow:'What you can do now', hAsk:'What to ask a specialist',
   disc:'This is not a diagnosis and does not replace a visit to a doctor.',
-  dl:'Download report', again:'Start again',
+  dl:'Download report', again:'Start again', mine:'Open my check from ',
   nextH:'What’s next',
   appT:'VIA-L app', appP:'Track it every day: a daily read of how you are, and one focus per week. 3 days free.',
   appDev:'Your ring or watch is already collecting data — VIA-L explains what it says about how you are.',
@@ -347,13 +347,19 @@ var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU'],es:['🇪🇸','ES'],en:['🇬
 function lbtnSync(){ var f=LF[lang]||LF.uk; document.getElementById('lflag').textContent=f[0]; document.getElementById('lcode').textContent=f[1]; document.getElementById('lsw').classList.remove('open'); }
 document.getElementById('lbtn').onclick=function(e){ e.stopPropagation(); document.getElementById('lsw').classList.toggle('open'); };
 document.addEventListener('click',function(){ document.getElementById('lsw').classList.remove('open'); });
+// Последний разбор — только на этом телефоне (localStorage), на сервер не уходит (2026-12-20, владелец: «прошёл — и его больше нет»).
+var LAST=(function(){ try{ var o=JSON.parse(localStorage.getItem('vial_check_last')||'null'); return o&&o.r&&o.r.title?o:null; }catch(e){ return null; } })();
+function saveLast(r){ try{ LAST={r:r,d:new Date().toISOString().slice(0,10)}; localStorage.setItem('vial_check_last',JSON.stringify(LAST)); }catch(e){} }
 function renderIntro(){
   document.documentElement.lang=lang;
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L();
   $('intro').innerHTML='<h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p><div class="chips">'+t.chips.map(function(c){return '<span>'+esc(c)+'</span>';}).join('')+
-    '</div><button class="btn" id="go">'+esc(t.start)+'</button><p class="fine">'+esc(t.fine)+'</p>';
+    '</div><button class="btn" id="go">'+esc(t.start)+'</button>'+
+    (LAST?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
+    '<p class="fine">'+esc(t.fine)+'</p>';
   $('go').onclick=function(){ ev('start'); start(); };
+  if(LAST) $('mine').onclick=function(){ report=LAST.r; $('intro').hidden=true; $('chat').hidden=true; prog(TOTAL); showReport(report); };
 }
 document.querySelectorAll('.langs button').forEach(function(b){
   b.onclick=function(){
@@ -437,7 +443,7 @@ function submit(){
   fetch(WORKER,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lang:lang,src:SRC,a:a})})
     .then(function(r){ return r.json().catch(function(){ return {error:'x'}; }); })
     .then(function(j){
-      if(j&&j.report){ report=j.report; say(t.ready); showReport(report); return; }
+      if(j&&j.report){ report=j.report; saveLast(report); say(t.ready); showReport(report); return; }
       var e=j&&j.error, msg=e==='limit_ip'?t.errLimit:(e==='limit_day'?t.errDay:t.errGen);
       $('ctl').innerHTML='<p class="err">'+esc(msg)+'</p>'+(e==='limit_ip'||e==='limit_day'?'':'<div class="row"><button class="btn" id="rt">'+esc(t.retry)+'</button></div>');
       if($('rt')) $('rt').onclick=submit;
@@ -467,7 +473,7 @@ function showReport(r){
     '<div class="next"><h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.nextH)+'</h3>'+
     '<div class="card"><b>'+esc(t.appT)+'</b><p>'+esc(dev?t.appDev+' ':'')+esc(t.appP)+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a><a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a></div></div>'+
     (t.calT
-      ? '<div class="card"><b>'+esc(t.calT)+'</b><p>'+esc(t.calP)+'</p><div class="row"><a class="btn" href="'+CAL+'" target="_blank" rel="noopener">'+esc(t.calB)+'</a></div></div>'+
+      ? '<div class="card"><b>'+esc(t.calT)+'</b><p>'+esc(t.calP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl())+'" target="_blank" rel="noopener">'+esc(t.calB)+'</a></div></div>'+
         '<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>'
       : '<div class="card"><b>'+esc(t.wrT)+'</b><p>'+esc(t.wrP)+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a><a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a></div></div>')+
     (t.faq?'<div class="faq"><h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join('')+'</div>':'')+
@@ -475,11 +481,15 @@ function showReport(r){
   $('dl').onclick=download; $('ag').onclick=restart;
   scrollEnd($('rep'));
 }
+function reportText(r,d){ var t=L();
+  var b=function(a){ return (a||[]).map(function(x){return '— '+x;}).join('\n'); };
+  return 'VIA-L — '+r.title+'\n'+d+'\n\n'+t.hTold+'\n'+r.told+'\n\n'+t.hLooks+'\n'+r.looks+'\n\n'+t.hExcl+'\n'+r.exclude+'\n\n'+
+    (r.now&&r.now.length?t.hNow+'\n'+b(r.now)+'\n\n':'')+(r.ask&&r.ask.length?t.hAsk+'\n'+b(r.ask)+'\n\n':'')+t.disc+'\nvia-l.com\n'; }
+// Запись к Марине: разбор уходит в поле «Дополнительные заметки» Cal.com через ?notes= (только когда человек сам нажал «Записаться»)
+function calUrl(){ if(!report) return CAL; var n=reportText(report,(LAST&&LAST.d)||new Date().toISOString().slice(0,10)); if(n.length>1800) n=n.slice(0,1797)+'…'; return CAL+'?notes='+encodeURIComponent(n); }
 function download(){
   if(!report) return; var t=L(), r=report, d=new Date().toISOString().slice(0,10);
-  var b=function(a){ return (a||[]).map(function(x){return '— '+x;}).join('\n'); };
-  var txt='VIA-L — '+r.title+'\n'+d+'\n\n'+t.hTold+'\n'+r.told+'\n\n'+t.hLooks+'\n'+r.looks+'\n\n'+t.hExcl+'\n'+r.exclude+'\n\n'+
-    (r.now&&r.now.length?t.hNow+'\n'+b(r.now)+'\n\n':'')+(r.ask&&r.ask.length?t.hAsk+'\n'+b(r.ask)+'\n\n':'')+t.disc+'\nvia-l.com\n';
+  var txt=reportText(r,d);
   var blob=new Blob([txt],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
   a.href=URL.createObjectURL(blob); a.download=t.file+'-'+d+'.txt'; document.body.appendChild(a); a.click();
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },0);
