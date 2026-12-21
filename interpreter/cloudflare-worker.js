@@ -5007,7 +5007,7 @@ function _chkmRules(a) {
   if (has(a.sleep, 'snore') || has(a.sleep, 'unrefreshed')) hints.push('храп, паузы в дыхании или утренняя разбитость — повод обсудить со специалистом апноэ сна; здесь проверка сна может дать больше, чем анализ крови');
   if (has(also, 'palp') || has(also, 'wtloss')) hints.push('сердцебиение, перебои или похудение без причины стоит показать врачу, не откладывая');
   const soon = (Array.isArray(a.soon) ? a.soon : []).map(v => _chkPick(_CHKM.soon, v)).filter(Boolean);
-  if (soon.length) hints.push('то, что ты отметил (' + soon.join(', ') + '), стоит показать врачу в ближайшие дни, не откладывая');
+  // признаки «в ближайшие дни» дописывает в exclude сам код (handleCheckReportM), модели не передаём — чтобы не повторялось
   if (a.want === 'food') steps.push('он хочет знать про питание и тренировки → один пункт now — один общий принцип под его главную жалобу (например, белок в каждый приём пищи; силовая нагрузка 2 раза в неделю). Без диет, запретов, добавок и доз, и без оговорок вроде «это общий принцип»');
   return { hints, steps, sexual, trt };
 }
@@ -5112,11 +5112,17 @@ async function handleCheckReportM(request, env, corsHeaders, ctx) {
   try { const m = raw.match(/\{[\s\S]*\}/); rep = JSON.parse(m ? m[0] : raw); } catch (_) {}
   if (!rep || !rep.title) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 502);
   const _fix = s => lang === 'uk'
-    ? s.replace(/апноэ/gi, 'апное').replace(/([Пп])роверит/g, (m, p) => (p === 'П' ? 'П' : 'п') + 'еревірит')
+    ? s.replace(/апноэ/gi, 'апное').replace(/([Гг])ликован/g, (m, g) => (g === 'Г' ? 'Г' : 'г') + 'лікован').replace(/зі сторони/g, 'з боку').replace(/([Пп])роверит/g, (m, p) => (p === 'П' ? 'П' : 'п') + 'еревірит')
     : s.replace(/(^|[^\p{L}])Может ли (мои|ваши|эти|такие)(?![\p{L}])/gu, '$1Могут ли $2');
   const clean = s => _fix(_stripTimeframePromises(String(s || '').slice(0, 1200))).trim();
+  // 2026-12-21 (прогон ×2): модель дважды пропустила «кровь в моче» → признаки «к врачу в ближайшие дни» дописывает код.
+  const _SOONL = { uk: { blood:'кров у сечі', lump:'ущільнення або припухлість у яєчку', fever:'температура з болем під час сечовипускання', curve:'біль або викривлення під час ерекції' },
+    ru: { blood:'кровь в моче', lump:'уплотнение или припухлость в яичке', fever:'температура с болью при мочеиспускании', curve:'боль или искривление при эрекции' } }[lang];
+  const soonL = (Array.isArray(a.soon) ? a.soon : []).map(v => _SOONL[v]).filter(Boolean);
+  const soonLine = soonL.length ? (lang === 'uk' ? ' Те, що ти відзначив (' + soonL.join(', ') + '), варто показати лікарю найближчими днями, не відкладаючи.'
+    : ' То, что ты отметил (' + soonL.join(', ') + '), стоит показать врачу в ближайшие дни, не откладывая.') : '';
   const out = {
-    title: _fix(String(rep.title).slice(0, 140)), told: clean(rep.told), looks: clean(rep.looks), exclude: clean(rep.exclude),
+    title: _fix(String(rep.title).slice(0, 140)), told: clean(rep.told), looks: clean(rep.looks), exclude: clean(rep.exclude) + soonLine,
     now: (Array.isArray(rep.now) ? rep.now : []).slice(0, 2).map(clean).filter(Boolean),
     ask: (Array.isArray(rep.ask) ? rep.ask : []).slice(0, 3).map(s => _fix(String(s || '').slice(0, 300)).trim()).filter(Boolean),
   };
