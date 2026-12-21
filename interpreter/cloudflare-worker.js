@@ -1492,7 +1492,8 @@ export default {
       if (path === '/anketa-submit')    return handleAnketaSubmit(request, env, corsHeaders, ctx);
       if (path === '/advisor-chat')     return handleAdvisorChat(request, env, corsHeaders, ctx);
       if (path === '/weekly-report')    return handleWeeklyReport(request, env, corsHeaders, ctx);
-      if (path === '/check-report')     return handleCheckReport(request, env, corsHeaders, ctx);   // опросник сайта via-l.com/check/
+      if (path === '/check-report')     return handleCheckReport(request, env, corsHeaders, ctx);
+      if (path === '/check-report-m')   return handleCheckReportM(request, env, corsHeaders, ctx);   // мужской разбор ADAM-L via-l.com/check-m/ (2026-12-21)   // опросник сайта via-l.com/check/
       if (path === '/check-event')      return handleCheckEvent(request, env, corsHeaders);         // воронка: лендинг → опросник → начал
 
       // Утреннее напоминание EXPERT (PWA): подписка на Web Push. Тело пуша пустое — см. runPushReminders.
@@ -4945,6 +4946,173 @@ async function handleCheckReport(request, env, corsHeaders, ctx) {
   if (env.DB) {
     const w = env.DB.prepare('INSERT INTO check_quiz (ts,day,ip,lang,src,answers) VALUES (?,?,?,?,?,?)')
       .bind(Date.now(), day, ipHash, lang, src, JSON.stringify({ ...a, note: note ? 1 : 0 }).slice(0, 2000)).run().catch(() => {});
+    if (ctx && ctx.waitUntil) ctx.waitUntil(w);
+  }
+  return jsonResponse({ report: out }, corsHeaders);
+}
+
+// ─────────────────────────────────────────────────────────────
+// Мужской бесплатный разбор ADAM-L (via-l.com/check-m/, 2026-12-21, черновик утверждён владельцем;
+// правила — скрин/вопросы к врачу/черновик-мужской-разбор.html, ждут подписи уролога-андролога).
+// Как женский: страница шлёт только коды, правила — код, модель только излагает. Заметку человека
+// страница в воркер НЕ шлёт (её читает только специалист через запись). Тревожные признаки — на странице.
+// ─────────────────────────────────────────────────────────────
+const _CHKM = {
+  age: { a40:'40–44', a45:'45–49', a50:'50–54', a55:'55–59', a60:'60+' },
+  topic: { energy:'нет сил', sleep:'сон', mood:'настроение, раздражительность', libido:'снизилось сексуальное желание',
+    erect:'эрекция', weight:'живот и вес', strength:'сила и восстановление после нагрузки', fog:'туман в голове, память', joints:'суставы' },
+  extra: { palp:'сердцебиение, перебои', wtloss:'похудел без причины', urine:'трудности с мочеиспусканием (слабая струя, часто, с усилием)' },
+  morning: { same:'утренние эрекции как раньше', fewer:'утренние эрекции стали реже', almost_none:'утренних эрекций почти нет', unnoticed:'на утренние эрекции не обращал внимания' },
+  since: { lt3:'меньше 3 месяцев назад', m3_12:'3–12 месяцев назад', gt1y:'больше года назад', before_worse:'было и раньше, стало сильнее' },
+  impact: { barely:'почти не мешает', cope:'замечает, но справляется', change:'приходится менять планы', daily:'сильно мешает каждый день' },
+  sleep: { ok:'спит нормально', onset:'трудно заснуть', wake:'просыпается ночью', nocturia:'встаёт ночью в туалет 2 раза и чаще',
+    snore:'храпит или замечают паузы в дыхании', short:'спит меньше 6 часов', unrefreshed:'утром разбитый' },
+  about: { bpsugar:'давление или сахар повышены', meds:'постоянно принимает лекарства', trt:'принимал или принимает тестостерон или анаболики',
+    alcohol:'алкоголь 3 раза в неделю и чаще', smoke:'курит', stress:'много стресса' },
+  labs: { testo:'тестостерон', cbc:'общий анализ крови', glucose:'глюкоза или гликированный гемоглобин', chol:'холестерин', psa:'ПСА', vitd:'витамин D', none:'анализов за год не сдавал' },
+  device: { oura:'Oura', apple:'Apple Watch', garmin:'Garmin', fitbit:'Fitbit/Google', other:'другой прибор', none:'прибора нет' },
+  tried: { no:'ещё не обсуждал со специалистом', told_age:'обсуждал, сказали «это возраст»', partly:'пробовал, помогло частично', no_help:'пробовал, не помогло' },
+  want: { lowt:'может ли это быть снижение тестостерона', now:'что делать прямо сейчас', doctor:'с чего начать разговор с врачом', food:'питание и тренировки' },
+  soon: { blood:'кровь в моче', lump:'уплотнение или припухлость в яичке', fever:'температура с болью при мочеиспускании', curve:'боль или искривление при эрекции' },
+};
+// «Что специалист обычно хочет исключить» — по главной теме (черновик 2026-12-21, на подпись урологу).
+const _CHKM_EXCLUDE = {
+  energy: 'Самая многопричинная жалоба. Сначала исключают недосып и апноэ сна, нагрузку без отдыха, алкоголь; смотрят общий анализ крови, глюкозу/гликированный гемоглобин, щитовидную железу (ТТГ), настроение. Усталость дольше 4 недель — к врачу с анализами.',
+  sleep: 'Специалист хочет исключить апноэ сна (храп, паузы в дыхании, утренняя разбитость), ночные походы в туалет как причину пробуждений, стресс и алкоголь вечером. Бессонница дольше 3 месяцев — повод для КПТ бессонницы, а не «перетерпеть».',
+  mood: 'Исключают недосып, перегрузку и алкоголь, щитовидную железу (ТТГ). Подавленность или раздражительность дольше 2 недель — это уже к специалисту, не «возраст».',
+  libido: 'У снижения желания много причин. Исключают лекарства (в том числе от давления и антидепрессанты), недосып, стресс, подавленное настроение, алкоголь, отношения.',
+  erect: 'Эрекция зависит от сосудов, нервов, гормонов и настроения. Специалист обычно смотрит давление, глюкозу/гликированный гемоглобин и холестерин, лекарства, курение и алкоголь, стресс.',
+  weight: 'Специалист смотрит глюкозу/гликированный гемоглобин, давление, холестерин, сон, алкоголь, щитовидную железу (ТТГ). Жажда, частое мочеиспускание, резкое похудение — к врачу.',
+  strength: 'Исключают недосып, нагрузку без восстановления, мало белка в еде, лекарства; смотрят общий анализ крови и глюкозу/гликированный гемоглобин.',
+  fog: 'Исключают недосып и апноэ сна, подавленное настроение, алкоголь, щитовидную железу (ТТГ), общий анализ крови. К врачу — если страдают повседневные дела или замечают близкие.',
+  joints: 'Боль без припухлости после нагрузки бывает часто. Припухлость суставов, утренняя скованность дольше 30–60 минут или боль по ночам — к врачу без откладывания.',
+};
+// Правила ядра ADAM-L — решает код (таблица раздела 4 черновика). Вынесено отдельно, чтобы проверять без ИИ.
+function _chkmRules(a) {
+  const has = (arr, v) => Array.isArray(arr) && arr.includes(v);
+  const also = Array.isArray(a.also) ? a.also : [];
+  const sexual = a.main === 'libido' || a.main === 'erect' || has(also, 'libido') || has(also, 'erect') || a.morning === 'fewer' || a.morning === 'almost_none';
+  const erect = a.main === 'erect' || has(also, 'erect');
+  const trt = has(a.about, 'trt');
+  const tshTopics = ['energy', 'mood', 'weight', 'fog'];
+  const tsh = tshTopics.includes(a.main) || also.some(v => tshTopics.includes(v));
+  const hints = [], steps = [];
+  if (trt) hints.push('принимал или принимает тестостерон или анаболики → выводов про гормоны не делать и проверку тестостерона не предлагать; уровни и симптомы обсудить с врачом, сказав ему об этом');
+  else if (sexual) hints.push('реже утренние эрекции / снизилось желание / эрекция → это повод проверить тестостерон: общий тестостерон утром с 7 до 10, натощак; если результат низкий — повторить в другой день. Только «может быть связано», не «у тебя низкий тестостерон»');
+  if (!sexual) hints.push('сексуальных симптомов нет → тестостерон как объяснение не предлагать вовсе; сначала общие причины: сон, общий анализ крови, глюкоза/гликированный гемоглобин' + (tsh ? ', щитовидная железа (ТТГ)' : '') + ', нагрузка, алкоголь');
+  if (!sexual && !trt && a.want === 'lowt') hints.push('он спрашивает, может ли это быть снижение тестостерона → честно: в рекомендациях проверку тестостерона связывают прежде всего со снижением желания и реже утренними эрекциями; по его ответам их нет, поэтому сначала стоит проверить общие причины; если они появятся — это повод обсудить тестостерон с врачом');
+  if (erect) hints.push('эрекция может быть ранним сигналом со стороны сосудов → проверить давление, глюкозу/гликированный гемоглобин и холестерин');
+  if (has(a.sleep, 'nocturia') || has(also, 'urine')) hints.push('встаёт ночью в туалет 2 раза и чаще или трудности с мочеиспусканием → обсудить с урологом, сдать анализ мочи');
+  if (has(a.sleep, 'snore') || has(a.sleep, 'unrefreshed')) hints.push('храп / паузы в дыхании / утром разбитый → обсудить со специалистом апноэ сна; здесь проверка сна может дать больше, чем анализ крови');
+  if (has(also, 'palp') || has(also, 'wtloss')) hints.push('сердцебиение/перебои или похудение без причины → показать врачу, не откладывая');
+  const soon = (Array.isArray(a.soon) ? a.soon : []).map(v => _chkPick(_CHKM.soon, v)).filter(Boolean);
+  if (soon.length) hints.push('есть признаки, с которыми нужно к врачу в ближайшие дни (' + soon.join(', ') + '; они показаны отдельно над разбором) → в exclude коротко напомни показаться врачу в ближайшие дни, не успокаивай насчёт них');
+  if (a.want === 'food') steps.push('он хочет знать про питание и тренировки → один пункт now — один общий принцип под его главную жалобу (например, белок в каждый приём пищи; силовая нагрузка 2 раза в неделю). Без диет, запретов, добавок и доз, и без оговорок вроде «это общий принцип»');
+  return { hints, steps, sexual, trt };
+}
+
+async function handleCheckReportM(request, env, corsHeaders, ctx) {
+  if (!env.CLAUDE_API_KEY) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 503);
+  let body = {}; try { body = await request.json(); } catch (_) {}
+  const lang = ['uk', 'ru'].includes(body.lang) ? body.lang : 'uk';
+  const src = String(body.src || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
+  const a = (body.a && typeof body.a === 'object') ? body.a : {};
+  delete a.note;   // заметка — только специалисту, в ИИ не уходит
+  const main = _chkPick(_CHKM.topic, a.main) ? a.main : null;
+  if (!main || !_chkPick(_CHKM.age, a.age)) return jsonResponse({ error: 'bad_input' }, corsHeaders, 400);
+
+  // Лимиты — общие с женским разбором (таблица check_quiz): 3 в сутки на адрес, 300 в сутки всего.
+  const day = new Date().toISOString().slice(0, 10);
+  const ip = request.headers.get('CF-Connecting-IP') || 'x';
+  let ipHash = '';
+  try {
+    const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('chk:' + day + ':' + ip));
+    ipHash = Array.from(new Uint8Array(h)).slice(0, 12).map(b => b.toString(16).padStart(2, '0')).join('');
+  } catch (_) {}
+  if (env.DB) {
+    try {
+      await env.DB.prepare('CREATE TABLE IF NOT EXISTS check_quiz (id INTEGER PRIMARY KEY AUTOINCREMENT, ts INTEGER, day TEXT, ip TEXT, lang TEXT, src TEXT, answers TEXT)').run();
+      const r = await env.DB.prepare('SELECT COUNT(*) AS n, SUM(CASE WHEN ip=? THEN 1 ELSE 0 END) AS mine FROM check_quiz WHERE day=?').bind(ipHash, day).first();
+      if (r && (r.mine || 0) >= 3) return jsonResponse({ error: 'limit_ip' }, corsHeaders, 429);
+      if (r && (r.n || 0) >= 300) return jsonResponse({ error: 'limit_day' }, corsHeaders, 429);
+    } catch (e) { console.warn('check_quiz limit failed', e && e.message); }
+  }
+
+  const also = _chkList(_CHKM.topic, (a.also || []).filter(v => v !== main));
+  const extra = _chkList(_CHKM.extra, a.also);
+  const sleep = _chkList(_CHKM.sleep, a.sleep);
+  const about = _chkList(_CHKM.about, a.about);
+  const labs = _chkList(_CHKM.labs, a.labs);
+  const { hints, steps } = _chkmRules(a);
+
+  const data =
+    'Возраст: ' + _CHKM.age[a.age] + '.\n' +
+    'ГЛАВНОЕ, что беспокоит: ' + _CHKM.topic[main] + '.\n' +
+    (also.length || extra.length ? 'Ещё беспокоит: ' + also.concat(extra).join('; ') + '.\n' : '') +
+    'Утренние эрекции: ' + (_chkPick(_CHKM.morning, a.morning) || 'не указано') + '.\n' +
+    'Когда впервые заметил главное: ' + (_chkPick(_CHKM.since, a.since) || 'не указано') + '.\n' +
+    'Насколько мешает жизни: ' + (_chkPick(_CHKM.impact, a.impact) || 'не указано') + '.\n' +
+    (sleep.length ? 'Сон: ' + sleep.join('; ') + '.\n' : '') +
+    (about.length ? 'О себе: ' + about.join('; ') + '.\n' : '') +
+    (labs.length ? 'Анализы за последний год: ' + labs.join('; ') + '.\n' : '') +
+    'Прибор: ' + (_chkPick(_CHKM.device, a.device) || 'не указано') + '.\n' +
+    'Специалист и попытки: ' + (_chkPick(_CHKM.tried, a.tried) || 'не указано') + '.\n' +
+    'Что хочет узнать: ' + (_chkPick(_CHKM.want, a.want) || 'не указано') + '.\n' +
+    '\nЧТО СПЕЦИАЛИСТ ОБЫЧНО ХОЧЕТ ИСКЛЮЧИТЬ по главной теме (перескажи, не добавляй своего): ' + _CHKM_EXCLUDE[main] + '\n' +
+    'ПРАВИЛА ЯДРА ADAM-L ПО ЕГО ОТВЕТАМ (обязательно включи каждое в exclude, смысл не меняй): ' + hints.join(' | ') + '\n' +
+    (steps.length ? 'ШАГ ИЗ ОТВЕТОВ (обязательно сделай его одним из пунктов now, НЕ клади в exclude): ' + steps.join(' | ') + '\n' : '');
+
+  const outLang = { uk: 'Ukrainian', ru: 'Russian' }[lang];
+  const system =
+    'OUTPUT LANGUAGE: ' + outLang + '. Every string value in the JSON must be in ' + outLang + ', even though the data below is in Russian.\n\n' +
+    'Ты — специалист-просветитель ADAM-L (мужчины 40+: энергия, сон, желание, эрекция, вес). Мужчина прошёл опрос на сайте. ' +
+    'Напиши короткий спокойный разбор его ответов. Это НЕ диагноз и НЕ назначение лечения.\n' +
+    'ПРАВИЛА: никогда не говори «у тебя низкий тестостерон», «андропауза», «эректильная дисфункция» и не называй другие болезни даже как возможность — ' +
+    'только «такая картина может быть связана с…», «стоит проверить…». Не говори о точности разбора, не давай процентов и вероятностей. ' +
+    'Не выдумывай фактов, сроков и цифр, которых нет в данных; не обещай результат и сроки. ' +
+    'Никаких доз, лекарств, тестостерона и добавок как совета. Анализы называй ТОЛЬКО те, что есть в правилах ядра и в блоке «что исключить»; ' +
+    'ПСА, витамин D, пролактин, ЛГ, свободный тестостерон и ГСПГ сам не советуй (это решает врач). ' +
+    'Не добавляй симптомов, анализов, давления, лекарств и обстоятельств, которых НЕТ в данных. Если ответы противоречат друг другу — не додумывай, опиши как есть. ' +
+    'Возраст — ТОЛЬКО диапазоном, как в данных. Без личных имён. Обращайся к нему напрямую во ВСЕХ полях, включая told, — не в третьем лице: ' +
+    ({ uk: 'українською на «ти» (спокійно і з повагою). ', ru: 'на «ты» (спокойно и с уважением). ' }[lang]) + 'Тон спокойный, без запугивания и без стыда.\n' +
+    'Верни ТОЛЬКО JSON без пояснений и без ```:\n' +
+    '{"title":"суть одной строкой, до 90 знаков, например «Меньше сил и реже утренние эрекции в 45–49 — что стоит проверить»",' +
+    '"told":"2–3 предложения: что он рассказал, его же ответами",' +
+    '"looks":"2–3 предложения: на что это похоже — честно, без диагноза",' +
+    '"exclude":"2–4 предложения: что специалист обычно хочет исключить — строго по блоку ЧТО ИСКЛЮЧИТЬ и ПРАВИЛАМ ЯДРА",' +
+    '"now":["шаг 1 на сегодня-неделю, одно предложение","шаг 2"],' +
+    '"ask":["вопрос, который ОН задаст специалисту, от первого лица («Может ли мой…», «Стоит ли мне…»), из его ответов — НЕ вопрос к нему","вопрос 2","вопрос 3"]}\n\n' +
+    'REMINDER: write every JSON value in ' + outLang + ' only.';
+
+  const model = 'claude-haiku-5-5';   // как в женском: uk/ru — Haiku 5.5 с думанием (adaptive, effort medium)
+  const _call = async (messages) => {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': env.CLAUDE_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model, max_tokens: 8000, system, messages, thinking: { type: 'adaptive' }, output_config: { effort: 'medium' } }),
+    });
+    const r = await resp.json();
+    logUsage(env, ctx, 'check-report-m', model, 'site', lang, r, src || null);
+    return r && Array.isArray(r.content) ? r.content.filter(b => b.type === 'text').map(b => b.text).join('') : null;
+  };
+  let raw;
+  try { raw = await _call([{ role: 'user', content: data + '\n\nWrite every JSON value in ' + outLang + '.' }]); } catch (e) { return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 502); }
+  if (!raw) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 502);
+  let rep = null;
+  try { const m = raw.match(/\{[\s\S]*\}/); rep = JSON.parse(m ? m[0] : raw); } catch (_) {}
+  if (!rep || !rep.title) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 502);
+  const _fix = s => lang === 'uk'
+    ? s.replace(/апноэ/gi, 'апное').replace(/([Пп])роверит/g, (m, p) => (p === 'П' ? 'П' : 'п') + 'еревірит')
+    : s.replace(/(^|[^\p{L}])Может ли (мои|ваши|эти|такие)(?![\p{L}])/gu, '$1Могут ли $2');
+  const clean = s => _fix(_stripTimeframePromises(String(s || '').slice(0, 1200))).trim();
+  const out = {
+    title: _fix(String(rep.title).slice(0, 140)), told: clean(rep.told), looks: clean(rep.looks), exclude: clean(rep.exclude),
+    now: (Array.isArray(rep.now) ? rep.now : []).slice(0, 2).map(clean).filter(Boolean),
+    ask: (Array.isArray(rep.ask) ? rep.ask : []).slice(0, 3).map(s => _fix(String(s || '').slice(0, 300)).trim()).filter(Boolean),
+  };
+  if (env.DB) {
+    const w = env.DB.prepare('INSERT INTO check_quiz (ts,day,ip,lang,src,answers) VALUES (?,?,?,?,?,?)')
+      .bind(Date.now(), day, ipHash, lang, src, JSON.stringify({ ...a, kind: 'm' }).slice(0, 2000)).run().catch(() => {});
     if (ctx && ctx.waitUntil) ctx.waitUntil(w);
   }
   return jsonResponse({ report: out }, corsHeaders);
