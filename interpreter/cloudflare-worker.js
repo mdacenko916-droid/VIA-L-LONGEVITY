@@ -7167,7 +7167,7 @@ function _ukPolish(text, env) {
 // maxTokens: у ответа нутрициолога хватало 2000, но этим же движком чиним ЯЗЫК дневного
 // разбора (_enforceLang), а он генерится с лимитом 8000 — на 2000 перевод обрывался бы
 // на середине. Значение по умолчанию оставлено прежним, чтобы не менять поведение чата. 2026-09-09.
-async function translateReply(env, text, targetLang, maxTokens) {
+async function translateReply(env, text, targetLang, maxTokens, forceModel) {
   if (!env.CLAUDE_API_KEY) return text;
 
   const langName = {
@@ -7226,7 +7226,7 @@ async function translateReply(env, text, targetLang, maxTokens) {
   // а в нестриминговой ветке ниже текст берётся из content[0] — блок думания встал бы туда первым.
   // he/ja — Sonnet 5.5 (тест 2026-12-15, см. _TR_SONNET): Haiku 5.5 их не переводит. У Sonnet 5.5 думание
   // выключается через between_tools (как в /check-report).
-  const _trModel = _TR_SONNET.includes(targetLang) ? 'claude-sonnet-5-5' : 'claude-haiku-5-5';
+  const _trModel = forceModel || (_TR_SONNET.includes(targetLang) ? 'claude-sonnet-5-5' : 'claude-haiku-5-5');
   const _payload = { model: _trModel, max_tokens: maxTokens || 2000, system: system,
                      thinking: _trModel === 'claude-haiku-5-5' ? { type: 'disabled' } : { type: 'between_tools' },
                      messages: [{ role: 'user', content: text }] };
@@ -12226,17 +12226,31 @@ async function handleSpecialistsPublic(request, env, corsHeaders){
   // «перевести на русский» Haiku вернул по-английски, и русская витрина показала английский.
   // Язык текста — по буквам: specialists.lang — язык кабинета, а не текста (кабинет uk, bio русское).
   const srcLang = (t) => /[іїєґ]/i.test(t) ? 'uk' : (/[ыэъё]/i.test(t) ? 'ru' : '');
+  // Перевод проверяем по буквам: живой случай 2026-12-21 — корейская витрина показала русское bio
+  // (Haiku 5.5 вернул текст без перевода, и он лёг в KV на год), японская — «アンドロペауза» с кириллицей.
+  // Не на нужном письме → второй заход Sonnet 5.5; не вышло и так — исходник без записи в KV.
+  const okScript = (t) => {
+    if(!t) return false;
+    if(lang !== 'ru' && lang !== 'uk' && /[а-яёіїєґ]/i.test(t)) return false;
+    if(lang === 'ko') return /[\uAC00-\uD7AF]/.test(t);
+    if(lang === 'ja') return /[\u3040-\u30FF\u4E00-\u9FFF]/.test(t);
+    if(lang === 'he') return /[\u0590-\u05FF]/.test(t);
+    if(lang === 'ru' || lang === 'uk') return /[а-яёіїєґ]/i.test(t);
+    return /[a-zà-ÿąćęłńóśźżß]/i.test(t);
+  };
   const trField = async (text) => {
     if(!text || !env.CLAUDE_API_KEY || !env.ANALYSIS_CACHE) return text;
     if(srcLang(text) === lang) return text;
     const h = Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text))))
       .slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('');
     const key = 'spec_tr:'+lang+':'+h;
-    try{ const hit = await env.ANALYSIS_CACHE.get(key); if(hit) return hit; }catch(_){}
+    try{ const hit = await env.ANALYSIS_CACHE.get(key); if(okScript(hit)) return hit; }catch(_){}
     try{
-      const out = await translateReply(env, text, lang, 1000);
-      if(out) await env.ANALYSIS_CACHE.put(key, out, { expirationTtl: 365*24*60*60 });
-      return out || text;
+      let out = await translateReply(env, text, lang, 1000);
+      if(!okScript(out)) out = await translateReply(env, text, lang, 1000, 'claude-sonnet-5-5');
+      if(!okScript(out)) return text;
+      await env.ANALYSIS_CACHE.put(key, out, { expirationTtl: 365*24*60*60 });
+      return out;
     }catch(_){ return text; }
   };
   await Promise.all(rows.map(async s=>{ s.bio = await trField(s.bio||''); s.education = await trField(s.education||''); }));
