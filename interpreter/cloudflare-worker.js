@@ -480,9 +480,9 @@ function logUsage(env, ctx, endpoint, model, tier, lang, result, note) {
     // ctx есть не у всех маршрутов (чат/перевод): без него пишем без waitUntil — для счётчика
     // допустимо, что редкая запись потеряется при досрочном завершении воркера.
     const w = env.DB.prepare(
-      'INSERT INTO ai_usage (ts,endpoint,model,tier,lang,in_tok,out_tok,cache_w,cache_r,cost_usd,note) VALUES (?,?,?,?,?,?,?,?,?,?,?)'
+      'INSERT INTO ai_usage (ts,endpoint,model,tier,lang,in_tok,out_tok,cache_w,cache_r,cost_usd,note,app) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)'
     ).bind(Date.now(), String(endpoint), String(model), String(tier || ''), String(lang || ''),
-           inT, outT, cw, cr, Math.round(cost * 1e6) / 1e6, note ? String(note).slice(0, 200) : null).run().catch(() => {});
+           inT, outT, cw, cr, Math.round(cost * 1e6) / 1e6, note ? String(note).slice(0, 200) : null, env.__app || '').run().catch(() => {});
     if (ctx && ctx.waitUntil) ctx.waitUntil(w);
   } catch (e) { /* учёт не имеет права ломать основной поток */ }
 }
@@ -1417,6 +1417,9 @@ export default {
 
     const url  = new URL(request.url);
     const path = url.pathname;
+    // 2026-12-21: пометка приложения для журнала расходов ИИ (ai_usage.app). Приложение ADAM-L добавляет
+    // ?app=adam ко всем запросам; env оборачиваем на этот запрос (привязки берутся через прототип).
+    if (url.searchParams.get('app') === 'adam') env = Object.create(env, { __app: { value: 'adam' } });
 
     // GET routes
     if (request.method === 'GET') {
@@ -1615,9 +1618,10 @@ export default {
   // Очередь фоновых разборов (см. handleAnalyze). У обработчика очереди до 15 минут, и соединение с
   // телефоном ему не нужно. max_retries=0: повтор после сбоя — это второй платный вызов модели, решать
   // его должен человек кнопкой в приложении, а не очередь молча.
-  async queue(batch, env, ctx) {
+  async queue(batch, env0, ctx) {
     for (const msg of batch.messages) {
-      const { kind, job, body } = msg.body || {};
+      const { kind, job, body, app } = msg.body || {};
+      const env = app === 'adam' ? Object.create(env0, { __app: { value: 'adam' } }) : env0;   // пометка ADAM-L для журнала расходов
       const isPlan = kind === 'dayplan';
       const jkey = (isPlan ? _dpJobKey : _anJobKey)(body && body.cid, body && body.day);
       let out = null;
@@ -3427,7 +3431,7 @@ async function handleAnalyze(request, env, corsHeaders, ctx) {
     try {
       await env.ANALYSIS_CACHE.put(_anJobKey(body.cid, body.day),
         JSON.stringify({ job, status: 'pending', ts: Date.now() }), { expirationTtl: 72 * 3600 });
-      await env.ANALYSIS_QUEUE.send({ job, body });
+      await env.ANALYSIS_QUEUE.send({ job, body, app: env.__app || '' });
       return jsonResponse({ ok: true, job }, corsHeaders);
     } catch (e) {
       // Очередь не приняла (например, сообщение больше 128 КБ) — считаем по-старому, в самом запросе.
@@ -3980,7 +3984,7 @@ async function handleDayPlan(request, env, corsHeaders, ctx) {
     try {
       await env.ANALYSIS_CACHE.put(_dpJobKey(body.cid, body.day),
         JSON.stringify({ job, status: 'pending', ts: Date.now() }), { expirationTtl: 72 * 3600 });
-      await env.ANALYSIS_QUEUE.send({ kind: 'dayplan', job, body });
+      await env.ANALYSIS_QUEUE.send({ kind: 'dayplan', job, body, app: env.__app || '' });
       return jsonResponse({ ok: true, job }, corsHeaders);
     } catch (e) {
       console.error('day-plan: queue send failed', e && e.message);   // очередь не приняла — считаем в запросе
