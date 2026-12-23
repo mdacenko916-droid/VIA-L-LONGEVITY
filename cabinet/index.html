@@ -3298,6 +3298,52 @@ function renderDynamics(c){
       <table style="border-collapse:collapse;width:100%;">${rows}</table>
     </div>`;
 }
+// ── ДНЕВНИК СНА (блок «Сон» приложения, КПТ-І) — из c.dyn[].sl, копит воркер ──────
+function _sleepUIc(lng){
+  const M={
+    ru:{title:'Дневник сна',sub:'со слов клиента · эффективность = сон ÷ время в постели (ориентир ≥85%)',date:'Дата',bed:'Отбой',lat:'Засыпание',rise:'Подъём',tib:'В постели',hrs:'Сон',eff:'Эфф.',wk:'Эффективность за 7 дней',prev:'прошлые 7',h:'ч',lt15:'до 15 мин','15_30':'15–30 мин','30_60':'30–60 мин',gt60:'> 1 ч',apnea:'храп / паузы дыхания',sleepy:'дневная сонливость',rls:'беспокойные ноги',early:'ранний подъём 3:00–5:15',flags:'Флаги',fhint:'апноэ или сонливость — сначала к врачу'},
+    uk:{title:'Щоденник сну',sub:'зі слів клієнта · ефективність = сон ÷ час у ліжку (орієнтир ≥85%)',date:'Дата',bed:'Відбій',lat:'Засинання',rise:'Підйом',tib:'У ліжку',hrs:'Сон',eff:'Ефект.',wk:'Ефективність за 7 днів',prev:'минулі 7',h:'год',lt15:'до 15 хв','15_30':'15–30 хв','30_60':'30–60 хв',gt60:'> 1 год',apnea:'хропіння / паузи дихання',sleepy:'денна сонливість',rls:'неспокійні ноги',early:'ранній підйом 3:00–5:15',flags:'Прапорці',fhint:'апное чи сонливість — спершу до лікаря'},
+    en:{title:'Sleep diary',sub:'self-reported · efficiency = sleep ÷ time in bed (target ≥85%)',date:'Date',bed:'Bed',lat:'Fell asleep',rise:'Up',tib:'In bed',hrs:'Sleep',eff:'Eff.',wk:'7-day efficiency',prev:'prev. 7',h:'h',lt15:'<15 min','15_30':'15–30 min','30_60':'30–60 min',gt60:'> 1 h',apnea:'snoring / breathing pauses',sleepy:'daytime sleepiness',rls:'restless legs',early:'early waking 3:00–5:15',flags:'Flags',fhint:'apnea or sleepiness — doctor first'},
+    es:{title:'Diario de sueño',sub:'según el cliente · eficiencia = sueño ÷ tiempo en cama (objetivo ≥85%)',date:'Fecha',bed:'Acostarse',lat:'Conciliación',rise:'Levantarse',tib:'En cama',hrs:'Sueño',eff:'Efic.',wk:'Eficiencia 7 días',prev:'7 previos',h:'h',lt15:'<15 min','15_30':'15–30 min','30_60':'30–60 min',gt60:'> 1 h',apnea:'ronquido / pausas respiratorias',sleepy:'somnolencia diurna',rls:'piernas inquietas',early:'despertar 3:00–5:15',flags:'Señales',fhint:'apnea o somnolencia — primero al médico'},
+    de:{title:'Schlaftagebuch',sub:'Selbstangabe · Effizienz = Schlaf ÷ Bettzeit (Ziel ≥85%)',date:'Datum',bed:'Ins Bett',lat:'Einschlafen',rise:'Aufgestanden',tib:'Im Bett',hrs:'Schlaf',eff:'Eff.',wk:'Effizienz 7 Tage',prev:'vorige 7',h:'h',lt15:'<15 Min','15_30':'15–30 Min','30_60':'30–60 Min',gt60:'> 1 h',apnea:'Schnarchen / Atempausen',sleepy:'Tagesmüdigkeit',rls:'unruhige Beine',early:'frühes Erwachen 3:00–5:15',flags:'Hinweise',fhint:'Apnoe oder Müdigkeit — zuerst zum Arzt'},
+    pt:{title:'Diário de sono',sub:'relato do cliente · eficiência = sono ÷ tempo na cama (meta ≥85%)',date:'Data',bed:'Deitar',lat:'Adormecer',rise:'Levantar',tib:'Na cama',hrs:'Sono',eff:'Efic.',wk:'Eficiência 7 dias',prev:'7 anteriores',h:'h',lt15:'<15 min','15_30':'15–30 min','30_60':'30–60 min',gt60:'> 1 h',apnea:'ronco / pausas respiratórias',sleepy:'sonolência diurna',rls:'pernas inquietas',early:'despertar 3:00–5:15',flags:'Sinais',fhint:'apneia ou sonolência — primeiro o médico'},
+    fr:{title:'Agenda du sommeil',sub:'déclaratif · efficacité = sommeil ÷ temps au lit (cible ≥85%)',date:'Date',bed:'Coucher',lat:'Endormissement',rise:'Lever',tib:'Au lit',hrs:'Sommeil',eff:'Eff.',wk:'Efficacité 7 jours',prev:'7 précédents',h:'h',lt15:'<15 min','15_30':'15–30 min','30_60':'30–60 min',gt60:'> 1 h',apnea:'ronflement / pauses respiratoires',sleepy:'somnolence diurne',rls:'jambes sans repos',early:'réveil 3:00–5:15',flags:'Signaux',fhint:'apnée ou somnolence — d’abord le médecin'},
+    pl:{title:'Dzienniczek snu',sub:'wg klienta · wydajność = sen ÷ czas w łóżku (cel ≥85%)',date:'Data',bed:'Do łóżka',lat:'Zasypianie',rise:'Pobudka',tib:'W łóżku',hrs:'Sen',eff:'Wyd.',wk:'Wydajność 7 dni',prev:'poprz. 7',h:'h',lt15:'<15 min','15_30':'15–30 min','30_60':'30–60 min',gt60:'> 1 h',apnea:'chrapanie / przerwy w oddychaniu',sleepy:'senność w dzień',rls:'niespokojne nogi',early:'wczesne budzenie 3:00–5:15',flags:'Sygnały',fhint:'bezdech lub senność — najpierw lekarz'},
+    it:{title:'Diario del sonno',sub:'riferito dal cliente · efficienza = sonno ÷ tempo a letto (obiettivo ≥85%)',date:'Data',bed:'A letto',lat:'Addormentamento',rise:'Sveglia',tib:'A letto',hrs:'Sonno',eff:'Eff.',wk:'Efficienza 7 giorni',prev:'7 precedenti',h:'h',lt15:'<15 min','15_30':'15–30 min','30_60':'30–60 min',gt60:'> 1 h',apnea:'russamento / pause respiratorie',sleepy:'sonnolenza diurna',rls:'gambe senza riposo',early:'risveglio 3:00–5:15',flags:'Segnali',fhint:'apnea o sonnolenza — prima il medico'},
+    he:{title:'יומן שינה',sub:'לפי דיווח · יעילות = שינה ÷ זמן במיטה (יעד ≥85%)',date:'תאריך',bed:'שכיבה',lat:'הירדמות',rise:'קימה',tib:'במיטה',hrs:'שינה',eff:'יעילות',wk:'יעילות 7 ימים',prev:'7 קודמים',h:'ש׳',lt15:'עד 15 דק׳','15_30':'15–30 דק׳','30_60':'30–60 דק׳',gt60:'מעל שעה',apnea:'נחירות / הפסקות נשימה',sleepy:'ישנוניות ביום',rls:'רגליים חסרות מנוחה',early:'יקיצה מוקדמת 3:00–5:15',flags:'סימנים',fhint:'דום נשימה או ישנוניות — קודם לרופא'},
+    ja:{title:'睡眠日誌',sub:'本人の記録 · 効率 = 睡眠 ÷ 床上時間（目安 ≥85%）',date:'日付',bed:'就床',lat:'入眠',rise:'起床',tib:'床上',hrs:'睡眠',eff:'効率',wk:'7日間の効率',prev:'前の7日',h:'時間',lt15:'15分未満','15_30':'15–30分','30_60':'30–60分',gt60:'1時間超',apnea:'いびき／呼吸停止',sleepy:'日中の眠気',rls:'むずむず脚',early:'早朝覚醒 3:00–5:15',flags:'サイン',fhint:'無呼吸や眠気 — まず医師へ'},
+    ko:{title:'수면 일지',sub:'본인 기록 · 효율 = 수면 ÷ 침대 시간 (목표 ≥85%)',date:'날짜',bed:'취침',lat:'입면',rise:'기상',tib:'침대',hrs:'수면',eff:'효율',wk:'7일 효율',prev:'이전 7일',h:'시간',lt15:'15분 미만','15_30':'15–30분','30_60':'30–60분',gt60:'1시간 초과',apnea:'코골이 / 호흡 멈춤',sleepy:'낮 졸림',rls:'하지불안',early:'이른 기상 3:00–5:15',flags:'신호',fhint:'무호흡·졸림 — 먼저 의사에게'}
+  };
+  return M[lng||uiLang]||M.ru;
+}
+function renderSleepDiary(c){
+  const rows=(c.dyn||[]).filter(x=>x&&x.sl).sort((a,b)=>(b.ts||0)-(a.ts||0));
+  if(!rows.length) return '';
+  const ui=_sleepUIc(),DAY=86400000,now=Date.now();
+  const av=a=>{const v=a.map(s=>s.sl.eff).filter(x=>x!=null&&!isNaN(x));return v.length?Math.round(v.reduce((p,q)=>p+q,0)/v.length):null;};
+  const wk=av(rows.filter(s=>now-s.ts<7*DAY)), pr=av(rows.filter(s=>now-s.ts>=7*DAY&&now-s.ts<14*DAY));
+  const effCol=e=>e==null?'#999':(e>=85?'#1a7f37':e>=75?'#b8860b':'#c0392b');
+  const td='padding:5px 8px;font-size:var(--fs-cap);border-bottom:1px solid #eee;white-space:nowrap;';
+  const fl={}; rows.filter(s=>now-s.ts<14*DAY).forEach(s=>(s.sl.flags||[]).forEach(k=>{fl[k]=1;}));
+  const flK=Object.keys(fl).filter(k=>ui[k]);
+  const head=['date','bed','lat','rise','tib','hrs','eff'].map(k=>`<th style="${td}text-align:left;color:#999;font-weight:500;">${ui[k]}</th>`).join('');
+  const body=rows.slice(0,14).map(s=>{const l=s.sl; return `<tr>
+    <td style="${td}">${esc(String(s.date||'').slice(5))}</td>
+    <td style="${td}">${esc(l.bed||'—')}</td>
+    <td style="${td}">${l.lat&&ui[l.lat]?ui[l.lat]:'—'}</td>
+    <td style="${td}">${esc(l.rise||'—')}</td>
+    <td style="${td}">${l.tib!=null?l.tib+' '+ui.h:'—'}</td>
+    <td style="${td}">${l.hrs!=null?l.hrs+' '+ui.h:'—'}</td>
+    <td style="${td}font-weight:600;color:${effCol(l.eff)};">${l.eff!=null?l.eff+'%':'—'}</td></tr>`;}).join('');
+  return `
+    <div class="section-title">🌙 ${ui.title}</div>
+    <div style="border:1px solid #ddd;padding:8px 16px;margin-bottom:20px;">
+      <div style="font-size:var(--fs-cap);color:#999;margin:4px 0 8px;">${ui.sub}</div>
+      ${wk!=null?`<div style="font-size:var(--fs-body);margin-bottom:8px;">${ui.wk}: <b style="color:${effCol(wk)};">${wk}%</b>${pr!=null?` <span style="color:#999;font-size:var(--fs-cap);">(${ui.prev}: ${pr}%)</span>`:''}</div>`:''}
+      ${flK.length?`<div style="font-size:var(--fs-cap);color:#c0392b;margin-bottom:8px;">⚠️ ${ui.flags}: ${flK.map(k=>ui[k]).join(', ')}${(fl.apnea||fl.sleepy)?' · '+ui.fhint:''}</div>`:''}
+      <div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;"><tr>${head}</tr>${body}</table></div>
+    </div>`;
+}
 function renderOverview(c){
   const today = new Date().toISOString().slice(0,10);
 
@@ -3423,7 +3469,7 @@ function renderOverview(c){
 
   const dynBlock = renderDynamics(c);
   if(c.code && SHOW_MONEY) setTimeout(loadClientPayments, 0);   // после вставки HTML в DOM
-  return chanHint(c) + reviewNote(c) + cards + dynBlock + profile + (SHOW_MONEY ? expertBlock + payBlock : '') + nextBlock + bioBlock + ankBlock;
+  return chanHint(c) + reviewNote(c) + cards + dynBlock + renderSleepDiary(c) + profile + (SHOW_MONEY ? expertBlock + payBlock : '') + nextBlock + bioBlock + ankBlock;
 }
 
 // ── VIA-L EXPERT: выдача / продление / отзыв срочного кода доступа ──

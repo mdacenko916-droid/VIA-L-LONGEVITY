@@ -10720,6 +10720,21 @@ async function cabinetIngestIpAnalysis(env, code, data, analysisText, lang, docr
     hrv:_num(data.hrv), sleep:_num(data.sleep_qual), rhr:_num(data.rhr),
     energy:_num(data.energy), qol:_num(data._qol), anxiety:_num(data.anxiety), score:_num(data._score),
   };
+  // Дневник сна (блок «Сон», КПТ-І) — специалисту в кабинет: легла/засыпание/встала/в постели/эффективность/флаги.
+  // Только если клиент сам включил блок. 2026-12-23 (владелец: «сделай дневник сна в кабинете»).
+  const _sd = data.sleep_diary;
+  if(_sd && typeof _sd === 'object' && _sd.on){
+    const _hm = x => (/^\d{1,2}:\d{2}/.test(String(x||'')) ? String(x).slice(0,5) : '');
+    const _tib = _num(_sd.tib), _eff = _num(_sd.eff);
+    dynEntry.sl = {
+      bed: _hm(_sd.bed), rise: _hm(_sd.rise),
+      lat: ['lt15','15_30','30_60','gt60'].includes(_sd.lat) ? _sd.lat : '',
+      tib: _tib != null && _tib > 0 && _tib < 24 ? Math.round(_tib * 10) / 10 : null,
+      eff: _eff != null && _eff >= 0 && _eff <= 100 ? Math.round(_eff) : null,
+      hrs: _sl > 0 && _sl < 24 ? Math.round(_sl * 10) / 10 : null,
+      flags: Array.isArray(_sd.flags) ? _sd.flags.filter(k => ['apnea','sleepy','rls','early'].includes(k)) : [],
+    };
+  }
   const _di = d.dyn.findIndex(x => x.date === today);
   if(_di >= 0) d.dyn[_di] = dynEntry; else d.dyn.push(dynEntry);
   if(d.dyn.length > 30) d.dyn = d.dyn.slice(-30);
