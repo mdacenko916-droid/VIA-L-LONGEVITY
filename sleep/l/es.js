@@ -77,7 +77,7 @@
   disc:'No es un diagnóstico ni sustituye la visita al médico. El análisis lo preparó el sistema VIA-L según las reglas de la TCC-I.',
   dl:'Descargar el análisis', again:'Hacerlo de nuevo', mine:'Mi análisis del ',
   nextH:'¿Y ahora qué?',
-  appT:'La app VIA-L', appP:'La sección «Sueño»: diario de sueño, ritual antes de dormir y ayuda cuando no puedes dormir de noche. Los 3 primeros días, gratis.',
+  appT:'La app VIA-L', appP:'La sección «Sueño»: diario de sueño, ritual antes de dormir y ayuda cuando no puedes dormir de noche. Los 3 primeros días, gratis.', appPm:'La sección «Sueño»: diario de sueño, ritual antes de dormir y ayuda cuando no puedes dormir de noche.',
   mH:'Qué es la TCC-I',
   mP:['La TCC-I no es una pastilla ni «higiene del sueño». Son varias semanas de trabajo con lo que mantiene el insomnio: un horario irregular para levantarse, horas en la cama sin dormir, pensamientos ansiosos sobre el sueño.','La guía europea de insomnio de 2023 y la Academia Americana de Medicina del Sueño (2021) consideran la TCC-I el primer tratamiento para el insomnio crónico — antes que los somníferos.'],
   mL:['Diario de sueño — para ver la imagen real, no solo las sensaciones.','Hora fija para levantarse — el ancla del reloj interno.','La cama, solo para dormir: no quedarse horas sin dormir.','Tiempo en la cama ajustado al sueño real — poco a poco y con un especialista.','Trabajo con pensamientos como «si no duermo, mañana todo saldrá mal».'],

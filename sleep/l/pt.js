@@ -77,7 +77,7 @@
   disc:'Isto não é um diagnóstico e não substitui a consulta médica. A análise foi preparada pelo sistema VIA-L segundo as regras da TCC-I.',
   dl:'Baixar a análise', again:'Fazer de novo', mine:'Minha análise de ',
   nextH:'E agora',
-  appT:'O app VIA-L', appP:'A seção “Sono”: diário do sono, ritual antes de dormir e ajuda quando você não consegue dormir à noite. Os 3 primeiros dias são grátis.',
+  appT:'O app VIA-L', appP:'A seção “Sono”: diário do sono, ritual antes de dormir e ajuda quando você não consegue dormir à noite. Os 3 primeiros dias são grátis.', appPm:'A seção “Sono”: diário do sono, ritual antes de dormir e ajuda quando você não consegue dormir à noite.',
   mH:'O que é a TCC-I',
   mP:['A TCC-I não é um comprimido nem “higiene do sono”. São algumas semanas de trabalho com o que mantém a insônia: horário irregular para levantar, horas na cama sem dormir, pensamentos ansiosos sobre o sono.','A diretriz europeia de insônia de 2023 e a American Academy of Sleep Medicine (2021) apontam a TCC-I como primeiro tratamento para a insônia crônica — antes dos remédios para dormir.'],
   mL:['Diário do sono — para ver a realidade, não só a sensação.','Horário fixo para levantar — a âncora do relógio interno.','A cama só para dormir: não ficar horas sem dormir nela.','Tempo na cama ajustado ao sono real — aos poucos e com um especialista.','Trabalho com pensamentos como “se eu não dormir, amanhã está tudo perdido”.'],

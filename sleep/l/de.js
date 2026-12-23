@@ -77,7 +77,7 @@
   disc:'Das ist keine Diagnose und ersetzt keinen Arztbesuch. Den Check hat das VIA-L-System nach den Regeln der KVT-I erstellt.',
   dl:'Check herunterladen', again:'Noch einmal machen', mine:'Mein Check vom ',
   nextH:'Wie geht es weiter',
-  appT:'Die VIA-L-App', appP:'Der Bereich „Schlaf“: Schlaftagebuch, Abendritual und Hilfe, wenn du nachts nicht schlafen kannst. Die ersten 3 Tage sind kostenlos.',
+  appT:'Die VIA-L-App', appP:'Der Bereich „Schlaf“: Schlaftagebuch, Abendritual und Hilfe, wenn du nachts nicht schlafen kannst. Die ersten 3 Tage sind kostenlos.', appPm:'Der Bereich „Schlaf“: Schlaftagebuch, Abendritual und Hilfe, wenn du nachts nicht schlafen kannst.',
   mH:'Was ist KVT-I',
   mP:['KVT-I ist keine Tablette und keine „Schlafhygiene“. Es sind einige Wochen Arbeit an dem, was die Schlaflosigkeit aufrechterhält: unregelmäßiges Aufstehen, Stunden wach im Bett, ängstliche Gedanken über den Schlaf.','Die europäische Insomnie-Leitlinie von 2023 und die American Academy of Sleep Medicine (2021) nennen KVT-I die erste Wahl bei chronischer Schlaflosigkeit — noch vor Schlafmitteln.'],
   mL:['Ein Schlaftagebuch — um das echte Bild zu sehen, nicht nur das Gefühl.','Eine feste Aufstehzeit — der Anker für die innere Uhr.','Das Bett nur zum Schlafen: nicht stundenlang wach liegen.','Zeit im Bett passend zum tatsächlichen Schlaf — schrittweise und mit einer Fachperson.','Arbeit mit Gedanken wie „Wenn ich nicht schlafe, ist morgen alles verloren“.'],

@@ -77,7 +77,7 @@
   disc:'Ce n’est pas un diagnostic ni un substitut à une consultation médicale. Le bilan a été établi par le système VIA-L selon les règles de la TCC-I.',
   dl:'Télécharger le bilan', again:'Recommencer', mine:'Mon bilan du ',
   nextH:'Et ensuite',
-  appT:'L’application VIA-L', appP:'La rubrique « Sommeil » : agenda du sommeil, rituel du coucher et aide quand tu ne dors pas la nuit. Les 3 premiers jours sont gratuits.',
+  appT:'L’application VIA-L', appP:'La rubrique « Sommeil » : agenda du sommeil, rituel du coucher et aide quand tu ne dors pas la nuit. Les 3 premiers jours sont gratuits.', appPm:'La rubrique « Sommeil » : agenda du sommeil, rituel du coucher et aide quand tu ne dors pas la nuit.',
   mH:'Qu’est-ce que la TCC-I',
   mP:['La TCC-I n’est ni un médicament ni de « l’hygiène du sommeil ». Ce sont plusieurs semaines de travail sur ce qui entretient l’insomnie : un lever irrégulier, des heures sans dormir au lit, des pensées anxieuses sur le sommeil.','La recommandation européenne sur l’insomnie de 2023 et l’American Academy of Sleep Medicine (2021) font de la TCC-I le traitement de première intention de l’insomnie chronique — avant les somnifères.'],
   mL:['Un agenda du sommeil — pour voir la réalité, pas seulement les impressions.','Une heure de lever fixe — l’ancre de l’horloge interne.','Le lit, seulement pour dormir : ne pas y rester des heures sans dormir.','Le temps au lit ajusté au sommeil réel — progressivement et avec un spécialiste.','Le travail sur des pensées comme « si je ne dors pas, demain tout est fichu ».'],

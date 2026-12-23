@@ -77,7 +77,7 @@
   disc:'To nie diagnoza i nie zastępuje wizyty u lekarza. Analizę przygotował system VIA-L według zasad CBT-I.',
   dl:'Pobierz analizę', again:'Zrób jeszcze raz', mine:'Moja analiza z ',
   nextH:'Co dalej',
-  appT:'Aplikacja VIA-L', appP:'Sekcja „Sen”: dzienniczek snu, rytuał przed snem i pomoc, gdy nie możesz spać w nocy. Pierwsze 3 dni — bezpłatnie.',
+  appT:'Aplikacja VIA-L', appP:'Sekcja „Sen”: dzienniczek snu, rytuał przed snem i pomoc, gdy nie możesz spać w nocy. Pierwsze 3 dni — bezpłatnie.', appPm:'Sekcja „Sen”: dzienniczek snu, rytuał przed snem i pomoc, gdy nie możesz spać w nocy.',
   mH:'Czym jest CBT-I',
   mP:['CBT-I to nie tabletka i nie „higiena snu”. To kilka tygodni pracy z tym, co podtrzymuje bezsenność: nieregularne wstawanie, godziny bez snu w łóżku, lękowe myśli o śnie.','Europejskie wytyczne dotyczące bezsenności z 2023 roku i Amerykańska Akademia Medycyny Snu (2021) wskazują CBT-I jako metodę pierwszego wyboru w przewlekłej bezsenności — przed lekami nasennymi.'],
   mL:['Dzienniczek snu — żeby widzieć prawdziwy obraz, a nie odczucia.','Stała pora wstawania — kotwica dla wewnętrznego zegara.','Łóżko tylko do snu: nie leżeć godzinami bez snu.','Czas w łóżku dopasowany do rzeczywistego snu — stopniowo i ze specjalistą.','Praca z myślami w rodzaju „jeśli się nie wyśpię — jutro wszystko przepadnie”.'],

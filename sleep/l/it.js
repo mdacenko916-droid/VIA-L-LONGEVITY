@@ -77,7 +77,7 @@
   disc:'Non è una diagnosi e non sostituisce la visita medica. L’analisi è stata preparata dal sistema VIA-L secondo le regole della CBT-I.',
   dl:'Scarica l’analisi', again:'Rifalla', mine:'La mia analisi del ',
   nextH:'E adesso',
-  appT:'L’app VIA-L', appP:'La sezione «Sonno»: diario del sonno, rituale della sera e aiuto quando di notte non riesci a dormire. I primi 3 giorni sono gratis.',
+  appT:'L’app VIA-L', appP:'La sezione «Sonno»: diario del sonno, rituale della sera e aiuto quando di notte non riesci a dormire. I primi 3 giorni sono gratis.', appPm:'La sezione «Sonno»: diario del sonno, rituale della sera e aiuto quando di notte non riesci a dormire.',
   mH:'Che cos’è la CBT-I',
   mP:['La CBT-I non è una pillola e non è «igiene del sonno». Sono alcune settimane di lavoro su ciò che mantiene l’insonnia: sveglia irregolare, ore a letto senza dormire, pensieri ansiosi sul sonno.','La linea guida europea sull’insonnia del 2023 e l’American Academy of Sleep Medicine (2021) indicano la CBT-I come trattamento di prima scelta per l’insonnia cronica — prima dei sonniferi.'],
   mL:['Il diario del sonno — per vedere la situazione reale, non solo le sensazioni.','Un orario di sveglia fisso — l’àncora dell’orologio interno.','Il letto solo per dormire: non restarci per ore senza dormire.','Il tempo a letto adattato al sonno reale — gradualmente e con uno specialista.','Il lavoro sui pensieri come «se non dormo, domani è tutto rovinato».'],

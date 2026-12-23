@@ -77,7 +77,7 @@
   disc:'This is not a diagnosis and not a replacement for a doctor’s visit. The check was put together by the VIA-L system following CBT-I rules.',
   dl:'Download the check', again:'Take it again', mine:'My check from ',
   nextH:'What’s next',
-  appT:'The VIA-L app', appP:'The “Sleep” section: a sleep diary, a bedtime ritual and help when you can’t sleep at night. The first 3 days are free.',
+  appT:'The VIA-L app', appP:'The “Sleep” section: a sleep diary, a bedtime ritual and help when you can’t sleep at night. The first 3 days are free.', appPm:'The “Sleep” section: a sleep diary, a bedtime ritual and help when you can’t sleep at night.',
   mH:'What CBT-I is',
   mP:['CBT-I is not a pill and not “sleep hygiene”. It’s several weeks of working on what keeps insomnia going: an irregular wake-up time, hours awake in bed, anxious thoughts about sleep.','The 2023 European insomnia guideline and the American Academy of Sleep Medicine (2021) name CBT-I the first-line treatment for chronic insomnia — ahead of sleeping pills.'],
   mL:['A sleep diary — to see the real picture, not just how it feels.','A fixed wake-up time — the anchor for your body clock.','Bed is only for sleep: no lying awake for hours.','Time in bed matched to real sleep — gradually and with a specialist.','Working with thoughts like “if I don’t sleep, tomorrow is ruined”.'],
