@@ -111,6 +111,26 @@
     d_hf: {ru:'Будили ли ночью приливы или пот?',uk:'Чи будили вночі припливи або піт?',en:'Did hot flashes or night sweats wake you?',es:'¿Te despertaron sofocos o sudores nocturnos?',de:'Haben dich Hitzewallungen oder Nachtschweiß geweckt?',pt:'Ondas de calor ou suores noturnos acordaram você?',fr:'Des bouffées de chaleur ou des sueurs nocturnes vous ont-elles réveillée ?',pl:'Czy budziły cię uderzenia gorąca lub nocne poty?',it:'Vampate o sudorazioni notturne ti hanno svegliata?',he:'גלי חום או הזעות לילה העירו אתכם?',ja:'ほてりや寝汗で目が覚めましたか？',ko:'안면홍조나 식은땀 때문에 깼나요?'},
     yn_no: {ru:'Нет',uk:'Ні',en:'No',es:'No',de:'Nein',pt:'Não',fr:'Non',pl:'Nie',it:'No',he:'לא',ja:'いいえ',ko:'아니요'},
     yn_yes: {ru:'Да',uk:'Так',en:'Yes',es:'Sí',de:'Ja',pt:'Sim',fr:'Oui',pl:'Tak',it:'Sì',he:'כן',ja:'はい',ko:'네'},
+    // 2026-12-23: своя месячная проверка сна (5 вопросов, 0–4, сумма 0–20, меньше — лучше). НЕ ISI и не Эпворт (они под лицензией Mapi) — без порогов и диагнозов
+    mc_lbl: {ru:'Проверка сна раз в месяц',uk:'Перевірка сну раз на місяць',en:'Monthly sleep check',es:'Revisión mensual del sueño',de:'Monatlicher Schlaf-Check',pt:'Verificação mensal do sono',fr:'Bilan mensuel du sommeil',pl:'Comiesięczne sprawdzenie snu',it:'Controllo mensile del sonno',he:'בדיקת שינה חודשית',ja:'月1回の睡眠チェック',ko:'월 1회 수면 점검'},
+    mc_due: {ru:'Пять вопросов о сне за последние две недели — меньше минуты. По ним видно, как меняется сон от месяца к месяцу.',uk:'П’ять запитань про сон за останні два тижні — менше хвилини. За ними видно, як змінюється сон від місяця до місяця.',en:'Five questions about your sleep over the last two weeks — under a minute. They show how your sleep changes from month to month.',es:'Cinco preguntas sobre tu sueño en las dos últimas semanas — menos de un minuto. Muestran cómo cambia tu sueño de un mes a otro.',de:'Fünf Fragen zu deinem Schlaf in den letzten zwei Wochen — unter einer Minute. Sie zeigen, wie sich dein Schlaf von Monat zu Monat verändert.',pt:'Cinco perguntas sobre o seu sono nas últimas duas semanas — menos de um minuto. Mostram como o sono muda de um mês para o outro.',fr:'Cinq questions sur votre sommeil des deux dernières semaines — moins d’une minute. Elles montrent comment votre sommeil évolue d’un mois à l’autre.',pl:'Pięć pytań o twój sen z ostatnich dwóch tygodni — mniej niż minuta. Pokazują, jak sen zmienia się z miesiąca na miesiąc.',it:'Cinque domande sul tuo sonno nelle ultime due settimane — meno di un minuto. Mostrano come cambia il sonno da un mese all’altro.',he:'חמש שאלות על השינה בשבועיים האחרונים — פחות מדקה. הן מראות איך השינה משתנה מחודש לחודש.',ja:'過去2週間の睡眠についての5つの質問 — 1分もかかりません。月ごとの睡眠の変化がわかります。',ko:'최근 2주간 수면에 관한 질문 5개 — 1분이 채 안 걸려요. 달마다 수면이 어떻게 달라지는지 보여줘요.'},
+    mc_btn: {ru:'Ответить',uk:'Відповісти',en:'Answer',es:'Responder',de:'Antworten',pt:'Responder',fr:'Répondre',pl:'Odpowiedz',it:'Rispondi',he:'לענות',ja:'回答する',ko:'답하기'},
+    mc_per: {ru:'За последние две недели:',uk:'За останні два тижні:',en:'Over the last two weeks:',es:'En las dos últimas semanas:',de:'In den letzten zwei Wochen:',pt:'Nas últimas duas semanas:',fr:'Ces deux dernières semaines :',pl:'W ostatnich dwóch tygodniach:',it:'Nelle ultime due settimane:',he:'בשבועיים האחרונים:',ja:'過去2週間:',ko:'최근 2주 동안:'},
+    mc_q1: {ru:'Мне трудно уснуть',uk:'Мені важко заснути',en:'I find it hard to fall asleep',es:'Me cuesta dormirme',de:'Ich kann schwer einschlafen',pt:'Tenho dificuldade em adormecer',fr:'J’ai du mal à m’endormir',pl:'Trudno mi zasnąć',it:'Faccio fatica ad addormentarmi',he:'קשה לי להירדם',ja:'寝つきが悪い',ko:'잠들기가 어렵다'},
+    mc_q2: {ru:'Я просыпаюсь ночью или слишком рано и долго не могу снова заснуть',uk:'Я прокидаюся вночі або занадто рано і довго не можу знову заснути',en:'I wake up at night or too early and struggle to get back to sleep',es:'Me despierto de noche o demasiado temprano y me cuesta volver a dormirme',de:'Ich wache nachts oder zu früh auf und schlafe nur schwer wieder ein',pt:'Acordo à noite ou cedo demais e custa-me voltar a dormir',fr:'Je me réveille la nuit ou trop tôt et j’ai du mal à me rendormir',pl:'Budzę się w nocy lub za wcześnie i trudno mi znów zasnąć',it:'Mi sveglio di notte o troppo presto e fatico a riaddormentarmi',he:'אני מתעורר/ת בלילה או מוקדם מדי ומתקשה להירדם שוב',ja:'夜中や早朝に目が覚めて、なかなか再び眠れない',ko:'밤중이나 너무 이른 시간에 깨서 다시 잠들기 어렵다'},
+    mc_q3: {ru:'Из-за сна мне хуже днём: усталость, внимание, настроение',uk:'Через сон мені гірше вдень: втома, увага, настрій',en:'My sleep makes my days harder: tiredness, focus, mood',es:'Por el sueño, mis días son más difíciles: cansancio, atención, ánimo',de:'Wegen des Schlafs sind meine Tage schwerer: Müdigkeit, Konzentration, Stimmung',pt:'Por causa do sono, os meus dias são mais difíceis: cansaço, atenção, humor',fr:'À cause du sommeil, mes journées sont plus difficiles : fatigue, attention, humeur',pl:'Przez sen w ciągu dnia jest mi gorzej: zmęczenie, skupienie, nastrój',it:'A causa del sonno le mie giornate sono più difficili: stanchezza, attenzione, umore',he:'בגלל השינה הימים שלי קשים יותר: עייפות, ריכוז, מצב רוח',ja:'睡眠のせいで日中がつらい（疲れ、集中力、気分）',ko:'수면 때문에 낮이 더 힘들다: 피로, 집중력, 기분'},
+    mc_q4: {ru:'Я переживаю из-за своего сна',uk:'Я хвилююся через свій сон',en:'I worry about my sleep',es:'Me preocupa mi sueño',de:'Ich mache mir Sorgen um meinen Schlaf',pt:'Preocupo-me com o meu sono',fr:'Mon sommeil m’inquiète',pl:'Martwię się swoim snem',it:'Mi preoccupo per il mio sonno',he:'אני דואג/ת בגלל השינה שלי',ja:'自分の睡眠が心配だ',ko:'내 수면이 걱정된다'},
+    mc_q5: {ru:'Меня клонит в сон днём, даже когда я не собираюсь спать',uk:'Мене хилить у сон удень, навіть коли я не збираюся спати',en:'I feel sleepy during the day, even when I don’t mean to sleep',es:'Tengo sueño durante el día, incluso sin querer dormir',de:'Ich bin tagsüber schläfrig, auch wenn ich nicht schlafen will',pt:'Sinto sono durante o dia, mesmo sem querer dormir',fr:'J’ai sommeil dans la journée, même sans vouloir dormir',pl:'W ciągu dnia chce mi się spać, nawet gdy nie zamierzam',it:'Ho sonno durante il giorno, anche quando non intendo dormire',he:'אני מנומנם/ת במהלך היום, גם כשאין לי כוונה לישון',ja:'眠るつもりがなくても、日中に眠気がある',ko:'잘 생각이 없는데도 낮에 졸리다'},
+    mc_o0: {ru:'никогда',uk:'ніколи',en:'never',es:'nunca',de:'nie',pt:'nunca',fr:'jamais',pl:'nigdy',it:'mai',he:'אף פעם',ja:'まったくない',ko:'전혀 없음'},
+    mc_o1: {ru:'редко',uk:'рідко',en:'rarely',es:'rara vez',de:'selten',pt:'raramente',fr:'rarement',pl:'rzadko',it:'raramente',he:'לעיתים רחוקות',ja:'まれに',ko:'드물게'},
+    mc_o2: {ru:'иногда',uk:'іноді',en:'sometimes',es:'a veces',de:'manchmal',pt:'às vezes',fr:'parfois',pl:'czasem',it:'a volte',he:'לפעמים',ja:'ときどき',ko:'가끔'},
+    mc_o3: {ru:'часто',uk:'часто',en:'often',es:'a menudo',de:'oft',pt:'muitas vezes',fr:'souvent',pl:'często',it:'spesso',he:'לעיתים קרובות',ja:'よくある',ko:'자주'},
+    mc_o4: {ru:'почти всегда',uk:'майже завжди',en:'almost always',es:'casi siempre',de:'fast immer',pt:'quase sempre',fr:'presque toujours',pl:'prawie zawsze',it:'quasi sempre',he:'כמעט תמיד',ja:'ほぼいつも',ko:'거의 항상'},
+    mc_save: {ru:'Сохранить',uk:'Зберегти',en:'Save',es:'Guardar',de:'Speichern',pt:'Guardar',fr:'Enregistrer',pl:'Zapisz',it:'Salva',he:'שמירה',ja:'保存',ko:'저장'},
+    mc_need: {ru:'Ответьте на все пять вопросов',uk:'Дайте відповідь на всі п’ять запитань',en:'Please answer all five questions',es:'Responde las cinco preguntas',de:'Bitte beantworte alle fünf Fragen',pt:'Responda às cinco perguntas',fr:'Répondez aux cinq questions',pl:'Odpowiedz na wszystkie pięć pytań',it:'Rispondi a tutte e cinque le domande',he:'נא לענות על כל חמש השאלות',ja:'5つすべてに回答してください',ko:'다섯 질문 모두에 답해 주세요'},
+    mc_last: {ru:'Последняя проверка {d}: {n} из 20',uk:'Остання перевірка {d}: {n} з 20',en:'Last check {d}: {n} of 20',es:'Última revisión {d}: {n} de 20',de:'Letzter Check {d}: {n} von 20',pt:'Última verificação {d}: {n} de 20',fr:'Dernier bilan {d} : {n} sur 20',pl:'Ostatnie sprawdzenie {d}: {n} z 20',it:'Ultimo controllo {d}: {n} su 20',he:'בדיקה אחרונה {d}: {n} מתוך 20',ja:'最新のチェック {d}: 20点中{n}点',ko:'최근 점검 {d}: 20점 중 {n}점'},
+    mc_prev: {ru:'в прошлый раз {n}',uk:'минулого разу {n}',en:'last time {n}',es:'la vez anterior {n}',de:'letztes Mal {n}',pt:'da última vez {n}',fr:'la fois précédente {n}',pl:'poprzednio {n}',it:'la volta scorsa {n}',he:'בפעם הקודמת {n}',ja:'その前 {n}',ko:'그 전 {n}'},
+    mc_hint: {ru:'Меньше — лучше. Это ваш личный ориентир, не диагноз.',uk:'Менше — краще. Це ваш особистий орієнтир, не діагноз.',en:'Lower is better. It’s your personal reference point, not a diagnosis.',es:'Menos es mejor. Es tu referencia personal, no un diagnóstico.',de:'Weniger ist besser. Das ist dein persönlicher Richtwert, keine Diagnose.',pt:'Menos é melhor. É a sua referência pessoal, não um diagnóstico.',fr:'Moins, c’est mieux. C’est votre repère personnel, pas un diagnostic.',pl:'Mniej znaczy lepiej. To twój osobisty punkt odniesienia, nie diagnoza.',it:'Meno è meglio. È il tuo riferimento personale, non una diagnosi.',he:'פחות זה טוב יותר. זו נקודת ייחוס אישית, לא אבחנה.',ja:'低いほど良好。あなた自身の目安で、診断ではありません。',ko:'낮을수록 좋아요. 개인 기준점일 뿐, 진단이 아니에요.'},
     // красные флаги
     f_apnea: {ru:'Храп и замеченные паузы дыхания — повод показать сон врачу-сомнологу: так проверяют апноэ. Пока не проверили — не сокращайте время в постели.',
               uk:'Хропіння і помічені паузи дихання — привід показати сон лікарю-сомнологу: так перевіряють апное. Поки не перевірили — не скорочуйте час у ліжку.',
@@ -274,7 +294,8 @@
     var r = rec(), f = flagsNow(r);
     try { put(KEY_FLAGS, { day: (typeof _dayKey === 'function' ? _dayKey() : ''), ts: Date.now(), f: f }); } catch (e) {}
     return { on: true, bed: r && r.bed, rise: r && r.rise, lat: r && r.lat, tib: r && r.tib, eff: r && r.eff,
-      nap: r && r.nap, aid: r && r.aid, hf: r && r.hf, flags: f, use: u };
+      nap: r && r.nap, aid: r && r.aid, hf: r && r.hf, flags: f, use: u,
+      mc: mcList().slice(-6).map(function (x) { return { d: x.d, a: x.a }; }) };
   }
 
   // ── эффективность за 7 дней из vialp_daily (поле sl, пишет _saveDaily) ──
@@ -346,9 +367,38 @@
           + '<div class="sl-tx" style="margin-top:4px;">' + esc(t('eff7')) + '</div>'
           + (e ? '<div class="sl-eff"><b>' + e.avg + '%</b> <span>' + esc(t('eff_hint')) + '</span></div>' : '<div class="sl-tx">' + esc(t('eff_none')) + '</div>')
           + flags.filter(function (k) { return S['f_' + k]; }).map(function (k) { return '<div class="sl-flag">⚠️ ' + esc(t('f_' + k)) + '</div>'; }).join('')
+          + mcHtml()
           + '<button type="button" class="sl-off" onclick="vialSleep.toggle(false)">' + esc(t('d_off')) + '</button>'
         : '<div class="sl-tx">' + esc(t('d_tx')) + '</div><button type="button" class="sl-btn" onclick="vialSleep.toggle(true)">' + esc(t('d_on')) + '</button>')
       + '</div>';
+  }
+  // ── месячная проверка сна (2026-12-23) — своя шкала VIA-L, хранится на устройстве, в разбор/кабинет уходят последние 6 ──
+  var KEY_MC = 'vial_sleep_mc', mcOpen = false, mcAns = [], mcErr = false;
+  function mcList() { var a = get(KEY_MC, []); return Array.isArray(a) ? a.filter(function (x) { return x && Array.isArray(x.a) && x.a.length === 5; }) : []; }
+  function mcSum(x) { return x.a.reduce(function (p, c) { return p + c; }, 0); }
+  function mcDate(d) { return /^\d{4}-\d{2}-\d{2}/.test(d || '') ? d.slice(8, 10) + '.' + d.slice(5, 7) : ''; }
+  function mcHtml() {
+    var ls = mcList(), last = ls[ls.length - 1], prev = ls[ls.length - 2];
+    var due = !last || Date.now() - (last.ts || 0) > 28 * 86400000;
+    var h = '<div class="sl-lbl">' + esc(t('mc_lbl')) + '</div>';
+    if (last) h += '<div class="sl-tx">' + esc(t('mc_last').replace('{d}', mcDate(last.d)).replace('{n}', mcSum(last)))
+      + (prev ? ' · ' + esc(t('mc_prev').replace('{n}', mcSum(prev))) : '') + '</div><div class="sl-note">' + esc(t('mc_hint')) + '</div>';
+    if (!due) return h;
+    if (!mcOpen) return h + '<div class="sl-tx">' + esc(t('mc_due')) + '</div><button type="button" class="sl-btn" onclick="vialSleep.mc()">' + esc(t('mc_btn')) + '</button>';
+    h += '<div class="sl-tx" style="margin-top:6px;">' + esc(t('mc_per')) + '</div>';
+    for (var i = 0; i < 5; i++) {
+      h += '<div class="sl-tx" style="margin-top:10px;"><b>' + esc(t('mc_q' + (i + 1))) + '</b></div><div class="sl-pills">';
+      for (var v = 0; v < 5; v++) h += '<button type="button" class="sl-pill' + (mcAns[i] === v ? ' on' : '') + '" onclick="vialSleep.mcSet(' + i + ',' + v + ')">' + esc(t('mc_o' + v)) + '</button>';
+      h += '</div>';
+    }
+    return h + (mcErr ? '<div class="sl-flag">' + esc(t('mc_need')) + '</div>' : '') + '<button type="button" class="sl-btn sl-main" onclick="vialSleep.mcSave()">' + esc(t('mc_save')) + '</button>';
+  }
+  function mc() { mcOpen = true; mcAns = []; mcErr = false; card(); }
+  function mcSet(i, v) { mcAns[i] = v; card(); }
+  function mcSave() {
+    for (var i = 0; i < 5; i++) if (typeof mcAns[i] !== 'number') { mcErr = true; card(); return; }
+    var ls = mcList(); ls.push({ d: dayKey(), ts: Date.now(), a: mcAns.slice(0, 5) }); put(KEY_MC, ls.slice(-24));
+    mcOpen = false; mcAns = []; mcErr = false; card();
   }
   // ── (i) и «Читать о сне» (2026-11-11) ──
   // Статьи — раздел «Основ» «Всё о сне» (articles.js; лекция — только у женщины, 5 статей КПТ-И без рода); исследования — тема «Сон»
@@ -420,16 +470,16 @@
   (function () { function add(a) { (Array.isArray(a) ? a : []).forEach(function (x) { if (/^[a-z]{2}$/.test(x) && REC_LANGS.indexOf(x) < 0) REC_LANGS.push(x); }); }
     try { add(JSON.parse(localStorage.getItem('vial_sleep_langs') || '[]')); } catch (e) {}
     try { fetch('https://interpreter.viaelcom.workers.dev/media/sleep/' + 'langs.json', { cache: 'no-cache' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (a) { if (!Array.isArray(a)) return; try { localStorage.setItem('vial_sleep_langs', JSON.stringify(a)); } catch (e) {} add(a); }).catch(function () {}); } catch (e) {} })();
-  var rec = null, recOff = false, recQ = [];   // recQ — обязательные фразы, ждущие конца текущей записи
+  var recA = null, recOff = false, recQ = [];   // recQ — обязательные фразы, ждущие конца текущей записи
   function fnv(s) { var h = 0x811c9dc5; for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return ('0000000' + h.toString(16)).slice(-8); }
   function recOn() { return !recOff && REC_LANGS.indexOf(L()) >= 0; }
-  function busy() { return !!(rec && !rec.paused && !rec.ended); }
-  function recStop() { var a = rec; rec = null; if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} } }
+  function busy() { return !!(recA && !recA.paused && !recA.ended); }
+  function recStop() { var a = recA; recA = null; if (a) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch (e) {} } }
   function sayRec(text) {
-    recStop(); var my = run, a = new Audio(REC_BASE + L() + '/' + fnv(text) + '.m4a'); a.setAttribute('playsinline', ''); rec = a;
-    var fb = function () { if (rec !== a || my !== run) return; rec = null; recOff = true; sayTts(text); };
+    recStop(); var my = run, a = new Audio(REC_BASE + L() + '/' + fnv(text) + '.m4a'); a.setAttribute('playsinline', ''); recA = a;
+    var fb = function () { if (recA !== a || my !== run) return; recA = null; recOff = true; sayTts(text); };
     a.addEventListener('error', fb);
-    a.addEventListener('ended', function () { if (rec === a && my === run && recQ.length) sayRec(recQ.shift()); });
+    a.addEventListener('ended', function () { if (recA === a && my === run && recQ.length) sayRec(recQ.shift()); });
     var pr = a.play(); if (pr && pr.catch) pr.catch(fb);
   }
   function say(text) {
@@ -850,6 +900,7 @@
 
   window.vialSleep = {
     on: on, toggle: toggle, card: card, rec: rec, payload: payload, relang: relang,
+    mc: mc, mcSet: mcSet, mcSave: mcSave,
     set: function (k, v) { setSet(k, v); card(); },
     own: own, pick: pick, remind: remind, ritual: ritual, awake: awake, stop: function () { stop(false); },
     worry: worry, worrySave: worrySave, mountDiary: mountDiary, info: info, read: read, open: open, goCard: goCard, stats: stats, label: function (k) { return t(k); },

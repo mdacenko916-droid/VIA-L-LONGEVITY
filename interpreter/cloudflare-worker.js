@@ -10020,6 +10020,13 @@ function buildUserMessage(data, lang, tier) {
         if (sd.nap === 'short') p.push('днём спали до 30 мин'); else if (sd.nap === 'long') p.push('днём спали больше 30 мин'); else if (sd.nap === 'no') p.push('днём не спали');
         if (sd.aid === true) p.push('принимали средство для сна (снотворное/мелатонин)');
         if (sd.hf === true) p.push('ночью будили приливы/пот');
+        // Месячная самопроверка (своя шкала приложения, 5 вопросов 0–4) — в разбор только в первые 2 дня после неё.
+        var mcs = Array.isArray(sd.mc) ? sd.mc.filter(function(x){ return x && /^\d{4}-\d{2}-\d{2}$/.test(String(x.d)) && Array.isArray(x.a) && x.a.length === 5; }) : [];
+        var mcL = mcs[mcs.length - 1], mcP = mcs[mcs.length - 2], mcS = function(x){ return x.a.reduce(function(q, c){ return q + (Math.max(0, Math.min(4, Number(c) || 0))); }, 0); };
+        var mcTx = (mcL && (Date.now() - Date.parse(mcL.d)) < 3 * 86400000)
+          ? 'Месячная самопроверка сна (своя шкала приложения: 5 вопросов за 2 недели — засыпание, ночные/ранние пробуждения, влияние на день, тревога о сне, дневная сонливость; 0–20, меньше — лучше): ' + mcS(mcL) + (mcP ? ' (в прошлый раз ' + mcS(mcP) + ')' : '')
+            + '. Это НЕ ISI и не шкала Эпворта: не называй пороги, «норму» и диагнозы; если стало лучше — отметь, если хуже — спокойно, без тревоги.\n'
+          : '';
         var fl = Array.isArray(sd.flags) ? sd.flags.filter(function(k){ return FL[k]; }).map(function(k){ return FL[k]; }) : [];
         return 'Дневник сна (клиент работает над сном по принципам КПТ-І): ' + (p.length ? p.join(', ') : 'сегодня не заполнен')
           + (fl.length ? ' | Флаги: ' + fl.join('; ') : '') + '. '
@@ -10028,7 +10035,7 @@ function buildUserMessage(data, lang, tier) {
           + (sd.nap === 'long' ? ' Долгий дневной сон (больше 30 мин) снижает «давление сна» к вечеру — мягко предложи короткий сон до 20–30 мин и не позже середины дня.' : '')
           + (sd.aid === true ? ' Средство для сна: НЕ советуй отменять, менять или подбирать дозу — это решают с врачом; можно сказать, что привычки сна работают и вместе с ним.' : '')
           + (sd.hf === true ? ' Пробуждения от приливов: свяжи с прохладной спальней, слоями одежды/одеяла и «не лежать без сна»; если приливы будят часто — повод обсудить с врачом.' : '')
-          + '\n'
+          + '\n' + mcTx
           + (useTx ? useTx + '\n' : '');
       })(data.sleep_diary)
     + 'Энергия: ' + SK('energy', enNorm || (energyVal + '/10')) + ' | Тревога: ' + SK('anxiety', anxietyVal + '/10') + ' | Настроение: ' + SK('mood', _V(data.mood)) + ' | Раздражительность: ' + SK('irritability', _V(data.irritability)) + '\n'
@@ -10744,6 +10751,18 @@ async function cabinetIngestIpAnalysis(env, code, data, analysisText, lang, docr
       aid: _sd.aid === true ? 1 : (_sd.aid === false ? 0 : null),
       hf: _sd.hf === true ? 1 : (_sd.hf === false ? 0 : null),
     };
+  }
+  // Месячная самопроверка сна → d.slmc (история по датам, кап 24) для кабинета.
+  if(_sd && typeof _sd === 'object' && Array.isArray(_sd.mc)){
+    if(!Array.isArray(d.slmc)) d.slmc = [];
+    _sd.mc.forEach(x => {
+      if(!x || !/^\d{4}-\d{2}-\d{2}$/.test(String(x.d)) || !Array.isArray(x.a) || x.a.length !== 5) return;
+      const a = x.a.map(v => Math.max(0, Math.min(4, parseInt(v, 10) || 0)));
+      const i = d.slmc.findIndex(y => y.d === x.d);
+      if(i >= 0) d.slmc[i] = { d: x.d, a }; else d.slmc.push({ d: x.d, a });
+    });
+    d.slmc.sort((p, q) => p.d.localeCompare(q.d));
+    if(d.slmc.length > 24) d.slmc = d.slmc.slice(-24);
   }
   const _di = d.dyn.findIndex(x => x.date === today);
   if(_di >= 0) d.dyn[_di] = dynEntry; else d.dyn.push(dynEntry);
