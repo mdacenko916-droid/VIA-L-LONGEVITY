@@ -4798,7 +4798,8 @@ async function handleCheckEvent(request, env, corsHeaders) {
   if (!ev || !env.DB) return jsonResponse({ ok: false }, corsHeaders, 400);
   // роботы, которые сами себя называют (превью ссылок Meta/Telegram/WhatsApp, безголовые браузеры) — не считаем
   if (/bot|crawl|spider|facebookexternalhit|meta-external|facebookcatalog|headless|preview|lighthouse|whatsapp|slurp|python|curl|wget/i.test(request.headers.get('User-Agent') || '')) return jsonResponse({ ok: true, skip: 1 }, corsHeaders);
-  const lang = ['uk', 'ru', 'en', 'es'].includes(body.lang) ? body.lang : '';
+  // 12 языков приложения: /sleep/ с 2026-12-23 открыт на всех (переводы sleep/l/*.js)
+  const lang = ['uk', 'ru', 'en', 'es', 'de', 'fr', 'it', 'pt', 'pl', 'he', 'ja', 'ko'].includes(body.lang) ? body.lang : '';
   const src = String(body.src || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
   const day = new Date().toISOString().slice(0, 10);
   const ip = request.headers.get('CF-Connecting-IP') || 'x';

@@ -10,7 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <!-- «Безкоштовний розбір сну VIA-L» (2026-12-23, владелец): страница-продукт про КПТ-І + бесплатный разбор сна.
-     Женщины — /sleep/, мужчины — /sleep/?m (тёмная подача ADAM-L). Языки uk/ru (фокус IG + TG UA).
+     Женщины — /sleep/, мужчины — /sleep/?m (тёмная подача ADAM-L). Языки: uk/ru в этом файле (Марина, клуб, гайд); с 2026-12-23 ещё 10 языков приложения — sleep/l/XX.js
+     (en es de fr it pt pl he ja ko; иврит — dir=rtl): там «Що далі» = только приложение (женщинам), без Марины и клуба.
+     Язык: ?lang= → vial_sleep_lang → selectedLang (uk/ru/en/es) → телефон (?fb=uk|ru для соцсетей) → en.
      Результат собирают ПРАВИЛА В КОДЕ (без ИИ): тип проблемы, ориентировочная эффективность сна, три первых шага.
      На сервер уходят только события воронки (/check-event, src = sleep / sleepm [+ -метка]); ответы — только на телефоне.
      Факты о методе — из «КПТ-И — метод для Марины.md» (✔ сверены): Европейская рекомендация 2023 (уровень A), AASM 2021.
@@ -38,6 +40,14 @@
   .lsw .langs{display:none;position:absolute;top:calc(100% + 6px);right:0;background:var(--cream);border:1px solid var(--gold-pale);border-radius:12px;overflow:hidden;min-width:170px;box-shadow:0 8px 24px rgba(90,70,40,.18);z-index:50;flex-direction:column}
   .lsw.open .langs{display:flex}
   .lsw .langs button{display:block;width:100%;text-align:left;border:none;background:transparent;padding:12px 16px;font:500 16px 'DM Sans',sans-serif;color:var(--text-mid);cursor:pointer}
+  .lsw .langs{max-height:70vh;overflow-y:auto}
+  html[dir=rtl] .lsw .langs{right:auto;left:0}
+  html[dir=rtl] .lsw .langs button,html[dir=rtl] .opt{text-align:right}
+  html[dir=rtl] .get li{padding-left:0;padding-right:26px}
+  html[dir=rtl] .get li::before{left:auto;right:2px}
+  html[dir=rtl] .report ul,html[dir=rtl] .info ul,html[dir=rtl] .report ol{padding-left:0;padding-right:22px}
+  html[dir=rtl] .eff b{unicode-bidi:isolate;direction:ltr}
+  html[dir=rtl] #mine{margin-left:0!important;margin-right:8px}
   .lsw .langs button.on{background:var(--cream-dk);color:var(--gold);font-weight:600}
   .progress{height:3px;background:var(--cream-md)}
   .progress i{display:block;height:100%;width:0;background:var(--gold-pale);transition:width .35s}
@@ -131,7 +141,7 @@
 <header>
   <div class="bar">
     <a class="logo" id="logo" href="/">VIA-L</a>
-    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button></div></div>
+    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="es">🇪🇸 Español</button><button data-l="de">🇩🇪 Deutsch</button><button data-l="fr">🇫🇷 Français</button><button data-l="it">🇮🇹 Italiano</button><button data-l="pt">🇵🇹 Português</button><button data-l="pl">🇵🇱 Polski</button><button data-l="he">🇮🇱 עברית</button><button data-l="ja">🇯🇵 日本語</button><button data-l="ko">🇰🇷 한국어</button></div></div>
   </div>
   <div class="progress"><i id="prog"></i></div>
 </header>
@@ -345,10 +355,24 @@ ru:{
 
 var STEPS=[['since'],['nights'],['kind',1],['bed'],['rise'],['hours'],['habits',1,'none'],['mind'],['body',1,'none'],['evening',1,'none'],['aid'],['day']];
 var SAFE_AT=3, TOTAL=STEPS.length+1;
+// 12 языков приложения. uk/ru — тексты в этом файле; остальные — /sleep/l/XX.js (грузятся по выбору).
+// Свой ключ vial_sleep_lang: сайт VIA-L (4 языка) читает selectedLang — 'de' туда писать нельзя.
+var LANGS=['uk','ru','en','es','de','fr','it','pt','pl','he','ja','ko'];
+var MARINA=function(){ return lang==='uk'||lang==='ru'; }; // Марина, гайд, клуб — только uk/ru; остальным — приложение
 var lang=(function(){
-  try{ var s=localStorage.getItem('selectedLang'); if(s==='uk'||s==='ru') return s; }catch(e){}
-  var n=(navigator.language||'').slice(0,2).toLowerCase(); return n==='ru'?'ru':'uk';
+  function ok(x){ return LANGS.indexOf(x)>=0; }
+  var q=QS&&QS.get('lang'); if(ok(q)) return q;
+  try{ var s=localStorage.getItem('vial_sleep_lang'); if(ok(s)) return s; s=localStorage.getItem('selectedLang'); if(s==='uk'||s==='ru'||s==='en'||s==='es') return s; }catch(e){}
+  var n=(navigator.language||'').slice(0,2).toLowerCase(); if(n==='ua') n='uk'; if(n==='iw') n='he';
+  // fb=uk|ru — язык для ссылок из соцсетей (как /check/): телефон не на uk/ru → fb
+  var fb=QS&&QS.get('fb'); if(n!=='uk'&&n!=='ru'&&(fb==='uk'||fb==='ru')) return fb;
+  return ok(n)?n:'en';
 })();
+function need(l,cb){ if(T[l]) return cb();
+  var sc=document.createElement('script'); sc.src='/sleep/l/'+l+'.js?v=1';
+  sc.onload=function(){ var x=window.SLEEP_T&&window.SLEEP_T[l]; if(x) T[l]=x; else lang='en'; if(!T[lang]) lang='uk'; cb(); };
+  sc.onerror=function(){ lang='uk'; cb(); };
+  document.head.appendChild(sc); }
 var A={}, step=-1, report=null;
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
@@ -375,7 +399,7 @@ function ev(name){ if(EVSENT[name]) return; EVSENT[name]=1;
     if(navigator.sendBeacon) navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})); else fetch(u,{method:'POST',body:b,keepalive:true}); }catch(e){} }
 whenHuman(function(){ ev('open'); });
 
-var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU']};
+var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU'],en:['🇬🇧','EN'],es:['🇪🇸','ES'],de:['🇩🇪','DE'],fr:['🇫🇷','FR'],it:['🇮🇹','IT'],pt:['🇵🇹','PT'],pl:['🇵🇱','PL'],he:['🇮🇱','HE'],ja:['🇯🇵','JA'],ko:['🇰🇷','KO']};
 function lbtnSync(){ var f=LF[lang]; $('lflag').textContent=f[0]; $('lcode').textContent=f[1]; $('lsw').classList.remove('open'); }
 $('lbtn').onclick=function(e){ e.stopPropagation(); $('lsw').classList.toggle('open'); };
 document.addEventListener('click',function(){ $('lsw').classList.remove('open'); });
@@ -387,10 +411,11 @@ function setSex(m){ MEN=!!m; document.documentElement.classList.toggle('m',MEN);
   var mt=document.querySelector('meta[name="theme-color"]'); if(!mt){ mt=document.createElement('meta'); mt.name='theme-color'; document.head.appendChild(mt); } mt.content=MEN?'#12161D':'#EAE1C9'; }
 
 function renderIntro(){
-  document.documentElement.lang=lang;
+  document.documentElement.lang=lang; document.documentElement.dir=lang==='he'?'rtl':'ltr';
+  if(L().docT) document.title=L().docT;
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L();
-  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
     '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
     '<button class="btn" id="go">'+esc(t.start)+'</button>'+
     (LAST?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
@@ -403,9 +428,11 @@ function renderIntro(){
 document.querySelectorAll('.langs button').forEach(function(b){
   b.onclick=function(){
     if(lang===b.dataset.l) return;
-    lang=b.dataset.l; try{ localStorage.setItem('selectedLang',lang); }catch(e){}
-    if(step<0||report){ renderIntro(); if(report) showReport(); return; }
-    restart();
+    var nl=b.dataset.l; try{ localStorage.setItem('vial_sleep_lang',nl); if(nl==='uk'||nl==='ru') localStorage.setItem('selectedLang',nl); }catch(e){}
+    $('lsw').classList.remove('open');
+    need(nl,function(){ if(T[nl]) lang=nl;
+      if(step<0||report){ renderIntro(); if(report) showReport(); return; }
+      restart(); });
   };
 });
 
@@ -435,14 +462,14 @@ function choose(opts,multi,excl,done){
   scrollEnd();
 }
 function warnHtml(w){ var t=L(); return (w||[]).filter(function(k){return t.w[k];}).map(function(k){
-  return '<div class="stop" style="margin-top:10px"><h2>'+esc(t.w[k][0])+'</h2><p>'+esc(tx(t.w[k][1]))+'</p></div>'; }).join(''); }
+  return '<div class="stop" style="margin-top:10px"><h2>'+esc(tx(t.w[k][0]))+'</h2><p>'+esc(tx(t.w[k][1]))+'</p></div>'; }).join(''); }
 function askSafety(){
   prog(SAFE_AT); var t=L(); ev('safe');
   say(t.safetyQ);
   choose(t.safety,true,'none',function(v){
     var sel=v.filter(function(k){return k!=='none';});
     if(sel.indexOf('harm')>=0){ ev('stop');
-      $('ctl').innerHTML='<div class="stop"><h2>'+esc(t.stopT)+'</h2><p><b>'+esc(tx(t.stopP))+'</b></p></div>'; scrollEnd($('ctl').firstChild); return; }
+      $('ctl').innerHTML='<div class="stop"><h2>'+esc(tx(t.stopT))+'</h2><p><b>'+esc(tx(t.stopP))+'</b></p></div>'; scrollEnd($('ctl').firstChild); return; }
     A._safe=1; A.warn=sel;
     if(sel.length){ var d=document.createElement('div'); d.innerHTML=warnHtml(sel); while(d.firstChild) $('chat').appendChild(d.firstChild); }
     prog(SAFE_AT+1); ask(SAFE_AT);
@@ -463,7 +490,7 @@ function finish(){ prog(TOTAL); ev('note'); saveLast(); say(L().ready); showRepo
 // ── Результат: правила в коде ──
 var BED={b21:21.5,b22:22.5,b23:23.5,b00:24.5}, RISE={r5:29.5,r6:30.5,r7:31.5,r8:32.5}, HRS={h4:4.5,h5:5.5,h6:6.5,h7:7.5};
 function has(k,v){ return Array.isArray(A[k])&&A[k].indexOf(v)>=0; }
-function num(x){ return String(Math.round(x*10)/10).replace('.',','); }
+function num(x){ return String(Math.round(x*10)/10).replace('.',L().dec||','); }
 function build(){
   var t=L(), r={};
   var on=has('kind','onset'), wk=has('kind','wake'), er=has('kind','early'), un=has('kind','unref');
@@ -480,18 +507,19 @@ function build(){
   r.aid=A.aid==='rx'?t.aidRx:(A.aid==='mel'||A.aid==='herb'?t.aidOtc:'');
   return r;
 }
+function lc(x){ return L().noLc?x:x.toLowerCase(); } // de: существительные с заглавной
 function lbl(key,v){ var o=L().q[key][1]; return Array.isArray(v)?v.filter(function(x){return o[x]&&x!=='none';}).map(function(x){return tx(o[x]);}).join('; '):tx(o[v]||''); }
 function showReport(){
   var t=L(); report=build(); var r=report, ty=t.type[r.type];
   var wh=warnHtml(A.warn);
-  var eff=r.eff==null?'<p>'+esc(t.effVar)+'</p>':'<div class="eff"><b>≈'+r.eff+'%</b></div><p>'+esc((r.eff>=85?t.effOk:t.effLow).replace('{t}',num(r.tib)).replace('{h}',num(r.h)+(lang==='ru'?' ч':' год')))+'</p>';
+  var eff=r.eff==null?'<p>'+esc(t.effVar)+'</p>':'<div class="eff"><b>≈'+r.eff+'%</b></div><p>'+esc((r.eff>=85?t.effOk:t.effLow).replace('{t}',num(r.tib)).replace('{h}',num(r.h)+(L().hr||(lang==='ru'?' ч':' год'))))+'</p>';
   $('ctl').innerHTML=wh+
-    '<div class="report" id="rep"><h2>'+esc(ty[0])+'</h2>'+
+    '<div class="report" id="rep"><h2>'+esc(tx(ty[0]))+'</h2>'+
     '<h3>'+esc(tx(t.hTold))+'</h3><ul>'+
-      '<li>'+esc(t.tSince)+': '+esc(lbl('since',A.since).toLowerCase())+'</li>'+
+      '<li>'+esc(t.tSince)+': '+esc(lc(lbl('since',A.since)))+'</li>'+
       '<li>'+esc(t.tNights)+': '+esc(lbl('nights',A.nights))+'</li>'+
-      (lbl('kind',A.kind)?'<li>'+esc(t.tKind)+': '+esc(lbl('kind',A.kind).toLowerCase())+'</li>':'')+
-      '<li>'+esc(t.tTimes.replace('{b}',lbl('bed',A.bed).toLowerCase()).replace('{r}',lbl('rise',A.rise).toLowerCase()).replace('{h}',lbl('hours',A.hours).toLowerCase()))+'</li></ul>'+
+      (lbl('kind',A.kind)?'<li>'+esc(t.tKind)+': '+esc(lc(lbl('kind',A.kind)))+'</li>':'')+
+      '<li>'+esc(t.tTimes.replace('{b}',lc(lbl('bed',A.bed))).replace('{r}',lc(lbl('rise',A.rise))).replace('{h}',lc(lbl('hours',A.hours))))+'</li></ul>'+
     '<h3>'+esc(t.hLooks)+'</h3><p>'+esc(tx(ty[1]))+'</p>'+r.body.map(function(x){return '<p style="margin-top:8px">'+esc(x)+'</p>';}).join('')+
     (r.chronic?'<h3>'+esc(t.chrT)+'</h3><p>'+esc(t.chrP)+'</p>':(r.fresh?'<h3>'+esc(t.newT)+'</h3><p>'+esc(t.newP)+'</p>':''))+
     '<h3>'+esc(t.hEff)+'</h3>'+eff+'<p class="fine" style="margin-top:4px">'+esc(t.effHint)+'</p>'+
@@ -509,18 +537,18 @@ function storeLinks(){ var ct='sleep'+(SRC?'_'+SRC:'');
 // Блоки страницы-продукта: «Що далі» (гайд, программа, приложение, клуб), «Що таке КПТ-І», вопросы. После разбора — запись с разбором в заметке.
 function renderInfo(after){
   var t=L(), s=storeLinks();
-  var cards='<div class="card"><b>'+esc(t.guideT)+' <span class="soon">'+esc(t.soon)+'</span></b><p>'+esc(t.guideP)+'</p></div>'+
-    '<div class="card"><b>'+esc(t.progT)+'</b><p>'+esc(tx(t.progP))+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.progB)+'</a></div></div>'+
-    (MEN?'':'<div class="card"><b>'+esc(t.appT)+'</b><p>'+esc(t.appP)+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a><a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a></div></div>'+
-      '<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>');
+  var cards=MARINA()?'<div class="card"><b>'+esc(t.guideT)+' <span class="soon">'+esc(t.soon)+'</span></b><p>'+esc(t.guideP)+'</p></div>'+
+    '<div class="card"><b>'+esc(t.progT)+'</b><p>'+esc(tx(t.progP))+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.progB)+'</a></div></div>':'';
+  cards+=(MEN?'':'<div class="card"><b>'+esc(t.appT)+'</b><p>'+esc(t.appP)+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a><a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a></div></div>'+
+      (MARINA()?'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>':''));
   $('info').innerHTML=
-    '<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>'+
+    (cards?'<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>':'')+
     '<h3>'+esc(t.mH)+'</h3>'+t.mP.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+'<ul>'+t.mL.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'+
     '<div class="faq"><h3>'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(tx(f[0]))+'</summary><p>'+esc(tx(f[1]))+'</p></details>';}).join('')+'</div>';
 }
 function reportText(){ var t=L(), r=report, ty=t.type[r.type], d=(LAST&&LAST.d)||new Date().toISOString().slice(0,10);
-  var w=(A.warn||[]).filter(function(k){return t.w[k];}).map(function(k){return t.w[k][0]+': '+tx(t.w[k][1]);}).join('\n');
-  return (MEN?'ADAM-L':'VIA-L')+' — '+ty[0]+'\n'+d+'\n\n'+(w?w+'\n\n':'')+
+  var w=(A.warn||[]).filter(function(k){return t.w[k];}).map(function(k){return tx(t.w[k][0])+': '+tx(t.w[k][1]);}).join('\n');
+  return (MEN?'ADAM-L':'VIA-L')+' — '+tx(ty[0])+'\n'+d+'\n\n'+(w?w+'\n\n':'')+
     tx(t.hTold)+'\n— '+t.tSince+': '+lbl('since',A.since)+'\n— '+t.tNights+': '+lbl('nights',A.nights)+'\n— '+t.tKind+': '+lbl('kind',A.kind)+'\n— '+
     t.tTimes.replace('{b}',lbl('bed',A.bed)).replace('{r}',lbl('rise',A.rise)).replace('{h}',lbl('hours',A.hours))+
     (lbl('habits',A.habits)?'\n— '+lbl('habits',A.habits):'')+'\n— '+lbl('mind',A.mind)+(lbl('body',A.body)?'\n— '+lbl('body',A.body):'')+(lbl('evening',A.evening)?'\n— '+lbl('evening',A.evening):'')+'\n— '+lbl('aid',A.aid)+'\n— '+lbl('day',A.day)+'\n\n'+
@@ -536,7 +564,7 @@ function download(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },0);
 }
 setSex(MEN);
-renderIntro();
+need(lang,renderIntro);
 })();
 </script>
 </body>
