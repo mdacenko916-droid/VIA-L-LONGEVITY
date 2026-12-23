@@ -1,6 +1,7 @@
 /* VIA·L / ADAM-L — блок «Сон» на принципах КПТ-І (этап 1, 2026-11-11; модель — docs/SLEEP-MODULE-MODEL.md).
    Один общий файл для обоих приложений, как day-tasks.js. Что делает:
-   1. Дневник сна — 3 вопроса в шаге «Сон» прохода (#step16), ТОЛЬКО при включённом блоке.
+   1. Дневник сна — 3 вопроса в шаге «Сон» прохода (#step16), ТОЛЬКО при включённом блоке;
+      с 2026-12-23 ещё дневной сон, средство для сна и (только VIA-L) «будили приливы».
       Кофе/алкоголь не спрашиваем: они уже есть в проходе (caffeine_late, alc).
    2. Эффективность сна = часы сна ÷ время в постели (считает код, не ИИ).
    3. Карточка в шаге 5 «Мой вечерний ритуал» (#rdSleep): включить блок, ритуал, «Не спится»,
@@ -26,18 +27,18 @@
   // ── строки ×12 (русский — канон) ──
   var S = {
     card_t: {ru:'Работаю над сном',uk:'Працюю над сном',en:'Working on my sleep',es:'Trabajo mi sueño',de:'Ich arbeite an meinem Schlaf',pt:'Trabalhando o meu sono',fr:'Je travaille mon sommeil',pl:'Pracuję nad snem',it:'Lavoro sul mio sonno',he:'עובדים על השינה',ja:'睡眠に取り組む',ko:'수면 개선 중'},
-    off_tx: {ru:'Включите — и по утрам в шаге «Сон» появятся три коротких вопроса дневника сна, а здесь — ритуал перед сном. Подход построен на принципах КПТ-И — его рекомендуют первым, когда сон разладился.',
-             uk:'Увімкніть — і щоранку в кроці «Сон» з’являться три короткі запитання щоденника сну, а тут — ритуал перед сном. Підхід побудований на принципах КПТ-І — її рекомендують першою, коли сон розладнався.',
-             en:'Turn it on and each morning the Sleep step will add three short sleep-diary questions, and here you’ll get a wind-down ritual. The approach follows the principles of CBT-I — the first thing recommended when sleep goes off track.',
-             es:'Actívalo y cada mañana el paso «Sueño» añadirá tres preguntas breves del diario de sueño, y aquí tendrás un ritual para antes de dormir. El enfoque sigue los principios de la TCC-I, lo primero que se recomienda cuando el sueño se desajusta.',
-             de:'Schalte es ein: Morgens kommen im Schritt „Schlaf“ drei kurze Fragen fürs Schlaftagebuch dazu, und hier ein Ritual vor dem Schlafen. Der Ansatz folgt den Prinzipien der KVT-I — sie wird als Erstes empfohlen, wenn der Schlaf aus dem Takt gerät.',
-             pt:'Ative e, todas as manhãs, o passo «Sono» terá três perguntas curtas do diário do sono, e aqui um ritual antes de dormir. A abordagem segue os princípios da TCC-I — a primeira recomendação quando o sono se desregula.',
-             fr:'Activez-le : chaque matin, l’étape « Sommeil » ajoutera trois courtes questions de journal du sommeil, et ici un rituel avant le coucher. L’approche suit les principes de la TCC-I, recommandée en premier quand le sommeil se dérègle.',
-             pl:'Włącz — rano w kroku „Sen” pojawią się trzy krótkie pytania dziennika snu, a tutaj rytuał przed snem. Podejście opiera się na zasadach CBT-I — zalecanej jako pierwsza, gdy sen się rozregulował.',
-             it:'Attivalo: ogni mattina il passo «Sonno» aggiungerà tre brevi domande del diario del sonno, e qui avrai un rituale prima di dormire. L’approccio segue i principi della CBT-I, la prima cosa consigliata quando il sonno si scombina.',
-             he:'הפעילו — ובכל בוקר יופיעו בשלב «שינה» שלוש שאלות קצרות של יומן שינה, וכאן — טקס לפני השינה. הגישה בנויה על עקרונות CBT-I — מה שממליצים עליו ראשון כשהשינה משתבשת.',
-             ja:'オンにすると、毎朝「睡眠」ステップに睡眠日誌の短い質問が3つ加わり、ここには寝る前のリラックス習慣が表示されます。CBT-Iの原則に基づくアプローチで、睡眠が乱れたときに最初にすすめられる方法です。',
-             ko:'켜면 매일 아침 ‘수면’ 단계에 짧은 수면 일지 질문 3개가 추가되고, 여기에는 잠들기 전 루틴이 나타나요. CBT-I 원칙에 기반한 방법으로, 수면이 흐트러졌을 때 가장 먼저 권장되는 접근이에요.'},
+    off_tx: {ru:'Включите — и по утрам в шаге «Сон» появятся несколько коротких вопросов дневника сна, а здесь — ритуал перед сном. Подход построен на принципах КПТ-И — его рекомендуют первым, когда сон разладился.',
+             uk:'Увімкніть — і щоранку в кроці «Сон» з’являться кілька коротких запитань щоденника сну, а тут — ритуал перед сном. Підхід побудований на принципах КПТ-І — її рекомендують першою, коли сон розладнався.',
+             en:'Turn it on and each morning the Sleep step will add a few short sleep-diary questions, and here you’ll get a wind-down ritual. The approach follows the principles of CBT-I — the first thing recommended when sleep goes off track.',
+             es:'Actívalo y cada mañana el paso «Sueño» añadirá unas preguntas breves del diario de sueño, y aquí tendrás un ritual para antes de dormir. El enfoque sigue los principios de la TCC-I, lo primero que se recomienda cuando el sueño se desajusta.',
+             de:'Schalte es ein: Morgens kommen im Schritt „Schlaf“ ein paar kurze Fragen fürs Schlaftagebuch dazu, und hier ein Ritual vor dem Schlafen. Der Ansatz folgt den Prinzipien der KVT-I — sie wird als Erstes empfohlen, wenn der Schlaf aus dem Takt gerät.',
+             pt:'Ative e, todas as manhãs, o passo «Sono» terá algumas perguntas curtas do diário do sono, e aqui um ritual antes de dormir. A abordagem segue os princípios da TCC-I — a primeira recomendação quando o sono se desregula.',
+             fr:'Activez-le : chaque matin, l’étape « Sommeil » ajoutera quelques courtes questions de journal du sommeil, et ici un rituel avant le coucher. L’approche suit les principes de la TCC-I, recommandée en premier quand le sommeil se dérègle.',
+             pl:'Włącz — rano w kroku „Sen” pojawi się kilka krótkich pytań dziennika snu, a tutaj rytuał przed snem. Podejście opiera się na zasadach CBT-I — zalecanej jako pierwsza, gdy sen się rozregulował.',
+             it:'Attivalo: ogni mattina il passo «Sonno» aggiungerà alcune brevi domande del diario del sonno, e qui avrai un rituale prima di dormire. L’approccio segue i principi della CBT-I, la prima cosa consigliata quando il sonno si scombina.',
+             he:'הפעילו — ובכל בוקר יופיעו בשלב «שינה» כמה שאלות קצרות של יומן שינה, וכאן — טקס לפני השינה. הגישה בנויה על עקרונות CBT-I — מה שממליצים עליו ראשון כשהשינה משתבשת.',
+             ja:'オンにすると、毎朝「睡眠」ステップに睡眠日誌の短い質問がいくつか加わり、ここには寝る前のリラックス習慣が表示されます。CBT-Iの原則に基づくアプローチで、睡眠が乱れたときに最初にすすめられる方法です。',
+             ko:'켜면 매일 아침 ‘수면’ 단계에 짧은 수면 일지 질문 몇 개가 추가되고, 여기에는 잠들기 전 루틴이 나타나요. CBT-I 원칙에 기반한 방법으로, 수면이 흐트러졌을 때 가장 먼저 권장되는 접근이에요.'},
     btn_on: {ru:'Включить',uk:'Увімкнути',en:'Turn on',es:'Activar',de:'Einschalten',pt:'Ativar',fr:'Activer',pl:'Włącz',it:'Attiva',he:'הפעלה',ja:'オンにする',ko:'켜기'},
     btn_off: {ru:'Выключить блок «Сон»',uk:'Вимкнути блок «Сон»',en:'Turn off the Sleep block',es:'Desactivar el bloque «Sueño»',de:'Block „Schlaf“ ausschalten',pt:'Desativar o bloco «Sono»',fr:'Désactiver le bloc « Sommeil »',pl:'Wyłącz blok „Sen”',it:'Disattiva il blocco «Sonno»',he:'כיבוי בלוק «שינה»',ja:'「睡眠」をオフにする',ko:'‘수면’ 끄기'},
     // (i) в карточке — про голос и звук (2026-11-11, владелец: пути в настройках не называть — их меняют обновления)
@@ -102,6 +103,14 @@
     lat_b: {ru:'15–30 мин',uk:'15–30 хв',en:'15–30 min',es:'15–30 min',de:'15–30 Min',pt:'15–30 min',fr:'15–30 min',pl:'15–30 min',it:'15–30 min',he:'15–30 דק׳',ja:'15〜30分',ko:'15–30분'},
     lat_c: {ru:'30–60 мин',uk:'30–60 хв',en:'30–60 min',es:'30–60 min',de:'30–60 Min',pt:'30–60 min',fr:'30–60 min',pl:'30–60 min',it:'30–60 min',he:'30–60 דק׳',ja:'30〜60分',ko:'30–60분'},
     lat_d: {ru:'больше часа',uk:'понад годину',en:'over an hour',es:'más de una hora',de:'über eine Stunde',pt:'mais de uma hora',fr:'plus d’une heure',pl:'ponad godzinę',it:'più di un’ora',he:'יותר משעה',ja:'1時間以上',ko:'1시간 이상'},
+    // 2026-12-23: дневной сон, средство для сна, приливы ночью (женская версия) — дневник КПТ-І полнее
+    d_nap: {ru:'Вчера днём спали?',uk:'Учора вдень спали?',en:'Did you nap yesterday?',es:'¿Dormiste siesta ayer?',de:'Hast du gestern tagsüber geschlafen?',pt:'Dormiu ontem durante o dia?',fr:'Avez-vous fait une sieste hier ?',pl:'Czy spałeś(-aś) wczoraj w dzień?',it:'Ieri hai dormito di giorno?',he:'ישנתם אתמול במהלך היום?',ja:'昨日、昼寝をしましたか？',ko:'어제 낮잠을 잤나요?'},
+    nap_s: {ru:'до 30 мин',uk:'до 30 хв',en:'up to 30 min',es:'hasta 30 min',de:'bis 30 Min',pt:'até 30 min',fr:'jusqu’à 30 min',pl:'do 30 min',it:'fino a 30 min',he:'עד 30 דק׳',ja:'30分まで',ko:'30분 이하'},
+    nap_l: {ru:'больше 30 мин',uk:'понад 30 хв',en:'over 30 min',es:'más de 30 min',de:'über 30 Min',pt:'mais de 30 min',fr:'plus de 30 min',pl:'ponad 30 min',it:'più di 30 min',he:'יותר מ־30 דק׳',ja:'30分超',ko:'30분 초과'},
+    d_aid: {ru:'Принимали что-то для сна (снотворное, мелатонин)?',uk:'Приймали щось для сну (снодійне, мелатонін)?',en:'Did you take anything to help you sleep (sleeping pill, melatonin)?',es:'¿Tomaste algo para dormir (somnífero, melatonina)?',de:'Hast du etwas zum Schlafen genommen (Schlafmittel, Melatonin)?',pt:'Tomou algo para dormir (sonífero, melatonina)?',fr:'Avez-vous pris quelque chose pour dormir (somnifère, mélatonine) ?',pl:'Czy brałeś(-aś) coś na sen (lek nasenny, melatonina)?',it:'Hai preso qualcosa per dormire (sonnifero, melatonina)?',he:'לקחתם משהו לשינה (כדור שינה, מלטונין)?',ja:'眠るために何か飲みましたか（睡眠薬、メラトニンなど）？',ko:'잠을 위해 무언가 복용했나요 (수면제, 멜라토닌)?'},
+    d_hf: {ru:'Будили ли ночью приливы или пот?',uk:'Чи будили вночі припливи або піт?',en:'Did hot flashes or night sweats wake you?',es:'¿Te despertaron sofocos o sudores nocturnos?',de:'Haben dich Hitzewallungen oder Nachtschweiß geweckt?',pt:'Ondas de calor ou suores noturnos acordaram você?',fr:'Des bouffées de chaleur ou des sueurs nocturnes vous ont-elles réveillée ?',pl:'Czy budziły cię uderzenia gorąca lub nocne poty?',it:'Vampate o sudorazioni notturne ti hanno svegliata?',he:'גלי חום או הזעות לילה העירו אתכם?',ja:'ほてりや寝汗で目が覚めましたか？',ko:'안면홍조나 식은땀 때문에 깼나요?'},
+    yn_no: {ru:'Нет',uk:'Ні',en:'No',es:'No',de:'Nein',pt:'Não',fr:'Non',pl:'Nie',it:'No',he:'לא',ja:'いいえ',ko:'아니요'},
+    yn_yes: {ru:'Да',uk:'Так',en:'Yes',es:'Sí',de:'Ja',pt:'Sim',fr:'Oui',pl:'Tak',it:'Sì',he:'כן',ja:'はい',ko:'네'},
     // красные флаги
     f_apnea: {ru:'Храп и замеченные паузы дыхания — повод показать сон врачу-сомнологу: так проверяют апноэ. Пока не проверили — не сокращайте время в постели.',
               uk:'Хропіння і помічені паузи дихання — привід показати сон лікарю-сомнологу: так перевіряють апное. Поки не перевірили — не скорочуйте час у ліжку.',
@@ -165,6 +174,13 @@
   ];
 
   // ── дневник: разметка в #step16 ──
+  // ряд «вопрос + чипы» (дневной сон, средство для сна, приливы) — без подстановки «как в прошлый раз»: это меняется каждый день
+  function chips(q, name, opts) {
+    return '<div class="q-prompt" data-sl="' + q + '" style="margin-top:12px;">' + esc(t(q)) + '</div>'
+      + '<div class="chips sleep-chips">' + opts.map(function (x, i) {
+          return '<div class="chip"><input type="radio" name="' + name + '" id="' + name + i + '" value="' + x[0] + '"><label for="' + name + i + '" data-sl="' + x[1] + '">' + esc(t(x[1])) + '</label></div>';
+        }).join('') + '</div>';
+  }
   function diaryHtml() {
     var lat = [['lt15', 'lat_a'], ['15_30', 'lat_b'], ['30_60', 'lat_c'], ['gt60', 'lat_d']];
     return '<div class="divider"></div><div class="input-group">'
@@ -176,6 +192,9 @@
         }).join('') + '</div>'
       + '<div class="sl-d-row" style="margin-top:12px;"><div class="q-prompt" data-sl="d_rise">' + esc(t('d_rise')) + '</div><input type="time" class="manual-input sl-time" id="sl_rise" step="300"></div>'
       + '<div class="sl-hint" id="sl_prev" data-sl="d_prev" style="display:none;">' + esc(t('d_prev')) + '</div>'
+      + chips('d_nap', 'sl_nap', [['no', 'yn_no'], ['short', 'nap_s'], ['long', 'nap_l']])
+      + chips('d_aid', 'sl_aid', [['0', 'yn_no'], ['1', 'yn_yes']])
+      + (brand() === 'ADAM-L' ? '' : chips('d_hf', 'sl_hf', [['0', 'yn_no'], ['1', 'yn_yes']]))
       + '</div>';
   }
   // ── автовключение дневника (2026-11-11) ──
@@ -222,8 +241,11 @@
     if (!on()) return null;
     var bed = ($('sl_bed') || {}).value || '', rise = ($('sl_rise') || {}).value || '';
     var l = document.querySelector('input[name="sl_lat"]:checked'), lat = l ? l.value : '';
-    if (!bed && !rise && !lat) return null;
-    var out = { bed: bed || null, rise: rise || null, lat: lat || null, tib: null, eff: null };
+    var rv = function (n) { var e = document.querySelector('input[name="' + n + '"]:checked'); return e ? e.value : ''; };
+    var nap = rv('sl_nap'), aid = rv('sl_aid'), hf = rv('sl_hf');
+    if (!bed && !rise && !lat && !nap && !aid && !hf) return null;
+    var out = { bed: bed || null, rise: rise || null, lat: lat || null, tib: null, eff: null,
+      nap: nap || null, aid: aid ? aid === '1' : null, hf: hf ? hf === '1' : null };
     var b = mins(bed), r = mins(rise);
     if (b != null && r != null) {
       var tib = r - b; if (tib <= 0) tib += 1440;
@@ -251,7 +273,8 @@
     if (!on()) return used(u) ? { on: false, use: u } : null;   // дневник выключен, но ритуалом пользуется — ИИ должен это видеть
     var r = rec(), f = flagsNow(r);
     try { put(KEY_FLAGS, { day: (typeof _dayKey === 'function' ? _dayKey() : ''), ts: Date.now(), f: f }); } catch (e) {}
-    return { on: true, bed: r && r.bed, rise: r && r.rise, lat: r && r.lat, tib: r && r.tib, eff: r && r.eff, flags: f, use: u };
+    return { on: true, bed: r && r.bed, rise: r && r.rise, lat: r && r.lat, tib: r && r.tib, eff: r && r.eff,
+      nap: r && r.nap, aid: r && r.aid, hf: r && r.hf, flags: f, use: u };
   }
 
   // ── эффективность за 7 дней из vialp_daily (поле sl, пишет _saveDaily) ──

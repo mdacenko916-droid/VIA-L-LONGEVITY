@@ -10017,11 +10017,18 @@ function buildUserMessage(data, lang, tier) {
         if (sd.rise) p.push('встали ' + String(sd.rise).slice(0,5));
         if (Number(sd.tib) > 0) p.push('в постели ' + Number(sd.tib) + ' ч');
         if (Number(sd.eff) >= 0 && sd.eff !== null) p.push('эффективность сна ' + Number(sd.eff) + '% (ориентир ≥85%)');
+        if (sd.nap === 'short') p.push('днём спали до 30 мин'); else if (sd.nap === 'long') p.push('днём спали больше 30 мин'); else if (sd.nap === 'no') p.push('днём не спали');
+        if (sd.aid === true) p.push('принимали средство для сна (снотворное/мелатонин)');
+        if (sd.hf === true) p.push('ночью будили приливы/пот');
         var fl = Array.isArray(sd.flags) ? sd.flags.filter(function(k){ return FL[k]; }).map(function(k){ return FL[k]; }) : [];
         return 'Дневник сна (клиент работает над сном по принципам КПТ-І): ' + (p.length ? p.join(', ') : 'сегодня не заполнен')
           + (fl.length ? ' | Флаги: ' + fl.join('; ') : '') + '. '
           + 'Опирайся на дневник, прибор — как тренд, не вердикт. Засыпание дольше 30 мин или эффективность ниже 85% — мягко напомни приём «не лежать без сна: встать и вернуться, когда клонит в сон» и постоянное время подъёма. '
-          + 'НЕ предлагай самому сокращать время в постели и не называй это бессонницей/диагнозом. При флаге апноэ или дневной сонливости — к врачу, а не советы по режиму.\n'
+          + 'НЕ предлагай самому сокращать время в постели и не называй это бессонницей/диагнозом. При флаге апноэ или дневной сонливости — к врачу, а не советы по режиму.'
+          + (sd.nap === 'long' ? ' Долгий дневной сон (больше 30 мин) снижает «давление сна» к вечеру — мягко предложи короткий сон до 20–30 мин и не позже середины дня.' : '')
+          + (sd.aid === true ? ' Средство для сна: НЕ советуй отменять, менять или подбирать дозу — это решают с врачом; можно сказать, что привычки сна работают и вместе с ним.' : '')
+          + (sd.hf === true ? ' Пробуждения от приливов: свяжи с прохладной спальней, слоями одежды/одеяла и «не лежать без сна»; если приливы будят часто — повод обсудить с врачом.' : '')
+          + '\n'
           + (useTx ? useTx + '\n' : '');
       })(data.sleep_diary)
     + 'Энергия: ' + SK('energy', enNorm || (energyVal + '/10')) + ' | Тревога: ' + SK('anxiety', anxietyVal + '/10') + ' | Настроение: ' + SK('mood', _V(data.mood)) + ' | Раздражительность: ' + SK('irritability', _V(data.irritability)) + '\n'
@@ -10733,6 +10740,9 @@ async function cabinetIngestIpAnalysis(env, code, data, analysisText, lang, docr
       eff: _eff != null && _eff >= 0 && _eff <= 100 ? Math.round(_eff) : null,
       hrs: _sl > 0 && _sl < 24 ? Math.round(_sl * 10) / 10 : null,
       flags: Array.isArray(_sd.flags) ? _sd.flags.filter(k => ['apnea','sleepy','rls','early'].includes(k)) : [],
+      nap: ['no','short','long'].includes(_sd.nap) ? _sd.nap : '',
+      aid: _sd.aid === true ? 1 : (_sd.aid === false ? 0 : null),
+      hf: _sd.hf === true ? 1 : (_sd.hf === false ? 0 : null),
     };
   }
   const _di = d.dyn.findIndex(x => x.date === today);
