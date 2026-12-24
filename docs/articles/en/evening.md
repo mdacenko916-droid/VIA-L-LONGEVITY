@@ -1,6 +1,7 @@
 <!-- Библиотека VIA-L · «Что делать» · Кофе до 14:00, вечер без алкоголя, ранний ужин (ключ evening). Перевод на en (English) с вычитанного русского канона (2026-10-17); вычитать некому — проверено сверкой структуры и цифр с ru, публикуется по решению владельца. Факты: P-F17 (алкоголь — «ложный друг», кофеин за 8–9 ч, еда за ≥3 ч),
      P-F4 (кофеин держит кортизол вечером), P-F1/P-F3 (алкоголь усиливает приливы), P-F9 (алкоголь и тревога).
-     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. -->
+     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. 
+     Кофеин и эстроген (2026-12-24, владелец): Patwardhan 1980 PMID 7359014; Abernethy & Todd 1985 PMID 4029248; Pollock 1999 PMID 10471985 (ЗГТ эстрадиол, CYP1A2). -->
 
 # Coffee before 2 pm, no evening alcohol, early dinner: why it works
 
@@ -10,7 +11,7 @@ This is one of the simplest steps in the "Focus of the week" — and one of the 
 
 ## Why it works
 
-**Coffee keeps the body "switched on".** Caffeine raises stress hormones and keeps them from falling by evening. It acts for a long time, so a cup at four in the afternoon makes it hard to fall asleep at midnight. The cut-off is around 2 pm, that is, 8–9 hours before bed.
+**Coffee keeps the body "switched on".** Caffeine raises stress hormones and keeps them from falling by evening. It acts for a long time, so a cup at four in the afternoon makes it hard to fall asleep at midnight. The cut-off is around 2 pm, that is, 8–9 hours before bed. If you take hormonal pills or HRT with estrogen, caffeine leaves the body more slowly — in studies, noticeably longer than usual. Then it is better to have your last cup of coffee even earlier.
 
 **Alcohol is a "false friend".** A glass in the evening helps you fall asleep but breaks up the second half of the night: more awakenings, poorer recovery. It makes hot flashes worse even in small amounts, and in perimenopause it unsettles anxiety — calming you for an hour, then making things worse.
 

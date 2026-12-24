@@ -1,6 +1,7 @@
 <!-- Библиотека VIA-L · «Что делать» · Кофе до 14:00, вечер без алкоголя, ранний ужин (ключ evening). Перевод на de (German) с вычитанного русского канона (2026-10-17); вычитать некому — проверено сверкой структуры и цифр с ru, публикуется по решению владельца. Факты: P-F17 (алкоголь — «ложный друг», кофеин за 8–9 ч, еда за ≥3 ч),
      P-F4 (кофеин держит кортизол вечером), P-F1/P-F3 (алкоголь усиливает приливы), P-F9 (алкоголь и тревога).
-     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. -->
+     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. 
+     Кофеин и эстроген (2026-12-24, владелец): Patwardhan 1980 PMID 7359014; Abernethy & Todd 1985 PMID 4029248; Pollock 1999 PMID 10471985 (ЗГТ эстрадиол, CYP1A2). -->
 
 # Kaffee bis 14 Uhr, abends kein Alkohol, frühes Abendessen: Warum das wirkt
 
@@ -10,7 +11,7 @@ Das ist einer der einfachsten Schritte im „Fokus der Woche“ — und einer de
 
 ## Warum das wirkt
 
-**Kaffee hält den Körper „eingeschaltet“.** Koffein hebt die Stresshormone an und lässt sie bis zum Abend nicht sinken. Es wirkt lange, deshalb erschwert eine Tasse um vier Uhr nachmittags das Einschlafen um Mitternacht. Die Grenze liegt bei etwa 14 Uhr, also 8–9 Stunden vor dem Schlafengehen.
+**Kaffee hält den Körper „eingeschaltet“.** Koffein hebt die Stresshormone an und lässt sie bis zum Abend nicht sinken. Es wirkt lange, deshalb erschwert eine Tasse um vier Uhr nachmittags das Einschlafen um Mitternacht. Die Grenze liegt bei etwa 14 Uhr, also 8–9 Stunden vor dem Schlafengehen. Wenn du hormonelle Pillen oder eine Hormonersatztherapie mit Östrogen nimmst, baut der Körper Koffein langsamer ab — in Studien deutlich länger als sonst. Dann trinkst du die letzte Tasse Kaffee besser noch früher.
 
 **Alkohol ist ein „falscher Freund“.** Ein Glas am Abend hilft beim Einschlafen, zerschneidet aber die zweite Nachthälfte: mehr Wachphasen, schlechtere Erholung. Er verstärkt Hitzewallungen schon in kleinen Mengen und schaukelt in der Perimenopause die Angst hoch — er beruhigt für eine Stunde, danach wird es schlimmer.
 

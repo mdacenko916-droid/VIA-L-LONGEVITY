@@ -1,6 +1,7 @@
 <!-- Библиотека VIA-L · «Что делать» · Кофе до 14:00, вечер без алкоголя, ранний ужин (ключ evening). Перевод на it (Italian) с вычитанного русского канона (2026-10-17); вычитать некому — проверено сверкой структуры и цифр с ru, публикуется по решению владельца. Факты: P-F17 (алкоголь — «ложный друг», кофеин за 8–9 ч, еда за ≥3 ч),
      P-F4 (кофеин держит кортизол вечером), P-F1/P-F3 (алкоголь усиливает приливы), P-F9 (алкоголь и тревога).
-     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. -->
+     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. 
+     Кофеин и эстроген (2026-12-24, владелец): Patwardhan 1980 PMID 7359014; Abernethy & Todd 1985 PMID 4029248; Pollock 1999 PMID 10471985 (ЗГТ эстрадиол, CYP1A2). -->
 
 # Caffè entro le 14, sera senza alcol, cena presto: perché funziona
 
@@ -10,7 +11,7 @@
 
 ## Perché funziona
 
-**Il caffè tiene il corpo «acceso».** La caffeina fa salire gli ormoni dello stress e non li lascia scendere verso sera. Agisce a lungo, per cui una tazzina alle quattro del pomeriggio rende difficile addormentarsi a mezzanotte. Il limite è intorno alle 14, cioè 8–9 ore prima di dormire.
+**Il caffè tiene il corpo «acceso».** La caffeina fa salire gli ormoni dello stress e non li lascia scendere verso sera. Agisce a lungo, per cui una tazzina alle quattro del pomeriggio rende difficile addormentarsi a mezzanotte. Il limite è intorno alle 14, cioè 8–9 ore prima di dormire. Se prendi pillole ormonali o una terapia ormonale sostitutiva con estrogeni, la caffeina viene eliminata più lentamente: negli studi, molto più a lungo del solito. In quel caso è meglio bere l’ultimo caffè ancora prima.
 
 **L’alcol è un «falso amico».** Un bicchiere la sera aiuta ad addormentarsi, ma spezza la seconda metà della notte: più risvegli, recupero peggiore. Peggiora le vampate anche in piccole quantità e in perimenopausa alimenta l’ansia: calma per un’ora, poi va peggio.
 

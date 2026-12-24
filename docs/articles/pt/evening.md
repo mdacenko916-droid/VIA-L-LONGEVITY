@@ -1,6 +1,7 @@
 <!-- Библиотека VIA-L · «Что делать» · Кофе до 14:00, вечер без алкоголя, ранний ужин (ключ evening). Перевод на pt (Portuguese, Brazil) с вычитанного русского канона (2026-10-17); вычитать некому — проверено сверкой структуры и цифр с ru, публикуется по решению владельца. Факты: P-F17 (алкоголь — «ложный друг», кофеин за 8–9 ч, еда за ≥3 ч),
      P-F4 (кофеин держит кортизол вечером), P-F1/P-F3 (алкоголь усиливает приливы), P-F9 (алкоголь и тревога).
-     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. -->
+     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. 
+     Кофеин и эстроген (2026-12-24, владелец): Patwardhan 1980 PMID 7359014; Abernethy & Todd 1985 PMID 4029248; Pollock 1999 PMID 10471985 (ЗГТ эстрадиол, CYP1A2). -->
 
 # Café até as 14h, noite sem álcool, jantar cedo: por que funciona
 
@@ -10,7 +11,7 @@ Este é um dos passos mais simples do «Foco da semana» — e um dos mais efica
 
 ## Por que funciona
 
-**O café mantém o corpo «ligado».** A cafeína eleva os hormônios do estresse e não deixa que eles baixem até a noite. Ela age por muito tempo, por isso uma xícara às quatro da tarde atrapalha dormir à meia-noite. O limite é por volta das 14h, ou seja, 8–9 horas antes de dormir.
+**O café mantém o corpo «ligado».** A cafeína eleva os hormônios do estresse e não deixa que eles baixem até a noite. Ela age por muito tempo, por isso uma xícara às quatro da tarde atrapalha dormir à meia-noite. O limite é por volta das 14h, ou seja, 8–9 horas antes de dormir. Se você toma pílulas hormonais ou TRH com estrogênio, a cafeína sai do corpo mais devagar — nos estudos, bem mais tempo que o normal. Nesse caso, é melhor tomar o último café ainda mais cedo.
 
 **O álcool é um «falso amigo».** Uma taça à noite ajuda a pegar no sono, mas corta a segunda metade da noite: mais despertares, recuperação pior. Ele piora as ondas de calor mesmo em pequenas quantidades e, na perimenopausa, aumenta a ansiedade — acalma por uma hora, e depois fica pior.
 

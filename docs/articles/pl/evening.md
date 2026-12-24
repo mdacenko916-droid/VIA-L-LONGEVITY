@@ -1,6 +1,7 @@
 <!-- Библиотека VIA-L · «Что делать» · Кофе до 14:00, вечер без алкоголя, ранний ужин (ключ evening). Перевод на pl (Polish) с вычитанного русского канона (2026-10-17); вычитать некому — проверено сверкой структуры и цифр с ru, публикуется по решению владельца. Факты: P-F17 (алкоголь — «ложный друг», кофеин за 8–9 ч, еда за ≥3 ч),
      P-F4 (кофеин держит кортизол вечером), P-F1/P-F3 (алкоголь усиливает приливы), P-F9 (алкоголь и тревога).
-     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. -->
+     Текст шага — levers.js (evening). «На чём основано» — по P-F17, P-F4, P-F9. 
+     Кофеин и эстроген (2026-12-24, владелец): Patwardhan 1980 PMID 7359014; Abernethy & Todd 1985 PMID 4029248; Pollock 1999 PMID 10471985 (ЗГТ эстрадиол, CYP1A2). -->
 
 # Kawa do 14:00, wieczór bez alkoholu, wczesna kolacja: dlaczego to działa
 
@@ -10,7 +11,7 @@ To jeden z najprostszych kroków „Fokusu tygodnia” — i jeden z najskuteczn
 
 ## Dlaczego to działa
 
-**Kawa trzyma ciało „włączone”.** Kofeina podnosi hormony stresu i nie pozwala im opaść do wieczora. Działa długo, dlatego filiżanka o czwartej po południu przeszkadza zasnąć o północy. Granica to około 14:00, czyli 8–9 godzin przed snem.
+**Kawa trzyma ciało „włączone”.** Kofeina podnosi hormony stresu i nie pozwala im opaść do wieczora. Działa długo, dlatego filiżanka o czwartej po południu przeszkadza zasnąć o północy. Granica to około 14:00, czyli 8–9 godzin przed snem. Jeśli przyjmujesz tabletki hormonalne albo HTZ z estrogenem, kofeina wydala się z organizmu wolniej — w badaniach wyraźnie dłużej niż zwykle. Ostatnią kawę lepiej wtedy wypić jeszcze wcześniej.
 
 **Alkohol to „fałszywy przyjaciel”.** Kieliszek wieczorem pomaga zasnąć, ale przerywa drugą połowę nocy: więcej wybudzeń, gorsza regeneracja. Nasila uderzenia gorąca nawet w małych ilościach, a w perimenopauzie rozkręca lęk — uspokaja na godzinę, a potem jest gorzej.
 
