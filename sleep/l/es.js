@@ -17,7 +17,7 @@
   safetyQ:'Antes de seguir — algunas cosas importantes. ¿Te pasa algo de esto?',
   safety:{apnea:'Ronco con pausas en la respiración o me despierto con sensación de ahogo',drive:'Me duermo al volante o en otras situaciones peligrosas',legs:'Por la tarde-noche siento las piernas inquietas y necesito moverlas',mood:'Desde hace más de 2 semanas tengo el ánimo bajo o nada me alegra',harm:'Pensamientos de hacerme daño',none:'Nada de esto'},
   stopT:'Por favor, pide ayuda ahora',
-  stopP:['Si piensas en hacerte daño: España — 024; México — Línea de la Vida 800 911 2000. Otros países: findahelpline.com. Si hay peligro inmediato, llama al 112 o al 911. No estás sola — pide ayuda ahora.','Si piensas en hacerte daño: España — 024; México — Línea de la Vida 800 911 2000. Otros países: findahelpline.com. Si hay peligro inmediato, llama al 112 o al 911. No estás solo — pide ayuda ahora.'],
+  stopP:['Si piensas en hacerte daño: no estás sola — pide ayuda ahora.','Si piensas en hacerte daño: no estás solo — pide ayuda ahora.'], stopN:'Teléfono de ayuda: {n}.', stopG:'Si hay peligro inmediato, llama al número de emergencias de tu país o acude al hospital más cercano.',
   w:{
     apnea:['Primero, ve al médico','Roncar con pausas en la respiración o despertarse con sensación de ahogo es motivo para descartar apnea del sueño. Lo hace el médico; a menudo basta con una prueba en casa. Hasta entonces, no reduzcas tu tiempo en la cama y no conduzcas con sueño.'],
     drive:['La somnolencia al volante es peligrosa','No conduzcas cuando te entre sueño y ve al médico pronto: la somnolencia diurna fuerte hay que revisarla.'],

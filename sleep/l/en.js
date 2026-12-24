@@ -17,7 +17,7 @@
   safetyQ:'Before we go on — a few important things. Does any of this apply to you?',
   safety:{apnea:'I snore with pauses in breathing or wake up feeling like I’m choking',drive:'I fall asleep at the wheel or in other risky situations',legs:'In the evening my legs feel restless and I have to move them',mood:'For more than 2 weeks I’ve felt low or nothing brings me joy',harm:'Thoughts of harming myself',none:'None of these'},
   stopT:'Please reach out for help now',
-  stopP:'If you’re thinking about harming yourself: US and Canada — call or text 988; UK and Ireland — Samaritans 116 123. Other countries: findahelpline.com. If you’re in immediate danger, call 911, 999 or 112. You’re not alone — reach out now.',
+  stopP:'If you’re thinking about harming yourself: you’re not alone — reach out for help now.', stopN:'Helpline: {n}.', stopG:'If you’re in immediate danger, call your country’s emergency number or go to the nearest hospital.',
   w:{
     apnea:['See a doctor first','Snoring with pauses in breathing, or waking up choking, is a reason to get checked for sleep apnoea. A doctor arranges this — often a home test is enough. Until you’ve been checked, don’t cut down your time in bed and don’t drive when you feel sleepy.'],
     drive:['Sleepiness at the wheel is dangerous','Don’t drive when you feel drowsy, and see a doctor soon: strong daytime sleepiness needs to be checked.'],

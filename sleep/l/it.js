@@ -17,7 +17,7 @@
   safetyQ:'Prima di andare avanti — alcune cose importanti. Ti riguarda qualcosa di questo?',
   safety:{apnea:'Russo con pause nel respiro o mi sveglio con una sensazione di soffocamento',drive:'Mi addormento alla guida o in altre situazioni pericolose',legs:'La sera ho le gambe irrequiete e devo muoverle',mood:'Da più di 2 settimane ho l’umore a terra o niente mi dà gioia',harm:'Pensieri di farmi del male',none:'Niente di tutto questo'},
   stopT:'Per favore, chiedi aiuto adesso',
-  stopP:['Se pensi di farti del male: Italia — Telefono Amico 02 2327 2327; Svizzera — 143. Altri paesi: findahelpline.com. In caso di pericolo immediato chiama il 112. Non sei sola — chiedi aiuto adesso.','Se pensi di farti del male: Italia — Telefono Amico 02 2327 2327; Svizzera — 143. Altri paesi: findahelpline.com. In caso di pericolo immediato chiama il 112. Non sei solo — chiedi aiuto adesso.'],
+  stopP:['Se pensi di farti del male: non sei sola — chiedi aiuto adesso.','Se pensi di farti del male: non sei solo — chiedi aiuto adesso.'], stopN:'Numero di aiuto: {n}.', stopG:'In caso di pericolo immediato, chiama il numero di emergenza del tuo paese o vai al pronto soccorso più vicino.',
   w:{
     apnea:['Prima vai dal medico','Russare con pause nel respiro o svegliarsi con una sensazione di soffocamento è un motivo per verificare l’apnea notturna. Lo fa il medico, spesso basta un test a casa. Finché non hai fatto il controllo, non ridurre il tempo a letto e non guidare quando hai sonno.'],
     drive:['La sonnolenza alla guida è pericolosa','Non metterti alla guida quando ti viene sonno e vai presto dal medico: una forte sonnolenza di giorno va controllata.'],

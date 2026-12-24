@@ -17,7 +17,7 @@
   safetyQ:'Bevor es weitergeht — ein paar wichtige Dinge. Trifft etwas davon auf dich zu?',
   safety:{apnea:'Ich schnarche mit Atemaussetzern oder wache mit Erstickungsgefühl auf',drive:'Ich schlafe am Steuer oder in anderen gefährlichen Situationen ein',legs:'Abends sind meine Beine unruhig, ich muss sie bewegen',mood:'Seit über 2 Wochen bin ich niedergeschlagen oder nichts macht mir Freude',harm:'Gedanken, mir selbst etwas anzutun',none:'Nichts davon'},
   stopT:'Bitte hol dir jetzt Hilfe',
-  stopP:'Wenn du daran denkst, dir etwas anzutun: Deutschland — TelefonSeelsorge 0800 111 0 111 oder 0800 111 0 222; Österreich — 142; Schweiz — 143. Andere Länder: findahelpline.com. Bei akuter Gefahr ruf die 112 an. Du bist nicht allein — melde dich jetzt.',
+  stopP:'Wenn du daran denkst, dir etwas anzutun: Du bist nicht allein — hol dir jetzt Hilfe.', stopN:'Hilfetelefon: {n}.', stopG:'Bei akuter Gefahr ruf den Notruf deines Landes an oder geh ins nächste Krankenhaus.',
   w:{
     apnea:['Geh zuerst zum Arzt','Schnarchen mit Atemaussetzern oder Aufwachen mit Erstickungsgefühl ist ein Grund, eine Schlafapnoe abklären zu lassen. Das macht der Arzt, oft reicht ein Test zu Hause. Bis dahin verkürze deine Zeit im Bett nicht und fahr nicht müde Auto.'],
     drive:['Müdigkeit am Steuer ist gefährlich','Fahr nicht, wenn du schläfrig bist, und geh bald zum Arzt: starke Tagesmüdigkeit muss abgeklärt werden.'],
