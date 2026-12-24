@@ -156,7 +156,7 @@
   .qhint{margin-top:10px;font-size:16px;color:var(--text-lt)}
   #chat .stop{margin-top:14px}
   .opts{gap:10px;margin-top:20px}
-  .opt{background:rgba(255,252,245,.72);border-color:rgba(139,111,71,.28);border-radius:16px;padding:15px 18px;font-weight:500;gap:14px}
+  .opt{background:rgba(255,252,245,.88);border-color:rgba(139,111,71,.28);border-radius:16px;padding:15px 18px;font-weight:500;gap:14px}
   .opt .rad{flex:0 0 22px;height:22px;border:1.5px solid var(--gold-lt);border-radius:50%;position:relative}
   .opt.on{background:#F1E2C6;border-color:var(--gold)}
   .opt.on .rad::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--gold)}
@@ -176,6 +176,18 @@
   html.m .qnav{background:linear-gradient(rgba(18,22,29,0),#12161D 30%)}
   html.m .spec{background:#232B37}
   html.m .qnav .btn.ghost{background:#19202A}
+  /* фото — часть экрана (эталон: макет вопроса 2026-12-24): справа сверху, растворяется в кремовом влево и вниз; текст — слева поверх */
+  .art{position:relative;z-index:0}
+  .art::before{content:'';position:absolute;z-index:-1;top:var(--art-top,40px);right:-16px;width:min(80%,460px);height:var(--art-h,min(78vw,360px));
+    background:url('/sleep/img/hero.jpg') 68% 35%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,#000 42%),linear-gradient(to bottom,transparent 0,#000 14%,#000 55%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0,#000 42%),linear-gradient(to bottom,transparent 0,#000 14%,#000 55%,transparent 100%);mask-composite:intersect}
+  html[dir=rtl] .art::before{right:auto;left:-16px;transform:scaleX(-1)}
+  .art .qh,.art .qhint,.art h1,.art .kick,.art .lead0{max-width:68%;text-shadow:0 0 18px rgba(244,236,222,.9),0 0 2px rgba(244,236,222,.9)}
+  .art .qh{margin-top:6px}
+  .art .chip{background:rgba(227,217,191,.85)}
+  #intro.art{--art-top:0px}
+  #intro.art{padding-top:min(34vw,190px);--art-h:min(100vw,470px)}
 </style>
 </head>
 <body>
@@ -480,7 +492,8 @@ function renderIntro(){
   if(L().docT) document.title=L().docT;
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L(); $('lsub').textContent=t.sub||'';
-  $('intro').innerHTML=(MEN?'':'<img class="hero" src="/sleep/img/hero.jpg" alt="" width="1200" height="675">')+'<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+  $('intro').classList.toggle('art',!MEN);
+  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p class="lead0">'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
     '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
     '<button class="btn" id="go">'+esc(t.start)+'</button>'+
     (LAST?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
@@ -528,7 +541,7 @@ function choose(opts,multi,excl,done){
 }
 // Экран вопроса: «N / 13 · %», полоса, метка раздела, вопрос, подсказка (sec: 0 сон, 1 важно, 2 режим, 3 ночь, 4 вечер и день)
 function qView(pos,sec,q,hint){ var t=L(), p=Math.round(100*pos/TOTAL), ic=['☾','!','◷','✦','☀'][sec];
-  $('chat').hidden=false;
+  $('chat').hidden=false; $('chat').classList.toggle('art',!MEN);
   $('chat').innerHTML='<div class="qtop"><span>'+pos+' / '+TOTAL+'</span><span>'+p+'%</span></div><div class="pbar"><i style="width:'+p+'%"></i></div>'+
     '<span class="chip"><span aria-hidden="true">'+ic+'</span>'+esc((t.sec||[])[sec]||'')+'</span><h2 class="qh">'+esc(q)+'</h2>'+(hint?'<p class="qhint">'+esc(hint)+'</p>':'');
   prog(pos); window.scrollTo(0,0); }
