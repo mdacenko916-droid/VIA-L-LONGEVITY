@@ -3327,6 +3327,10 @@ function renderSleepDiary(c){
   const td='padding:5px 8px;font-size:var(--fs-cap);border-bottom:1px solid #eee;white-space:nowrap;';
   const fl={}; rows.filter(s=>now-s.ts<14*DAY).forEach(s=>(s.sl.flags||[]).forEach(k=>{fl[k]=1;}));
   const flK=Object.keys(fl).filter(k=>ui[k]);
+  // Окно сна из приложения (2026-12-24): последнее известное — подъём / отбой не раньше / пауза.
+  const WT={ru:['Окно сна из приложения','подъём','отбой не раньше','на паузе (флаги сна или настроения)','пересчёт раз в неделю, не меньше 6 ч'],uk:['Вікно сну із застосунку','підйом','відбій не раніше','на паузі (прапорці сну або настрою)','перерахунок раз на тиждень, не менше 6 год'],en:['Sleep window from the app','up','bed not before','paused (sleep or mood flags)','recalculated weekly, never under 6 h'],es:['Ventana de sueño de la app','levantarse','acostarse no antes de','en pausa (señales de sueño o ánimo)','se recalcula cada semana, nunca menos de 6 h'],de:['Schlaffenster aus der App','aufstehen','ins Bett nicht vor','pausiert (Schlaf- oder Stimmungssignale)','wöchentlich neu berechnet, nie unter 6 h'],pt:['Janela de sono do app','levantar','deitar não antes das','pausada (sinais de sono ou humor)','recalculada toda semana, nunca menos de 6 h'],fr:['Fenêtre de sommeil de l’app','lever','coucher pas avant','en pause (signaux de sommeil ou de moral)','recalculée chaque semaine, jamais sous 6 h'],pl:['Okno snu z aplikacji','pobudka','do łóżka nie wcześniej niż','wstrzymane (sygnały snu lub nastroju)','przeliczane co tydzień, nie mniej niż 6 h'],it:['Finestra di sonno dall’app','sveglia','a letto non prima delle','in pausa (segnali di sonno o umore)','ricalcolata ogni settimana, mai sotto le 6 h'],he:['חלון שינה מהאפליקציה','קימה','שכיבה לא לפני','מושהה (סימני שינה או מצב רוח)','מחושב מחדש כל שבוע, לא פחות מ־6 ש׳'],ja:['アプリの睡眠ウィンドウ','起床','就床はこれ以降','一時停止中（睡眠または気分のサイン）','毎週再計算・6時間未満にはしない'],ko:['앱의 수면 창','기상','취침은 이후','일시 중지(수면 또는 기분 신호)','매주 다시 계산, 6시간 미만 없음']}[uiLang]||null;
+  const wRow=rows.find(s=>s.sl&&s.sl.win&&now-s.ts<14*DAY), wl=WT||['Окно сна из приложения','подъём','отбой не раньше','на паузе (флаги сна или настроения)','пересчёт раз в неделю, не меньше 6 ч'];
+  const winLine=wRow?`<div style="font-size:var(--fs-body);margin-bottom:8px;">🕰 ${wl[0]}: ${wRow.sl.win.pause?`<b>${wl[3]}</b>`:`${wl[1]} <b>${esc(wRow.sl.win.rise)}</b> · ${wl[2]} <b>${esc(wRow.sl.win.bed)}</b> <span style="color:#999;font-size:var(--fs-cap);">(${wl[4]})</span>`}</div>`:'';
   const head=['date','bed','lat','rise','tib','hrs','eff','more'].map(k=>`<th style="${td}text-align:left;color:#999;font-weight:500;">${ui[k]}</th>`).join('');
   const body=rows.slice(0,14).map(s=>{const l=s.sl; return `<tr>
     <td style="${td}">${esc(String(s.date||'').slice(5))}</td>
@@ -3344,6 +3348,7 @@ function renderSleepDiary(c){
     <div style="border:1px solid #ddd;padding:8px 16px;margin-bottom:20px;">
       <div style="font-size:var(--fs-cap);color:#999;margin:4px 0 8px;">${ui.sub}</div>
       ${wk!=null?`<div style="font-size:var(--fs-body);margin-bottom:8px;">${ui.wk}: <b style="color:${effCol(wk)};">${wk}%</b>${pr!=null?` <span style="color:#999;font-size:var(--fs-cap);">(${ui.prev}: ${pr}%)</span>`:''}</div>`:''}
+      ${winLine}
       ${cnt?`<div style="font-size:var(--fs-cap);color:#555;margin-bottom:8px;">${ui.n7}: ${cnt}</div>`:''}
       ${flK.length?`<div style="font-size:var(--fs-cap);color:#c0392b;margin-bottom:8px;">⚠️ ${ui.flags}: ${flK.map(k=>ui[k]).join(', ')}${(fl.apnea||fl.sleepy)?' · '+ui.fhint:''}</div>`:''}
       ${rows.length?`<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;"><tr>${head}</tr>${body}</table></div>`:''}

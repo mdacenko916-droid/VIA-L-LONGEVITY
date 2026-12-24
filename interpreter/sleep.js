@@ -158,7 +158,19 @@
     w_ph: {ru:'Что не даёт покоя…',uk:'Що не дає спокою…',en:'What’s on your mind…',es:'Lo que me inquieta…',de:'Was mich beschäftigt …',pt:'O que me inquieta…',fr:'Ce qui me préoccupe…',pl:'Co nie daje spokoju…',it:'Cosa mi preoccupa…',he:'מה לא נותן מנוחה…',ja:'気になっていること…',ko:'마음에 걸리는 것…'},
     w_save: {ru:'Отложить до завтра',uk:'Відкласти до завтра',en:'Park it until tomorrow',es:'Dejarlo para mañana',de:'Auf morgen verschieben',pt:'Deixar para amanhã',fr:'Remettre à demain',pl:'Odłóż do jutra',it:'Rimandare a domani',he:'לדחות למחר',ja:'明日まで置いておく',ko:'내일로 미루기'},
     w_done: {ru:'Отложено. Утром вернётесь к этому — сейчас можно отпустить.',uk:'Відкладено. Уранці повернетеся до цього — зараз можна відпустити.',en:'Parked. You’ll come back to it in the morning — for now you can let it go.',es:'Guardado. Volverás a ello por la mañana; ahora puedes soltarlo.',de:'Verschoben. Morgen früh kommst du darauf zurück — jetzt darfst du loslassen.',pt:'Guardado. De manhã volta a isto — agora pode largar.',fr:'C’est noté. Vous y reviendrez demain matin — pour l’instant, vous pouvez lâcher prise.',pl:'Odłożone. Rano do tego wrócisz — teraz możesz odpuścić.',it:'Fatto. Ci tornerai domattina: ora puoi lasciar andare.',he:'נדחה. תחזרו לזה בבוקר — עכשיו אפשר לשחרר.',ja:'置いておきました。朝また向き合えばいいので、今は手放して大丈夫です。',ko:'미뤄 두었어요. 아침에 다시 보면 돼요. 지금은 내려놓아도 괜찮아요.'},
-    w_prev: {ru:'Вчера вечером вы отложили:',uk:'Учора ввечері ви відклали:',en:'Last night you parked:',es:'Anoche dejaste para hoy:',de:'Gestern Abend verschoben:',pt:'Ontem à noite deixou para hoje:',fr:'Hier soir, vous avez remis :',pl:'Wczoraj wieczorem odłożyłeś(-aś):',it:'Ieri sera hai rimandato:',he:'אתמול בערב דחיתם:',ja:'昨夜置いておいたこと：',ko:'어젯밤 미뤄 둔 것:'}
+    w_prev: {ru:'Вчера вечером вы отложили:',uk:'Учора ввечері ви відклали:',en:'Last night you parked:',es:'Anoche dejaste para hoy:',de:'Gestern Abend verschoben:',pt:'Ontem à noite deixou para hoje:',fr:'Hier soir, vous avez remis :',pl:'Wczoraj wieczorem odłożyłeś(-aś):',it:'Ieri sera hai rimandato:',he:'אתמול בערב דחיתם:',ja:'昨夜置いておいたこと：',ko:'어젯밤 미뤄 둔 것:'},
+    // окно сна (этап 2, 2026-12-24) — winHtml()
+    win_t: {ru:'Окно сна',uk:'Вікно сну',en:'Sleep window',es:'Ventana de sueño',de:'Schlaffenster',pt:'Janela de sono',fr:'Fenêtre de sommeil',pl:'Okno snu',it:'Finestra di sonno',he:'חלון שינה',ja:'睡眠ウィンドウ',ko:'수면 창'},
+    win_offer: {ru:'Эффективность сна за неделю {e}%: в постели много часов без сна. По методу КПТ-И время в постели можно мягко сократить — неделю держать окно сна, дальше приложение пересчитывает его само.',uk:'Ефективність сну за тиждень {e}%: у ліжку багато годин без сну. За методом КПТ-І час у ліжку можна м’яко скоротити — тиждень тримати вікно сну, далі застосунок перераховує його сам.',en:'Your sleep efficiency this week is {e}%: many hours in bed without sleep. CBT-I gently shortens time in bed — keep a sleep window for a week, then the app recalculates it for you.',es:'Tu eficiencia del sueño esta semana es del {e} %: muchas horas en la cama sin dormir. La TCC-I acorta con suavidad el tiempo en la cama: mantén una ventana de sueño una semana y luego la app la recalcula sola.',de:'Deine Schlafeffizienz diese Woche: {e} % — viele Stunden im Bett ohne Schlaf. Die KVT-I verkürzt die Zeit im Bett sanft: Halte eine Woche ein Schlaffenster ein, danach berechnet die App es selbst neu.',pt:'Sua eficiência do sono nesta semana é {e}%: muitas horas na cama sem dormir. A TCC-I encurta com cuidado o tempo na cama: mantenha uma janela de sono por uma semana e depois o app a recalcula sozinho.',fr:'Votre efficacité du sommeil cette semaine : {e} % — beaucoup d’heures au lit sans dormir. La TCC-I réduit en douceur le temps au lit : gardez une fenêtre de sommeil pendant une semaine, ensuite l’application la recalcule seule.',pl:'Twoja efektywność snu w tym tygodniu to {e}%: dużo godzin w łóżku bez snu. CBT-I łagodnie skraca czas w łóżku — przez tydzień trzymaj się okna snu, potem aplikacja sama je przeliczy.',it:'La tua efficienza del sonno questa settimana è {e}%: molte ore a letto senza dormire. La CBT-I accorcia con dolcezza il tempo a letto: mantieni una finestra di sonno per una settimana, poi l’app la ricalcola da sola.',he:'יעילות השינה השבוע: {e}% — שעות רבות במיטה בלי שינה. בשיטת CBT-I מקצרים בעדינות את הזמן במיטה: שומרים על חלון שינה שבוע, ואחר כך האפליקציה מחשבת אותו מחדש בעצמה.',ja:'今週の睡眠効率は{e}%です。ベッドで眠れずに過ごす時間が長くなっています。CBT-Iでは、ベッドにいる時間をゆるやかに短くします。1週間、睡眠ウィンドウを守ると、その後はアプリが自動で計算し直します。',ko:'이번 주 수면 효율은 {e}%예요. 침대에서 잠들지 못한 채 보내는 시간이 길어요. CBT-I에서는 침대에 있는 시간을 부드럽게 줄여요. 일주일 동안 수면 창을 지키면, 그다음은 앱이 알아서 다시 계산해요.'},
+    win_line: {ru:'Вставать в {r}, ложиться не раньше {b}',uk:'Вставати о {r}, лягати не раніше {b}',en:'Get up at {r}, go to bed no earlier than {b}',es:'Levántate a las {r}, acuéstate no antes de las {b}',de:'Aufstehen um {r}, ins Bett nicht vor {b}',pt:'Levante-se às {r}, deite-se não antes das {b}',fr:'Se lever à {r}, se coucher pas avant {b}',pl:'Wstawaj o {r}, kładź się nie wcześniej niż o {b}',it:'Alzati alle {r}, vai a letto non prima delle {b}',he:'לקום ב־{r}, ללכת לישון לא לפני {b}',ja:'{r}に起きる・{b}より前にはベッドに入らない',ko:'{r}에 일어나기 · {b} 전에는 눕지 않기'},
+    win_go: {ru:'Начать окно сна',uk:'Почати вікно сну',en:'Start the sleep window',es:'Empezar la ventana de sueño',de:'Schlaffenster starten',pt:'Começar a janela de sono',fr:'Commencer la fenêtre de sommeil',pl:'Zacznij okno snu',it:'Inizia la finestra di sonno',he:'להתחיל חלון שינה',ja:'睡眠ウィンドウを始める',ko:'수면 창 시작하기'},
+    win_rules: {ru:'Вставайте в одно время каждый день, даже в выходные и после плохой ночи. Ложитесь, только когда клонит в сон, и не раньше этого времени. Окно не короче 6 часов. Первые 1–2 недели днём может сильнее хотеться спать — если сонливость сильная, не садитесь за руль и остановите окно.',uk:'Вставайте в один час щодня, навіть у вихідні й після поганої ночі. Лягайте, лише коли хилить на сон, і не раніше цього часу. Вікно не коротше 6 годин. Перші 1–2 тижні вдень може більше хотітися спати — якщо сонливість сильна, не сідайте за кермо й зупиніть вікно.',en:'Get up at the same time every day, even at weekends and after a bad night. Go to bed only when you feel sleepy, and not before this time. The window is never shorter than 6 hours. In the first 1–2 weeks you may feel sleepier during the day — if it is strong, don’t drive and stop the window.',es:'Levántate a la misma hora todos los días, también el fin de semana y después de una mala noche. Acuéstate solo cuando tengas sueño y no antes de esa hora. La ventana nunca baja de 6 horas. Las primeras 1–2 semanas puedes tener más sueño de día: si es fuerte, no conduzcas y detén la ventana.',de:'Steh jeden Tag zur gleichen Zeit auf, auch am Wochenende und nach einer schlechten Nacht. Geh nur ins Bett, wenn du müde bist, und nicht vor dieser Uhrzeit. Das Fenster ist nie kürzer als 6 Stunden. In den ersten 1–2 Wochen kannst du tagsüber müder sein — wenn es stark ist, fahr nicht Auto und beende das Fenster.',pt:'Levante-se no mesmo horário todos os dias, inclusive nos fins de semana e depois de uma noite ruim. Deite-se só quando sentir sono e não antes desse horário. A janela nunca é menor que 6 horas. Nas primeiras 1–2 semanas você pode sentir mais sono durante o dia — se for forte, não dirija e pare a janela.',fr:'Levez-vous à la même heure chaque jour, y compris le week-end et après une mauvaise nuit. Couchez-vous seulement quand vous avez sommeil, et pas avant cette heure. La fenêtre ne descend jamais sous 6 heures. Les 1–2 premières semaines, la somnolence de jour peut augmenter : si elle est forte, ne conduisez pas et arrêtez la fenêtre.',pl:'Wstawaj o tej samej porze codziennie, także w weekendy i po złej nocy. Kładź się tylko wtedy, gdy czujesz senność, i nie wcześniej niż o tej porze. Okno nigdy nie jest krótsze niż 6 godzin. Przez pierwsze 1–2 tygodnie w dzień może chcieć ci się spać bardziej — jeśli senność jest silna, nie prowadź auta i zatrzymaj okno.',it:'Alzati alla stessa ora ogni giorno, anche nel fine settimana e dopo una brutta notte. Vai a letto solo quando hai sonno, e non prima di quest’ora. La finestra non è mai più corta di 6 ore. Nelle prime 1–2 settimane di giorno potresti avere più sonno: se è forte, non guidare e ferma la finestra.',he:'קומו באותה שעה בכל יום, גם בסופי שבוע ואחרי לילה רע. לכו לישון רק כשמרגישים ישנוניות, ולא לפני השעה הזו. החלון אף פעם לא קצר מ־6 שעות. בשבוע-שבועיים הראשונים ייתכן שתרגישו ישנוניות חזקה יותר ביום — אם היא חזקה, אל תנהגו ועצרו את החלון.',ja:'週末やよく眠れなかった翌日も、毎日同じ時間に起きましょう。眠気を感じたときだけ、この時刻以降にベッドに入ります。ウィンドウは6時間より短くしません。最初の1〜2週間は日中の眠気が強くなることがあります。強い場合は運転を控え、ウィンドウを止めてください。',ko:'주말이나 잠을 설친 다음 날에도 매일 같은 시간에 일어나세요. 졸릴 때만, 그리고 이 시간 이후에 잠자리에 드세요. 수면 창은 6시간보다 짧아지지 않아요. 처음 1~2주는 낮에 더 졸릴 수 있어요. 졸음이 심하면 운전하지 말고 수면 창을 멈추세요.'},
+    win_up: {ru:'Эффективность за неделю {e}% — окно стало на 15 минут длиннее.',uk:'Ефективність за тиждень {e}% — вікно стало на 15 хвилин довшим.',en:'Efficiency this week {e}% — the window is now 15 minutes longer.',es:'Eficiencia de la semana: {e} %. La ventana es ahora 15 minutos más larga.',de:'Effizienz der Woche {e} % — das Fenster ist jetzt 15 Minuten länger.',pt:'Eficiência da semana: {e}%. A janela agora é 15 minutos mais longa.',fr:'Efficacité de la semaine : {e} % — la fenêtre s’allonge de 15 minutes.',pl:'Efektywność w tym tygodniu {e}% — okno jest teraz dłuższe o 15 minut.',it:'Efficienza della settimana {e}% — la finestra ora è più lunga di 15 minuti.',he:'יעילות השבוע {e}% — החלון ארוך עכשיו ב־15 דקות.',ja:'今週の効率は{e}% — ウィンドウを15分長くしました。',ko:'이번 주 효율 {e}% — 수면 창을 15분 늘렸어요.'},
+    win_down: {ru:'Эффективность за неделю {e}% — окно стало на 15 минут короче (не меньше 6 часов).',uk:'Ефективність за тиждень {e}% — вікно стало на 15 хвилин коротшим (не менше 6 годин).',en:'Efficiency this week {e}% — the window is now 15 minutes shorter (never under 6 hours).',es:'Eficiencia de la semana: {e} %. La ventana es ahora 15 minutos más corta (nunca menos de 6 horas).',de:'Effizienz der Woche {e} % — das Fenster ist jetzt 15 Minuten kürzer (nie unter 6 Stunden).',pt:'Eficiência da semana: {e}%. A janela agora é 15 minutos mais curta (nunca menos de 6 horas).',fr:'Efficacité de la semaine : {e} % — la fenêtre raccourcit de 15 minutes (jamais sous 6 heures).',pl:'Efektywność w tym tygodniu {e}% — okno jest teraz krótsze o 15 minut (nigdy poniżej 6 godzin).',it:'Efficienza della settimana {e}% — la finestra ora è più corta di 15 minuti (mai sotto le 6 ore).',he:'יעילות השבוע {e}% — החלון קצר עכשיו ב־15 דקות (אף פעם לא פחות מ־6 שעות).',ja:'今週の効率は{e}% — ウィンドウを15分短くしました（6時間未満にはしません）。',ko:'이번 주 효율 {e}% — 수면 창을 15분 줄였어요(6시간 미만으로는 줄이지 않아요).'},
+    win_same: {ru:'Эффективность за неделю {e}% — окно оставляем как есть.',uk:'Ефективність за тиждень {e}% — вікно залишаємо як є.',en:'Efficiency this week {e}% — the window stays the same.',es:'Eficiencia de la semana: {e} %. La ventana se queda igual.',de:'Effizienz der Woche {e} % — das Fenster bleibt gleich.',pt:'Eficiência da semana: {e}%. A janela continua igual.',fr:'Efficacité de la semaine : {e} % — la fenêtre reste la même.',pl:'Efektywność w tym tygodniu {e}% — okno zostaje bez zmian.',it:'Efficienza della settimana {e}% — la finestra resta uguale.',he:'יעילות השבוע {e}% — החלון נשאר כמו שהוא.',ja:'今週の効率は{e}% — ウィンドウはそのままです。',ko:'이번 주 효율 {e}% — 수면 창은 그대로예요.'},
+    win_need: {ru:'За неделю меньше 5 ночей в дневнике — окно оставляем как есть. Отмечайте сон по утрам.',uk:'За тиждень менше 5 ночей у щоденнику — вікно залишаємо як є. Позначайте сон щоранку.',en:'Fewer than 5 nights in the diary this week — the window stays the same. Log your sleep in the mornings.',es:'Menos de 5 noches en el diario esta semana: la ventana se queda igual. Registra tu sueño por las mañanas.',de:'Weniger als 5 Nächte im Tagebuch diese Woche — das Fenster bleibt gleich. Trag morgens deinen Schlaf ein.',pt:'Menos de 5 noites no diário nesta semana: a janela continua igual. Registre o sono pela manhã.',fr:'Moins de 5 nuits dans l’agenda cette semaine : la fenêtre reste la même. Notez votre sommeil le matin.',pl:'W tym tygodniu mniej niż 5 nocy w dzienniku — okno zostaje bez zmian. Zapisuj sen rano.',it:'Meno di 5 notti nel diario questa settimana — la finestra resta uguale. Registra il sonno al mattino.',he:'השבוע פחות מ־5 לילות ביומן — החלון נשאר כמו שהוא. רשמו את השינה בבקרים.',ja:'今週の日誌は5晩未満のため、ウィンドウはそのままです。毎朝、睡眠を記録しましょう。',ko:'이번 주 일지가 5일 밤 미만이라 수면 창은 그대로예요. 아침마다 수면을 기록하세요.'},
+    win_pause: {ru:'Окно сна на паузе: за последние 2 недели были отметки о дыхании во сне, сонливости днём, беспокойных ногах или настроении. Сначала обсудите их с врачом или специалистом, а пока спите столько, сколько нужно.',uk:'Вікно сну на паузі: за останні 2 тижні були позначки про дихання уві сні, сонливість удень, неспокійні ноги або настрій. Спершу обговоріть їх з лікарем або спеціалістом, а поки спіть стільки, скільки потрібно.',en:'Sleep window paused: in the last 2 weeks you noted breathing in sleep, daytime sleepiness, restless legs or mood. Talk these over with a doctor or specialist first, and for now sleep as much as you need.',es:'Ventana de sueño en pausa: en las últimas 2 semanas anotaste algo sobre la respiración al dormir, somnolencia de día, piernas inquietas o el ánimo. Háblalo primero con tu médico o especialista y, mientras tanto, duerme lo que necesites.',de:'Schlaffenster pausiert: In den letzten 2 Wochen hast du etwas zu Atmung im Schlaf, Tagesmüdigkeit, unruhigen Beinen oder Stimmung notiert. Besprich das zuerst mit deiner Ärztin, deinem Arzt oder einer Fachperson und schlaf bis dahin so viel, wie du brauchst.',pt:'Janela de sono pausada: nas últimas 2 semanas você marcou algo sobre a respiração no sono, sonolência durante o dia, pernas inquietas ou humor. Converse primeiro com o médico ou especialista e, por enquanto, durma o quanto precisar.',fr:'Fenêtre de sommeil en pause : ces 2 dernières semaines, vous avez noté quelque chose sur la respiration pendant le sommeil, la somnolence de jour, les jambes sans repos ou le moral. Parlez-en d’abord à un médecin ou à un spécialiste et, en attendant, dormez autant qu’il vous faut.',pl:'Okno snu wstrzymane: w ostatnich 2 tygodniach pojawiły się zapiski o oddechu we śnie, senności w dzień, niespokojnych nogach lub nastroju. Najpierw omów je z lekarzem lub specjalistą, a na razie śpij tyle, ile potrzebujesz.',it:'Finestra di sonno in pausa: nelle ultime 2 settimane hai segnato qualcosa sul respiro nel sonno, sulla sonnolenza di giorno, sulle gambe senza riposo o sull’umore. Parlane prima con il medico o con uno specialista e, nel frattempo, dormi quanto ti serve.',he:'חלון השינה מושהה: בשבועיים האחרונים סימנתם משהו על נשימה בשינה, ישנוניות ביום, רגליים חסרות מנוחה או מצב רוח. דברו על כך קודם עם רופא או איש מקצוע, ובינתיים ישנו כמה שצריך.',ja:'睡眠ウィンドウを一時停止しています。この2週間に、睡眠中の呼吸、日中の眠気、むずむず脚、気分についての記録がありました。まず医師または専門家に相談し、それまでは必要なだけ眠ってください。',ko:'수면 창을 잠시 멈췄어요. 최근 2주 동안 수면 중 호흡, 낮 졸음, 하지불안, 기분에 관한 기록이 있었어요. 먼저 의사나 전문가와 상담하고, 그동안은 필요한 만큼 주무세요.'},
+    win_stop: {ru:'Остановить окно сна',uk:'Зупинити вікно сну',en:'Stop the sleep window',es:'Detener la ventana de sueño',de:'Schlaffenster beenden',pt:'Parar a janela de sono',fr:'Arrêter la fenêtre de sommeil',pl:'Zatrzymaj okno snu',it:'Ferma la finestra di sonno',he:'לעצור את חלון השינה',ja:'睡眠ウィンドウを止める',ko:'수면 창 멈추기'},
   };
 
   // Сценарии голоса. Без цифр с единицами («5 с» голос читает плохо) — словами.
@@ -274,6 +286,7 @@
         var sh = sleepHours(); if (sh) out.eff = Math.max(0, Math.min(100, Math.round(sh * 60 / tib * 100)));
       }
     }
+    var fl = flagsNow(out); if (fl.length) out.fl = fl;   // флаги дня — для паузы окна сна за 14 дней (2026-12-24)
     put(KEY_LAST, { bed: out.bed, rise: out.rise, lat: out.lat });
     return out;
   }
@@ -295,7 +308,7 @@
     try { put(KEY_FLAGS, { day: (typeof _dayKey === 'function' ? _dayKey() : ''), ts: Date.now(), f: f }); } catch (e) {}
     return { on: true, bed: r && r.bed, rise: r && r.rise, lat: r && r.lat, tib: r && r.tib, eff: r && r.eff,
       nap: r && r.nap, aid: r && r.aid, hf: r && r.hf, flags: f, use: u,
-      mc: mcList().slice(-6).map(function (x) { return { d: x.d, a: x.a }; }) };
+      mc: mcList().slice(-6).map(function (x) { return { d: x.d, a: x.a }; }), win: winNow() };
   }
 
   // ── эффективность за 7 дней из vialp_daily (поле sl, пишет _saveDaily) ──
@@ -335,6 +348,74 @@
   }
   function used(st) { return !!(st && (st.diaryOn || st.ritualDays || st.awake || st.worry)); }
 
+  // ── окно сна (этап 2, 2026-12-24; решение владельца: даём сами, мягкая версия) — docs/SLEEP-MODULE-MODEL.md §7 ──
+  // По дневнику (vialp_daily → sl): подъём — средний «встали» (до 15 мин); окно = средний сон + 30 мин, не меньше 6 ч
+  // (в клинике пол 5 ч — у нас без врача выше), не больше 8,5 ч. Предлагаем только при ≥5 ночах с эффективностью за 7 дней
+  // и средней эффективности < 85% (иначе сжимать нечего). Дальше раз в 7 дней: ≥85% → +15 мин, <80% → −15 мин, между — так же.
+  // Не предлагаем и ставим на паузу при флагах дня за 14 дней (апноэ, сонливость днём, беспокойные ноги, ранний подъём
+  // при бодрости — sl.fl / KEY_FLAGS) и высоких баллах PHQ-2/GAD-2 за 14 дней (_moodHigh страницы). Остановили — 30 дней не
+  // предлагаем снова. Всё на устройстве; в разбор уходит win {rise, bed, len} (payload). Сон из sl: eff × tib.
+  var KEY_WIN = 'vial_sleep_window', W_FLOOR = 360, W_CAP = 510, W_N = 5, DAY = 86400000;
+  function daily() { var a = get('vialp_daily', []); return Array.isArray(a) ? a.filter(function (r) { return r && r.ts; }) : []; }
+  function avg(a) { return a.reduce(function (p, c) { return p + c; }, 0) / a.length; }
+  function r15(x) { return Math.round(x / 15) * 15; }
+  function hm(x) { x = ((Math.round(x) % 1440) + 1440) % 1440; return Math.floor(x / 60) + ':' + ('0' + (x % 60)).slice(-2); }
+  function winNights(from, to) {
+    return daily().filter(function (r) { var s = r.sl; return r.ts >= from && r.ts < to && s && s.rise && s.eff != null && s.tib > 0; })
+      .map(function (r) { var s = r.sl, rm = mins(s.rise); return { rise: rm, tib: s.tib * 60, sleep: s.eff * s.tib * 60 / 100, eff: s.eff }; })
+      .filter(function (x) { return x.rise != null && x.rise >= 180 && x.rise <= 780; });
+  }
+  function winStop() {
+    var cut = Date.now() - 14 * DAY, why = '';
+    daily().forEach(function (r) {
+      if (r.ts < cut) return;
+      if (r.sl && Array.isArray(r.sl.fl) && r.sl.fl.length) why = 'flag';
+      try { if (!why && typeof window._moodHigh === 'function' && window._moodHigh(r)) why = 'mood'; } catch (e) {}
+    });
+    var fl = get(KEY_FLAGS, null); if (!why && fl && fl.ts > cut && (fl.f || []).length) why = 'flag';
+    return why;
+  }
+  function winPlan() {
+    var n = winNights(Date.now() - 7 * DAY, Date.now() + DAY);
+    if (n.length < W_N) return null;
+    var e = Math.round(avg(n.map(function (x) { return x.eff; })));
+    if (e >= 85) return null;
+    var len = Math.min(W_CAP, Math.max(W_FLOOR, r15(avg(n.map(function (x) { return x.sleep; })) + 30)));
+    if (len >= avg(n.map(function (x) { return x.tib; })) - 15) return null;   // в постели и так не дольше окна
+    return { rise: r15(avg(n.map(function (x) { return x.rise; }))), len: len, eff: e };
+  }
+  function winTick() {
+    var w = get(KEY_WIN, null); if (!w || w.off || !(w.at > 0)) return w;
+    if (Date.now() - w.at < 7 * DAY) return w;
+    var n = winNights(w.at, Date.now() + DAY);
+    if (n.length >= W_N) {
+      var e = Math.round(avg(n.map(function (x) { return x.eff; }))), d = e >= 85 ? 15 : e < 80 ? -15 : 0;
+      var len = Math.min(W_CAP, Math.max(W_FLOOR, w.len + d));
+      w.last = { eff: e, d: len - w.len }; w.len = len;
+    } else w.last = { need: 1 };
+    w.at = Date.now(); put(KEY_WIN, w); return w;
+  }
+  function winNow() { var w = get(KEY_WIN, null); return (w && !w.off && w.len) ? { rise: hm(w.rise), bed: hm(w.rise - w.len), len: w.len, pause: !!winStop() } : null; }
+  function winHtml() {
+    var w = winTick(), stop = winStop();
+    if (w && !w.off && w.len) {
+      if (stop) return '<div class="sl-note"><b>🕰 ' + esc(t('win_t')) + '</b><br>' + esc(t('win_pause')) + '</div>'
+        + '<button type="button" class="sl-off" onclick="vialSleep.winOff()">' + esc(t('win_stop')) + '</button>';
+      var l = w.last, msg = !l ? '' : l.need ? t('win_need') : (l.d > 0 ? t('win_up') : l.d < 0 ? t('win_down') : t('win_same')).replace('{e}', l.eff);
+      return '<div class="sl-note"><b>🕰 ' + esc(t('win_t')) + '</b><div class="sl-eff"><b>' + esc(t('win_line').replace('{r}', hm(w.rise)).replace('{b}', hm(w.rise - w.len))) + '</b></div>'
+        + (msg ? '<div>' + esc(msg) + '</div>' : '') + '<div style="margin-top:6px;">' + esc(t('win_rules')) + '</div></div>'
+        + '<button type="button" class="sl-off" onclick="vialSleep.winOff()">' + esc(t('win_stop')) + '</button>';
+    }
+    if (stop || (w && w.off && Date.now() - (w.at || 0) < 30 * DAY)) return '';
+    var p = winPlan(); if (!p) return '';
+    return '<div class="sl-note"><b>🕰 ' + esc(t('win_t')) + '</b><div>' + esc(t('win_offer').replace('{e}', p.eff)) + '</div>'
+      + '<div class="sl-eff"><b>' + esc(t('win_line').replace('{r}', hm(p.rise)).replace('{b}', hm(p.rise - p.len))) + '</b></div>'
+      + '<div>' + esc(t('win_rules')) + '</div></div>'
+      + '<button type="button" class="sl-btn" onclick="vialSleep.winGo()">' + esc(t('win_go')) + '</button>';
+  }
+  function winGo() { var p = winPlan(); if (!p) { card(); return; } put(KEY_WIN, { start: Date.now(), at: Date.now(), rise: p.rise, len: p.len, eff0: p.eff }); logUse('win'); card(); }
+  function winOff() { put(KEY_WIN, { off: 1, at: Date.now() }); card(); }
+
   // ── карточка в «Мой вечерний ритуал» ──
   // Фон: мелодия (по умолчанию) или тишина. Шум убран 2026-11-11: доказательства в его пользу слабые, розовый шум
   // в работах сокращал быстрый сон; медленная инструментальная музыка улучшает сон (Cochrane 2022, мета-анализы 50+).
@@ -367,6 +448,7 @@
           + '<div class="sl-tx" style="margin-top:4px;">' + esc(t('eff7')) + '</div>'
           + (e ? '<div class="sl-eff"><b>' + e.avg + '%</b> <span>' + esc(t('eff_hint')) + '</span></div>' : '<div class="sl-tx">' + esc(t('eff_none')) + '</div>')
           + flags.filter(function (k) { return S['f_' + k]; }).map(function (k) { return '<div class="sl-flag">⚠️ ' + esc(t('f_' + k)) + '</div>'; }).join('')
+          + winHtml()
           + mcHtml()
           + '<button type="button" class="sl-off" onclick="vialSleep.toggle(false)">' + esc(t('d_off')) + '</button>'
         : '<div class="sl-tx">' + esc(t('d_tx')) + '</div><button type="button" class="sl-btn" onclick="vialSleep.toggle(true)">' + esc(t('d_on')) + '</button>')
@@ -900,7 +982,7 @@
 
   window.vialSleep = {
     on: on, toggle: toggle, card: card, rec: rec, payload: payload, relang: relang,
-    mc: mc, mcSet: mcSet, mcSave: mcSave,
+    mc: mc, mcSet: mcSet, mcSave: mcSave, winGo: winGo, winOff: winOff, _win: { plan: winPlan, stop: winStop, tick: winTick, now: winNow },
     set: function (k, v) { setSet(k, v); card(); },
     own: own, pick: pick, remind: remind, ritual: ritual, awake: awake, stop: function () { stop(false); },
     worry: worry, worrySave: worrySave, mountDiary: mountDiary, info: info, read: read, open: open, goCard: goCard, stats: stats, label: function (k) { return t(k); },
