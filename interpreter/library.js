@@ -447,6 +447,13 @@ resFind:{ru:'Поиск: сон, приливы, кофе…',uk:'Пошук: с
       return '<button type="button" class="as-usual" style="display:flex;width:100%;justify-content:center;align-items:center;gap:7px;margin-top:10px;" onclick="vialLibrary.go(\'' + k + '\')">'
         + '<i class="ph ph-book-open-text" aria-hidden="true"></i>' + esc(tx(UI.more, lang)) + '</button>' + sl;
     },
+    // Ссылка на конкретную статью под карточкой дня курса (courses.js, поле a; 2026-12-24). Нет статьи на языке — пусто.
+    artLink: function (k, lang) {
+      if (isMale() && !hasMen(lang)) return '';
+      var d = data(lang); if (!k || !d || !d[k]) return '';
+      return '<button type="button" onclick="vialLibrary.go(\'' + k + '\')" style="display:flex;align-items:flex-start;gap:6px;margin-top:8px;padding:0;background:none;border:0;color:var(--t1);font:inherit;font-size:var(--fs-cap);text-align:left;cursor:pointer;text-decoration:underline;text-underline-offset:3px;">'
+        + '<i class="ph ph-book-open-text" aria-hidden="true" style="margin-top:2px;"></i>' + esc(d[k].t || tx(UI.more, lang)) + '</button>';
+    },
     // Открыть «Основы» на разделе (список статей, прокрутка к заголовку раздела)
     goSection: function (name) {
       try { if (typeof window.closeCircModal === 'function') window.closeCircModal(); } catch (e) {}

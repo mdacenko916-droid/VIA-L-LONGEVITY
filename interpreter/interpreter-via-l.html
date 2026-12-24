@@ -8361,11 +8361,11 @@ function _focusCtx(){
     bpSys:bpN>=2?avg('bp_sys'):null, bpDia:bpN>=2?avg('bp_dia'):null, labs:labs, phq:_phqLast(), gad:_gadLast()
   };
 }
-function _focusStart(lever,by,week){
+function _focusStart(lever,by,week,n){
   var now=Date.now(), base=_expRows(now-_EXP_WIN*86400000,now), b={}, keys=window.vialLevers.metrics(lever);
   keys.forEach(function(k){ var v=_expAvg(base,k); if(v!=null) b[k]=v; });
   _expSet({ what:(window.vialLevers.text(lever,lang)||{}).title||lever, lever:lever, metrics:keys, week:week||1,
-            startTs:now, startDay:_dayKey(), baseline:b, baseDays:base.length, base_by:by||{} });
+            startTs:now, startDay:_dayKey(), baseline:b, baseDays:base.length, base_by:by||{}, n:n||1 });   // n — неделя подряд на этом шаге (карточки курса недели 2)
 }
 // Состояние блока: что показывать сейчас. Считает страница, рисует levers.js (vialFocusHTML).
 function _focusState(){
@@ -8417,7 +8417,7 @@ function _focusState(){
   var r=_expMeasure(e); if(!r) return null;
   st.lever=e.lever;
   if(!r.ready){
-    st.mode='run'; st.day=Math.min(r.days+1,_EXP_WIN); st.today=_expDoneToday();
+    st.mode='run'; st.wk=e.n||1; st.day=Math.min(r.days+1,_EXP_WIN); st.today=_expDoneToday();
     st.covers=V.cover(e.lever).filter(function(k){ return keys.indexOf(k)>=0; }).map(_cmpLbl);
     var ft=V.fit?V.fit(e.lever,opts.ctx):null; if(ft){ st.skip=ft.skip; st.notes=ft.notes; }   // лишние шаги прячем, предостережения по лекарствам и состояниям
     var daily=[]; try{ daily=JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[]; }catch(x){}
@@ -8459,7 +8459,7 @@ function _focusGo(){
     try{ localStorage.setItem('vialp_focus_hold',JSON.stringify({ ts:Date.now(), sig:_cmpKeysAll().slice().sort().join(',') })); }catch(x){}
   } else {
     var same=(st.decision==='keep'||st.decision==='stay');
-    _focusStart(same?e.lever:st.nextLever, st._nowBy||{}, st.decision==='keep'?((e.week||1)+1):(same?(e.week||1):1));
+    _focusStart(same?e.lever:st.nextLever, st._nowBy||{}, st.decision==='keep'?((e.week||1)+1):(same?(e.week||1):1), same?((e.n||1)+1):1);
   }
   try{ renderExperimentUI(window.__rdDay||_dayKey()); }catch(x){}
 }

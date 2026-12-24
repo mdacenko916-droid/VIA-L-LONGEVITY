@@ -476,7 +476,7 @@
         + '<div style="display:flex;gap:4px;margin-top:6px;">' + b + '</div></div>';
     }).join('');
   }
-  // st: {lang, mode, lever, nextLever, day, covers:[названия], marks:[7 × 'yes'|'no'|''], today, scoreRows,
+  // st: {lang, mode, lever, nextLever, day, wk (неделя подряд на шаге), covers:[названия], marks:[7 × 'yes'|'no'|''], today, scoreRows,
   //      stateRows:[{name,val}], cmpRows:[{title,prev,now}], kept, asked, decision, spec, cards, review:{html,canGen}}
   // Итог месяца — внизу блока в любом состоянии: кнопка, когда пришёл срок, и сам текст в день получения.
   // rows — жалобы «первая оценка за месяц → последняя»: медленные (вес, либидо, мышцы, цикл) видны именно здесь.
@@ -535,8 +535,9 @@
           + (on ? 'background:rgb(' + ACC + ');color:#0e1413;border:1px solid rgb(' + ACC + ');' : 'background:transparent;color:var(--t1);border:1px solid rgba(' + ACC + ',.36);') + '">' + esc(label) + '</button>';
       };
       // Карточка дня (проект «КУРСЫ», courses.js): новая каждый день недели, над шагами.
-      var dc = (window.vialCourses && window.vialCourses.card) ? window.vialCourses.card(L.key, st.day || 1, lang, skip) : null;
-      var dayCard = dc ? box('more', dc.title, '<div style="font-size:var(--fs-body);color:var(--t2);line-height:1.55;">' + esc(dc.body) + '</div>') : '';
+      var dc = (window.vialCourses && window.vialCourses.card) ? window.vialCourses.card(L.key, st.day || 1, lang, skip, st.wk || 1) : null;
+      var dayCard = dc ? box('more', dc.title, '<div style="font-size:var(--fs-body);color:var(--t2);line-height:1.55;">' + esc(dc.body) + '</div>'
+        + ((dc.a && window.vialLibrary && vialLibrary.artLink) ? vialLibrary.artLink(dc.a, lang) : '')) : '';   // статья «Основ» к карточке (неделя 2 курса «Сон»)
       h = head(T('title'), T('day').replace('{d}', st.day || 1))
         + '<div style="font-size:var(--fs-body);font-weight:600;color:var(--t1);line-height:1.35;margin-top:6px;">' + esc(tx(L.t, lang)) + '</div>'
         + dayCard
