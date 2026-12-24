@@ -40,6 +40,8 @@
     // Полный приём (тренировки, шаги, дыхание, давление, вес, % жира, глюкоза) — общая раскладка
     // из Apple-моста.
     if (typeof window._vialHealthExtras === 'function') window._vialHealthExtras(data, 'healthconnect');
+    // Окно сна прошлой ночи → «Ритм сна» (sleepreg.js), как у Apple-моста (2026-12-24; старые сборки поле не отдают).
+    if (data.sleepWin && typeof window._sleepWinSave === 'function') window._sleepWinSave('healthconnect', data.sleepWin);
     if (typeof window.updateImportSummary === 'function') window.updateImportSummary();
     // Успех — только показатели панели (как в Apple-мосте, 2026-09-23): один вес или шаги
     // не повод показывать «всё получилось» над панелью из прочерков.

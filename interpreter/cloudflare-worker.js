@@ -5915,6 +5915,27 @@ function _ouraNightWakes(sleeps) {
     return { d: String(s.day || String(s.bedtime_end || '').slice(0, 10)), w };
   } catch (e) { return null; }
 }
+// ОКНО СНА (2026-12-24) → «Ритм сна» (sleepreg.js), как sleepWin у HealthKit: засыпание — первый отрезок сна
+// (1/2/3 в sleep_phase_5_min), подъём — конец последнего; местное время ночи (смещение из bedtime_start).
+// Без разметки фаз — bedtime_start + latency и bedtime_end. Только основной сон ≥ 3 ч. d — утро (s.day у Oura).
+function _ouraSleepWin(sleeps) {
+  try {
+    const main = (sleeps || []).filter(s => s && s.type === 'long_sleep' && s.bedtime_start && s.bedtime_end);
+    if (!main.length) return null;
+    main.sort((a, b) => new Date(a.bedtime_end) - new Date(b.bedtime_end));
+    const s = main[main.length - 1];
+    if (!(+s.total_sleep_duration >= 3 * 3600)) return null;
+    const m = /T(\d{2}):(\d{2})/.exec(String(s.bedtime_start)), e = /T(\d{2}):(\d{2})/.exec(String(s.bedtime_end));
+    if (!m || !e) return null;
+    const base = (+m[1]) * 60 + (+m[2]), ph = String(s.sleep_phase_5_min || '');
+    let on, off;
+    const first = ph.search(/[123]/), last = Math.max(ph.lastIndexOf('1'), ph.lastIndexOf('2'), ph.lastIndexOf('3'));
+    if (first >= 0 && last > first) { on = base + first * 5; off = base + (last + 1) * 5; }
+    else { on = base + Math.round((+s.latency || 0) / 60); off = (+e[1]) * 60 + (+e[2]); }
+    const hm = x => { x = ((x % 1440) + 1440) % 1440; return String(Math.floor(x / 60)).padStart(2, '0') + ':' + String(x % 60).padStart(2, '0'); };
+    return { d: String(s.day || String(s.bedtime_end).slice(0, 10)), on: hm(on), off: hm(off) };
+  } catch (e) { return null; }
+}
 function _latestByDate(records, dateFn, valFn, sink) {
   const arr = (records || []).map(r => { const d = dateFn(r); const tm = d ? new Date(d).getTime() : NaN; const v = valFn(r); return { t: isFinite(tm) ? tm : 0, v }; }).filter(x => x.v != null);
   if (!arr.length) return null;
@@ -6512,6 +6533,8 @@ async function handleOuraMetrics(request, env, corsHeaders){
   if (tempSeries.length) _out.temp_series = tempSeries;   // [{d:'YYYY-MM-DD', v:°C от базовой}] — старые сборки поле не читают
   const _nw = _ouraNightWakes(useSleep);
   if (_nw) _out.night_wakes = _nw;   // {d, w:[{t:'03:10', m:15}]} — подсказка «был ли прилив?»; старые сборки поле не читают
+  const _sw = _ouraSleepWin(useSleep);
+  if (_sw) _out.sleep_win = _sw;   // {d, on:'23:40', off:'07:05'} → «Ритм сна»; старые сборки поле не читают
   // МЕТКИ (Enhanced Tags, 2026-10-12): то, что человек сам отметил в приложении Oura — симптомы,
   // приём чего-то, события. Это ЕГО отметки, не измерение кольца. Нужен scope `tag`: у подключений,
   // сделанных до 2026-10-12, его нет → Oura отвечает ошибкой, get() даёт null, меток просто нет.

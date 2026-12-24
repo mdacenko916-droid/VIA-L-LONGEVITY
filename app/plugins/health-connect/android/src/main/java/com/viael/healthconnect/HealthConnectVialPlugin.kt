@@ -164,6 +164,22 @@ class HealthConnectVialPlugin : Plugin() {
                     }
                     if (asleepSec > 0) out.put("sleepHours", Math.round(asleepSec / 360.0) / 10.0) // часы, 1 знак
                     if (deepSec > 0) out.put("deepMin", Math.round(deepSec / 60.0).toInt())
+                    // Окно сна (2026-12-24) → «Ритм сна» (sleepreg.js), как sleepWin у HealthKit: засыпание — начало первого
+                    // отрезка сна, подъём — конец последнего (без стадий — границы сессии); местное время телефона; сон ≥ 3 ч.
+                    if (asleepSec >= 3 * 3600) {
+                        val asleepTypes = setOf(SleepSessionRecord.STAGE_TYPE_DEEP, SleepSessionRecord.STAGE_TYPE_LIGHT,
+                            SleepSessionRecord.STAGE_TYPE_REM, SleepSessionRecord.STAGE_TYPE_SLEEPING)
+                        val asleep = lastSession.stages.filter { it.stage in asleepTypes }
+                        val s0 = asleep.minByOrNull { it.startTime }?.startTime ?: lastSession.startTime
+                        val s1 = asleep.maxByOrNull { it.endTime }?.endTime ?: lastSession.endTime
+                        val zone = java.time.ZoneId.systemDefault()
+                        val fmt = java.time.format.DateTimeFormatter.ofPattern("HH:mm")
+                        val win = JSObject()
+                        win.put("d", s1.atZone(zone).toLocalDate().toString())
+                        win.put("on", s0.atZone(zone).format(fmt))
+                        win.put("off", s1.atZone(zone).format(fmt))
+                        out.put("sleepWin", win)
+                    }
                 }
 
                 // ── HRV (RMSSD): среднее по сэмплам внутри окна сна, иначе последний. ──

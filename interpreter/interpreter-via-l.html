@@ -7454,7 +7454,7 @@ function _syncPushDaily(rec, more){
   }catch(e){}
 }
 // Окно сна прошлой ночи (2026-12-14, «Ритм сна» — sleepreg.js): {d:'YYYY-MM-DD' (утро), src, on:'HH:MM', off:'HH:MM'}.
-// Пишет healthkit-bridge.js; в запись дня уходит как swin. Health Connect и Oura пока не отдают.
+// Пишут healthkit-bridge.js, healthconnect-bridge.js и Oura (воркер sleep_win, 2026-12-24); в запись дня уходит как swin.
 window._sleepWinSave=function(src,w){ try{ if(w&&/^\d{2}:\d{2}$/.test(w.on)&&/^\d{2}:\d{2}$/.test(w.off)) localStorage.setItem('vialp_sleep_win',JSON.stringify({d:String(w.d).slice(0,10),src:src,on:w.on,off:w.off})); }catch(e){} };
 function _sleepWinToday(){ try{ var o=JSON.parse(localStorage.getItem('vialp_sleep_win')||'null'); return (o&&o.d===_dayKey())?{on:o.on,off:o.off,src:o.src}:null; }catch(e){ return null; } }
 function _saveDaily(){
@@ -14137,7 +14137,8 @@ async function fetchOuraLive(sid){
     const r=await fetch(AI_WORKER+'/oura/metrics?sid='+encodeURIComponent(sid));
     const j=await r.json();
     if(j.ok&&j.temp_series) _tempSeriesSave('oura','dev',j.temp_series);
-    if(j.ok&&j.night_wakes&&typeof window._nightWakesSave==='function') window._nightWakesSave('oura',j.night_wakes);   // ночные пробуждения → «был ли прилив?» (показ только за сегодня)
+    if(j.ok&&j.night_wakes&&typeof window._nightWakesSave==='function') window._nightWakesSave('oura',j.night_wakes);
+    if(j.ok&&j.sleep_win&&typeof window._sleepWinSave==='function') window._sleepWinSave('oura',j.sleep_win);   // окно сна → «Ритм сна» (2026-12-24)   // ночные пробуждения → «был ли прилив?» (показ только за сегодня)
     if(j.ok&&Array.isArray(j.tags)) _wearTagsSave(j.tags);   // метки, которые человек сам ставит в Oura (2026-10-12)
     if(j.ok){ try{ localStorage.setItem('vialp_oura_on','1'); }catch(e){} _ouraDiscPaint(); }   // ряд ночей — для температурной проверки цикла
     if(j.ok&&j.ex&&Object.keys(j.ex).length){
