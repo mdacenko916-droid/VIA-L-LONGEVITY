@@ -1,7 +1,7 @@
 // Free VIA-L sleep check — English. Keys as in T.uk (sleep/index.html); [women, men] where the form differs.
 (window.SLEEP_T=window.SLEEP_T||{}).en={
   docT:'VIA-L — Free sleep check',
-  dec:'.', hr:' h',
+  dec:'.', hr:' h', noLc:true,
   kick:['For women 35+','For men 40+'],
   title:'Waking at 3–4 a.m. and can’t get back to sleep? Or lying awake for ages before you drift off?',
   lead:'12 short questions about your sleep — about 2 minutes. Free, no email, no sign-up.',
@@ -15,11 +15,11 @@
   hello:'Hi! 12 short questions about your sleep over the past month. Pick the closest answer — no need to be exact to the minute.',
   half:'Halfway there 👍', almost:'Last question — and your check is ready.',
   safetyQ:'Before we go on — a few important things. Does any of this apply to you?',
-  safety:{apnea:'I snore, and people close to me notice pauses in my breathing',drive:'I fall asleep at the wheel or in other risky situations',legs:'In the evening my legs feel restless and I have to move them',mood:'For more than 2 weeks I’ve felt low or nothing brings me joy',harm:'Thoughts of harming myself',none:'None of these'},
+  safety:{apnea:'I snore with pauses in breathing or wake up feeling like I’m choking',drive:'I fall asleep at the wheel or in other risky situations',legs:'In the evening my legs feel restless and I have to move them',mood:'For more than 2 weeks I’ve felt low or nothing brings me joy',harm:'Thoughts of harming myself',none:'None of these'},
   stopT:'Please reach out for help now',
   stopP:'If you’re thinking about harming yourself: US and Canada — call or text 988; UK and Ireland — Samaritans 116 123. Other countries: findahelpline.com. If you’re in immediate danger, call 911, 999 or 112. You’re not alone — reach out now.',
   w:{
-    apnea:['See a doctor first','Snoring with pauses in breathing is a reason to get checked for sleep apnoea. A doctor arranges this — often a home test is enough. Until you’ve been checked, don’t cut down your time in bed and don’t drive when you feel sleepy.'],
+    apnea:['See a doctor first','Snoring with pauses in breathing, or waking up choking, is a reason to get checked for sleep apnoea. A doctor arranges this — often a home test is enough. Until you’ve been checked, don’t cut down your time in bed and don’t drive when you feel sleepy.'],
     drive:['Sleepiness at the wheel is dangerous','Don’t drive when you feel drowsy, and see a doctor soon: strong daytime sleepiness needs to be checked.'],
     legs:['Worth telling your doctor','Restless legs in the evening have their own causes (for example, low iron) and their own treatment. Tell your doctor about it — and bring this check along.'],
     mood:['About your mood','Feeling low for more than 2 weeks is a reason to talk to a doctor or psychologist. Sleep and mood are linked, and both deserve help.']
@@ -31,7 +31,7 @@
     bed:['What time do you usually go to bed?',{b21:'Before 22:00',b22:'22:00–23:00',b23:'23:00–00:00',b00:'After midnight'}],
     rise:['What time do you get out of bed?',{r5:'Before 6:00',r6:'6:00–7:00',r7:'7:00–8:00',r8:'After 8:00',rv:'Different every day'}],
     hours:['How many hours do you actually sleep a night?',{h4:'Less than 5',h5:'5–6',h6:'6–7',h7:'7 or more'}],
-    habits:['Which of these happen? You can pick several.',{lie:'I lie awake waiting to fall asleep',clock:'I check the clock at night',phone:'Phone or TV shows in bed',nap:'I nap during the day',weekend:'I sleep in at weekends',none:'None of these'}],
+    habits:['Which of these happen? You can pick several.',{lie:'I lie awake waiting to fall asleep',clock:'I check the clock at night',phone:'Phone or TV shows in bed',nap:'I nap during the day',weekend:'I sleep in at weekends',shift:'I work shifts or nights',none:'None of these'}],
     mind:['What’s on your mind when you can’t sleep?',{race:'My thoughts won’t switch off',fear:'Fear that I won’t fall asleep again and tomorrow will be awful',calm:'I’m calm — I just don’t sleep'}],
     body:['What bothers your body at night? You can pick several.',{hf:'Hot flushes or night sweats',wc:'I get up to go to the toilet',pain:'Pain or stiffness',none:'None of these'}],
     evening:['What happens in the evening? You can pick several.',{coffee:'Coffee or strong tea after 2 p.m.',alc:'Alcohol',meal:'A late heavy dinner',screen:'Screens right up to bedtime',none:'None of these'}],
@@ -52,13 +52,15 @@
   hLooks:'What this looks like',
   hEff:'Your sleep efficiency',
   effOk:'Of roughly {t} h in bed, you sleep about {h}. The benchmark is 85% or higher — you’re doing fine here; the key is regularity.',
-  effLow:'Of roughly {t} h in bed, you sleep about {h}. The benchmark is 85% or higher. When you spend many hours awake in bed, sleep becomes light and broken. In CBT-I, time in bed is gradually matched to your real sleep — but this is best done with a specialist, not on your own.',
+  effLow:'Of roughly {t} h in bed, you sleep about {h}. The benchmark is 85% or higher. When you spend many hours awake in bed, sleep becomes light and broken. In CBT-I, time in bed is gradually matched to your real sleep — but this is best done with a specialist (for example, in the VIA-L app), not on your own.',
   effVar:'Your wake-up time differs every day, so efficiency is hard to calculate. A fixed wake-up time is the first thing to set.',
   effHint:'Sleep efficiency = time asleep ÷ time in bed.',
-  chrT:'This looks like a persistent sleep problem', chrP:'3 or more bad nights a week for over 3 months. This is exactly when a full CBT-I programme works best — several weeks with a sleep diary. This is not a diagnosis; only a doctor can make one.',
+  chrT:'This looks like a persistent sleep problem', chrP:'3 or more bad nights a week for over 3 months. This is exactly when a full CBT-I programme works best — several weeks with a specialist and a sleep diary, for example in the VIA-L app. This is not a diagnosis; only a doctor can make one.',
   newT:'Your sleep got worse recently', newP:'This often happens after stress, illness or life changes — and passes on its own. The main thing now is not to start “catching up” on sleep and not to lie awake for hours: that’s exactly how temporary insomnia becomes fixed.',
   hSteps:'Three first steps',
   s:{
+    shift:'After a night shift — a dark, cool bedroom (curtains, eye mask, earplugs) and sleep without delay.',
+    meal:'Dinner 2–3 hours before bed, and lighter: a heavy late meal makes it harder to fall asleep.',
     rise:'The same wake-up time every day — even at weekends and after a bad night. It’s the anchor for your body clock.',
     out:'Don’t lie awake for longer than about 20 minutes: get up, go to another room with dim light, and come back when your eyelids feel heavy.',
     worry:'Worry time during the day: every day, no later than 2 hours before bed, set aside 15 minutes — write down what’s bothering you and, next to it, one first step. At night, remind yourself: “I’ve already thought about this.”',
@@ -73,7 +75,7 @@
     diary:'Keep a sleep diary for 1–2 weeks: when you go to bed, how long it takes to fall asleep, when you get up. It shows the real picture better than how it feels.'
   },
   aidRx:'Don’t stop or change sleeping pills on your own — decide this with your doctor. You can do CBT-I while taking them.',
-  aidOtc:'Melatonin and herbs are not the main help for insomnia: guidelines put CBT-I first. Ask a doctor or pharmacist about taking them.',
+  aidOtc:'Melatonin and herbs are not the main help for insomnia: guidelines put CBT-I first. Whether they make sense for you — discuss with a specialist in the VIA-L app.',
   disc:'This is not a diagnosis and not a replacement for a doctor’s visit. The check was put together by the VIA-L system following CBT-I rules.',
   dl:'Download the check', again:'Take it again', mine:'My check from ',
   nextH:'What’s next',
@@ -89,5 +91,15 @@
     ['How long does it take?','Usually 4–8 weeks of sessions with a specialist, plus a daily sleep diary — it takes a few minutes in the morning.'],
     ['Will this replace a doctor?','No. If you snore with pauses in breathing, feel sleepy at the wheel or have a long-lasting low mood — see a doctor first.']
   ],
+  back:'← Back',
+  lvH:'Your level',
+  lvT:['Mild difficulties','Moderate difficulties','Persistent insomnia','See a doctor first'],
+  lvP:['Your sleep goes off track now and then. Start with the three steps below and keep a sleep diary in the VIA-L app for 1–2 weeks — it will show whether things are improving.','Sleep is already getting in the way. The steps below are a good start, and the sleep diary in the VIA-L app will show the real picture. If things aren’t better in 2–3 weeks, talk it through with a specialist in the VIA-L app.','This is no longer the odd bad night — it’s a persistent problem. Tips alone help little here; what works best is a sleep programme based on CBT-I with a specialist: several weeks of sessions and a sleep diary. You can start in the VIA-L app.','There are signs a doctor should look at first (see above). Once a doctor has checked them, a specialist in the VIA-L app can help you rebuild your sleep using CBT-I principles.'],
+  lvWhy:'Why: ',
+  lvB:'Get the VIA-L app',
+  shortTx:'You sleep almost all the time you spend in bed, but there isn’t much sleep overall — about {h}. Adults usually need 7 hours or more. What helps here is not cutting back but more time for sleep: going to bed a little earlier.',
+  earlyAdd:['You also wake at 3–5 a.m.: such awakenings are often made worse by stress, evening alcohol and hot flushes.','You also wake at 3–5 a.m.: such awakenings are often made worse by stress and evening alcohol.'],
+  painTx:'Pain or stiffness at night also breaks up sleep. It’s worth talking to a doctor about the pain; gentle stretching in the evening and warmth often help.',
+  shiftTx:'Shift or night work throws off your body clock — the steps here differ from ordinary insomnia: the same sleep time for the same shifts, darkness and quiet for daytime sleep, bright light at the start of a shift. It’s worth working through this with a specialist in the VIA-L app.',
   file:'VIA-L-sleep-check'
 };
