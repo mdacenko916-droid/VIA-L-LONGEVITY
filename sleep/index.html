@@ -295,6 +295,7 @@ uk:{
   hEff:'Ефективність твого сну',
   effOk:'З приблизно {t} год у ліжку ти спиш близько {h}. Орієнтир — 85% і вище, тут усе непогано; головне — регулярність.',
   effLow:'З приблизно {t} год у ліжку ти спиш близько {h}. Орієнтир — 85% і вище. Коли в ліжку багато годин без сну, сон стає поверховим і переривчастим. У КПТ-І час у ліжку поступово підлаштовують під реальний сон — але робити це варто зі спеціалістом VIA-L, а не самостійно.',
+  mism:'Час у ліжку і години сну не сходяться — можливо, варто уточнити відповіді.', fixB:'Змінити відповіді', unrefAdd:['Якщо після сну ти все одно розбита, варто обговорити це з лікарем — іноді причина в диханні під час сну або в аналізах (залізо, щитовидка).','Якщо після сну ти все одно розбитий, варто обговорити це з лікарем — іноді причина в диханні під час сну або в аналізах (залізо, щитовидка).'],
   effVar:'Твій час підйому щодня різний, тому ефективність порахувати важко. Постійний підйом — перше, що варто вирівняти.',
   effHint:'Ефективність сну = скільки спиш ÷ скільки лежиш у ліжку.',
   chrT:'Схоже на стійке порушення сну', chrP:'3 і більше погані ночі на тиждень понад 3 місяці. Саме в такому випадку найкраще працює повна програма КПТ-І зі спеціалістом VIA-L — кілька тижнів зі щоденником сну в застосунку. Це не діагноз; діагноз ставить лікар.',
@@ -402,6 +403,7 @@ ru:{
   hEff:'Эффективность твоего сна',
   effOk:'Из примерно {t} ч в постели ты спишь около {h}. Ориентир — 85% и выше, здесь всё неплохо; главное — регулярность.',
   effLow:'Из примерно {t} ч в постели ты спишь около {h}. Ориентир — 85% и выше. Когда в постели много часов без сна, сон становится поверхностным и прерывистым. В КПТ-И время в постели постепенно подстраивают под реальный сон — но делать это стоит со специалистом VIA-L, а не самостоятельно.',
+  mism:'Время в постели и часы сна не сходятся — возможно, стоит уточнить ответы.', fixB:'Изменить ответы', unrefAdd:['Если после сна ты всё равно разбитая, стоит обсудить это с врачом — иногда причина в дыхании во сне или в анализах (железо, щитовидка).','Если после сна ты всё равно разбитый, стоит обсудить это с врачом — иногда причина в дыхании во сне или в анализах (железо, щитовидка).'],
   effVar:'Твоё время подъёма каждый день разное, поэтому эффективность посчитать трудно. Постоянный подъём — первое, что стоит выровнять.',
   effHint:'Эффективность сна = сколько спишь ÷ сколько лежишь в постели.',
   chrT:'Похоже на стойкое нарушение сна', chrP:'3 и больше плохих ночи в неделю дольше 3 месяцев. Именно в таком случае лучше всего работает полная программа КПТ-И со специалистом VIA-L — несколько недель с дневником сна в приложении. Это не диагноз; диагноз ставит врач.',
@@ -479,7 +481,7 @@ function need(l,cb){ if(T[l]) return cb();
   sc.onload=function(){ var x=window.SLEEP_T&&window.SLEEP_T[l]; if(x) T[l]=x; else lang='en'; if(!T[lang]) lang='uk'; cb(); };
   sc.onerror=function(){ lang='uk'; cb(); };
   document.head.appendChild(sc); }
-var A={}, step=-1, report=null, HIST=[], TIP=''; // HIST — шаги опроса для «Назад»: {i, a — снимок ответов, n — сколько сообщений в чате, s — проверка безопасности}
+var A={}, step=-1, report=null, HIST=[], TIP='', FIX=0; // FIX — «Змінити відповіді»: переспрашиваем только время (bed→hours), остальные ответы сохранены // HIST — шаги опроса для «Назад»: {i, a — снимок ответов, n — сколько сообщений в чате, s — проверка безопасности}
 var $=function(id){return document.getElementById(id);};
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
 function L(){return T[lang];}
@@ -545,10 +547,10 @@ document.querySelectorAll('.langs button').forEach(function(b){
 
 function start(){
   $('intro').hidden=true; $('info').innerHTML=''; $('chat').hidden=false; $('chat').innerHTML='';
-  A={}; step=0; report=null; HIST=[];
+  A={}; step=0; report=null; HIST=[]; FIX=0;
   ask(0);
 }
-function restart(){ step=-1; report=null; HIST=[]; $('ctl').innerHTML=''; $('chat').innerHTML=''; $('chat').hidden=true; $('intro').hidden=false; prog(0); renderIntro(); window.scrollTo(0,0); }
+function restart(){ step=-1; report=null; HIST=[]; FIX=0; $('ctl').innerHTML=''; $('chat').innerHTML=''; $('chat').hidden=true; $('intro').hidden=false; prog(0); renderIntro(); window.scrollTo(0,0); }
 
 function choose(opts,multi,excl,done){
   var t=L(), sel=[], ctl=$('ctl');
@@ -576,7 +578,7 @@ function qView(pos,sec,q,hint){ var t=L(), N=STEPS.length, p=Math.round(100*(pos
   prog(pos); window.scrollTo(0,0); }
 function warnHtml(w){ var t=L(); return (w||[]).filter(function(k){return t.w[k];}).map(function(k){
   return '<div class="stop" style="margin-top:10px"><h2>'+esc(tx(t.w[k][0]))+'</h2><p>'+esc(tx(t.w[k][1]))+'</p></div>'; }).join(''); }
-function goBack(){ if(HIST.length<2) return; HIST.pop(); var p=HIST.pop(); A=JSON.parse(p.a);
+function goBack(){ if(HIST.length<2) return; HIST.pop(); var p=HIST.pop(); A=JSON.parse(p.a); if(p.s||p.i<3) FIX=0;
   $('ctl').innerHTML=''; if(p.s) askSafety(); else ask(p.i); }
 // Экран помощи: номера — та же сверенная функция, что у правила PHQ-2 в приложении (window.vialCrisisNums из
 // /interpreter/levers.js: выбор страны → часовой пояс → регион телефона). Своих номеров здесь НЕ держим (2026-12-24:
@@ -608,7 +610,7 @@ function ask(i){
   var s=STEPS[i], key=s[0], q=L().q[key], opts=q[1]; TIP=(L().tip||{})[key]||'';
   if(key==='body'&&MEN){ opts={}; Object.keys(q[1]).forEach(function(k){ if(k!=='hf') opts[k]=q[1][k]; }); }
   qView(i+1,i<SAFE_AT?0:i<6?2:i<9?3:4,q[0],i===0?L().hello:(i===STEPS.length-1?L().almost:''));
-  choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; ask(i+1); });
+  choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; if(FIX&&key==='hours'){ FIX=0; finish(); return; } ask(i+1); });
 }
 function finish(){ prog(TOTAL); ev('note'); saveLast(); $('chat').innerHTML=''; $('chat').hidden=true; showReport(); window.scrollTo(0,0); }
 
@@ -626,9 +628,14 @@ function build(){
   if(er&&r.type!=='early') r.body.push(tx(t.earlyAdd)); // засинання/ночі + ранні пробудження — не губимо ранні
   if(has('body','pain')) r.body.push(t.painTx);
   if(sh) r.body.push(t.shiftTx);
+  // «зранку розбита» вместе с другой жалобой — не теряем; при признаках апноэ (уровень 4, свой текст) строка не нужна
+  if(un&&r.type!=='unref'&&(A.warn||[]).indexOf('apnea')<0) r.body.push(tx(t.unrefAdd));
   var b=BED[A.bed], rs=RISE[A.rise], h=HRS[A.hours];
   if(A.rise==='rv'||!b||!rs||!h) r.eff=null;
-  else { var tib=rs-b; r.tib=tib; r.h=h; r.eff=Math.min(100,Math.round(h/tib*100)); }
+  else { var tib=rs-b; r.tib=tib; r.h=h;
+    // часов сна на час и больше, чем времени в постели (по серединам интервалов: после 0:00 + до 6:00 + 6–7 год) —
+    // ответы не сходятся: эффективность не выводим, предлагаем «Змінити відповіді» (2026-12-24)
+    if(h-tib>=1){ r.eff=null; r.mism=1; } else r.eff=Math.min(100,Math.round(h/tib*100)); }
   r.chronic=(A.since==='gt3'||A.since==='yrs')&&(A.nights==='n3'||A.nights==='n5');
   r.fresh=A.since==='lt1'||A.since==='m1_3';
   // мало сну при високій «ефективності» (лягає пізно, встає рано) — це не безсоння, а замало часу на сон
@@ -644,8 +651,8 @@ function build(){
   var many=A.nights==='n3'||A.nights==='n5', long=A.since==='gt3'||A.since==='yrs', lowE=r.eff!=null&&r.eff<85;
   if(w.length){ r.lv=4; w.forEach(function(k){ if(t.safety[k]) why.push(tx(t.safety[k])); }); }
   else if(r.chronic||A.day==='hard'){ r.lv=3; if(r.chronic){ wy('nights',t.tNights); wy('since',t.tSince); } if(A.day==='hard') wy('day'); }
-  else if(many||long||A.day==='tired'||lowE||r.short){ r.lv=2;
-    if(many) wy('nights',t.tNights); if(long) wy('since',t.tSince); if(A.day==='tired') wy('day');
+  else if(many||long||A.day==='tired'||lowE||r.short||un){ r.lv=2; // un — «розбита зранку»: уровень не ниже 2
+    if(many) wy('nights',t.tNights); if(un) why.push(lc(tx(L().q.kind[1].unref))); if(long) wy('since',t.tSince); if(A.day==='tired') wy('day');
     if(lowE) why.push(t.hEff+' ≈'+r.eff+'%'); if(r.short) why.push(lc(lbl('hours',A.hours))+hrU); }
   else { r.lv=1; wy('nights',t.tNights); wy('since',t.tSince); }
   r.why=why;
@@ -661,10 +668,13 @@ function lvHtml(r){ var t=L(), n=r.lv, b='', sp='';
   else if(n>=2) b='<a class="btn" href="'+esc(pickStore(storeLinks()))+'" target="_blank" rel="noopener">'+esc(br(t.lvB))+'</a>';
   return '<div class="lvl lv'+n+'"><b>'+esc(t.lvH)+': '+esc(t.lvT[n-1])+'</b><p>'+esc(br(t.lvP[n-1]))+'</p>'+
     (r.why.length?'<p class="fine" style="margin-top:6px">'+esc(t.lvWhy+r.why.join('; '))+'</p>':'')+(b?'<div class="row">'+b+'</div>':'')+sp+'</div>'; }
+// «Змінити відповіді»: назад к вопросу «О котрій лягаєш», ответы сохраняются; после «Скільки годин» — сразу разбор
+function fixTimes(){ var j=-1; HIST.forEach(function(h,k){ if(h.i===3&&!h.s) j=k; }); if(j>=0) HIST=HIST.slice(0,j);
+  report=null; FIX=1; $('ctl').innerHTML=''; $('info').innerHTML=''; ask(3); }
 function showReport(){
   var t=L(); report=build(); var r=report, ty=t.type[r.type];
   var wh=warnHtml(A.warn);
-  var eff=r.eff==null?'<p>'+esc(t.effVar)+'</p>':'<div class="eff"><b>≈'+r.eff+'%</b></div><p>'+esc(br(r.short?t.shortTx:(r.eff>=85?t.effOk:t.effLow)).replace('{t}',num(r.tib)).replace('{h}',num(r.h)+(L().hr||(lang==='ru'?' ч':' год'))))+'</p>';
+  var eff=r.mism?'<p>'+esc(t.mism)+'</p><div class="row" style="justify-content:flex-start;margin-top:8px"><button class="btn ghost" id="fx" type="button">'+esc(t.fixB)+'</button></div>':r.eff==null?'<p>'+esc(t.effVar)+'</p>':'<div class="eff"><b>≈'+r.eff+'%</b></div><p>'+esc(br(r.short?t.shortTx:(r.eff>=85?t.effOk:t.effLow)).replace('{t}',num(r.tib)).replace('{h}',num(r.h)+(L().hr||(lang==='ru'?' ч':' год'))))+'</p>';
   $('ctl').innerHTML=wh+
     '<div class="report" id="rep"><h2>'+esc(tx(ty[0]))+'</h2>'+lvHtml(r)+
     '<h3>'+esc(tx(t.hTold))+'</h3><ul>'+
@@ -679,7 +689,7 @@ function showReport(){
     (r.aid?'<p style="margin-top:10px">'+esc(br(r.aid))+'</p>':'')+
     '<p class="fine">'+esc(MEN?t.disc.replace('VIA-L','ADAM-L'):t.disc)+'</p>'+
     '<div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn ghost" id="dl">⬇ '+esc(t.dl)+'</button><button class="btn ghost" id="ag">'+esc(t.again)+'</button></div></div>';
-  $('dl').onclick=download; $('ag').onclick=restart;
+  $('dl').onclick=download; $('ag').onclick=restart; if($('fx')) $('fx').onclick=fixTimes;
   renderInfo(true);
   scrollEnd(wh?$('ctl').firstChild:$('rep'));
 }
@@ -709,7 +719,7 @@ function reportText(){ var t=L(), r=report, ty=t.type[r.type], d=(LAST&&LAST.d)|
     (lbl('habits',A.habits)?'\n— '+lbl('habits',A.habits):'')+'\n— '+lbl('mind',A.mind)+(lbl('body',A.body)?'\n— '+lbl('body',A.body):'')+(lbl('evening',A.evening)?'\n— '+lbl('evening',A.evening):'')+'\n— '+lbl('aid',A.aid)+'\n— '+lbl('day',A.day)+'\n\n'+
     t.hLooks+'\n'+tx(ty[1])+(r.body.length?'\n'+r.body.join('\n'):'')+'\n\n'+
     (r.chronic?t.chrT+'\n'+t.chrP+'\n\n':(r.fresh?t.newT+'\n'+t.newP+'\n\n':''))+
-    t.hEff+': '+(r.eff==null?t.effVar:'≈'+r.eff+'%')+'\n\n'+t.hSteps+'\n'+r.steps.map(function(k,i){return (i+1)+'. '+tx(t.s[k]);}).join('\n')+
+    t.hEff+': '+(r.mism?t.mism:r.eff==null?t.effVar:'≈'+r.eff+'%')+'\n\n'+t.hSteps+'\n'+r.steps.map(function(k,i){return (i+1)+'. '+tx(t.s[k]);}).join('\n')+
     (r.aid?'\n\n'+r.aid:'')+'\n\n'+t.disc+'\nvia-l.com/sleep/\n'); }
 function calUrl(after){ if(!after||!report) return CAL; var n=reportText(); if(n.length>1800) n=n.slice(0,1797)+'…'; return CAL+'?notes='+encodeURIComponent(n); }
 function download(){

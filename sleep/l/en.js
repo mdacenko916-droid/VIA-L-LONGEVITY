@@ -53,7 +53,7 @@
   hEff:'Your sleep efficiency',
   effOk:'Of roughly {t} h in bed, you sleep about {h}. The benchmark is 85% or higher — you’re doing fine here; the key is regularity.',
   effLow:'Of roughly {t} h in bed, you sleep about {h}. The benchmark is 85% or higher. When you spend many hours awake in bed, sleep becomes light and broken. In CBT-I, time in bed is gradually matched to your real sleep — but this is best done with a specialist (for example, in the VIA-L app), not on your own.',
-  effVar:'Your wake-up time differs every day, so efficiency is hard to calculate. A fixed wake-up time is the first thing to set.',
+  mism:'Your time in bed and your hours of sleep don’t add up — it may be worth clarifying your answers.', fixB:'Change answers', unrefAdd:'If you still wake up worn out after sleep, it’s worth talking to a doctor — sometimes the cause is breathing during sleep or something in your blood tests (iron, thyroid).', effVar:'Your wake-up time differs every day, so efficiency is hard to calculate. A fixed wake-up time is the first thing to set.',
   effHint:'Sleep efficiency = time asleep ÷ time in bed.',
   chrT:'This looks like a persistent sleep problem', chrP:'3 or more bad nights a week for over 3 months. This is exactly when a full CBT-I programme works best — several weeks with a specialist and a sleep diary, for example in the VIA-L app. This is not a diagnosis; only a doctor can make one.',
   newT:'Your sleep got worse recently', newP:'This often happens after stress, illness or life changes — and passes on its own. The main thing now is not to start “catching up” on sleep and not to lie awake for hours: that’s exactly how temporary insomnia becomes fixed.',
