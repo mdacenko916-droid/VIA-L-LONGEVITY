@@ -91,7 +91,7 @@
     ['¿Cuánto dura?','Normalmente 4–8 semanas de sesiones con un especialista y un diario de sueño diario — lleva unos minutos por la mañana.'],
     ['¿Sustituye al médico?','No. Si roncas con pausas en la respiración, te entra sueño al volante o tienes el ánimo bajo durante mucho tiempo — primero, al médico.']
   ],
-  back:'← Atrás',
+  back:'← Atrás', sub:'Análisis del sueño', sec:['Tu sueño','Importante','Horario de sueño','La noche','Tu día'],
   lvH:'Tu nivel',
   lvT:['Dificultades leves','Dificultades moderadas','Insomnio persistente','Primero, al médico'],
   lvP:['Tu sueño se desajusta de vez en cuando. Empieza con los tres pasos de abajo y lleva 1–2 semanas un diario de sueño en la app VIA-L: te mostrará si mejora.','El sueño ya te afecta de forma notable. Los pasos de abajo son un buen comienzo, y el diario de sueño en la app VIA-L mostrará la imagen real. Si en 2–3 semanas no mejora, coméntalo con un especialista en la app VIA-L.','Ya no son malas noches sueltas, sino un problema persistente. Los consejos por sí solos ayudan poco: lo que mejor funciona es un programa de sueño basado en la TCC-I con un especialista — varias semanas de sesiones y un diario de sueño. Puedes empezar en la app VIA-L.','Hay señales que primero debe ver un médico (están arriba). Cuando el médico las haya revisado, un especialista en la app VIA-L puede ayudarte a recuperar el sueño según la TCC-I.'],

@@ -142,12 +142,46 @@
   .lvl .row{justify-content:flex-start;margin-top:10px}
   html.m .lvl{background:#232B37}
   html.m .lvl.lv4{background:#2A1C1A;border-color:#6B3A32}
+  /* ── дизайн «один вопрос на экране» (2026-12-24, по макету владельца) ── */
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .lsub{font:400 15px 'Playfair Display',serif;color:var(--gold);border-left:1px solid var(--gold-pale);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[dir=rtl] .lsub{border-left:none;border-right:1px solid var(--gold-pale);padding-left:0;padding-right:10px}
+  header .progress{display:none}
+  .hero{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:72% 40%;border-radius:20px;margin:6px 0 4px;box-shadow:0 10px 30px rgba(90,70,40,.15)}
+  .qtop{display:flex;justify-content:space-between;font-size:15px;color:var(--text-lt);margin:8px 0 6px}
+  .pbar{height:6px;border-radius:99px;background:var(--cream-md);overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .35s}
+  .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:20px 0 12px;padding:7px 16px;border-radius:99px;background:var(--cream-dk);color:var(--gold);font-size:15px;font-weight:600}
+  .qh{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(25px,6.4vw,34px);line-height:1.22;color:var(--text);animation:in .25s ease}
+  .qhint{margin-top:10px;font-size:16px;color:var(--text-lt)}
+  #chat .stop{margin-top:14px}
+  .opts{gap:10px;margin-top:20px}
+  .opt{background:rgba(255,252,245,.72);border-color:rgba(139,111,71,.28);border-radius:16px;padding:15px 18px;font-weight:500;gap:14px}
+  .opt .rad{flex:0 0 22px;height:22px;border:1.5px solid var(--gold-lt);border-radius:50%;position:relative}
+  .opt.on{background:#F1E2C6;border-color:var(--gold)}
+  .opt.on .rad::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--gold)}
+  .opt .box{border-radius:6px}
+  .qnav{position:sticky;bottom:0;display:flex;gap:10px;margin-top:20px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(242,232,216,0),rgba(242,232,216,.92) 35%)}
+  .qnav .btn.ghost{background:rgba(255,252,245,.7)}
+  .qnav .btn{border-radius:999px;padding:14px 20px}
+  .qnav .btn.ghost{flex:0 0 38%}
+  .qnav .btn:not(.ghost){flex:1}
+  .spec{display:flex;gap:14px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:var(--gold-xp);border:1px solid var(--line)}
+  .spec img{flex:0 0 96px;width:96px;height:96px;border-radius:14px;object-fit:cover}
+  .spec b{font-size:17px;margin-bottom:6px}
+  .spec .btn{padding:11px 16px;font-size:16px;border-radius:999px}
+  @media (max-width:380px){.spec{flex-direction:column;align-items:flex-start}.spec img{width:84px;height:84px;flex-basis:84px}}
+  html.m .opt{background:#19202A}
+  html.m .opt.on{background:#2A3240}
+  html.m .qnav{background:linear-gradient(rgba(18,22,29,0),#12161D 30%)}
+  html.m .spec{background:#232B37}
+  html.m .qnav .btn.ghost{background:#19202A}
 </style>
 </head>
 <body>
 <header>
   <div class="bar">
-    <a class="logo" id="logo" href="/">VIA-L</a>
+    <div class="brand"><a class="logo" id="logo" href="/">VIA-L</a><span class="lsub" id="lsub"></span></div>
     <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="es">🇪🇸 Español</button><button data-l="de">🇩🇪 Deutsch</button><button data-l="fr">🇫🇷 Français</button><button data-l="it">🇮🇹 Italiano</button><button data-l="pt">🇵🇹 Português</button><button data-l="pl">🇵🇱 Polski</button><button data-l="he">🇮🇱 עברית</button><button data-l="ja">🇯🇵 日本語</button><button data-l="ko">🇰🇷 한국어</button></div></div>
   </div>
   <div class="progress"><i id="prog"></i></div>
@@ -263,7 +297,7 @@ uk:{
     ['Скільки це триває?','Зазвичай 4–8 тижнів зустрічей і щоденник сну щодня — це займає кілька хвилин уранці.'],
     ['Це замінить лікаря?','Ні. Якщо є хропіння з паузами в диханні, сонливість за кермом або тривалий пригнічений настрій — спершу до лікаря.']
   ],
-  back:'← Назад',
+  back:'← Назад', sub:'Розбір сну', sec:['Твій сон','Важливо','Режим сну','Ніч','Вечір і день'], spec:'Допомога спеціаліста VIA-L',
   lvH:'Твій рівень',
   lvT:['Легкі труднощі','Помірні труднощі','Стійке безсоння','Спершу — лікар'],
   lvP:['Сон збивається час від часу. Почни з трьох кроків нижче й 1–2 тижні веди щоденник сну в застосунку VIA-L — він покаже, чи стає краще.','Сон уже помітно заважає. Кроки нижче — добрий початок, а щоденник сну в застосунку VIA-L покаже реальну картину. Якщо за 2–3 тижні не стане краще — обговори це зі спеціалістом VIA-L: знайомство безкоштовне.','Це вже не окремі погані ночі, а стійка проблема. Самі поради тут допомагають мало — найкраще працює програма сну за принципами КПТ-І зі спеціалістом VIA-L: кілька тижнів зустрічей і щоденник сну. Знайомство безкоштовне.','Є ознаки, які спершу має подивитися лікар (вони вище). Коли лікар їх перевірить, спеціаліст VIA-L допоможе налагодити сон за принципами КПТ-І.'],
@@ -370,7 +404,7 @@ ru:{
     ['Сколько это длится?','Обычно 4–8 недель встреч и дневник сна каждый день — это занимает несколько минут утром.'],
     ['Это заменит врача?','Нет. Если есть храп с паузами в дыхании, сонливость за рулём или долгое подавленное настроение — сначала к врачу.']
   ],
-  back:'← Назад',
+  back:'← Назад', sub:'Разбор сна', sec:['Твой сон','Важно','Режим сна','Ночь','Вечер и день'], spec:'Помощь специалиста VIA-L',
   lvH:'Твой уровень',
   lvT:['Лёгкие трудности','Умеренные трудности','Стойкая бессонница','Сначала — врач'],
   lvP:['Сон сбивается время от времени. Начни с трёх шагов ниже и 1–2 недели веди дневник сна в приложении VIA-L — он покажет, становится ли лучше.','Сон уже заметно мешает. Шаги ниже — хорошее начало, а дневник сна в приложении VIA-L покажет реальную картину. Если за 2–3 недели не станет лучше — обсуди это со специалистом VIA-L: знакомство бесплатное.','Это уже не отдельные плохие ночи, а стойкая проблема. Одни советы здесь помогают мало — лучше всего работает программа сна по принципам КПТ-И со специалистом VIA-L: несколько недель встреч и дневник сна. Знакомство бесплатное.','Есть признаки, которые сначала должен посмотреть врач (они выше). Когда врач их проверит, специалист VIA-L поможет наладить сон по принципам КПТ-И.'],
@@ -445,8 +479,8 @@ function renderIntro(){
   document.documentElement.lang=lang; document.documentElement.dir=lang==='he'?'rtl':'ltr';
   if(L().docT) document.title=L().docT;
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
-  var t=L();
-  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+  var t=L(); $('lsub').textContent=t.sub||'';
+  $('intro').innerHTML=(MEN?'':'<img class="hero" src="/sleep/img/hero.jpg" alt="" width="1200" height="675">')+'<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
     '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
     '<button class="btn" id="go">'+esc(t.start)+'</button>'+
     (LAST?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
@@ -469,61 +503,61 @@ document.querySelectorAll('.langs button').forEach(function(b){
 
 function start(){
   $('intro').hidden=true; $('info').innerHTML=''; $('chat').hidden=false; $('chat').innerHTML='';
-  A={}; step=0; report=null; TURN=true; ANCHOR=null; HIST=[];
-  say(L().hello); ask(0);
+  A={}; step=0; report=null; HIST=[];
+  ask(0);
 }
 function restart(){ step=-1; report=null; HIST=[]; $('ctl').innerHTML=''; $('chat').innerHTML=''; $('chat').hidden=true; $('intro').hidden=false; prog(0); renderIntro(); window.scrollTo(0,0); }
 
 function choose(opts,multi,excl,done){
   var t=L(), sel=[], ctl=$('ctl');
   ctl.innerHTML='<div class="opts">'+Object.keys(opts).map(function(k){
-    return '<button class="opt" data-k="'+k+'">'+(multi?'<span class="box"></span>':'')+'<span>'+esc(tx(opts[k]))+'</span></button>';
-  }).join('')+'</div>'+(multi?'<div class="row"><button class="btn" id="nx" disabled>'+esc(t.next)+'</button></div>':'');
+    return '<button class="opt" type="button" data-k="'+k+'">'+(multi?'<span class="box"></span>':'<span class="rad"></span>')+'<span>'+esc(tx(opts[k]))+'</span></button>';
+  }).join('')+'</div><div class="qnav"><button class="btn ghost" id="bk" type="button">'+esc(t.back||'←')+'</button><button class="btn" id="nx" type="button" disabled>'+esc(t.next)+(lang==='he'?' ←':' →')+'</button></div>';
   ctl.querySelectorAll('.opt').forEach(function(b){
     b.onclick=function(){
       var k=b.dataset.k;
-      if(!multi){ ctl.innerHTML=''; say(tx(opts[k]),true); done([k]); return; }
-      var i=sel.indexOf(k);
-      if(i>=0) sel.splice(i,1); else { if(k===excl) sel=[]; else sel=sel.filter(function(x){return x!==excl;}); sel.push(k); }
-      ctl.querySelectorAll('.opt').forEach(function(o){ var on=sel.indexOf(o.dataset.k)>=0; o.classList.toggle('on',on); o.querySelector('.box').textContent=on?'✓':''; });
+      if(!multi) sel=[k];
+      else { var i=sel.indexOf(k);
+        if(i>=0) sel.splice(i,1); else { if(k===excl) sel=[]; else sel=sel.filter(function(x){return x!==excl;}); sel.push(k); } }
+      ctl.querySelectorAll('.opt').forEach(function(o){ var on=sel.indexOf(o.dataset.k)>=0; o.classList.toggle('on',on); if(multi) o.querySelector('.box').textContent=on?'✓':''; });
       $('nx').disabled=!sel.length;
     };
   });
-  if(multi) $('nx').onclick=function(){ ctl.innerHTML=''; say(sel.map(function(k){return tx(opts[k]);}).join(', '),true); done(sel.slice()); };
-  if(HIST.length>1){ var bk=document.createElement('div'); bk.className='row'; bk.style.justifyContent='flex-start';
-    bk.innerHTML='<button class="btn ghost" id="bk" type="button">'+esc(t.back||'←')+'</button>'; ctl.appendChild(bk); $('bk').onclick=goBack; }
-  scrollEnd();
+  $('nx').onclick=function(){ if(!sel.length) return; ctl.innerHTML=''; done(sel.slice()); };
+  $('bk').onclick=HIST.length>1?goBack:restart;
 }
+// Экран вопроса: «N / 13 · %», полоса, метка раздела, вопрос, подсказка (sec: 0 сон, 1 важно, 2 режим, 3 ночь, 4 вечер и день)
+function qView(pos,sec,q,hint){ var t=L(), p=Math.round(100*pos/TOTAL), ic=['☾','!','◷','✦','☀'][sec];
+  $('chat').hidden=false;
+  $('chat').innerHTML='<div class="qtop"><span>'+pos+' / '+TOTAL+'</span><span>'+p+'%</span></div><div class="pbar"><i style="width:'+p+'%"></i></div>'+
+    '<span class="chip"><span aria-hidden="true">'+ic+'</span>'+esc((t.sec||[])[sec]||'')+'</span><h2 class="qh">'+esc(q)+'</h2>'+(hint?'<p class="qhint">'+esc(hint)+'</p>':'');
+  prog(pos); window.scrollTo(0,0); }
 function warnHtml(w){ var t=L(); return (w||[]).filter(function(k){return t.w[k];}).map(function(k){
   return '<div class="stop" style="margin-top:10px"><h2>'+esc(tx(t.w[k][0]))+'</h2><p>'+esc(tx(t.w[k][1]))+'</p></div>'; }).join(''); }
 function goBack(){ if(HIST.length<2) return; HIST.pop(); var p=HIST.pop(); A=JSON.parse(p.a);
-  var c=$('chat'); while(c.childNodes.length>p.n) c.removeChild(c.lastChild); $('ctl').innerHTML='';
-  prog(p.i<SAFE_AT?p.i:p.i+1); if(p.s) askSafety(); else ask(p.i); }
+  $('ctl').innerHTML=''; if(p.s) askSafety(); else ask(p.i); }
 function askSafety(){
-  HIST.push({i:SAFE_AT,s:1,a:JSON.stringify(A),n:$('chat').childNodes.length});
-  prog(SAFE_AT); var t=L(); ev('safe');
-  say(t.safetyQ);
+  HIST.push({i:SAFE_AT,s:1,a:JSON.stringify(A)});
+  var t=L(); ev('safe');
+  qView(SAFE_AT+1,1,t.safetyQ);
   choose(t.safety,true,'none',function(v){
     var sel=v.filter(function(k){return k!=='none';});
     if(sel.indexOf('harm')>=0){ ev('stop');
       $('ctl').innerHTML='<div class="stop"><h2>'+esc(tx(t.stopT))+'</h2><p><b>'+esc(tx(t.stopP))+'</b></p></div>'; scrollEnd($('ctl').firstChild); return; }
-    A._safe=1; A.warn=sel;
-    if(sel.length){ var d=document.createElement('div'); d.innerHTML=warnHtml(sel); while(d.firstChild) $('chat').appendChild(d.firstChild); }
-    prog(SAFE_AT+1); ask(SAFE_AT);
+    A._safe=1; A.warn=sel; ask(SAFE_AT); // предупреждения — в разборе (warnHtml в showReport)
   });
 }
 function ask(i){
   if(i===SAFE_AT&&!A._safe){ askSafety(); return; }
   if(i>=STEPS.length){ finish(); return; }
-  HIST.push({i:i,a:JSON.stringify(A),n:$('chat').childNodes.length});
+  HIST.push({i:i,a:JSON.stringify(A)});
   ev('q'+(i+1));
   var s=STEPS[i], key=s[0], q=L().q[key], opts=q[1];
   if(key==='body'&&MEN){ opts={}; Object.keys(q[1]).forEach(function(k){ if(k!=='hf') opts[k]=q[1][k]; }); }
-  if(i===6) say(L().half); else if(i===STEPS.length-1) say(L().almost);
-  say(q[0]);
-  choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; prog(i<SAFE_AT?i+1:i+2); ask(i+1); });
+  qView(i<SAFE_AT?i+1:i+2,i<SAFE_AT?0:i<6?2:i<9?3:4,q[0],i===0?L().hello:(i===STEPS.length-1?L().almost:''));
+  choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; ask(i+1); });
 }
-function finish(){ prog(TOTAL); ev('note'); saveLast(); say(L().ready); showReport(); }
+function finish(){ prog(TOTAL); ev('note'); saveLast(); $('chat').innerHTML=''; $('chat').hidden=true; showReport(); window.scrollTo(0,0); }
 
 // ── Результат: правила в коде ──
 var BED={b21:21.5,b22:22.5,b23:23.5,b00:24.5}, RISE={r5:29.5,r6:30.5,r7:31.5,r8:32.5}, HRS={h4:4.5,h5:5.5,h6:6.5,h7:7.5};
@@ -569,11 +603,11 @@ function lbl(key,v){ var o=L().q[key][1]; return Array.isArray(v)?v.filter(funct
 function br(x){ return MEN?String(x).replace(/VIA-L/g,'ADAM-L'):x; } // мужчинам — ADAM-L в текстах
 function pickStore(s){ return (/Android/i.test(navigator.userAgent)&&s.android)?s.android:s.ios; }
 // Карточка уровня: uk/ru — запись на знакомство (Cal.com с разбором в заметке), остальные языки — приложение
-function lvHtml(r){ var t=L(), n=r.lv, b='';
-  if(n>=2) b=MARINA()?'<a class="btn" href="'+esc(calUrl(true))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a>'
-    :'<a class="btn" href="'+esc(pickStore(storeLinks()))+'" target="_blank" rel="noopener">'+esc(br(t.lvB))+'</a>';
+function lvHtml(r){ var t=L(), n=r.lv, b='', sp='';
+  if(n>=2&&MARINA()) sp='<div class="spec"><img src="/sleep/img/marina.jpg" alt="'+esc(br(t.spec))+'" width="320" height="320"><div><b>'+esc(br(t.spec))+'</b><a class="btn" href="'+esc(calUrl(true))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>';
+  else if(n>=2) b='<a class="btn" href="'+esc(pickStore(storeLinks()))+'" target="_blank" rel="noopener">'+esc(br(t.lvB))+'</a>';
   return '<div class="lvl lv'+n+'"><b>'+esc(t.lvH)+': '+esc(t.lvT[n-1])+'</b><p>'+esc(br(t.lvP[n-1]))+'</p>'+
-    (r.why.length?'<p class="fine" style="margin-top:6px">'+esc(t.lvWhy+r.why.join('; '))+'</p>':'')+(b?'<div class="row">'+b+'</div>':'')+'</div>'; }
+    (r.why.length?'<p class="fine" style="margin-top:6px">'+esc(t.lvWhy+r.why.join('; '))+'</p>':'')+(b?'<div class="row">'+b+'</div>':'')+sp+'</div>'; }
 function showReport(){
   var t=L(); report=build(); var r=report, ty=t.type[r.type];
   var wh=warnHtml(A.warn);

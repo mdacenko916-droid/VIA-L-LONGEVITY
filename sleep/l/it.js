@@ -91,7 +91,7 @@
     ['Quanto dura?','Di solito 4–8 settimane di incontri con uno specialista e un diario del sonno ogni giorno — richiede qualche minuto al mattino.'],
     ['Sostituisce il medico?','No. Se russi con pause nel respiro, hai sonno alla guida o l’umore basso da molto tempo — prima dal medico.']
   ],
-  back:'← Indietro',
+  back:'← Indietro', sub:'Analisi del sonno', sec:['Il tuo sonno','Importante','Orari del sonno','La notte','La tua giornata'],
   lvH:'Il tuo livello',
   lvT:['Difficoltà lievi','Difficoltà moderate','Insonnia persistente','Prima dal medico'],
   lvP:['Il sonno ogni tanto si sregola. Inizia con i tre passi qui sotto e tieni per 1–2 settimane un diario del sonno nell’app VIA-L: ti mostrerà se migliora.','Il sonno ti disturba già in modo evidente. I passi qui sotto sono un buon inizio, e il diario del sonno nell’app VIA-L mostrerà la situazione reale. Se in 2–3 settimane non migliora, parlane con uno specialista nell’app VIA-L.','Non sono più notti storte isolate, ma un problema persistente. I soli consigli qui aiutano poco: funziona meglio un programma per il sonno basato sulla CBT-I con uno specialista — alcune settimane di incontri e un diario del sonno. Puoi iniziare nell’app VIA-L.','Ci sono segnali che deve vedere prima un medico (sono qui sopra). Una volta controllati dal medico, uno specialista nell’app VIA-L può aiutarti a recuperare il sonno secondo i principi della CBT-I.'],

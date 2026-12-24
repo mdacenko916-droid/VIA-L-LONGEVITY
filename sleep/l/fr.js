@@ -91,7 +91,7 @@
     ['Combien de temps cela dure-t-il ?','En général 4 à 8 semaines de séances avec un spécialiste, et un agenda du sommeil chaque jour — quelques minutes le matin.'],
     ['Est-ce que cela remplace le médecin ?','Non. En cas de ronflement avec pauses respiratoires, de somnolence au volant ou de moral bas qui dure — d’abord le médecin.']
   ],
-  back:'← Retour',
+  back:'← Retour', sub:'Bilan sommeil', sec:['Ton sommeil','Important','Horaires de sommeil','La nuit','Ta journée'],
   lvH:'Ton niveau',
   lvT:['Difficultés légères','Difficultés modérées','Insomnie persistante','D’abord le médecin'],
   lvP:['Ton sommeil se dérègle de temps en temps. Commence par les trois étapes ci-dessous et tiens un agenda du sommeil dans l’application VIA-L pendant 1–2 semaines : il montrera si ça s’améliore.','Le sommeil te gêne déjà nettement. Les étapes ci-dessous sont un bon début, et l’agenda du sommeil dans l’application VIA-L montrera la réalité. Si ça ne va pas mieux en 2–3 semaines, parles-en avec un spécialiste dans l’application VIA-L.','Ce ne sont plus quelques mauvaises nuits, mais un problème persistant. Les conseils seuls aident peu : ce qui marche le mieux, c’est un programme sommeil basé sur la TCC-I avec un spécialiste — plusieurs semaines de séances et un agenda du sommeil. Tu peux commencer dans l’application VIA-L.','Il y a des signes qu’un médecin doit d’abord examiner (voir plus haut). Une fois vérifiés par le médecin, un spécialiste dans l’application VIA-L peut t’aider à retrouver le sommeil selon les principes de la TCC-I.'],

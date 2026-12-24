@@ -91,7 +91,7 @@
     ['Ile to trwa?','Zwykle 4–8 tygodni spotkań ze specjalistą i codzienny dzienniczek snu — zajmuje kilka minut rano.'],
     ['Czy to zastąpi lekarza?','Nie. Jeśli jest chrapanie z przerwami w oddychaniu, senność za kierownicą lub długotrwały obniżony nastrój — najpierw do lekarza.']
   ],
-  back:'← Wstecz',
+  back:'← Wstecz', sub:'Analiza snu', sec:['Twój sen','Ważne','Godziny snu','Noc','Twój dzień'],
   lvH:'Twój poziom',
   lvT:['Lekkie trudności','Umiarkowane trudności','Utrwalona bezsenność','Najpierw lekarz'],
   lvP:['Sen od czasu do czasu się rozstraja. Zacznij od trzech kroków poniżej i przez 1–2 tygodnie prowadź dzienniczek snu w aplikacji VIA-L — pokaże, czy jest lepiej.','Sen już wyraźnie przeszkadza. Kroki poniżej to dobry początek, a dzienniczek snu w aplikacji VIA-L pokaże prawdziwy obraz. Jeśli w 2–3 tygodnie nie będzie lepiej — omów to ze specjalistą w aplikacji VIA-L.','To już nie pojedyncze złe noce, ale utrwalony problem. Same rady pomagają tu niewiele — najlepiej działa program snu oparty na CBT-I ze specjalistą: kilka tygodni spotkań i dzienniczek snu. Możesz zacząć w aplikacji VIA-L.','Są objawy, które najpierw powinien obejrzeć lekarz (są wyżej). Gdy lekarz je sprawdzi, specjalista w aplikacji VIA-L pomoże odbudować sen według zasad CBT-I.'],

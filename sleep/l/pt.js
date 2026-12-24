@@ -91,7 +91,7 @@
     ['Quanto tempo dura?','Normalmente 4–8 semanas de sessões com um especialista e um diário do sono todos os dias — leva alguns minutos pela manhã.'],
     ['Isso substitui o médico?','Não. Se há ronco com pausas na respiração, sono ao volante ou humor baixo por muito tempo — primeiro, o médico.']
   ],
-  back:'← Voltar',
+  back:'← Voltar', sub:'Análise do sono', sec:['O seu sono','Importante','Horário de sono','A noite','O seu dia'],
   lvH:'O seu nível',
   lvT:['Dificuldades leves','Dificuldades moderadas','Insônia persistente','Primeiro, o médico'],
   lvP:['O seu sono sai do ritmo de vez em quando. Comece pelos três passos abaixo e faça um diário do sono no app VIA-L por 1–2 semanas: ele vai mostrar se está melhorando.','O sono já atrapalha de forma clara. Os passos abaixo são um bom começo, e o diário do sono no app VIA-L vai mostrar a realidade. Se em 2–3 semanas não melhorar, converse com um especialista no app VIA-L.','Já não são noites ruins isoladas, e sim um problema persistente. Só dicas ajudam pouco aqui: o que funciona melhor é um programa de sono baseado na TCC-I com um especialista — algumas semanas de sessões e um diário do sono. Você pode começar no app VIA-L.','Há sinais que um médico deve avaliar primeiro (veja acima). Depois que o médico verificar, um especialista no app VIA-L pode ajudar você a recuperar o sono pelos princípios da TCC-I.'],

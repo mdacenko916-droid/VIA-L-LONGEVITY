@@ -91,7 +91,7 @@
     ['How long does it take?','Usually 4–8 weeks of sessions with a specialist, plus a daily sleep diary — it takes a few minutes in the morning.'],
     ['Will this replace a doctor?','No. If you snore with pauses in breathing, feel sleepy at the wheel or have a long-lasting low mood — see a doctor first.']
   ],
-  back:'← Back',
+  back:'← Back', sub:'Sleep check', sec:['Your sleep','Important','Sleep schedule','The night','Your day'],
   lvH:'Your level',
   lvT:['Mild difficulties','Moderate difficulties','Persistent insomnia','See a doctor first'],
   lvP:['Your sleep goes off track now and then. Start with the three steps below and keep a sleep diary in the VIA-L app for 1–2 weeks — it will show whether things are improving.','Sleep is already getting in the way. The steps below are a good start, and the sleep diary in the VIA-L app will show the real picture. If things aren’t better in 2–3 weeks, talk it through with a specialist in the VIA-L app.','This is no longer the odd bad night — it’s a persistent problem. Tips alone help little here; what works best is a sleep programme based on CBT-I with a specialist: several weeks of sessions and a sleep diary. You can start in the VIA-L app.','There are signs a doctor should look at first (see above). Once a doctor has checked them, a specialist in the VIA-L app can help you rebuild your sleep using CBT-I principles.'],
