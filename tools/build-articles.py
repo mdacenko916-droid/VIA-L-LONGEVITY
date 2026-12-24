@@ -41,7 +41,7 @@ ALL_KEYS_M = [k for _, ks in SECTIONS_M for k in ks]
 STEP_M = ['evening_m', 'wake_m', 'strength_m', 'protein_m', 'walk_m', 'breath_m', 'bed_m', 'order_m']
 # «Сон: КПТ-І» (2026-11-11, блок «Сон», docs/SLEEP-MODULE-MODEL.md): 5 статей без рода — одни и те же у женщины и мужчины.
 # Только в приложении: сайт (build-library-site.py) берёт SECTIONS и этот раздел не видит. Язык получает раздел, когда есть все 5.
-SLEEP = ['cbti', 'cbti-diary', 'cbti-window', 'cbti-mind', 'cbti-relax']
+SLEEP = ['cbti', 'cbti-diary', 'cbti-window', 'cbti-mind', 'cbti-relax', 'nightmares']   # + «Кошмары» 2026-12-24
 # Лекция «КПТ сну» целиком (2026-11-11, владелец): про перименопаузу и в женском роде — только в женском разделе.
 SLEEP_F = ['cbti-lecture']
 # Раздел «Сон» собирает всё о сне в одно место: лекция + 5 статей + уже существующие статьи о сне (они остаются и в своих разделах).
