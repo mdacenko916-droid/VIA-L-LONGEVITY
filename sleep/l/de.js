@@ -91,7 +91,7 @@
     ['Wie lange dauert das?','Meist 4–8 Wochen mit Terminen bei einer Fachperson und ein tägliches Schlaftagebuch — das dauert morgens ein paar Minuten.'],
     ['Ersetzt das den Arzt?','Nein. Bei Schnarchen mit Atemaussetzern, Müdigkeit am Steuer oder lang anhaltender gedrückter Stimmung — zuerst zum Arzt.']
   ],
-  back:'← Zurück', sub:'Schlaf-Check', sec:['Dein Schlaf','Wichtig','Schlafzeiten','Die Nacht','Dein Tag'],
+  back:'← Zurück', qOf:'Frage {n} von {m}', sub:'Schlaf-Check', sec:['Dein Schlaf','Wichtig','Schlafzeiten','Die Nacht','Dein Tag'],
   lvH:'Deine Stufe',
   lvT:['Leichte Schwierigkeiten','Mittlere Schwierigkeiten','Anhaltende Schlaflosigkeit','Zuerst zum Arzt'],
   lvP:['Dein Schlaf gerät ab und zu aus dem Takt. Beginne mit den drei Schritten unten und führe 1–2 Wochen ein Schlaftagebuch in der VIA-L-App — es zeigt, ob es besser wird.','Der Schlaf stört schon spürbar. Die Schritte unten sind ein guter Anfang, und das Schlaftagebuch in der VIA-L-App zeigt das echte Bild. Wenn es in 2–3 Wochen nicht besser wird, besprich es mit einer Fachperson in der VIA-L-App.','Das sind keine einzelnen schlechten Nächte mehr, sondern ein anhaltendes Problem. Tipps allein helfen hier wenig — am besten wirkt ein Schlafprogramm nach KVT-I mit einer Fachperson: einige Wochen mit Terminen und Schlaftagebuch. Starten kannst du in der VIA-L-App.','Es gibt Anzeichen, die zuerst ein Arzt ansehen sollte (siehe oben). Wenn sie ärztlich abgeklärt sind, hilft dir eine Fachperson in der VIA-L-App, deinen Schlaf nach den Prinzipien der KVT-I wieder aufzubauen.'],

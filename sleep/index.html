@@ -188,6 +188,8 @@
   .art .chip{background:rgba(227,217,191,.85)}
   #intro.art{--art-top:0px}
   #intro.art{padding-top:min(36vw,230px)}
+  #intro.artm::before{background-image:url('/sleep/img/hero-m.jpg');background-position:80% 40%}
+  html.m .art .qh,html.m .art h1,html.m .art .kick,html.m .art .qhint{text-shadow:0 0 18px rgba(18,22,29,.95),0 0 2px rgba(18,22,29,.9)}
 </style>
 </head>
 <body>
@@ -309,7 +311,7 @@ uk:{
     ['Скільки це триває?','Зазвичай 4–8 тижнів зустрічей і щоденник сну щодня — це займає кілька хвилин уранці.'],
     ['Це замінить лікаря?','Ні. Якщо є хропіння з паузами в диханні, сонливість за кермом або тривалий пригнічений настрій — спершу до лікаря.']
   ],
-  back:'← Назад', sub:'Розбір сну', sec:['Твій сон','Важливо','Режим сну','Ніч','Вечір і день'], spec:'Допомога спеціаліста VIA-L',
+  back:'← Назад', qOf:'Питання {n} з {m}', sub:'Розбір сну', sec:['Твій сон','Важливо','Режим сну','Ніч','Вечір і день'], spec:'Допомога спеціаліста VIA-L',
   lvH:'Твій рівень',
   lvT:['Легкі труднощі','Помірні труднощі','Стійке безсоння','Спершу — лікар'],
   lvP:['Сон збивається час від часу. Почни з трьох кроків нижче й 1–2 тижні веди щоденник сну в застосунку VIA-L — він покаже, чи стає краще.','Сон уже помітно заважає. Кроки нижче — добрий початок, а щоденник сну в застосунку VIA-L покаже реальну картину. Якщо за 2–3 тижні не стане краще — обговори це зі спеціалістом VIA-L: знайомство безкоштовне.','Це вже не окремі погані ночі, а стійка проблема. Самі поради тут допомагають мало — найкраще працює програма сну за принципами КПТ-І зі спеціалістом VIA-L: кілька тижнів зустрічей і щоденник сну. Знайомство безкоштовне.','Є ознаки, які спершу має подивитися лікар (вони вище). Коли лікар їх перевірить, спеціаліст VIA-L допоможе налагодити сон за принципами КПТ-І.'],
@@ -416,7 +418,7 @@ ru:{
     ['Сколько это длится?','Обычно 4–8 недель встреч и дневник сна каждый день — это занимает несколько минут утром.'],
     ['Это заменит врача?','Нет. Если есть храп с паузами в дыхании, сонливость за рулём или долгое подавленное настроение — сначала к врачу.']
   ],
-  back:'← Назад', sub:'Разбор сна', sec:['Твой сон','Важно','Режим сна','Ночь','Вечер и день'], spec:'Помощь специалиста VIA-L',
+  back:'← Назад', qOf:'Вопрос {n} из {m}', sub:'Разбор сна', sec:['Твой сон','Важно','Режим сна','Ночь','Вечер и день'], spec:'Помощь специалиста VIA-L',
   lvH:'Твой уровень',
   lvT:['Лёгкие трудности','Умеренные трудности','Стойкая бессонница','Сначала — врач'],
   lvP:['Сон сбивается время от времени. Начни с трёх шагов ниже и 1–2 недели веди дневник сна в приложении VIA-L — он покажет, становится ли лучше.','Сон уже заметно мешает. Шаги ниже — хорошее начало, а дневник сна в приложении VIA-L покажет реальную картину. Если за 2–3 недели не станет лучше — обсуди это со специалистом VIA-L: знакомство бесплатное.','Это уже не отдельные плохие ночи, а стойкая проблема. Одни советы здесь помогают мало — лучше всего работает программа сна по принципам КПТ-И со специалистом VIA-L: несколько недель встреч и дневник сна. Знакомство бесплатное.','Есть признаки, которые сначала должен посмотреть врач (они выше). Когда врач их проверит, специалист VIA-L поможет наладить сон по принципам КПТ-И.'],
@@ -492,7 +494,7 @@ function renderIntro(){
   if(L().docT) document.title=L().docT;
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L(); $('lsub').textContent=t.sub||'';
-  $('intro').classList.toggle('art',!MEN);
+  $('intro').classList.add('art'); $('intro').classList.toggle('artm',MEN);
   $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p class="lead0">'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
     '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
     '<button class="btn" id="go">'+esc(t.start)+'</button>'+
@@ -540,9 +542,9 @@ function choose(opts,multi,excl,done){
   $('bk').onclick=HIST.length>1?goBack:restart;
 }
 // Экран вопроса: «N / 13 · %», полоса, метка раздела, вопрос, подсказка (sec: 0 сон, 1 важно, 2 режим, 3 ночь, 4 вечер и день)
-function qView(pos,sec,q,hint){ var t=L(), p=Math.round(100*pos/TOTAL), ic=['☾','!','◷','✦','☀'][sec];
-  $('chat').hidden=false; $('chat').classList.toggle('art',!MEN);
-  $('chat').innerHTML='<div class="qtop"><span>'+pos+' / '+TOTAL+'</span><span>'+p+'%</span></div><div class="pbar"><i style="width:'+p+'%"></i></div>'+
+function qView(pos,sec,q,hint){ var t=L(), N=STEPS.length, p=Math.round(100*(pos||SAFE_AT)/N), ic=['☾','!','◷','✦','☀'][sec];
+  $('chat').hidden=false;
+  $('chat').innerHTML='<div class="qtop"><span>'+(pos?esc((t.qOf||'{n} / {m}').replace('{n}',pos).replace('{m}',N)):'')+'</span><span>'+p+'%</span></div><div class="pbar"><i style="width:'+p+'%"></i></div>'+
     '<span class="chip"><span aria-hidden="true">'+ic+'</span>'+esc((t.sec||[])[sec]||'')+'</span><h2 class="qh">'+esc(q)+'</h2>'+(hint?'<p class="qhint">'+esc(hint)+'</p>':'');
   prog(pos); window.scrollTo(0,0); }
 function warnHtml(w){ var t=L(); return (w||[]).filter(function(k){return t.w[k];}).map(function(k){
@@ -552,7 +554,7 @@ function goBack(){ if(HIST.length<2) return; HIST.pop(); var p=HIST.pop(); A=JSO
 function askSafety(){
   HIST.push({i:SAFE_AT,s:1,a:JSON.stringify(A)});
   var t=L(); ev('safe');
-  qView(SAFE_AT+1,1,t.safetyQ);
+  qView(0,1,t.safetyQ);
   choose(t.safety,true,'none',function(v){
     var sel=v.filter(function(k){return k!=='none';});
     if(sel.indexOf('harm')>=0){ ev('stop');
@@ -567,7 +569,7 @@ function ask(i){
   ev('q'+(i+1));
   var s=STEPS[i], key=s[0], q=L().q[key], opts=q[1];
   if(key==='body'&&MEN){ opts={}; Object.keys(q[1]).forEach(function(k){ if(k!=='hf') opts[k]=q[1][k]; }); }
-  qView(i<SAFE_AT?i+1:i+2,i<SAFE_AT?0:i<6?2:i<9?3:4,q[0],i===0?L().hello:(i===STEPS.length-1?L().almost:''));
+  qView(i+1,i<SAFE_AT?0:i<6?2:i<9?3:4,q[0],i===0?L().hello:(i===STEPS.length-1?L().almost:''));
   choose(opts,!!s[1],s[2],function(v){ A[key]=s[1]?v:v[0]; ask(i+1); });
 }
 function finish(){ prog(TOTAL); ev('note'); saveLast(); $('chat').innerHTML=''; $('chat').hidden=true; showReport(); window.scrollTo(0,0); }
