@@ -188,10 +188,12 @@
   .art .chip{background:rgba(227,217,191,.85)}
   #intro.art{--art-top:0px}
   /* вступление как в эталоне 2026-12-24: текст наверху поверх фото, метка-пилюля, крупный заголовок */
-  #intro.art{padding-top:6px;--art-top:-6px}
+  #intro.art{padding-top:6px;--art-top:-20px}
+  @media (max-width:600px){#intro.art{--art-top:-10px}}
+  html:has(#intro.art:not([hidden])) header{border-bottom-color:transparent}
   /* фон первого экрана — вертикальная картинка во весь рост (2026-12-24): заходит под полупрозрачную шапку, внизу растворяется */
   #intro.art::before{width:calc(100% + 32px);max-width:none;aspect-ratio:941/1672;background-size:100% auto;background-position:center top;
-    -webkit-mask-image:linear-gradient(to bottom,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,#000 70%,transparent 100%)}
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%)}
   #intro.art .kick{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;padding:7px 16px;border-radius:99px;background:rgba(227,217,191,.85);text-transform:none;letter-spacing:0;font-size:15px}
   #intro.art .kick::before{content:'☾';font-size:17px}
   #intro.art h1{font-size:clamp(26px,6.6vw,36px);line-height:1.18;margin:16px 0 12px;max-width:56%}
