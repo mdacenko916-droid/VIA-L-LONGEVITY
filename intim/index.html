@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://via-l.com/intim/">
 <title>VIA-L — Тест інтимного здоров’я</title>
 <meta name="description" content="Короткий безкоштовний тест інтимного здоров’я для жінок 35+ і чоловіків 40+: що змінилося, що варто уваги, чи потрібен лікар і три перші кроки.">
@@ -11,13 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <!-- «Тест інтимного здоров’я VIA-L» (2026-12-25, владелец): тест на сайте по образцу /sleep/. Женщины — /intim/, мужчины — /intim/?m (ADAM-L).
-     Языки: uk/ru (12 языков — позже). На «ви». Название НЕ «Безкоштовний розбір» — это имя у /check/.
+     Языки: uk/ru/en/es (с 12-25). uk/ru: созвон, клуб, онлайн-встреча €75; en/es — только письменно (как на главной). На «ви», es — на «tú». Название НЕ «Безкоштовний розбір» — это имя у /check/.
      Вопросы — СВОИ («як зараз + чи турбує» по областям), не FSFI/IIEF: их пересказ = производная работа (OpenEvidence Q4/Q6/Q19).
      Проект и источники: ~/Developer/Сексуальное-здоровье/Опросник — проект.md (v3); ответы OpenEvidence — interpreter/Infa Cloude/FSFI/ (DOI сверены).
      Результат — ПРАВИЛА В КОДЕ (без ИИ). Срочные признаки — экран «Допомога зараз», тест стоп (Q16/Q24).
      Блок «Безпека» (насилие): необязательный, «Швидкий вихід», ответы НЕ сохраняются и НЕ уходят в Cal.com / «Картку для лікаря» (Q17).
      На сервер — только события воронки (/check-event, src = intim / intimm [+ -метка]); ответы — только на телефоне.
-     noindex — до решения владельца о запуске (снять вместе с добавлением в sitemap.xml). -->
+     Открыт для поиска и в sitemap.xml с 2026-12-25 (владелец). -->
 <style>
   :root{
     --cream:#EAE1C9; --cream-dk:#E3D9BF; --cream-md:#DCD1B2;
@@ -236,7 +235,7 @@
 <header>
   <div class="bar">
     <div class="brand"><a class="logo" id="logo" href="/">VIA-L</a><span class="lsub" id="lsub"></span></div>
-    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button></div></div>
+    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="es">🇪🇸 Español</button></div></div>
   </div>
   <div class="progress"><i id="prog"></i></div>
 </header>
@@ -257,6 +256,8 @@ var MEN=!!(QS&&QS.has('m'));
 // Шкала области (Ш): как сейчас + беспокоит ли (свой формат, не FSFI/IIEF — OpenEvidence Q4/Q6: пересказ их пунктов = производная работа)
 var SH_UK={ok:'Все добре',chg:'Змінилося, але мене не турбує',bit:'Трохи турбує',much:'Сильно турбує',na:'Не хочу відповідати'};
 var SH_RU={ok:'Всё хорошо',chg:'Изменилось, но меня не беспокоит',bit:'Немного беспокоит',much:'Сильно беспокоит',na:'Не хочу отвечать'};
+var SH_EN={ok:'All fine',chg:'Changed, but it doesn’t bother me',bit:'Bothers me a little',much:'Bothers me a lot',na:'Prefer not to say'};
+var SH_ES={ok:'Todo bien',chg:'Ha cambiado, pero no me molesta',bit:'Me molesta un poco',much:'Me molesta mucho',na:'Prefiero no responder'};
 
 // Тексты uk/ru, на «ви». Значение-массив [жін., чол.] — где текст зависит от версии (tx()).
 var T={
@@ -525,6 +526,272 @@ ru:{
        ['Кто видит мои ответы?','Только вы: они остаются на вашем телефоне. Ответы о безопасности не сохраняются вообще.'],
        [['Нет партнёра — можно пройти?','Нет партнёрши — можно пройти?'],'Да. Тогда вопросов о самой близости не будет, а результат учитывает вашу ситуацию.'],
        ['Почему вы спрашиваете о лекарствах и сне?','Некоторые лекарства, плохой сон и настроение влияют на желание. Это то, что часто можно изменить.']]
+},
+en:{
+  docT:'VIA-L — Intimate Health Check', sub:['Intimate health check','Intimate health check'],
+  kick:['For women 35+','For men 40+'],
+  title:['Desire, comfort, intimacy — what has changed and what to do about it?','Desire, erections, intimacy — what has changed and what to do about it?'],
+  lead:'Short questions — ≈ 1 minute. Free, no email, no sign-up.',
+  getH:'You will find out:',
+  get:[['What is fine, what has changed and what deserves attention — area by area.','Whether to see a doctor, and how soon.','Three first steps you can start right away.'],['What is fine, what has changed and what deserves attention — area by area.','Whether to get your heart and blood vessels checked — erection changes can be an early sign.','Three first steps you can start right away.']],
+  sexF:'I’m a woman', sexM:'I’m a man', start:'Start the check', next:'Next', back:'← Back', qOf:'Question {n} of {m}',
+  core:'The check follows the principles of international guidelines: a change in intimacy counts as a problem only when it bothers you.',
+  fine:'This is not a medical test or a diagnosis. Your answers stay on your phone.',
+  hello:'“Intimacy” here means any kind: with a partner or on your own. The questions are about the last 4 weeks.',
+  almost:'Last question — and your result is ready.',
+  sec:['About you','Important','Desire and intimacy','Body','What affects it','Mood','Safety'],
+  tipH:'Tip',
+  q:{
+    stage:['Where are you now?',{reg:'Regular cycle',irr:'My cycle has become irregular',post:'More than a year without periods',unk:'Not sure (surgery, contraception)'}],
+    age:['Your age?',{a39:'Under 40',a40:'40–49',a50:'50–59',a60:'60–70',a70:'Over 70'}],
+    act:['Any intimacy in the last 4 weeks?',{yes:'Yes',noOk:'No, and I’m fine with that',noSad:'No, and it upsets me',noCirc:'No — circumstances'}],
+    why:['What gets in the way? You can pick several.',[{away:'Partner is away (service, war, moving)',none:'No partner',health:'Partner’s health',pain:'Pain',nodes:'No desire',tired:'Tiredness',na:'Prefer not to say'},{away:'Partner is away (service, war, moving)',none:'No partner',health:'Her health',avoid:'I avoid it, afraid it won’t work',nodes:'No desire',tired:'Tiredness',na:'Prefer not to say'}]],
+    flags:['Before we go on — do you have any of these? You can pick several.',[
+      {bleed:'Heavy bleeding (a pad an hour)',painfever:'Sudden severe lower belly pain with fever or weakness',assault:'I was forced into sex in the last 3 days',harm:'Thoughts of harming myself',
+       sores:'New sores or blisters in the genital area',discharge:'Unusual discharge or pain after a new partner',utifever:'Burning when peeing with fever or lower back pain',
+       pmb:'Bleeding or spotting after menopause or after sex',lump:'A lump, white patch or sore that hasn’t healed in 2–3 weeks',itch:'Itching that won’t go away',deeppain:'New deep pain during sex',dropdes:'Desire vanished suddenly along with tiredness, weight change, feeling cold or nipple discharge',none:'None of these'},
+      {priap:'An erection lasting more than 4 hours',chest:'Chest pain or pressure, shortness of breath during sex or exertion — right now',fract:'A crack and sharp pain in the penis, bruising',testpain:'Sudden severe pain in a testicle',numb:'Numbness in the groin or changes in peeing together with erection problems',harm:'Thoughts of harming myself',
+       tlump:'A lump or swelling in a testicle',
+       hemato:'Blood in semen — after 40, repeatedly, or with pain, fever or blood in urine',curve:'A new bend, lump or pain with erections',sudden:'Erections disappeared suddenly, within weeks',ejpain:'Pain when ejaculating',breast:'Breast enlargement, or headache with worsening vision',none:'None of these'}]],
+    des:[['Desire “out of the blue”, before any touch — how is it now?','Desire — how is it now?'],SH_EN],
+    resp:['Once touching starts, does desire show up?',{yes:'Yes, usually',some:'Sometimes',rare:'Rarely or no',nob:'No intimacy',na:'Prefer not to say'}],
+    aro:['Arousal and being “in the moment” — how is it now?',SH_EN],
+    lub:['Natural lubrication — how is it now?',SH_EN],
+    org:['Orgasm when you want it — how is it now?',SH_EN],
+    pain:['Pain during or after sex?',{no:'None',some:'Sometimes',often:'Often',always:'Almost always',na:'Prefer not to say'}],
+    painw:['Where do you feel the pain?',{entry:'At the entrance',deep:'Deep inside',both:'Both'}],
+    ere:['Erections firm enough for sex — how is it now?',SH_EN],
+    solo:['Erections on your own or in the morning — do you have them?',{same:'Yes, as usual',weak:'Weaker than before',none:'Hardly any',unk:'Not sure'}],
+    morn:['Morning erections compared with a few years ago:',{same:'The same',less:'Less often',none:'Hardly any',unk:'Haven’t noticed'}],
+    onset:['How did the changes start?',{grad:'Gradually, over years',sudd:'Suddenly, within weeks',meds:'After new medication',stress:'With new stress',nochg:'Nothing has changed'}],
+    ejac:['Ejaculation:',{ok:'The way I want',earlyOk:'Sooner than I’d like — doesn’t bother me',earlyBad:'Sooner than I’d like — bothers me',recent:'This started recently',hard:'Difficult or doesn’t happen',na:'Prefer not to say'}],
+    life:['Your intimate life overall — how is it now?',SH_EN],
+    dur:['How long has this been going on?',{lt3:'Less than 3 months',m3:'3–6 months',gt6:'Over six months',always:'As long as I can remember'}],
+    out:['What happens outside of sex? You can pick several.',{dry:'Dryness',itch:'Itching or burning',urge:'Frequent urges or burning when peeing',cyst:'Cystitis several times a year',leak:'Leaking when coughing or exercising',none:'None of these'}],
+    ctx:['What might be affecting it? You can pick several.',{sleep:'I sleep badly and wake up tired',hf:'Hot flushes or night sweats get in the way',tired:'Constant tiredness',stress:'Stress',rel:'Tension in the relationship',body:'Unhappy with my body',thirst:'Often thirsty and often need the toilet',supp:'I take “libido” supplements',none:'None of these'}],
+    heart:['Which of these apply to you? You can pick several.',{bp:'Blood pressure above 140/90 or on BP medication',sugar:'High blood sugar',chol:'High cholesterol',waist:'Waist over 102 cm',smoke:'I smoke',sit:'Less than 150 minutes of activity a week',fam:'Heart attack or stroke in father before 55 or mother before 65',nocheck:'Haven’t checked BP, sugar and cholesterol for 2+ years',none:'None of these'}],
+    msleep:['Sleep: which of these happen? You can pick several.',{snore:'I snore',apnea:'Others have seen me stop breathing in my sleep',sleepy:'Daytime sleepiness',poor:'I sleep badly',none:'None of these'}],
+    med:[['Which medicines do you take? You can pick several.','Medicines and supplements: which apply? You can pick several.'],[
+      {ad:'Antidepressants',bp:'For blood pressure',hc:'Hormonal contraception',bc:'Hormone therapy after breast cancer',op:'Strong painkillers',ep:'For epilepsy or seizures',oth:'Other',none:'None'},
+      {bp:'For blood pressure (diuretics, beta-blockers)',ad:'Antidepressants',op:'Strong painkillers',pr:'For the prostate',hor:'Hormones',supp:'“Testosterone boosters” or potency supplements',alc:'Alcohol — more than 14 drinks a week',none:'None of these'}]],
+    medt:['Did the changes start after you began these medicines?',{yes:'Yes',no:'No',unk:'Not sure'}],
+    phq1:['Little interest or pleasure in doing things',{p0:'Not at all',p1:'Several days',p2:'More than half the days',p3:'Nearly every day'}],
+    phq2:['Feeling down, depressed, or hopeless',{p0:'Not at all',p1:'Several days',p2:'More than half the days',p3:'Nearly every day'}],
+    gate:['The last block is about safety. Are you alone right now and able to answer calmly?',{yes:'Yes',skip:'Skip'}],
+    ipv:['Do any of these happen to you? You can pick several.',[{hum:'My partner humiliates or insults me',fear:'I’m afraid of my partner',force:'My partner pressures me into sex I don’t want',hurt:'My partner physically hurts me',none:'None of these'},{hum:'My partner humiliates or insults me',fear:'I’m afraid of my partner',force:'I’m pressured into sex I don’t want',hurt:'I’m being physically hurt',none:'None of these'}]],
+    danger:['Are you in danger right now?',{yes:'Yes',no:'No',unk:'Not sure'}]
+  },
+  phqS:'Over the last 2 weeks, how often have you been bothered by any of the following problems?',
+  tip:{act:'“No” is a fine answer too. Then there will be no questions about sex itself.',flags:'Some signs need a doctor, not tips. These questions are for your safety.',resp:'Desire that shows up once touching starts is a common and healthy pattern, especially in midlife.',dur:'This helps tell temporary changes from lasting ones.',solo:'This helps show what the changes are linked to: blood vessels or stress.',heart:'Erections depend on blood vessels. These points show whether your heart is worth checking.',med:'Some medicines affect desire and intimacy. Don’t stop them on your own.',gate:'Answers to these questions are not saved anywhere and do not go into your result.'},
+  exit:'Quick exit',
+  stopT:'Please get help now',
+  stopP:{harm:'If you are thinking about harming yourself, you are not alone. Please reach out for help now.',bleed:'Heavy bleeding needs help now: call 112 or your local emergency number.',painfever:'Sudden severe lower belly pain with fever or weakness needs a check now: call 112 or your local emergency number.',assault:'What happened is not your fault. Within 72 hours a doctor can give medicines that protect against infections and unwanted pregnancy — go to a hospital or call 112.',priap:'An erection lasting over 4 hours is an emergency. Go to a hospital or call 112 now — don’t wait for it to pass.',chest:'Stop and call 112. If you took an erection medicine, tell the medics.',fract:'This needs a hospital check today: call 112 or go to A&E.',testpain:'Sudden severe testicle pain — go to a hospital now: the first hours matter.',numb:'Numbness in the groin or changes in peeing are a reason to get help today: call 112 or your local emergency number.'},
+  stopN:'Helpline: {n}.', stopG:'If there is immediate danger, call your country’s emergency number (112) or go to the nearest hospital.',
+  again:'Take it again', mine:'My result from ',
+  ready:'Done. Here is your result:',
+  hProf:'Your profile', prof:{ok:'fine',chg:'some changes',att:'worth attention'},
+  dom:{des:'Desire',aro:'Arousal',lub:'Lubrication',org:'Orgasm',pain:'Comfort without pain',life:'Intimate life overall',ere:'Erection',ejac:'Ejaculation',painx:'Pain',morn:'Morning erections'},
+  lvH:'Your level',
+  lvT:['All good','Worth working on','See a doctor','Help now'],
+  lvP:[['Nothing you described bothers you. If you are happy with how things are, there is nothing to “fix”. Below are a few steps to keep it that way.','Nothing you described bothers you. If you are happy with how things are, there is nothing to “fix”. Below are a few steps to keep it that way.'],
+       ['Something bothers you — and it deserves attention. Changes like these are common at this age and respond well to change. Start with the steps below; a VIA-L specialist can guide you in writing.','Something bothers you — and it deserves attention. Changes like these are common at this age and respond well to change. Start with the steps below; an ADAM-L specialist can guide you in writing.'],
+       ['There are reasons to see a doctor (listed below, with timing). This is not a diagnosis — but a doctor can check and offer treatment. A VIA-L specialist can help you prepare for the visit.','There are reasons to see a doctor (listed below, with timing). This is not a diagnosis — but a doctor can check and offer treatment. An ADAM-L specialist can help you prepare for the visit.']],
+  lvWhy:'Why: ', lvB:'Book a free intro call', spec:'Help from a VIA-L specialist',
+  when:{days:'Within a few days',w1:'This week',w2:'Within 2 weeks',w4:'Within 2–4 weeks',wk:'In the coming weeks'},
+  fl:{sores:'New sores or blisters — see a doctor or a sexual health clinic; avoid sex until you are checked.',discharge:'Unusual discharge or pain after a new partner — get tested for infections; avoid sex until you are checked.',utifever:'Burning when peeing with fever or lower back pain — see a doctor without delay.',
+      pmb:'Bleeding or spotting after menopause or after sex should always be seen by a doctor. Usually the cause is harmless, but it needs checking.',lump:'A lump, white patch or sore that won’t heal — see a gynaecologist or dermatologist.',itch:'Itching that won’t go away — see a doctor: its causes are treated differently.',deeppain:'New deep pain during sex — a reason for a gynaecological check.',dropdes:'Desire vanishing suddenly with tiredness, weight change or feeling cold — tell your doctor: sometimes blood tests find the cause (for example, the thyroid).',
+      tlump:'A lump or swelling in a testicle — book a doctor this week. Usually it is not serious, but it must be checked.',hemato:'Blood in semen after 40, repeatedly or with other signs — see a urologist.',curve:'A new bend or pain with erections — see a urologist: it is best assessed early.',sudden:'Erections disappeared suddenly — see a doctor: medicines, stress and general health are worth checking.',ejpain:'Pain when ejaculating — a reason to see a urologist.',breast:'Breast enlargement, or headache with worsening vision — see a doctor: hormones are worth checking.'},
+  rule:{
+    painF:'Pain during sex is not something to put up with — doctors treat dryness and pain well. See a gynaecologist.',
+    gsmF:'Dryness, itching or cystitis outside of sex don’t go away on their own with age, but they are very treatable. Discuss it with a gynaecologist.',
+    thirstF:'Frequent thirst and frequent trips to the toilet are a reason to check your blood sugar.',
+    medF:'The changes started after new medication. Don’t stop or change it yourself — talk to the doctor who prescribed it: there are often other options.',
+    moodF:'Your answers about mood are a reason to talk to a doctor or a psychologist. Mood and desire are linked, and both deserve help.',
+    cardioM:'Erection changes can be an early sign of blood vessel health — on average several years before heart problems. It’s worth checking your blood pressure, sugar (HbA1c) and cholesterol.',
+    testoM:'Your answers (desire, morning erections, erection) are a reason to also discuss a testosterone test with your doctor: in the morning before 10:00, fasting; it is usually repeated.',
+    ejacM:'If ejaculation became early only recently, see a doctor: sometimes erections, the prostate or the thyroid are behind it.',
+    apneaM:'Pauses in breathing during sleep are a reason to get checked for sleep apnoea: it is linked to both erections and the heart.'
+  },
+  respNote:'Your desire shows up once touching starts. This is a common and healthy pattern: desire “out of the blue” becomes rarer with age, while responsive desire stays.',
+  hSteps:'Three first steps',
+  s:{moist:'A vaginal moisturiser regularly, 2–3 times a week, and a lubricant for sex — without fragrances or “warming” additives.',
+     pf:'Pelvic floor exercises: they help with pain or leaking. Best started with a pelvic floor physiotherapist.',
+     resp:'Time for touch with no goal and no rush: desire often comes once you have started.',
+     mind:'A few minutes of mindfulness a day: in studies it reduces distress and slightly increases desire.',
+     sleep:'Sleep: poor sleep is linked to lower desire. Take the free VIA-L sleep check — via-l.com/sleep/',
+     talk:'Talk with your partner: what feels good and what has changed. This is often the first step that helps the most.',
+     move:'Regular, moderate movement: it supports blood vessels, mood and desire.',
+     m150:'150 minutes of activity a week (brisk walking, cycling, swimming): over 3–6 months it moderately improves erections and protects the heart.',
+     weight:'If you are overweight, losing 5–10%: noticeable for blood vessels and erections.',
+     smoke:'Quit smoking: the benefit for erections is greatest at a younger age, but for the heart it always pays off.',
+     alc:'Less alcohol: with heavy drinking, erections improve within 1–3 months without it.',
+     snore:'Snoring is worth checking: take the ADAM-L sleep check — via-l.com/sleep/?m',
+     stopstart:'Early ejaculation: the “stop-start” technique and pelvic floor exercises help some men within a few weeks.',
+     anx:'Worrying “will it work” is very common and makes the problem worse by itself. Talk about it with your partner: the pressure drops when two people know about it.'},
+  honestM:'Honestly: lifestyle improves erections moderately and not right away — over 3–6 months, and best together with treatment from a doctor.',
+  medTx:['Some medicines affect desire and intimacy. Don’t stop or change them yourself: stopping suddenly can do harm. If you think medication is the cause, talk to the doctor who prescribed it.','Some medicines affect desire and erections. Don’t stop or change them yourself: stopping suddenly can do harm. If you think medication is the cause, talk to the doctor who prescribed it.'],
+  bcTx:'Hormone therapy after breast cancer is important to keep the disease from coming back. Dryness and pain are common with it and are often eased by moisturisers — discuss the options with your oncologist.',
+  suppTx:'“Libido” and “potency” supplements: there is little evidence, the studies are small, and some supplements interact with medicines (for example, ginseng with blood thinners). Tell your doctor what you take.',
+  ipvT:'Thank you for telling us',
+  ipvP:'No one deserves to be humiliated, frightened or forced into sex. It is not your fault. You decide what to do next — and you can reach out for support whenever you are ready.',
+  ipvDanger:'If you are in danger right now, call 112.',
+  ipvNote:'We don’t show the intimacy profile: when there is fear or coercion, answers about desire cannot be read as usual.',
+  ipvNums:{UA:'Ukraine: 116 123 or 0 800 500 335 — 24/7, free, anonymous; government line 15 47; police 102.',ES:'Spain: 016 — 24/7, free.',X:'Emergency services: 112 (Europe) or your local number.'},
+  helpLine:'Helplines',
+  disc:['This is not a diagnosis and not a substitute for seeing a doctor. The result was put together by the VIA-L system using rules, without AI.','This is not a diagnosis and not a substitute for seeing a doctor. The result was put together by the ADAM-L system using rules, without AI.'],
+  again3:'Take the check again in 3 months — you’ll see what has changed.',
+  dl:'Card for your doctor', file:'VIA-L-intimate-health',
+  hTold:'What you told us',
+  nextH:'What’s next',
+  marT:['Free intro call with a VIA-L specialist','Free intro call with a VIA-L specialist'],
+  marP:'A multidisciplinary specialist for women 35+ and men 40+.',
+  progT:'VIA-L specialist support · 8 or 12 weeks', progPr:'from €195',
+  progP:'A personal plan and written recommendations every week: comfort, movement, sleep, mood, talking with your partner. In week 12 — the check again, to see the changes. The specialist is not a doctor: medical matters stay with your doctor.',
+  progB:'How the support works', oneL:'Or a written review with a 3-month plan — €75 →',
+  revT:'Written review — €25', revP:'No meeting: the specialist will tell you in writing which doctor to see, what to ask and which tests to do. Reply within 48 hours.', revB:'Pay · €25',
+  appT:['The VIA-L app','The ADAM-L app'], appP:['Daily check-ins on how you feel, sleep and mood, articles on desire and intimacy in midlife. First 3 days free.','Daily check-ins on how you feel, sleep and mood, articles on desire and erections after 40.'],
+  clubT:'', clubP:'', clubB:'',
+  aH:'About the check',
+  aP:[['Changes in intimacy with age are common. In the large PRESIDE study (31,581 women), almost every second woman aged 45–64 had difficulties, but only about one in seven was bothered by them. That’s why the check asks not only “what has changed” but also “does it bother you”.','The check does not copy other questionnaires and does not count “points”: for each area you see one of three — “fine”, “some changes” or “worth attention”.'],
+       ['About 3 in 10 men over 40 notice they finish sooner than they would like — but only about 7 in 100 are bothered by it (EMAS study). That’s why the check asks not only “what has changed” but also “does it bother you”.','Erection changes can be an early sign of blood vessel health — on average 2–5 years before heart problems. That’s why the check asks about blood pressure, sugar and sleep.']],
+  faqH:'FAQ',
+  faq:[['Is this a diagnosis?','No. The check shows what has changed and whether to see a doctor. Only a doctor can diagnose.'],
+       ['Who sees my answers?','Only you: they stay on your phone. Answers about safety are not saved at all.'],
+       ['No partner — can I take it?','Yes. Then there will be no questions about sex itself, and the result takes your situation into account.'],
+       ['Why do you ask about medicines and sleep?','Some medicines, poor sleep and mood affect desire. These are things that can often be changed.']]
+},
+es:{
+  docT:'VIA-L — Test de salud íntima', sub:['Test de salud íntima','Test de salud íntima'],
+  kick:['Para mujeres de 35+','Para hombres de 40+'],
+  title:['Deseo, comodidad, intimidad: ¿qué ha cambiado y qué hacer?','Deseo, erección, intimidad: ¿qué ha cambiado y qué hacer?'],
+  lead:'Preguntas breves — ≈ 1 minuto. Gratis, sin correo ni registro.',
+  getH:'Descubrirás:',
+  get:[['Qué está bien, qué ha cambiado y qué merece atención, área por área.','Si conviene ir al médico y con qué urgencia.','Tres primeros pasos que puedes empezar ya.'],['Qué está bien, qué ha cambiado y qué merece atención, área por área.','Si conviene revisar el corazón y los vasos: los cambios en la erección pueden ser una señal temprana.','Tres primeros pasos que puedes empezar ya.']],
+  sexF:'Soy mujer', sexM:'Soy hombre', start:'Empezar el test', next:'Siguiente', back:'← Atrás', qOf:'Pregunta {n} de {m}',
+  core:'El test sigue los principios de las guías internacionales: un cambio en la intimidad solo se considera un problema cuando te molesta a ti.',
+  fine:'No es una prueba médica ni un diagnóstico. Tus respuestas se quedan en tu teléfono.',
+  hello:'Aquí «intimidad» es cualquiera: en pareja o a solas. Se trata de las últimas 4 semanas.',
+  almost:'Última pregunta y tu resultado estará listo.',
+  sec:['Sobre ti','Importante','Deseo e intimidad','Cuerpo','Qué influye','Ánimo','Seguridad'],
+  tipH:'Consejo',
+  q:{
+    stage:['¿En qué etapa estás?',{reg:'Ciclo regular',irr:'Mi ciclo se ha vuelto irregular',post:'Más de un año sin regla',unk:'No lo sé (cirugía, anticonceptivos)'}],
+    age:['¿Tu edad?',{a39:'Menos de 40',a40:'40–49',a50:'50–59',a60:'60–70',a70:'Más de 70'}],
+    act:['¿Has tenido intimidad en las últimas 4 semanas?',{yes:'Sí',noOk:'No, y me parece bien',noSad:'No, y me entristece',noCirc:'No, por las circunstancias'}],
+    why:['¿Qué lo impide? Puedes elegir varias.',[{away:'Mi pareja está lejos (servicio, guerra, mudanza)',none:'No tengo pareja',health:'La salud de mi pareja',pain:'Dolor',nodes:'Falta de deseo',tired:'Cansancio',na:'Prefiero no responder'},{away:'Mi pareja está lejos (servicio, guerra, mudanza)',none:'No tengo pareja',health:'Su salud',avoid:'Lo evito por miedo a que no salga bien',nodes:'Falta de deseo',tired:'Cansancio',na:'Prefiero no responder'}]],
+    flags:['Antes de seguir: ¿tienes algo de esto? Puedes elegir varias.',[
+      {bleed:'Sangrado abundante (una compresa por hora)',painfever:'Dolor fuerte y repentino en el bajo vientre con fiebre o debilidad',assault:'Me forzaron a tener relaciones en los últimos 3 días',harm:'Pensamientos de hacerme daño',
+       sores:'Llagas o ampollas nuevas en la zona íntima',discharge:'Flujo inusual o dolor tras una nueva pareja',utifever:'Escozor al orinar con fiebre o dolor lumbar',
+       pmb:'Sangrado o manchado después de la menopausia o tras las relaciones',lump:'Un bulto, mancha blanca o herida que no cura en 2–3 semanas',itch:'Picor que no se va',deeppain:'Dolor profundo nuevo durante las relaciones',dropdes:'El deseo desapareció de golpe junto con cansancio, cambio de peso, frío o secreción del pezón',none:'Nada de esto'},
+      {priap:'Una erección que dura más de 4 horas',chest:'Dolor o presión en el pecho, falta de aire durante el sexo o el esfuerzo — ahora',fract:'Un chasquido y dolor agudo en el pene, hematomas',testpain:'Dolor fuerte y repentino en un testículo',numb:'Entumecimiento en el periné o cambios al orinar junto con problemas de erección',harm:'Pensamientos de hacerme daño',
+       tlump:'Un bulto o hinchazón en un testículo',
+       hemato:'Sangre en el semen — después de los 40, repetida o con dolor, fiebre o sangre en la orina',curve:'Una curvatura nueva, bulto o dolor con la erección',sudden:'La erección desapareció de golpe, en pocas semanas',ejpain:'Dolor al eyacular',breast:'Aumento del pecho, o dolor de cabeza con pérdida de visión',none:'Nada de esto'}]],
+    des:[['El deseo «por sí solo», antes de cualquier caricia: ¿cómo está ahora?','El deseo: ¿cómo está ahora?'],SH_ES],
+    resp:['Cuando empiezan las caricias, ¿aparece el deseo?',{yes:'Sí, normalmente',some:'A veces',rare:'Rara vez o no',nob:'No ha habido intimidad',na:'Prefiero no responder'}],
+    aro:['La excitación y estar «en el momento»: ¿cómo están ahora?',SH_ES],
+    lub:['La lubricación natural: ¿cómo está ahora?',SH_ES],
+    org:['El orgasmo cuando lo deseas: ¿cómo está ahora?',SH_ES],
+    pain:['¿Dolor durante o después de las relaciones?',{no:'No',some:'A veces',often:'A menudo',always:'Casi siempre',na:'Prefiero no responder'}],
+    painw:['¿Dónde sientes el dolor?',{entry:'En la entrada',deep:'En profundidad',both:'En ambos sitios'}],
+    ere:['Una erección suficiente para la relación: ¿cómo está ahora?',SH_ES],
+    solo:['Erección a solas o por la mañana: ¿la tienes?',{same:'Sí, como siempre',weak:'Más débil que antes',none:'Casi nunca',unk:'No lo sé'}],
+    morn:['Erecciones matutinas comparado con hace unos años:',{same:'Igual',less:'Menos a menudo',none:'Casi ninguna',unk:'No me he fijado'}],
+    onset:['¿Cómo empezaron los cambios?',{grad:'Poco a poco, con los años',sudd:'De repente, en semanas',meds:'Tras un medicamento nuevo',stress:'Con un estrés nuevo',nochg:'No ha cambiado nada'}],
+    ejac:['Eyaculación:',{ok:'Como yo quiero',earlyOk:'Antes de lo que quisiera — no me molesta',earlyBad:'Antes de lo que quisiera — me molesta',recent:'Ha empezado hace poco',hard:'Me cuesta o no ocurre',na:'Prefiero no responder'}],
+    life:['Tu vida íntima en general: ¿cómo está ahora?',SH_ES],
+    dur:['¿Desde cuándo pasa esto?',{lt3:'Menos de 3 meses',m3:'3–6 meses',gt6:'Más de medio año',always:'Desde siempre'}],
+    out:['¿Qué ocurre fuera de las relaciones? Puedes elegir varias.',{dry:'Sequedad',itch:'Picor o escozor',urge:'Ganas frecuentes o escozor al orinar',cyst:'Cistitis varias veces al año',leak:'Pérdidas de orina al toser o hacer esfuerzo',none:'Nada de esto'}],
+    ctx:['¿Qué puede influir? Puedes elegir varias.',{sleep:'Duermo mal y me despierto cansada',hf:'Los sofocos o sudores nocturnos me molestan',tired:'Cansancio constante',stress:'Estrés',rel:'Tensión en la pareja',body:'No estoy a gusto con mi cuerpo',thirst:'Tengo sed a menudo y voy mucho al baño',supp:'Tomo suplementos «para la libido»',none:'Nada de esto'}],
+    heart:['¿Qué de esto va contigo? Puedes elegir varias.',{bp:'Tensión por encima de 140/90 o medicación para la tensión',sugar:'Azúcar alto',chol:'Colesterol alto',waist:'Cintura de más de 102 cm',smoke:'Fumo',sit:'Menos de 150 minutos de actividad a la semana',fam:'Infarto o ictus en mi padre antes de los 55 o en mi madre antes de los 65',nocheck:'No me he revisado tensión, azúcar y colesterol en 2+ años',none:'Nada de esto'}],
+    msleep:['Sueño: ¿qué de esto te pasa? Puedes elegir varias.',{snore:'Ronco',apnea:'Me han visto dejar de respirar mientras duermo',sleepy:'Somnolencia de día',poor:'Duermo mal',none:'Nada de esto'}],
+    med:[['¿Qué medicamentos tomas? Puedes elegir varias.','Medicamentos y suplementos: ¿qué de esto? Puedes elegir varias.'],[
+      {ad:'Antidepresivos',bp:'Para la tensión',hc:'Anticonceptivos hormonales',bc:'Terapia hormonal tras cáncer de mama',op:'Analgésicos fuertes',ep:'Para la epilepsia o convulsiones',oth:'Otros',none:'No tomo'},
+      {bp:'Para la tensión (diuréticos, betabloqueantes)',ad:'Antidepresivos',op:'Analgésicos fuertes',pr:'Para la próstata',hor:'Hormonas',supp:'«Potenciadores de testosterona» o suplementos para la potencia',alc:'Alcohol — más de 14 consumiciones a la semana',none:'Nada de esto'}]],
+    medt:['¿Los cambios empezaron después de empezar estos medicamentos?',{yes:'Sí',no:'No',unk:'No lo sé'}],
+    phq1:['Poco interés o alegría por hacer cosas',{p0:'Nunca',p1:'Varios días',p2:'Más de la mitad de los días',p3:'Casi cada día'}],
+    phq2:['Sensación de estar decaído/a, deprimido/a o desesperanzado/a',{p0:'Nunca',p1:'Varios días',p2:'Más de la mitad de los días',p3:'Casi cada día'}],
+    gate:['El último bloque trata de seguridad. ¿Estás a solas ahora y puedes responder con calma?',{yes:'Sí',skip:'Saltar'}],
+    ipv:['¿Te pasa algo de esto? Puedes elegir varias.',[{hum:'Mi pareja me humilla o me insulta',fear:'Tengo miedo de mi pareja',force:'Mi pareja me presiona para tener relaciones que no quiero',hurt:'Mi pareja me hace daño físico',none:'Nada de esto'},{hum:'Mi pareja me humilla o me insulta',fear:'Tengo miedo de mi pareja',force:'Me presionan para tener relaciones que no quiero',hurt:'Me hacen daño físico',none:'Nada de esto'}]],
+    danger:['¿Estás en peligro ahora mismo?',{yes:'Sí',no:'No',unk:'No lo sé'}]
+  },
+  phqS:'Durante las últimas 2 semanas ¿con qué frecuencia le ha molestado alguno de los siguientes problemas?',
+  tip:{act:'«No» también es una respuesta normal. Entonces no habrá preguntas sobre las relaciones en sí.',flags:'Algunas señales necesitan un médico, no consejos. Estas preguntas son por tu seguridad.',resp:'El deseo que aparece con las caricias es un patrón frecuente y sano, sobre todo en la mediana edad.',dur:'Ayuda a distinguir cambios pasajeros de cambios duraderos.',solo:'Ayuda a entender con qué se relacionan los cambios: con los vasos o con el estrés.',heart:'La erección depende de los vasos sanguíneos. Estos puntos indican si conviene revisar el corazón.',med:'Algunos medicamentos afectan al deseo y la intimidad. No los dejes por tu cuenta.',gate:'Las respuestas a estas preguntas no se guardan en ningún sitio ni pasan al resultado.'},
+  exit:'Salida rápida',
+  stopT:'Por favor, busca ayuda ahora',
+  stopP:{harm:'Si piensas en hacerte daño, no estás sola ni solo. Pide ayuda ahora.',bleed:'Un sangrado abundante necesita ayuda ahora: llama al 112.',painfever:'Un dolor fuerte y repentino en el bajo vientre con fiebre o debilidad necesita revisión ahora: llama al 112.',assault:'Lo que pasó no es culpa tuya. En las primeras 72 horas un médico puede darte medicamentos que protegen de infecciones y de un embarazo no deseado: ve a urgencias o llama al 112.',priap:'Una erección de más de 4 horas es una urgencia. Ve a urgencias o llama al 112 ahora; no esperes a que pase.',chest:'Detente y llama al 112. Si has tomado un medicamento para la erección, díselo a los sanitarios.',fract:'Necesita revisión en urgencias hoy: 112.',testpain:'Dolor fuerte y repentino en un testículo: a urgencias ahora, las primeras horas importan.',numb:'Entumecimiento en el periné o cambios al orinar: busca ayuda hoy, 112.'},
+  stopN:'Teléfono de ayuda: {n}.', stopG:'Si hay un peligro inmediato, llama al número de emergencias de tu país (112) o acude al hospital más cercano.',
+  again:'Repetir', mine:'Mi resultado del ',
+  ready:'Listo. Este es tu resultado:',
+  hProf:'Tu perfil', prof:{ok:'bien',chg:'hay cambios',att:'merece atención'},
+  dom:{des:'Deseo',aro:'Excitación',lub:'Lubricación',org:'Orgasmo',pain:'Comodidad sin dolor',life:'Vida íntima en general',ere:'Erección',ejac:'Eyaculación',painx:'Dolor',morn:'Erecciones matutinas'},
+  lvH:'Tu nivel',
+  lvT:['Todo bien','Merece trabajarlo','Consulta a un médico','Ayuda ahora'],
+  lvP:[['Nada de lo que describes te molesta. Si estás a gusto así, no hay nada que «arreglar». Abajo tienes unos pasos para que siga así.','Nada de lo que describes te molesta. Si estás a gusto así, no hay nada que «arreglar». Abajo tienes unos pasos para que siga así.'],
+       ['Algo te molesta, y merece atención. Estos cambios son frecuentes a esta edad y responden bien. Empieza por los pasos de abajo; un especialista de VIA-L puede acompañarte por escrito.','Algo te molesta, y merece atención. Estos cambios son frecuentes a esta edad y responden bien. Empieza por los pasos de abajo; un especialista de ADAM-L puede acompañarte por escrito.'],
+       ['Hay motivos para ir al médico (abajo, con plazos). No es un diagnóstico, pero un médico puede revisarlo y ofrecer tratamiento. Un especialista de VIA-L puede ayudarte a preparar la visita.','Hay motivos para ir al médico (abajo, con plazos). No es un diagnóstico, pero un médico puede revisarlo y ofrecer tratamiento. Un especialista de ADAM-L puede ayudarte a preparar la visita.']],
+  lvWhy:'Por qué: ', lvB:'Reservar una llamada gratuita', spec:'Ayuda de un especialista de VIA-L',
+  when:{days:'En unos días',w1:'Esta semana',w2:'En 2 semanas',w4:'En 2–4 semanas',wk:'En las próximas semanas'},
+  fl:{sores:'Llagas o ampollas nuevas: consulta a un médico o a un centro de salud sexual; sin relaciones hasta la revisión.',discharge:'Flujo inusual o dolor tras una nueva pareja: conviene hacerse pruebas de infecciones; sin relaciones hasta la revisión.',utifever:'Escozor al orinar con fiebre o dolor lumbar: al médico sin demora.',
+      pmb:'El sangrado o manchado después de la menopausia o tras las relaciones siempre debe verlo un médico. Casi siempre la causa no es grave, pero hay que revisarlo.',lump:'Un bulto, mancha blanca o herida que no cura: consulta al ginecólogo o al dermatólogo.',itch:'Picor que no se va: consulta al médico, sus causas se tratan de forma distinta.',deeppain:'Dolor profundo nuevo durante las relaciones: motivo para una revisión ginecológica.',dropdes:'Si el deseo desapareció de golpe con cansancio, cambio de peso o frío, cuéntaselo al médico: a veces la causa está en los análisis (por ejemplo, el tiroides).',
+      tlump:'Un bulto o hinchazón en un testículo: pide cita esta semana. Casi nunca es grave, pero hay que revisarlo sí o sí.',hemato:'Sangre en el semen después de los 40, repetida o con otras señales: consulta al urólogo.',curve:'Una curvatura nueva o dolor con la erección: consulta al urólogo, al principio se valora mejor.',sudden:'La erección desapareció de golpe: consulta al médico, conviene revisar medicamentos, estrés y salud.',ejpain:'Dolor al eyacular: motivo para ir al urólogo.',breast:'Aumento del pecho, o dolor de cabeza con pérdida de visión: consulta al médico, conviene revisar las hormonas.'},
+  rule:{
+    painF:'El dolor en las relaciones no hay que aguantarlo: la sequedad y el dolor se tratan bien. Consulta al ginecólogo.',
+    gsmF:'La sequedad, el picor o las cistitis fuera de las relaciones no se van solas con la edad, pero se tratan bien. Coméntalo con tu ginecólogo.',
+    thirstF:'Tener sed a menudo e ir mucho al baño es motivo para revisar el azúcar en sangre.',
+    medF:'Los cambios empezaron con un medicamento nuevo. No lo dejes ni lo cambies por tu cuenta: háblalo con el médico que te lo recetó, a menudo hay alternativas.',
+    moodF:'Tus respuestas sobre el ánimo son motivo para hablar con un médico o un psicólogo. El ánimo y el deseo están relacionados, y conviene cuidar ambos.',
+    cardioM:'Los cambios en la erección pueden ser una señal temprana del estado de los vasos, de media varios años antes de problemas de corazón. Conviene revisar tensión, azúcar (HbA1c) y colesterol.',
+    testoM:'Tus respuestas (deseo, erecciones matutinas, erección) son motivo para comentar con el médico también un análisis de testosterona: por la mañana antes de las 10:00, en ayunas; suele repetirse.',
+    ejacM:'Si la eyaculación precoz empezó hace poco, consulta al médico: a veces detrás hay un problema de erección, la próstata o el tiroides.',
+    apneaM:'Las pausas al respirar durante el sueño son motivo para descartar apnea: se relaciona con la erección y con el corazón.'
+  },
+  respNote:'Tu deseo aparece con las caricias. Es un patrón frecuente y sano: el deseo «por sí solo» se vuelve más raro con la edad, mientras que el deseo de respuesta se mantiene.',
+  hSteps:'Tres primeros pasos',
+  s:{moist:'Un hidratante vaginal de forma regular, 2–3 veces por semana, y un lubricante para las relaciones, sin perfumes ni aditivos «de efecto calor».',
+     pf:'Ejercicios de suelo pélvico: ayudan si hay dolor o pérdidas. Lo mejor es empezar con un fisioterapeuta de suelo pélvico.',
+     resp:'Tiempo para caricias sin objetivo ni prisa: el deseo a menudo llega por el camino.',
+     mind:'Unos minutos de atención plena al día: en los estudios reduce el malestar y aumenta un poco el deseo.',
+     sleep:'Sueño: dormir mal se asocia con menos deseo. Haz el análisis gratuito del sueño de VIA-L — via-l.com/sleep/',
+     talk:'Habla con tu pareja: qué te gusta y qué ha cambiado. A menudo es el primer paso que más ayuda.',
+     move:'Movimiento regular y moderado: cuida los vasos, el ánimo y el deseo.',
+     m150:'150 minutos de actividad a la semana (caminar rápido, bici, natación): en 3–6 meses mejora moderadamente la erección y protege el corazón.',
+     weight:'Si tienes sobrepeso, perder un 5–10 %: se nota en los vasos y en la erección.',
+     smoke:'Dejar de fumar: el beneficio para la erección es mayor cuanto más joven, pero para el corazón siempre compensa.',
+     alc:'Menos alcohol: con consumos altos, la erección mejora en 1–3 meses sin él.',
+     snore:'Conviene revisar los ronquidos: haz el análisis del sueño de ADAM-L — via-l.com/sleep/?m',
+     stopstart:'Eyaculación precoz: la técnica «parar-empezar» y los ejercicios de suelo pélvico ayudan a parte de los hombres en pocas semanas.',
+     anx:'El miedo a «si saldrá bien» es muy frecuente y agrava el problema por sí solo. Háblalo con tu pareja: la presión baja cuando lo saben los dos.'},
+  honestM:'Con sinceridad: con el estilo de vida la erección mejora de forma moderada y no de inmediato, en 3–6 meses, y mejor junto con el tratamiento de un médico.',
+  medTx:['Algunos medicamentos afectan al deseo y la intimidad. No los dejes ni los cambies por tu cuenta: dejarlos de golpe puede hacer daño. Si crees que la causa es un medicamento, háblalo con el médico que te lo recetó.','Algunos medicamentos afectan al deseo y la erección. No los dejes ni los cambies por tu cuenta: dejarlos de golpe puede hacer daño. Si crees que la causa es un medicamento, háblalo con el médico que te lo recetó.'],
+  bcTx:'La terapia hormonal tras un cáncer de mama es importante para evitar que vuelva. La sequedad y el dolor son frecuentes con ella y a menudo mejoran con hidratantes: comenta las opciones con tu oncólogo.',
+  suppTx:'Suplementos «para la libido» y «para la potencia»: hay pocas pruebas, los estudios son pequeños y algunos interactúan con medicamentos (por ejemplo, el ginseng con los anticoagulantes). Dile a tu médico qué tomas.',
+  ipvT:'Gracias por contarlo',
+  ipvP:'Nadie merece que lo humillen, lo asusten o lo obliguen a tener relaciones. No es culpa tuya. Tú decides qué hacer después, y puedes pedir apoyo cuando estés lista o listo.',
+  ipvDanger:'Si estás en peligro ahora, llama al 112.',
+  ipvNote:'No mostramos el perfil de intimidad: cuando hay miedo o coacción, las respuestas sobre el deseo no pueden leerse como de costumbre.',
+  ipvNums:{UA:'Ucrania: 116 123 o 0 800 500 335 — 24 h, gratis, anónimo; línea del Gobierno 15 47; policía 102.',ES:'España: 016 — 24 h, gratis.',X:'Emergencias: 112 (Europa) o tu número local.'},
+  helpLine:'Teléfonos de ayuda',
+  disc:['No es un diagnóstico ni sustituye la visita al médico. El resultado lo ha preparado el sistema VIA-L con reglas, sin IA.','No es un diagnóstico ni sustituye la visita al médico. El resultado lo ha preparado el sistema ADAM-L con reglas, sin IA.'],
+  again3:'Repite el test dentro de 3 meses y verás qué ha cambiado.',
+  dl:'Ficha para el médico', file:'VIA-L-salud-intima',
+  hTold:'Lo que nos contaste',
+  nextH:'Qué hacer ahora',
+  marT:['Llamada gratuita con un especialista de VIA-L','Llamada gratuita con un especialista de VIA-L'],
+  marP:'Especialista multidisciplinar para mujeres de 35+ y hombres de 40+.',
+  progT:'Acompañamiento de un especialista de VIA-L · 8 o 12 semanas', progPr:'desde 195 €',
+  progP:'Un plan personal y recomendaciones por escrito cada semana: comodidad, movimiento, sueño, ánimo, conversación con la pareja. En la semana 12, el test otra vez para ver los cambios. El especialista no es médico: lo médico, con tu médico.',
+  progB:'Cómo funciona el acompañamiento', oneL:'O un análisis por escrito con plan de 3 meses — 75 € →',
+  revT:'Análisis por escrito — 25 €', revP:'Sin reunión: el especialista te dirá por escrito a qué médico ir, qué preguntar y qué análisis hacer. Respuesta en 48 horas.', revB:'Pagar · 25 €',
+  appT:['La app VIA-L','La app ADAM-L'], appP:['Registro diario de cómo te sientes, sueño y ánimo, artículos sobre deseo e intimidad en la mediana edad. Los 3 primeros días, gratis.','Registro diario de cómo te sientes, sueño y ánimo, artículos sobre deseo y erección después de los 40.'],
+  clubT:'', clubP:'', clubB:'',
+  aH:'Sobre el test',
+  aP:[['Los cambios en la intimidad con la edad son frecuentes. En el gran estudio PRESIDE (31 581 mujeres), casi una de cada dos mujeres de 45–64 años tenía dificultades, pero solo a una de cada siete le molestaban. Por eso el test no solo pregunta «qué ha cambiado», sino también «si te molesta».','El test no copia otros cuestionarios ni cuenta «puntos»: en cada área ves una de tres opciones — «bien», «hay cambios» o «merece atención».'],
+       ['Unos 3 de cada 10 hombres de más de 40 notan que terminan antes de lo que querrían, pero solo a unos 7 de cada 100 les molesta (estudio EMAS). Por eso el test no solo pregunta «qué ha cambiado», sino también «si te molesta».','Los cambios en la erección pueden ser una señal temprana del estado de los vasos, de media 2–5 años antes de problemas de corazón. Por eso el test pregunta por la tensión, el azúcar y el sueño.']],
+  faqH:'Preguntas frecuentes',
+  faq:[['¿Es un diagnóstico?','No. El test muestra qué ha cambiado y si conviene ir al médico. El diagnóstico lo hace un médico.'],
+       ['¿Quién ve mis respuestas?','Solo tú: se quedan en tu teléfono. Las respuestas sobre seguridad no se guardan en absoluto.'],
+       ['Sin pareja, ¿puedo hacerlo?','Sí. Entonces no habrá preguntas sobre las relaciones en sí, y el resultado tiene en cuenta tu situación.'],
+       ['¿Por qué preguntáis por medicamentos y sueño?','Algunos medicamentos, dormir mal y el ánimo influyen en el deseo. Es algo que a menudo se puede cambiar.']]
 }
 };
 
@@ -545,13 +812,14 @@ function shown(i){ var s=STEPS()[i]; return !s[4]||s[4](); }
 function total(){ var n=0; STEPS().forEach(function(s,i){ if(shown(i)) n++; }); return n; }
 function posOf(i){ var n=0; for(var k=0;k<=i;k++) if(shown(k)) n++; return n; }
 
-var LANGS=['uk','ru'];
+var LANGS=['uk','ru','en','es'];
+var CORE=function(){ return lang==='uk'||lang==='ru'; }; // uk/ru: созвон (Cal.com), клуб, онлайн-встреча; en/es — только письменно (владелец 12-25), как на главной
 var lang=(function(){
   function ok(x){ return LANGS.indexOf(x)>=0; }
   var q=QS&&QS.get('lang'); if(ok(q)) return q;
   try{ var s=localStorage.getItem('vial_intim_lang'); if(ok(s)) return s; s=localStorage.getItem('selectedLang'); if(ok(s)) return s; }catch(e){}
   var fb=QS&&QS.get('fb'); if(ok(fb)) return fb;
-  var n=(navigator.language||'').slice(0,2).toLowerCase(); return n==='ru'?'ru':'uk';
+  var n=(navigator.language||'').slice(0,2).toLowerCase(); return n==='ru'?'ru':n==='en'?'en':n==='es'?'es':'uk';
 })();
 var A={}, step=-1, report=null, HIST=[], TIP='';
 var $=function(id){return document.getElementById(id);};
@@ -572,7 +840,7 @@ function ev(name){ if(EVSENT[name]) return; EVSENT[name]=1;
     if(navigator.sendBeacon) navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})); else fetch(u,{method:'POST',body:b,keepalive:true}); }catch(e){} }
 whenHuman(function(){ ev('open'); });
 
-var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU']};
+var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU'],en:['🇬🇧','EN'],es:['🇪🇸','ES']};
 function lbtnSync(){ var f=LF[lang]; $('lflag').textContent=f[0]; $('lcode').textContent=f[1]; $('lsw').classList.remove('open'); }
 $('lbtn').onclick=function(e){ e.stopPropagation(); $('lsw').classList.toggle('open'); };
 document.addEventListener('click',function(){ $('lsw').classList.remove('open'); });
@@ -752,7 +1020,7 @@ function showReport(){
   }
   h+='<div class="report" id="rep"><h2>'+esc(t.ready)+'</h2>'+
     (r.ipv?'':'<div class="lvl lv'+(r.lv===3?3:r.lv)+'"><b>'+esc(t.lvH)+': '+esc(t.lvT[r.lv-1])+'</b><p>'+esc(tx(t.lvP[r.lv-1]))+'</p>'+
-    (r.why.length?'<p class="fine" style="margin-top:6px">'+esc(t.lvWhy+r.why.join('; '))+'</p>':'')+(r.lv>=2?specHtml():'')+'</div>');
+    (r.why.length?'<p class="fine" style="margin-top:6px">'+esc(t.lvWhy+r.why.join('; '))+'</p>':'')+(r.lv>=2&&CORE()?specHtml():'')+'</div>');
   if(r.flags.length||r.med.length){
     var groups={}; r.flags.concat(r.med).forEach(function(x){ (groups[x[0]]=groups[x[0]]||[]).push(x[1]); });
     ['days','w1','w2','w4','wk'].forEach(function(w){ if(!groups[w]) return;
@@ -777,11 +1045,11 @@ function renderInfo(after){
   var t=L(), s=storeLinks();
   // Конец теста по уровню (владелец 12-25): 1 → приложение/клуб; 2 → знакомство + супровід €195/€295 (или €75); 3 → знакомство + письменный разбор €25
   var lv=(after&&report&&!report.ipv)?report.lv:0;
-  var mar='<div class="card"><b>'+esc(br(tx(t.marT)))+'</b><p>'+esc(t.marP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>';
+  var mar=!CORE()?'':'<div class="card"><b>'+esc(br(tx(t.marT)))+'</b><p>'+esc(t.marP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>';
   var prog='<div class="card paid"><b>'+esc(br(t.progT))+'</b><span class="price">'+esc(t.progPr)+'</span><p>'+esc(t.progP)+'</p><div class="row"><a class="btn" href="/'+(MEN?'Andropauza':'Menopauza')+'-program.html#accompaniment" target="_blank" rel="noopener">'+esc(t.progB)+'</a></div><p style="margin-top:10px"><a class="lnk" href="https://pay.hotmart.com/W108327700Y" target="_blank" rel="noopener">'+esc(t.oneL)+'</a></p></div>';
   var rev='<div class="card paid"><b>'+esc(t.revT)+'</b><p>'+esc(t.revP)+'</p><div class="row"><a class="btn" href="https://pay.hotmart.com/L108327479C" target="_blank" rel="noopener">'+esc(t.revB)+'</a></div></div>';
   var app='<div class="card"><b>'+esc(tx(t.appT))+'</b><p>'+esc(tx(t.appP))+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a>'+(s.android?'<a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div></div>';
-  var club=MEN?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>';
+  var club=(MEN||!CORE())?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>';
   var cards=lv===3?mar+rev+app+club:lv===2?mar+prog+app+club:lv===1?app+club+mar:mar+app+club;
   $('info').innerHTML='<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>'+
     '<h3>'+esc(t.aH)+'</h3>'+tx(t.aP).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+
