@@ -1199,7 +1199,7 @@
         </div>
         <div class="pay-option" id="opt3" onclick="selectOpt(3)">
           <div class="pay-radio"></div>
-          <div><div class="pay-opt-name" id="opt3Name">Разова консультація</div><div class="pay-opt-desc" id="opt3Desc">60-хвилинна глибока консультація з персональним планом кроків</div><div class="pay-opt-price">€ 60</div></div>
+          <div><div class="pay-opt-name" id="opt3Name">Разова консультація</div><div class="pay-opt-desc" id="opt3Desc">Онлайн-зустріч: повний розбір і план на 3 місяці, далі — самостійно</div><div class="pay-opt-price">€ 75</div></div>
         </div>
       </div>
       <div class="pay-divider"></div>
@@ -1332,7 +1332,7 @@ const LANGS = {
     payIntro:'Програма супроводу — персональна робота з інтегративною нутриціологинею протягом 8–12 тижнів.',
     opt1Name:'Базова програма · 8 тижнів', opt1Desc:'Консультація, аналіз аналізів, протокол, 8 сесій супроводу',
     opt2Name:'Повна програма · 12 тижнів', opt2Desc:'Консультація, аналіз, протокол, 12 сесій, підтримка, повторний аналіз',
-    opt3Name:'Разова консультація', opt3Desc:'60-хв глибока консультація з персональним планом кроків',
+    opt3Name:'Разова консультація', opt3Desc:'Онлайн-зустріч: повний розбір і план на 3 місяці, далі — самостійно',
     payNameLabel:"Ваше ім\'я", payTotalLabel:'До оплати:', payBtn:'Оплатити супровід →',
     paySecure:'🔒 Захищена оплата · Stripe · Ваші дані в безпеці',
     months:['Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'],
@@ -1461,7 +1461,7 @@ const LANGS = {
     payIntro:'Программа сопровождения — персональная работа с интегративным нутрициологом в течение 8–12 недель.',
     opt1Name:'Базовая программа · 8 недель', opt1Desc:'Консультация, анализ показателей, протокол, 8 сессий',
     opt2Name:'Полная программа · 12 недель', opt2Desc:'Консультация, анализ, протокол, 12 сессий, поддержка, повторный анализ',
-    opt3Name:'Разовая консультация', opt3Desc:'60-мин глубокая консультация с персональным планом',
+    opt3Name:'Разовая консультация', opt3Desc:'Онлайн-встреча: полный разбор и план на 3 месяца, дальше — самостоятельно',
     payNameLabel:'Ваше имя', payTotalLabel:'К оплате:', payBtn:'Оплатить сопровождение →',
     paySecure:'🔒 Защищённая оплата · Stripe · Ваши данные в безопасности',
     months:['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'],
@@ -1590,7 +1590,7 @@ const LANGS = {
     payIntro:'El programa de acompañamiento es trabajo personal con una nutricionista integrativa durante 8–12 semanas.',
     opt1Name:'Programa básico · 8 semanas', opt1Desc:'Acompañamiento completo de 8 semanas: revisión de cuestionario y análisis, recomendaciones en PDF a tu correo cada 7 días. Sin videollamadas.',
     opt2Name:'Programa completo · 12 semanas', opt2Desc:'Acompañamiento completo de 12 semanas: revisión de cuestionario y análisis, recomendaciones en PDF a tu correo cada 7 días. Sin videollamadas.',
-    opt3Name:'Consulta única', opt3Desc:'Consulta profunda de 60 min con plan de acción personalizado',
+    opt3Name:'Consulta única', opt3Desc:'Análisis completo y plan de 3 meses para seguir por tu cuenta',
     payNameLabel:'Tu nombre', payTotalLabel:'Total a pagar:', payBtn:'Pagar acompañamiento →',
     paySecure:'🔒 Pago seguro · Stripe · Tus datos están protegidos',
     months:['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'],
@@ -1719,7 +1719,7 @@ const LANGS = {
     payIntro:'The accompaniment programme is personal work with an integrative nutritionist over 8–12 weeks.',
     opt1Name:'Basic programme · 8 weeks', opt1Desc:'Full 8-week support — questionnaire & lab review, written recommendations as a PDF to your email every 7 days. No video calls.',
     opt2Name:'Full programme · 12 weeks', opt2Desc:'Full 12-week support — questionnaire & lab review, written recommendations as a PDF to your email every 7 days. No video calls.',
-    opt3Name:'Single consultation', opt3Desc:'60-min in-depth consultation with a personalised action plan',
+    opt3Name:'Single consultation', opt3Desc:'Full review and a 3-month plan to follow on your own',
     payNameLabel:'Your name', payTotalLabel:'Total to pay:', payBtn:'Pay for programme →',
     paySecure:'🔒 Secure payment · Stripe · Your data is protected',
     months:['January','February','March','April','May','June','July','August','September','October','November','December'],
@@ -2233,7 +2233,7 @@ async function confirmBooking(){
 }
 
 /* ── PAYMENT ── */
-const PRICES={1:'€ 195',2:'€ 295',3:'€ 60'};
+const PRICES={1:'€ 195',2:'€ 295',3:'€ 75'};
 let selOpt=1;
 function selectOpt(n){
   selOpt=n;[1,2,3].forEach(i=>document.getElementById('opt'+i).classList.toggle('selected',i===n));
@@ -2253,7 +2253,7 @@ function confirmPayment(){
   const hotmartLinks={
     1:'https://pay.hotmart.com/Y105759935J',
     2:'https://pay.hotmart.com/F105760148T',
-    3:'https://pay.hotmart.com/V105760233Y'
+    3:'https://pay.hotmart.com/W108327700Y'
   };
   const url=hotmartLinks[selOpt]||hotmartLinks[1];
   window.open(url+'?name='+encodeURIComponent(name)+'&email='+encodeURIComponent(email),'_blank');
