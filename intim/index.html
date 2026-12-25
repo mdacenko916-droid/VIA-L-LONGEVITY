@@ -33,7 +33,7 @@
   @media (max-aspect-ratio:1/1){body::before{background-position:14% bottom}}
   header{position:sticky;top:0;z-index:5;background:rgba(242,232,216,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .bar{max-width:640px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-  .logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:var(--gold);text-decoration:none;letter-spacing:.5px}
+  .logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:var(--gold);text-decoration:none;letter-spacing:.5px;white-space:nowrap;flex-shrink:0}
   .lsw{position:relative}
   .lbtn{display:flex;align-items:center;gap:6px;background:var(--gold-xp);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 15px 'DM Sans',sans-serif;letter-spacing:1px;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
   .lbtn .arr{font-size:8px;color:var(--text-lt);transition:transform .2s}
@@ -104,6 +104,7 @@
   .eff b{font-family:'Playfair Display',serif;font-size:38px;font-weight:500;color:var(--gold)}
   .next{display:flex;flex-direction:column;gap:10px;margin-top:20px}
   .card{background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card.paid{border-color:var(--gold,#A07840)} .card .price{display:block;font-weight:600;color:var(--gold,#A07840);margin:4px 0 6px} .card .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
   .card b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;margin-bottom:4px}
   .card p{font-size:16px;color:var(--text-lt);margin-bottom:10px}
   .card .row{justify-content:flex-start}
@@ -377,6 +378,10 @@ uk:{
   nextH:'Що далі',
   marT:['Знайомство зі спеціалістом VIA-L — безкоштовно','Знайомство зі спеціалістом VIA-L — безкоштовно'],
   marP:'Мультидисциплінарний спеціаліст для жінок 35+ і чоловіків 40+. 15 хвилин онлайн: розберете результат і перший крок. Результат сам підставиться в нотатку до запису.',
+  progT:'Супровід спеціаліста VIA-L · 8 або 12 тижнів', progPr:'від €195',
+  progP:'Особистий план і щотижневі сесії: комфорт, рух, сон, настрій, розмова з партнером. На 12-му тижні — повтор тесту, щоб побачити зміни. Спеціаліст не лікар: медичне — разом із вашим лікарем.',
+  progB:'Як влаштований супровід', oneL:'Або одна онлайн-зустріч і план на 3 місяці — €75 →',
+  revT:'Письмовий розбір — €25', revP:'Без зустрічі: спеціаліст письмово підкаже, до якого лікаря йти, що спитати і які аналізи здати. Відповідь протягом 48 годин.', revB:'Оплатити · €25',
   appT:['Застосунок VIA-L','Застосунок ADAM-L'], appP:['Щоденні відмітки самопочуття, сон і настрій, статті про бажання й близькість у переході. Перші 3 дні — безкоштовно.','Щоденні відмітки самопочуття, сон і настрій, статті про бажання й ерекцію після 40.'],
   clubT:'Клуб VIA-L у Telegram', clubP:'Безкоштовно: розбори досліджень, питання фахівцям, серед них — психолог.', clubB:'Приєднатися',
   aH:'Про тест',
@@ -506,6 +511,10 @@ ru:{
   nextH:'Что дальше',
   marT:['Знакомство со специалистом VIA-L — бесплатно','Знакомство со специалистом VIA-L — бесплатно'],
   marP:'Мультидисциплинарный специалист для женщин 35+ и мужчин 40+. 15 минут онлайн: разберёте результат и первый шаг. Результат сам подставится в заметку к записи.',
+  progT:'Сопровождение специалиста VIA-L · 8 или 12 недель', progPr:'от €195',
+  progP:'Личный план и еженедельные сессии: комфорт, движение, сон, настроение, разговор с партнёром. На 12-й неделе — повтор теста, чтобы увидеть изменения. Специалист не врач: медицинское — вместе с вашим врачом.',
+  progB:'Как устроено сопровождение', oneL:'Или одна онлайн-встреча и план на 3 месяца — €75 →',
+  revT:'Письменный разбор — €25', revP:'Без встречи: специалист письменно подскажет, к какому врачу идти, что спросить и какие анализы сдать. Ответ в течение 48 часов.', revB:'Оплатить · €25',
   appT:['Приложение VIA-L','Приложение ADAM-L'], appP:['Ежедневные отметки самочувствия, сон и настроение, статьи о желании и близости в переходе. Первые 3 дня — бесплатно.','Ежедневные отметки самочувствия, сон и настроение, статьи о желании и эрекции после 40.'],
   clubT:'Клуб VIA-L в Telegram', clubP:'Бесплатно: разборы исследований, вопросы специалистам, среди них — психолог.', clubB:'Присоединиться',
   aH:'О тесте',
@@ -766,9 +775,14 @@ function showReport(){
 }
 function renderInfo(after){
   var t=L(), s=storeLinks();
-  var cards='<div class="card"><b>'+esc(br(tx(t.marT)))+'</b><p>'+esc(t.marP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>'+
-    '<div class="card"><b>'+esc(tx(t.appT))+'</b><p>'+esc(tx(t.appP))+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a>'+(s.android?'<a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div></div>'+
-    (MEN?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>');
+  // Конец теста по уровню (владелец 12-25): 1 → приложение/клуб; 2 → знакомство + супровід €195/€295 (или €75); 3 → знакомство + письменный разбор €25
+  var lv=(after&&report&&!report.ipv)?report.lv:0;
+  var mar='<div class="card"><b>'+esc(br(tx(t.marT)))+'</b><p>'+esc(t.marP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>';
+  var prog='<div class="card paid"><b>'+esc(br(t.progT))+'</b><span class="price">'+esc(t.progPr)+'</span><p>'+esc(t.progP)+'</p><div class="row"><a class="btn" href="/'+(MEN?'Andropauza':'Menopauza')+'-program.html#accompaniment" target="_blank" rel="noopener">'+esc(t.progB)+'</a></div><p style="margin-top:10px"><a class="lnk" href="https://pay.hotmart.com/W108327700Y" target="_blank" rel="noopener">'+esc(t.oneL)+'</a></p></div>';
+  var rev='<div class="card paid"><b>'+esc(t.revT)+'</b><p>'+esc(t.revP)+'</p><div class="row"><a class="btn" href="https://pay.hotmart.com/L108327479C" target="_blank" rel="noopener">'+esc(t.revB)+'</a></div></div>';
+  var app='<div class="card"><b>'+esc(tx(t.appT))+'</b><p>'+esc(tx(t.appP))+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a>'+(s.android?'<a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div></div>';
+  var club=MEN?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>';
+  var cards=lv===3?mar+rev+app+club:lv===2?mar+prog+app+club:lv===1?app+club+mar:mar+app+club;
   $('info').innerHTML='<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>'+
     '<h3>'+esc(t.aH)+'</h3>'+tx(t.aP).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+
     '<div class="faq"><h3>'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(tx(f[0]))+'</summary><p>'+esc(tx(f[1]))+'</p></details>';}).join('')+'</div>'+
