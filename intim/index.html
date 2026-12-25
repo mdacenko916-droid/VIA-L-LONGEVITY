@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://via-l.com/intim/">
+<title>VIA-L — Тест інтимного здоров’я</title>
+<meta name="description" content="Короткий безкоштовний тест інтимного здоров’я для жінок 35+ і чоловіків 40+: що змінилося, що варто уваги, чи потрібен лікар і три перші кроки.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- «Тест інтимного здоров’я VIA-L» (2026-12-25, владелец): тест на сайте по образцу /sleep/. Женщины — /intim/, мужчины — /intim/?m (ADAM-L).
+     Языки: uk/ru (12 языков — позже). На «ви». Название НЕ «Безкоштовний розбір» — это имя у /check/.
+     Вопросы — СВОИ («як зараз + чи турбує» по областям), не FSFI/IIEF: их пересказ = производная работа (OpenEvidence Q4/Q6/Q19).
+     Проект и источники: ~/Developer/Сексуальное-здоровье/Опросник — проект.md (v3); ответы OpenEvidence — interpreter/Infa Cloude/FSFI/ (DOI сверены).
+     Результат — ПРАВИЛА В КОДЕ (без ИИ). Срочные признаки — экран «Допомога зараз», тест стоп (Q16/Q24).
+     Блок «Безпека» (насилие): необязательный, «Швидкий вихід», ответы НЕ сохраняются и НЕ уходят в Cal.com / «Картку для лікаря» (Q17).
+     На сервер — только события воронки (/check-event, src = intim / intimm [+ -метка]); ответы — только на телефоне.
+     noindex — до решения владельца о запуске (снять вместе с добавлением в sitemap.xml). -->
+<style>
+  :root{
+    --cream:#EAE1C9; --cream-dk:#E3D9BF; --cream-md:#DCD1B2;
+    --gold:#6B4F2A; --gold-lt:#8B6030; --gold-pale:#A07840; --gold-xp:#F4EDE3;
+    --text:#0D0A05; --text-mid:#1A1008; --text-lt:#2E2010; --line:rgba(139,111,71,.18);
+    --bubble:#F7F1E4; --me:#6B4F2A; --alert:#8E2B1E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:var(--gold)}
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(244,234,218,.5),rgba(244,234,218,.5)),#F2E6D3 url('../check/bg.jpg') center bottom/cover no-repeat;pointer-events:none}
+  @media (max-aspect-ratio:1/1){body::before{background-position:14% bottom}}
+  header{position:sticky;top:0;z-index:5;background:rgba(242,232,216,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{max-width:640px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:var(--gold);text-decoration:none;letter-spacing:.5px}
+  .lsw{position:relative}
+  .lbtn{display:flex;align-items:center;gap:6px;background:var(--gold-xp);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 15px 'DM Sans',sans-serif;letter-spacing:1px;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lbtn .arr{font-size:8px;color:var(--text-lt);transition:transform .2s}
+  .lsw.open .arr{transform:rotate(180deg)}
+  .lsw .langs{display:none;position:absolute;top:calc(100% + 6px);right:0;background:var(--cream);border:1px solid var(--gold-pale);border-radius:12px;overflow:hidden;min-width:170px;box-shadow:0 8px 24px rgba(90,70,40,.18);z-index:50;flex-direction:column}
+  .lsw.open .langs{display:flex}
+  .lsw .langs button{display:block;width:100%;text-align:left;border:none;background:transparent;padding:12px 16px;font:500 16px 'DM Sans',sans-serif;color:var(--text-mid);cursor:pointer}
+  .lsw .langs{max-height:70vh;overflow-y:auto}
+  html[dir=rtl] .lsw .langs{right:auto;left:0}
+  html[dir=rtl] .lsw .langs button,html[dir=rtl] .opt{text-align:right}
+  html[dir=rtl] .get li{padding-left:0;padding-right:26px}
+  html[dir=rtl] .get li::before{left:auto;right:2px}
+  html[dir=rtl] .report ul,html[dir=rtl] .info ul,html[dir=rtl] .report ol{padding-left:0;padding-right:22px}
+  html[dir=rtl] .eff b{unicode-bidi:isolate;direction:ltr}
+  html[dir=rtl] #mine{margin-left:0!important;margin-right:8px}
+  .lsw .langs button.on{background:var(--cream-dk);color:var(--gold);font-weight:600}
+  .progress{height:3px;background:var(--cream-md)}
+  .progress i{display:block;height:100%;width:0;background:var(--gold-pale);transition:width .35s}
+  main{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+  .intro h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(23px,5.6vw,32px);line-height:1.3;margin:18px 0 12px}
+  .intro p{color:var(--text-lt);margin-bottom:12px;font-size:18px}
+  .intro p.kick{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}
+  .intro p.geth{color:var(--text-mid);font-weight:600;margin:18px 0 8px}
+  .get{list-style:none;padding:0;margin:0 0 20px}
+  .get li{position:relative;padding:4px 0 4px 26px;font-size:18px;color:var(--text-mid)}
+  .get li::before{content:'✓';position:absolute;left:2px;top:4px;color:var(--gold);font-weight:700}
+  .intro p.core{font-size:15px;color:var(--text-lt);margin:16px 0 0}
+  .sex{display:flex;gap:8px;margin:0 0 14px}
+  .sex button{flex:1;background:transparent;border:1px solid var(--gold-pale);color:var(--gold);border-radius:999px;padding:10px 12px;font:600 16px 'DM Sans',sans-serif;cursor:pointer}
+  .sex button.on{background:var(--gold);color:var(--gold-xp);border-color:var(--gold)}
+  @media (max-width:600px){
+    main{padding-top:10px}
+    .intro h1{font-size:23px;line-height:1.28;margin:4px 0 10px}
+    .intro p.kick{font-size:13px;margin:8px 0 0}
+    .intro p{font-size:16px;line-height:1.45;margin-bottom:6px;color:var(--text-mid)}
+    .intro p.geth{margin:12px 0 4px}
+    .get{margin:0 0 14px}
+    .get li{font-size:16px;line-height:1.4;padding:6px 0 6px 24px}
+    .get li::before{top:6px}
+    .intro .btn#go{width:100%}
+    .intro p.core{font-size:14px;margin-top:12px;color:var(--text-mid)}
+  }
+  .btn{display:inline-block;background:var(--gold);color:var(--gold-xp);border:none;border-radius:14px;padding:15px 24px;font:600 18px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-pale)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .fine{font-size:14px;color:var(--text-lt);opacity:.85;margin-top:14px}
+  .chat{display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:92%;padding:13px 17px;font-size:18px;border-radius:16px;background:var(--bubble);border:1px solid var(--line);color:var(--text-mid);animation:in .25s ease}
+  .msg.me{align-self:flex-end;background:var(--me);color:var(--gold-xp);border-color:var(--me)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--gold-xp);border:1px solid var(--line);border-radius:14px;padding:15px 18px;font:600 18px/1.35 'DM Sans',sans-serif;color:var(--text);cursor:pointer}
+  .opt .box{flex:0 0 24px;height:24px;border:1.5px solid var(--gold-pale);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--gold-xp)}
+  .opt.on{border-color:var(--gold)}
+  .opt.on .box{background:var(--gold);border-color:var(--gold)}
+  .row{display:flex;justify-content:flex-end;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .stop{background:#F6E3DC;border:1px solid #D9A99A;border-radius:16px;padding:18px;color:var(--alert)}
+  .stop h2{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;margin-bottom:6px}
+  .stop p{margin-top:6px;color:var(--text-mid);font-size:17px}
+  .report{background:var(--gold-xp);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:10px}
+  .report h2{font-family:'Playfair Display',serif;font-weight:500;font-size:25px;line-height:1.3;margin-bottom:6px}
+  .report h3{font-family:'Playfair Display',serif;font-weight:500;font-size:19px;color:var(--gold);margin:20px 0 6px}
+  .report ul,.info ul{padding-left:20px}
+  .report li,.info li{margin:4px 0}
+  .report ol{padding-left:22px}
+  .report ol li{margin:6px 0}
+  .eff{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px}
+  .eff b{font-family:'Playfair Display',serif;font-size:38px;font-weight:500;color:var(--gold)}
+  .next{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .card{background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;margin-bottom:4px}
+  .card p{font-size:16px;color:var(--text-lt);margin-bottom:10px}
+  .card .row{justify-content:flex-start}
+  .soon{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-pale);border-radius:999px;padding:3px 10px}
+  .info{margin-top:34px}
+  .info h3,.next h3,.faq h3{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;margin:22px 0 8px}
+  .info p{font-size:17px;color:var(--text-mid);margin-bottom:10px}
+  .info li{font-size:17px;color:var(--text-mid)}
+  .faq details{background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:'+';color:var(--text-lt);font-size:20px;line-height:1}
+  .faq details[open] summary::after{content:'−'}
+  .faq details p{font-size:16px;color:var(--text-lt);margin-top:8px}
+  @media (max-width:360px){body,.msg{font-size:17px}.opt{font-size:17px;padding:13px 14px}}
+  /* ── мужская версия (?m): тёмная подача ADAM-L, как check-m ── */
+  html.m{--cream:#151A22;--cream-dk:#1E2530;--cream-md:#2A3240;--gold:#C9A66B;--gold-lt:#D8B77E;--gold-pale:#9C7F52;
+    --text:#EEE8DC;--text-mid:#E3DCCD;--text-lt:#B8AF9F;--line:rgba(201,166,107,.22);--bubble:#1C232E;--me:#C9A66B;--alert:#F2A796}
+  html.m body{background:#12161D}
+  html.m body::before{background:radial-gradient(120% 55% at 85% -5%,rgba(201,166,107,.14),transparent 60%),radial-gradient(100% 50% at -10% 105%,rgba(64,86,120,.28),transparent 60%),#12161D}
+  html.m header{background:rgba(18,22,29,.85);border-bottom-color:rgba(201,166,107,.18)}
+  html.m .btn{color:#14181F}
+  html.m .btn.ghost{background:transparent;color:var(--gold)}
+  html.m .msg.me{color:#14181F}
+  html.m .opt{background:#19202A}
+  html.m .opt .box{color:#14181F}
+  html.m .lbtn{background:#1C232E}
+  html.m .lsw .langs{background:#1C232E}
+  html.m .sex button.on{color:#14181F}
+  html.m .report{background:#19202A}
+  html.m .stop{background:#2A1C1A;border-color:#6B3A32}
+  html.m .stop p{color:var(--text-mid)}
+  /* уровень разбора (1–4) и «Назад» — 2026-12-24 */
+  .lvl{margin:12px 0 6px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream)}
+  .lvl b{display:block;font-size:18px;margin-bottom:4px}
+  .lvl.lv4{background:#F6E1DC;border-color:#D9A79C}
+  .lvl .row{justify-content:flex-start;margin-top:10px}
+  html.m .lvl{background:#232B37}
+  html.m .lvl.lv4{background:#2A1C1A;border-color:#6B3A32}
+  /* ── дизайн «один вопрос на экране» (2026-12-24, по макету владельца) ── */
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .lsub{font:400 15px 'Playfair Display',serif;color:var(--gold);border-left:1px solid var(--gold-pale);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[dir=rtl] .lsub{border-left:none;border-right:1px solid var(--gold-pale);padding-left:0;padding-right:10px}
+  header .progress{display:none}
+  .hero{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:72% 40%;border-radius:20px;margin:6px 0 4px;box-shadow:0 10px 30px rgba(90,70,40,.15)}
+  .qtop{display:flex;justify-content:space-between;font-size:15px;color:var(--text-lt);margin:8px 0 6px}
+  .pbar{height:6px;border-radius:99px;background:var(--cream-md);overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .35s}
+  .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:20px 0 12px;padding:7px 16px;border-radius:99px;background:var(--cream-dk);color:var(--gold);font-size:15px;font-weight:600}
+  .qh{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(25px,6.4vw,34px);line-height:1.22;color:var(--text);animation:in .25s ease}
+  .qhint{margin-top:10px;font-size:16px;color:var(--text-lt)}
+  #chat .stop{margin-top:14px}
+  .opts{gap:10px;margin-top:20px}
+  .opt{background:rgba(255,252,245,.88);border-color:rgba(139,111,71,.28);border-radius:16px;padding:15px 18px;font-weight:500;gap:14px}
+  .opt .rad{flex:0 0 22px;height:22px;border:1.5px solid var(--gold-lt);border-radius:50%;position:relative}
+  .opt.on{background:#F1E2C6;border-color:var(--gold)}
+  .opt.on .rad::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--gold)}
+  .opt .box{border-radius:6px}
+  .qnav{position:sticky;bottom:0;display:flex;gap:10px;margin-top:20px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(242,232,216,0),rgba(242,232,216,.92) 35%)}
+  .qnav .btn.ghost{background:rgba(255,252,245,.7)}
+  .qnav .btn{border-radius:999px;padding:14px 20px}
+  .qnav .btn.ghost{flex:0 0 38%}
+  .qnav .btn:not(.ghost){flex:1}
+  .spec{display:flex;gap:14px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:var(--gold-xp);border:1px solid var(--line)}
+  .spec img{flex:0 0 96px;width:96px;height:96px;border-radius:14px;object-fit:cover}
+  .spec b{font-size:17px;margin-bottom:6px}
+  .spec .btn{padding:11px 16px;font-size:16px;border-radius:999px}
+  @media (max-width:380px){.spec{flex-direction:column;align-items:flex-start}.spec img{width:84px;height:84px;flex-basis:84px}}
+  html.m .opt{background:#19202A}
+  html.m .opt.on{background:#2A3240}
+  html.m .qnav{background:linear-gradient(rgba(18,22,29,0),#12161D 30%)}
+  html.m .spec{background:#232B37}
+  html.m .qnav .btn.ghost{background:#19202A}
+  /* мерцание кнопки «Почати аналіз» на первом экране (как .qz-btn на главной), VIA-L и ADAM-L */
+  #go{position:relative;overflow:hidden}
+  #go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.6),transparent);transform:skewX(-20deg);animation:goGlint 4.5s ease-in-out infinite;pointer-events:none}
+  html.m #go::after{background:linear-gradient(100deg,transparent,rgba(255,250,235,.75),transparent)}
+  @keyframes goGlint{0%,60%{left:-60%}100%{left:130%}}
+  @media (prefers-reduced-motion:reduce){#go::after{display:none}}
+  /* подсказка «Рекомендація» под вариантами (tip ×12) */
+  .tip{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(241,226,198,.65);border:1px solid var(--line)}
+  .tip i{flex:0 0 36px;height:36px;border-radius:50%;background:var(--cream-dk);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+  .tip b{display:block;font-size:16px;margin-bottom:2px}
+  .tip p{font-size:15px;line-height:1.45;color:var(--text-mid)}
+  html.m .tip{background:#1C232E}
+  html.m .tip i{background:#2A3240}
+  /* фото — часть экрана (эталон: макет вопроса 2026-12-24): справа сверху, растворяется в кремовом влево и вниз; текст — слева поверх */
+  .art{position:relative;z-index:0}
+  .art::before{content:'';position:absolute;z-index:-1;top:var(--art-top,40px);right:-16px;width:calc(100% + 32px);max-width:640px;aspect-ratio:16/10;
+    background:url('/sleep/img/hero.jpg') 75% 30%/cover no-repeat;
+    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 22%,#000 55%),linear-gradient(to bottom,transparent 0,#000 14%,#000 60%,transparent 100%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 22%,#000 55%),linear-gradient(to bottom,transparent 0,#000 14%,#000 60%,transparent 100%);mask-composite:intersect}
+  html[dir=rtl] .art::before{right:auto;left:-16px;transform:scaleX(-1)}
+  .art .qh,.art .qhint,.art h1,.art .kick{max-width:62%;text-shadow:0 0 18px rgba(244,236,222,.9),0 0 2px rgba(244,236,222,.9)}
+  .art .qh{margin-top:6px}
+  .art .chip{background:rgba(227,217,191,.85)}
+  #intro.art{--art-top:0px}
+  /* вступление как в эталоне 2026-12-24: текст наверху поверх фото, метка-пилюля, крупный заголовок */
+  #intro.art{padding-top:6px;--art-top:-20px}
+  @media (max-width:600px){#intro.art{--art-top:-10px}}
+  html:has(#intro.art:not([hidden])) header{border-bottom-color:transparent}
+  html.m:has(#intro.art:not([hidden])) header{background:linear-gradient(rgba(18,22,29,.9),rgba(18,22,29,0));-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
+  /* фон первого экрана — вертикальная картинка во весь рост (2026-12-24): заходит под полупрозрачную шапку, внизу растворяется */
+  #intro.art::before{width:calc(100% + 32px);max-width:none;aspect-ratio:941/1672;background-size:100% auto;background-position:center top;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%)}
+  #intro.art .kick{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;padding:7px 16px;border-radius:99px;background:rgba(227,217,191,.85);text-transform:none;letter-spacing:0;font-size:15px}
+  #intro.art .kick::before{content:'☾';font-size:17px}
+  #intro.art h1{font-size:clamp(26px,6.6vw,36px);line-height:1.18;margin:16px 0 12px;max-width:56%}
+  #intro.art .lead0{max-width:60%;font-size:16px;color:var(--text-mid);text-shadow:0 0 14px rgba(244,236,222,.95),0 0 2px rgba(244,236,222,.9)}
+  #intro.art .geth{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;margin:26px 0 8px}
+  html.m #intro.art .kick{background:rgba(42,50,64,.85)}
+  html.m #intro.art .lead0{text-shadow:0 0 14px rgba(18,22,29,.95),0 0 2px rgba(18,22,29,.9)}
+  #intro.artm::before{background-image:url('/sleep/img/hero-m.jpg');-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.08) 3%,rgba(0,0,0,.3) 7%,rgba(0,0,0,.65) 11%,rgba(0,0,0,.9) 15%,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.08) 3%,rgba(0,0,0,.3) 7%,rgba(0,0,0,.65) 11%,rgba(0,0,0,.9) 15%,#000 18%,#000 70%,transparent 100%)}
+  html.m .art .qh,html.m .art h1,html.m .art .kick,html.m .art .qhint{text-shadow:0 0 18px rgba(18,22,29,.95),0 0 2px rgba(18,22,29,.9)}
+  /* ── тест інтимного здоров’я (2026-12-25): профиль областей без цифр, уровень 3 «Покажіться лікарю» ── */
+  .prof{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--cream)}
+  .pr span{font-size:16px;color:var(--text-mid)}
+  .pr b{font-size:15px;font-weight:600;white-space:nowrap}
+  .pr.ok b{color:#3F6B3A} .pr.chg b{color:var(--gold)} .pr.att b{color:var(--alert)}
+  html.m .pr{background:#232B37} html.m .pr.ok b{color:#9FC79A}
+  .lvl.lv3{background:#F6E1DC;border-color:#D9A79C}
+  html.m .lvl.lv3{background:#2A1C1A;border-color:#6B3A32}
+  .tip i{font-style:normal;font-weight:700}
+  .intro p.kick{display:inline-flex;padding:7px 16px;border-radius:99px;background:var(--cream-dk);text-transform:none;letter-spacing:0;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><a class="logo" id="logo" href="/">VIA-L</a><span class="lsub" id="lsub"></span></div>
+    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button></div></div>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+</header>
+<main>
+  <section class="intro" id="intro"></section>
+  <div class="chat" id="chat" hidden></div>
+  <div id="ctl"></div>
+  <section class="info" id="info"></section>
+</main>
+<script>
+(function(){
+'use strict';
+var CAL='https://cal.com/marynaviael/%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F';
+var QS=(function(){ try{ return new URLSearchParams(location.search); }catch(e){ return null; } })();
+var SRC=(QS&&QS.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,12);
+var MEN=!!(QS&&QS.has('m'));
+
+// Шкала области (Ш): как сейчас + беспокоит ли (свой формат, не FSFI/IIEF — OpenEvidence Q4/Q6: пересказ их пунктов = производная работа)
+var SH_UK={ok:'Все добре',chg:'Змінилося, але мене не турбує',bit:'Трохи турбує',much:'Сильно турбує',na:'Не хочу відповідати'};
+var SH_RU={ok:'Всё хорошо',chg:'Изменилось, но меня не беспокоит',bit:'Немного беспокоит',much:'Сильно беспокоит',na:'Не хочу отвечать'};
+
+// Тексты uk/ru, на «ви». Значение-массив [жін., чол.] — где текст зависит от версии (tx()).
+var T={
+uk:{
+  docT:'VIA-L — Тест інтимного здоров’я', sub:['Тест інтимного здоров’я','Тест інтимного здоров’я'],
+  kick:['Для жінок 35+','Для чоловіків 40+'],
+  title:['Бажання, комфорт, близькість — що змінилося і що з цим робити?','Бажання, ерекція, близькість — що змінилося і що з цим робити?'],
+  lead:'Короткі питання — ≈ 1 хвилина. Безкоштовно, без пошти й реєстрації.',
+  getH:'Ви дізнаєтеся:',
+  get:[['Що у вас добре, що змінилося і що варто уваги — по кожній сфері.','Чи варто показатися лікарю і як швидко.','Три перші кроки, які можна почати вже зараз.'],['Що у вас добре, що змінилося і що варто уваги — по кожній сфері.','Чи варто перевірити серце й судини — зміни ерекції бувають їхньою ранньою ознакою.','Три перші кроки, які можна почати вже зараз.']],
+  sexF:'Я жінка', sexM:'Я чоловік', start:'Почати тест', next:'Далі', back:'← Назад', qOf:'Питання {n} з {m}',
+  core:'Тест зібраний за принципами міжнародних рекомендацій: зміни в близькості вважають проблемою лише тоді, коли вони турбують вас самих.',
+  fine:'Це не медичний тест і не діагноз. Відповіді лишаються на вашому телефоні.',
+  hello:'«Близькість» тут — будь-яка: з партнером або наодинці з собою. Йдеться про останні 4 тижні.',
+  almost:'Останнє питання — і результат готовий.',
+  sec:['Про вас','Важливо','Бажання і близькість','Тіло','Що впливає','Настрій','Безпека'],
+  tipH:'Підказка',
+  q:{
+    stage:['Ваш етап?',{reg:'Цикл регулярний',irr:'Цикл став нерегулярним',post:'Понад рік без менструацій',unk:'Не знаю (операція, контрацепція)'}],
+    age:['Ваш вік?',{a39:'До 40',a40:'40–49',a50:'50–59',a60:'60–70',a70:'Понад 70'}],
+    act:['За останні 4 тижні була близькість?',{yes:'Так',noOk:'Ні, і мене це влаштовує',noSad:'Ні, і це засмучує',noCirc:'Ні — так склалися обставини'}],
+    why:['Що заважає? Можна кілька.',[{away:'Партнер далеко (служба, війна, переїзд)',none:'Немає партнера',health:'Здоров’я партнера',pain:'Біль',nodes:'Немає бажання',tired:'Втома',na:'Не хочу відповідати'},{away:'Партнерка далеко (служба, війна, переїзд)',none:'Немає партнерки',health:'Її здоров’я',avoid:'Уникаю, бо боюся, що не вийде',nodes:'Немає бажання',tired:'Втома',na:'Не хочу відповідати'}]],
+    flags:['Перш ніж іти далі — чи є щось із цього? Можна кілька.',[
+      {bleed:'Сильна кровотеча (прокладка за годину)',painfever:'Раптовий сильний біль унизу живота з температурою чи слабкістю',assault:'Мене змусили до близькості за останні 3 доби',harm:'Думки про те, щоб собі нашкодити',
+       sores:'Нові виразки чи пухирці в інтимній зоні',discharge:'Незвичні виділення або біль після нового партнера',utifever:'Печіння при сечовипусканні з температурою чи болем у попереку',
+       pmb:'Кровотеча чи мазня після менопаузи або після близькості',lump:'Ущільнення, біла пляма чи ранка, що не загоюється 2–3 тижні',itch:'Свербіж, що не минає',deeppain:'Новий глибокий біль під час близькості',dropdes:'Бажання різко зникло разом із втомою, зміною ваги, мерзлякуватістю чи виділеннями з грудей',none:'Нічого з цього'},
+      {priap:'Ерекція триває понад 4 години',chest:'Біль чи тиск у грудях, задишка під час близькості чи навантаження — зараз',fract:'Хрускіт і різкий біль у статевому члені, синці',testpain:'Раптовий сильний біль у яєчку',numb:'Оніміння в промежині чи зміни сечовипускання разом із проблемою з ерекцією',harm:'Думки про те, щоб собі нашкодити',
+       tlump:'Ущільнення чи набряк у яєчку',
+       hemato:'Кров у спермі — після 40, повторно або з болем, температурою, кров’ю в сечі',curve:'Нове викривлення, ущільнення чи біль при ерекції',sudden:'Ерекція зникла раптово, за кілька тижнів',ejpain:'Біль при сім’явипорскуванні',breast:'Збільшення грудей або головний біль із погіршенням зору',none:'Нічого з цього'}]],
+    des:[['Бажання «саме по собі», без дотиків — як зараз?','Бажання — як зараз?'],SH_UK],
+    resp:['Коли починаються дотики, бажання з’являється?',{yes:'Так, зазвичай',some:'Іноді',rare:'Рідко або ні',nob:'Не було близькості',na:'Не хочу відповідати'}],
+    aro:['Збудження і включеність під час близькості — як зараз?',SH_UK],
+    lub:['Природне зволоження — як зараз?',SH_UK],
+    org:['Оргазм, коли вам хочеться, — як зараз?',SH_UK],
+    pain:['Біль під час або після близькості?',{no:'Немає',some:'Іноді',often:'Часто',always:'Майже завжди',na:'Не хочу відповідати'}],
+    painw:['Де відчуваєте біль?',{entry:'Біля входу',deep:'Глибоко всередині',both:'І там, і там'}],
+    ere:['Ерекції вистачає для близькості — як зараз?',SH_UK],
+    solo:['Ерекція наодинці з собою чи вранці — є?',{same:'Так, як завжди',weak:'Слабша, ніж раніше',none:'Майже немає',unk:'Не знаю'}],
+    morn:['Ранкові ерекції порівняно з кількома роками тому:',{same:'Так само',less:'Рідше',none:'Майже немає',unk:'Не звертав уваги'}],
+    onset:['Як почалися зміни?',{grad:'Поступово, роками',sudd:'Раптово, за тижні',meds:'Після нових ліків',stress:'З новим стресом',nochg:'Нічого не змінилося'}],
+    ejac:['Сім’явипорскування:',{ok:'Як мені хочеться',earlyOk:'Раніше, ніж хочеться, — не турбує',earlyBad:'Раніше, ніж хочеться, — турбує',recent:'Так стало недавно',hard:'Важко або не буває',na:'Не хочу відповідати'}],
+    life:['Інтимне життя загалом — як зараз?',SH_UK],
+    dur:['Як давно це триває?',{lt3:'Менше 3 місяців',m3:'3–6 місяців',gt6:'Понад пів року',always:'Скільки себе пам’ятаю'}],
+    out:['Що буває поза близькістю? Можна кілька.',{dry:'Сухість',itch:'Свербіж чи печіння',urge:'Часті позиви чи печіння при сечовипусканні',cyst:'Цистити кілька разів на рік',leak:'Підтікання при кашлі чи навантаженні',none:'Нічого з цього'}],
+    ctx:['Що може впливати? Можна кілька.',{sleep:'Сплю погано, прокидаюся невиспаною',hf:'Припливи чи нічна пітливість заважають',tired:'Постійна втома',stress:'Стрес',rel:'Напруга в стосунках',body:'Незадоволення своїм тілом',thirst:'Часто хочеться пити й часто в туалет',supp:'Приймаю добавки «для лібідо»',none:'Нічого з цього'}],
+    heart:['Що з цього про вас? Можна кілька.',{bp:'Тиск вище 140/90 або ліки від тиску',sugar:'Підвищений цукор',chol:'Високий холестерин',waist:'Талія понад 102 см',smoke:'Курю',sit:'Менше 150 хвилин руху на тиждень',fam:'Інфаркт чи інсульт у батька до 55 або в матері до 65',nocheck:'Не перевіряв тиск, цукор і холестерин 2+ роки',none:'Нічого з цього'}],
+    msleep:['Сон: що з цього буває? Можна кілька.',{snore:'Хроплю',apnea:'Близькі бачили зупинки дихання уві сні',sleepy:'Сонливість удень',poor:'Сплю погано',none:'Нічого з цього'}],
+    med:[['Які ліки приймаєте? Можна кілька.','Ліки й добавки: що з цього? Можна кілька.'],[
+      {ad:'Антидепресанти',bp:'Від тиску',hc:'Гормональна контрацепція',bc:'Гормональна терапія після раку грудей',op:'Сильні знеболювальні',ep:'Від епілепсії чи судом',oth:'Інші',none:'Не приймаю'},
+      {bp:'Від тиску (сечогінні, бета-блокатори)',ad:'Антидепресанти',op:'Сильні знеболювальні',pr:'Від простати',hor:'Гормони',supp:'«Бустери тестостерону» чи добавки для потенції',alc:'Алкоголь — понад 14 порцій на тиждень',none:'Нічого з цього'}]],
+    medt:['Зміни почалися після початку цих ліків?',{yes:'Так',no:'Ні',unk:'Не знаю'}],
+    phq1:['Вам було не дуже цікаво або подобалось чимось займатись',{p0:'Зовсім не турбували',p1:'Декілька днів',p2:'Більш половини всіх днів',p3:'Майже щоденно'}],
+    phq2:['Ви почувалися сумними, пригніченими або безнадійними',{p0:'Зовсім не турбували',p1:'Декілька днів',p2:'Більш половини всіх днів',p3:'Майже щоденно'}],
+    gate:['Останній блок — про безпеку. Зараз ви наодинці й можете спокійно відповісти?',{yes:'Так',skip:'Пропустити'}],
+    ipv:['Чи буває з вами щось із цього? Можна кілька.',[{hum:'Партнер принижує чи ображає мене',fear:'Я боюся партнера',force:'Партнер змушує до близькості, якої я не хочу',hurt:'Партнер завдає фізичної шкоди',none:'Нічого з цього'},{hum:'Партнерка принижує чи ображає мене',fear:'Я боюся партнерки',force:'Мене змушують до близькості, якої я не хочу',hurt:'Мені завдають фізичної шкоди',none:'Нічого з цього'}]],
+    danger:['Ви зараз у небезпеці?',{yes:'Так',no:'Ні',unk:'Не знаю'}]
+  },
+  phqS:'Як часто за останні 2 тижні Вас турбували будь-які з наступних проблем?',
+  tip:{act:'Ні — теж нормальна відповідь. Тоді питань про саму близькість не буде.',flags:'Деякі ознаки потребують лікаря, а не порад. Ці питання — для вашої безпеки.',resp:'Бажання, що з’являється вже від дотиків, — частий і здоровий варіант, особливо в середньому віці.',dur:'Це допомагає відрізнити тимчасові зміни від стійких.',solo:'Це допомагає зрозуміти, з чим пов’язані зміни: зі станом судин чи зі стресом.',heart:'Ерекція залежить від судин. Ці пункти показують, чи варто перевірити серце.',med:'Деякі ліки впливають на бажання й близькість. Не припиняйте їх самі.',gate:'Відповіді на ці питання ніде не зберігаються й не потрапляють у результат.'},
+  exit:'Швидкий вихід',
+  stopT:'Будь ласка, зверніться по допомогу зараз',
+  stopP:{harm:'Якщо ви думаєте про те, щоб собі нашкодити, — ви не самі. Зверніться по допомогу зараз.',bleed:'Сильна кровотеча потребує допомоги зараз: зателефонуйте 112 або 103.',painfever:'Раптовий сильний біль унизу живота з температурою чи слабкістю потребує огляду зараз: 112 або 103.',assault:'Ви не винні в тому, що сталося. У перші 72 години лікар може дати ліки, що захищають від інфекцій і небажаної вагітності, — зверніться до лікарні або за номером 112 / 103.',priap:'Ерекція понад 4 години — невідкладний стан. Їдьте до лікарні або телефонуйте 112 / 103 зараз — не чекайте, поки мине.',chest:'Зупиніться й телефонуйте 112 / 103. Якщо ви приймали засіб для ерекції — скажіть про це медикам.',fract:'Це потребує огляду в лікарні сьогодні: 112 / 103.',testpain:'Раптовий сильний біль у яєчку — до лікарні зараз: перші години мають значення.',numb:'Оніміння в промежині чи зміни сечовипускання — привід звернутися по допомогу сьогодні: 112 / 103.'},
+  stopN:'Телефон допомоги: {n}.', stopG:'Якщо є безпосередня небезпека — зателефонуйте до екстреної служби своєї країни (112) або зверніться до найближчої лікарні.',
+  again:'Пройти ще раз', mine:'Мій результат від ',
+  ready:'Готово. Ось ваш результат:',
+  hProf:'Ваш профіль', prof:{ok:'добре',chg:'є зміни',att:'варто уваги'},
+  dom:{des:'Бажання',aro:'Збудження',lub:'Зволоження',org:'Оргазм',pain:'Комфорт без болю',life:'Інтимне життя загалом',ere:'Ерекція',ejac:'Сім’явипорскування',painx:'Біль',morn:'Ранкові ерекції'},
+  lvH:'Ваш рівень',
+  lvT:['Усе гаразд','Варто попрацювати з цим','Покажіться лікарю','Допомога зараз'],
+  lvP:[['Ніщо з того, що ви описали, вас не турбує. Якщо вас це влаштовує — нічого «лагодити» не треба. Нижче — кілька кроків, щоб так і лишалося.','Ніщо з того, що ви описали, вас не турбує. Якщо вас це влаштовує — нічого «лагодити» не треба. Нижче — кілька кроків, щоб так і лишалося.'],
+       ['Щось вас турбує — і це варто уваги. Такі зміни часто трапляються в цьому віці й добре піддаються змінам. Почніть із кроків нижче; разом зі спеціалістом VIA-L іти легше — знайомство безкоштовне.','Щось вас турбує — і це варто уваги. Такі зміни часто трапляються в цьому віці й добре піддаються змінам. Почніть із кроків нижче; разом зі спеціалістом ADAM-L іти легше — знайомство безкоштовне.'],
+       ['Є причини показатися лікарю (вони нижче, з терміном). Це не діагноз — але саме лікар може перевірити й запропонувати лікування. Поруч зі спеціалістом VIA-L простіше підготуватися до візиту й рухатися далі.','Є причини показатися лікарю (вони нижче, з терміном). Це не діагноз — але саме лікар може перевірити й запропонувати лікування. Поруч зі спеціалістом ADAM-L простіше підготуватися до візиту й рухатися далі.']],
+  lvWhy:'Чому так: ', lvB:'Записатися на безкоштовне знайомство', spec:'Допомога спеціаліста VIA-L',
+  when:{days:'Протягом кількох днів',w1:'Цього тижня',w2:'Протягом 2 тижнів',w4:'Протягом 2–4 тижнів',wk:'Найближчими тижнями'},
+  fl:{sores:'Нові виразки чи пухирці — покажіться лікарю чи в клініці сексуального здоров’я; до огляду — без близькості.',discharge:'Незвичні виділення чи біль після нового партнера — варто перевіритися на інфекції; до огляду — без близькості.',utifever:'Печіння при сечовипусканні з температурою чи болем у попереку — до лікаря без зволікань.',
+      pmb:'Кровотеча чи мазня після менопаузи або після близькості завжди має подивитися лікар. Найчастіше причина нестрашна, але перевірити треба.',lump:'Ущільнення, біла пляма чи ранка, що не загоюється, — покажіться гінекологу або дерматологу.',itch:'Свербіж, що не минає, — покажіться лікарю: його причини лікуються по-різному.',deeppain:'Новий глибокий біль під час близькості — привід для огляду в гінеколога.',dropdes:'Різке зникнення бажання разом із втомою, зміною ваги чи мерзлякуватістю — розкажіть лікарю: іноді причина в аналізах (наприклад, щитоподібна залоза).',
+      tlump:'Ущільнення чи набряк у яєчку — запишіться до лікаря цього тижня. Найчастіше це не страшно, але перевірити треба обов’язково.',hemato:'Кров у спермі після 40, повторно чи з іншими ознаками — покажіться урологу.',curve:'Нове викривлення чи біль при ерекції — покажіться урологу: на початку це найкраще оцінити.',sudden:'Ерекція зникла раптово — покажіться лікарю: варто перевірити ліки, стрес і стан здоров’я.',ejpain:'Біль при сім’явипорскуванні — привід звернутися до уролога.',breast:'Збільшення грудей або головний біль із погіршенням зору — покажіться лікарю: варто перевірити гормони.'},
+  rule:{
+    painF:'Біль під час близькості не варто терпіти — у лікаря сухість і біль добре лікуються. Покажіться гінекологу.',
+    gsmF:'Сухість, свербіж чи цистити поза близькістю з віком самі не минають, але добре лікуються. Обговоріть це з гінекологом.',
+    thirstF:'Часта спрага й часті походи в туалет — привід перевірити цукор у крові.',
+    medF:'Зміни почалися після нових ліків. Не припиняйте й не міняйте їх самі — обговоріть це з лікарем, який їх призначив: часто є інші варіанти.',
+    moodF:'Ваші відповіді про настрій — привід поговорити з лікарем або психологом. Настрій і бажання пов’язані, і допомагати варто обом.',
+    cardioM:'Зміни ерекції бувають ранньою ознакою стану судин — у середньому за кілька років до проблем із серцем. Варто перевірити тиск, цукор (HbA1c) і холестерин.',
+    testoM:'Ваші відповіді (бажання, ранкові ерекції, ерекція) — привід обговорити з лікарем ще й аналіз на тестостерон: зранку до 10:00, натщесерце; зазвичай його повторюють.',
+    ejacM:'Якщо сім’явипорскування стало раннім недавно — покажіться лікарю: іноді за цим стоїть ерекція, простата або щитоподібна залоза.',
+    apneaM:'Зупинки дихання уві сні — привід перевірити апное: воно пов’язане і з ерекцією, і з серцем.'
+  },
+  respNote:'Ваше бажання з’являється вже від дотиків. Це частий і здоровий варіант: «бажання саме по собі» з віком трапляється рідше, а відповідне — лишається.',
+  hSteps:'Три перші кроки',
+  s:{moist:'Зволожувальний засіб для інтимної зони регулярно, 2–3 рази на тиждень, і лубрикант для близькості — без ароматизаторів і «зігрівальних» добавок.',
+     pf:'Вправи для м’язів тазового дна: при болю чи підтіканні вони допомагають. Найкраще почати з фізіотерапевтом тазового дна.',
+     resp:'Час для дотиків без мети й поспіху: бажання часто приходить уже в процесі.',
+     mind:'Кілька хвилин усвідомленості щодня: у дослідженнях це зменшує переживання і трохи посилює бажання.',
+     sleep:'Сон: поганий сон пов’язаний зі слабшим бажанням. Пройдіть безкоштовний аналіз сну VIA-L — via-l.com/sleep/',
+     talk:'Розмова з партнером: що вам приємно і що змінилося. Часто це перший крок, який дає найбільше.',
+     move:'Рух — регулярно й помірно: це підтримує судини, настрій і бажання.',
+     m150:'150 хвилин руху на тиждень (швидка ходьба, велосипед, плавання): за 3–6 місяців це помірно покращує ерекцію й захищає серце.',
+     weight:'Якщо є зайва вага — мінус 5–10 %: це помітно для судин і ерекції.',
+     smoke:'Кинути курити: користь для ерекції найбільша в молодшому віці, але для серця — завжди.',
+     alc:'Менше алкоголю: при великих дозах ерекція покращується вже за 1–3 місяці без нього.',
+     snore:'Хропіння варто перевірити: пройдіть аналіз сну ADAM-L — via-l.com/sleep/?m',
+     stopstart:'Раннє сім’явипорскування: техніка «старт-стоп» і вправи для тазового дна допомагають частині чоловіків за кілька тижнів.',
+     anx:'Тривога «чи вийде» — дуже часта і сама підсилює проблему. Говоріть про це з партнеркою: тиск зменшується, коли про нього знають двоє.'},
+  honestM:'Чесно: від способу життя ерекція покращується помірно і не одразу — за 3–6 місяців, і найкраще разом із лікуванням у лікаря.',
+  medTx:['Деякі ліки впливають на бажання й близькість. Не припиняйте й не міняйте їх самі: різка відміна може зашкодити. Якщо вважаєте, що справа в ліках, — обговоріть це з лікарем, який їх призначив.','Деякі ліки впливають на бажання й ерекцію. Не припиняйте й не міняйте їх самі: різка відміна може зашкодити. Якщо вважаєте, що справа в ліках, — обговоріть це з лікарем, який їх призначив.'],
+  bcTx:'Гормональна терапія після раку грудей важлива для захисту від повернення хвороби. Сухість і біль при ній часті й часто полегшуються зволожувальними засобами — обговоріть варіанти з вашим онкологом.',
+  suppTx:'Добавки «для лібідо» й «для потенції»: доказів мало, дослідження малі, а деякі добавки взаємодіють із ліками (наприклад, женьшень — із засобами від тромбів). Скажіть лікарю, що приймаєте.',
+  ipvT:'Дякуємо, що сказали',
+  ipvP:'Ніхто не заслуговує, щоб його принижували, лякали чи змушували до близькості. Це не ваша провина. Ви самі вирішуєте, що робити далі, — і можете звернутися по підтримку, коли будете готові.',
+  ipvDanger:'Якщо ви в небезпеці зараз — телефонуйте 112 або 102.',
+  ipvNote:'Профіль близькості ми не показуємо: коли є страх чи примус, відповіді про бажання не можуть бути звичайними.',
+  ipvNums:{UA:'Україна: 116 123 або 0 800 500 335 — цілодобово, безкоштовно, анонімно; урядова лінія 15 47; поліція 102.',ES:'Іспанія: 016 — цілодобово, безкоштовно.',X:'Екстрені служби: 112 (Європа) або місцевий номер.'},
+  helpLine:'Номери допомоги',
+  disc:['Це не діагноз і не заміна візиту до лікаря. Результат зібрала система VIA-L за правилами, без ШІ.','Це не діагноз і не заміна візиту до лікаря. Результат зібрала система ADAM-L за правилами, без ШІ.'],
+  again3:'Пройдіть тест ще раз через 3 місяці — побачите, що змінилося.',
+  dl:'Картка для лікаря', file:'VIA-L-intymne-zdorovya',
+  hTold:'Що ви розповіли',
+  nextH:'Що далі',
+  marT:['Знайомство з Мариною — безкоштовно','Знайомство з Мариною — безкоштовно'],
+  marP:'Марина — мультидисциплінарний спеціаліст для жінок 35+ і чоловіків 40+. 15 хвилин онлайн: розберете результат і перший крок. Результат сам підставиться в нотатку до запису.',
+  appT:['Застосунок VIA-L','Застосунок ADAM-L'], appP:['Щоденні відмітки самопочуття, сон і настрій, статті про бажання й близькість у переході. Перші 3 дні — безкоштовно.','Щоденні відмітки самопочуття, сон і настрій, статті про бажання й ерекцію після 40.'],
+  clubT:'Клуб VIA-L у Telegram', clubP:'Безкоштовно: розбори досліджень, питання фахівцям, серед них — психолог.', clubB:'Приєднатися',
+  aH:'Про тест',
+  aP:[['Зміни в близькості з віком — часті. У великому дослідженні PRESIDE (31 581 жінка) труднощі мала майже кожна друга жінка 45–64 років, а турбували вони приблизно кожну сьому. Тому тест питає не лише «що змінилося», а й «чи це вас турбує».','Тест не повторює чужих анкет і не рахує «балів»: по кожній сфері ви бачите одне з трьох — «добре», «є зміни» чи «варто уваги».'],
+       ['Близько 3 з 10 чоловіків після 40 помічають, що закінчують раніше, ніж хотілося б, — але турбує це лише приблизно 7 зі 100 (дослідження EMAS). Тому тест питає не лише «що змінилося», а й «чи це вас турбує».','Зміни ерекції бувають ранньою ознакою стану судин — у середньому за 2–5 років до проблем із серцем. Тому тест питає про тиск, цукор і сон.']],
+  faqH:'Часті питання',
+  faq:[['Це діагноз?','Ні. Тест показує, що змінилося і чи варто до лікаря. Діагноз ставить лікар.'],
+       ['Хто бачить мої відповіді?','Тільки ви: вони лишаються на вашому телефоні. Відповіді про безпеку не зберігаються взагалі.'],
+       [['Немає партнера — можна пройти?','Немає партнерки — можна пройти?'],'Так. Тоді питань про саму близькість не буде, а результат враховує вашу ситуацію.'],
+       ['Чому ви питаєте про ліки й сон?','Деякі ліки, поганий сон і настрій впливають на бажання. Це те, що часто можна змінити.']]
+},
+ru:{
+  docT:'VIA-L — Тест интимного здоровья', sub:['Тест интимного здоровья','Тест интимного здоровья'],
+  kick:['Для женщин 35+','Для мужчин 40+'],
+  title:['Желание, комфорт, близость — что изменилось и что с этим делать?','Желание, эрекция, близость — что изменилось и что с этим делать?'],
+  lead:'Короткие вопросы — ≈ 1 минута. Бесплатно, без почты и регистрации.',
+  getH:'Вы узнаете:',
+  get:[['Что у вас хорошо, что изменилось и что стоит внимания — по каждой сфере.','Стоит ли показаться врачу и как быстро.','Три первых шага, которые можно начать уже сейчас.'],['Что у вас хорошо, что изменилось и что стоит внимания — по каждой сфере.','Стоит ли проверить сердце и сосуды — изменения эрекции бывают их ранним признаком.','Три первых шага, которые можно начать уже сейчас.']],
+  sexF:'Я женщина', sexM:'Я мужчина', start:'Начать тест', next:'Дальше', back:'← Назад', qOf:'Вопрос {n} из {m}',
+  core:'Тест собран по принципам международных рекомендаций: изменения в близости считают проблемой только тогда, когда они беспокоят вас самих.',
+  fine:'Это не медицинский тест и не диагноз. Ответы остаются на вашем телефоне.',
+  hello:'«Близость» здесь — любая: с партнёром или наедине с собой. Речь о последних 4 неделях.',
+  almost:'Последний вопрос — и результат готов.',
+  sec:['О вас','Важно','Желание и близость','Тело','Что влияет','Настроение','Безопасность'],
+  tipH:'Подсказка',
+  q:{
+    stage:['Ваш этап?',{reg:'Цикл регулярный',irr:'Цикл стал нерегулярным',post:'Больше года без менструаций',unk:'Не знаю (операция, контрацепция)'}],
+    age:['Ваш возраст?',{a39:'До 40',a40:'40–49',a50:'50–59',a60:'60–70',a70:'Больше 70'}],
+    act:['За последние 4 недели была близость?',{yes:'Да',noOk:'Нет, и меня это устраивает',noSad:'Нет, и это огорчает',noCirc:'Нет — так сложились обстоятельства'}],
+    why:['Что мешает? Можно несколько.',[{away:'Партнёр далеко (служба, война, переезд)',none:'Нет партнёра',health:'Здоровье партнёра',pain:'Боль',nodes:'Нет желания',tired:'Усталость',na:'Не хочу отвечать'},{away:'Партнёрша далеко (служба, война, переезд)',none:'Нет партнёрши',health:'Её здоровье',avoid:'Избегаю, потому что боюсь, что не получится',nodes:'Нет желания',tired:'Усталость',na:'Не хочу отвечать'}]],
+    flags:['Прежде чем идти дальше — есть ли что-то из этого? Можно несколько.',[
+      {bleed:'Сильное кровотечение (прокладка за час)',painfever:'Внезапная сильная боль внизу живота с температурой или слабостью',assault:'Меня принудили к близости за последние 3 суток',harm:'Мысли о том, чтобы причинить себе вред',
+       sores:'Новые язвочки или пузырьки в интимной зоне',discharge:'Необычные выделения или боль после нового партнёра',utifever:'Жжение при мочеиспускании с температурой или болью в пояснице',
+       pmb:'Кровотечение или мазня после менопаузы или после близости',lump:'Уплотнение, белое пятно или ранка, которая не заживает 2–3 недели',itch:'Зуд, который не проходит',deeppain:'Новая глубокая боль при близости',dropdes:'Желание резко пропало вместе с усталостью, изменением веса, зябкостью или выделениями из груди',none:'Ничего из этого'},
+      {priap:'Эрекция длится больше 4 часов',chest:'Боль или давление в груди, одышка во время близости или нагрузки — сейчас',fract:'Хруст и резкая боль в половом члене, синяки',testpain:'Внезапная сильная боль в яичке',numb:'Онемение в промежности или изменения мочеиспускания вместе с проблемой эрекции',harm:'Мысли о том, чтобы причинить себе вред',
+       tlump:'Уплотнение или отёк в яичке',
+       hemato:'Кровь в сперме — после 40, повторно или с болью, температурой, кровью в моче',curve:'Новое искривление, уплотнение или боль при эрекции',sudden:'Эрекция пропала внезапно, за несколько недель',ejpain:'Боль при семяизвержении',breast:'Увеличение груди или головная боль с ухудшением зрения',none:'Ничего из этого'}]],
+    des:[['Желание «само по себе», без прикосновений — как сейчас?','Желание — как сейчас?'],SH_RU],
+    resp:['Когда начинаются прикосновения, желание появляется?',{yes:'Да, обычно',some:'Иногда',rare:'Редко или нет',nob:'Не было близости',na:'Не хочу отвечать'}],
+    aro:['Возбуждение и вовлечённость во время близости — как сейчас?',SH_RU],
+    lub:['Естественное увлажнение — как сейчас?',SH_RU],
+    org:['Оргазм, когда вам хочется, — как сейчас?',SH_RU],
+    pain:['Боль во время или после близости?',{no:'Нет',some:'Иногда',often:'Часто',always:'Почти всегда',na:'Не хочу отвечать'}],
+    painw:['Где чувствуете боль?',{entry:'У входа',deep:'Глубоко внутри',both:'И там, и там'}],
+    ere:['Эрекции хватает для близости — как сейчас?',SH_RU],
+    solo:['Эрекция наедине с собой или утром — есть?',{same:'Да, как всегда',weak:'Слабее, чем раньше',none:'Почти нет',unk:'Не знаю'}],
+    morn:['Утренние эрекции по сравнению с несколькими годами назад:',{same:'Так же',less:'Реже',none:'Почти нет',unk:'Не обращал внимания'}],
+    onset:['Как начались изменения?',{grad:'Постепенно, годами',sudd:'Внезапно, за недели',meds:'После новых лекарств',stress:'С новым стрессом',nochg:'Ничего не изменилось'}],
+    ejac:['Семяизвержение:',{ok:'Как мне хочется',earlyOk:'Раньше, чем хочется, — не беспокоит',earlyBad:'Раньше, чем хочется, — беспокоит',recent:'Так стало недавно',hard:'Трудно или не бывает',na:'Не хочу отвечать'}],
+    life:['Интимная жизнь в целом — как сейчас?',SH_RU],
+    dur:['Как давно это длится?',{lt3:'Меньше 3 месяцев',m3:'3–6 месяцев',gt6:'Больше полугода',always:'Сколько себя помню'}],
+    out:['Что бывает вне близости? Можно несколько.',{dry:'Сухость',itch:'Зуд или жжение',urge:'Частые позывы или жжение при мочеиспускании',cyst:'Циститы несколько раз в год',leak:'Подтекание при кашле или нагрузке',none:'Ничего из этого'}],
+    ctx:['Что может влиять? Можно несколько.',{sleep:'Сплю плохо, просыпаюсь невыспавшейся',hf:'Приливы или ночная потливость мешают',tired:'Постоянная усталость',stress:'Стресс',rel:'Напряжение в отношениях',body:'Недовольство своим телом',thirst:'Часто хочется пить и часто в туалет',supp:'Принимаю добавки «для либидо»',none:'Ничего из этого'}],
+    heart:['Что из этого про вас? Можно несколько.',{bp:'Давление выше 140/90 или лекарства от давления',sugar:'Повышенный сахар',chol:'Высокий холестерин',waist:'Талия больше 102 см',smoke:'Курю',sit:'Меньше 150 минут движения в неделю',fam:'Инфаркт или инсульт у отца до 55 или у матери до 65',nocheck:'Не проверял давление, сахар и холестерин 2+ года',none:'Ничего из этого'}],
+    msleep:['Сон: что из этого бывает? Можно несколько.',{snore:'Храплю',apnea:'Близкие видели остановки дыхания во сне',sleepy:'Сонливость днём',poor:'Сплю плохо',none:'Ничего из этого'}],
+    med:[['Какие лекарства принимаете? Можно несколько.','Лекарства и добавки: что из этого? Можно несколько.'],[
+      {ad:'Антидепрессанты',bp:'От давления',hc:'Гормональная контрацепция',bc:'Гормональная терапия после рака груди',op:'Сильные обезболивающие',ep:'От эпилепсии или судорог',oth:'Другие',none:'Не принимаю'},
+      {bp:'От давления (мочегонные, бета-блокаторы)',ad:'Антидепрессанты',op:'Сильные обезболивающие',pr:'От простаты',hor:'Гормоны',supp:'«Бустеры тестостерона» или добавки для потенции',alc:'Алкоголь — больше 14 порций в неделю',none:'Ничего из этого'}]],
+    medt:['Изменения начались после начала этих лекарств?',{yes:'Да',no:'Нет',unk:'Не знаю'}],
+    phq1:['Вам не хотелось ничего делать',{p0:'Ни разу',p1:'Несколько дней',p2:'Более недели',p3:'Почти каждый день'}],
+    phq2:['У Вас было плохое настроение, Вы были подавлены или испытывали чувство безысходности',{p0:'Ни разу',p1:'Несколько дней',p2:'Более недели',p3:'Почти каждый день'}],
+    gate:['Последний блок — о безопасности. Сейчас вы одни и можете спокойно ответить?',{yes:'Да',skip:'Пропустить'}],
+    ipv:['Бывает ли с вами что-то из этого? Можно несколько.',[{hum:'Партнёр унижает или оскорбляет меня',fear:'Я боюсь партнёра',force:'Партнёр принуждает к близости, которой я не хочу',hurt:'Партнёр причиняет физический вред',none:'Ничего из этого'},{hum:'Партнёрша унижает или оскорбляет меня',fear:'Я боюсь партнёрши',force:'Меня принуждают к близости, которой я не хочу',hurt:'Мне причиняют физический вред',none:'Ничего из этого'}]],
+    danger:['Вы сейчас в опасности?',{yes:'Да',no:'Нет',unk:'Не знаю'}]
+  },
+  phqS:'Как часто за последние 2 недели Вас беспокоили следующие проблемы?',
+  tip:{act:'Нет — тоже нормальный ответ. Тогда вопросов о самой близости не будет.',flags:'Некоторые признаки требуют врача, а не советов. Эти вопросы — для вашей безопасности.',resp:'Желание, которое появляется уже от прикосновений, — частый и здоровый вариант, особенно в среднем возрасте.',dur:'Это помогает отличить временные изменения от стойких.',solo:'Это помогает понять, с чем связаны изменения: с состоянием сосудов или со стрессом.',heart:'Эрекция зависит от сосудов. Эти пункты показывают, стоит ли проверить сердце.',med:'Некоторые лекарства влияют на желание и близость. Не прекращайте их сами.',gate:'Ответы на эти вопросы нигде не сохраняются и не попадают в результат.'},
+  exit:'Быстрый выход',
+  stopT:'Пожалуйста, обратитесь за помощью сейчас',
+  stopP:{harm:'Если вы думаете о том, чтобы причинить себе вред, — вы не одни. Обратитесь за помощью сейчас.',bleed:'Сильное кровотечение требует помощи сейчас: позвоните 112 или 103.',painfever:'Внезапная сильная боль внизу живота с температурой или слабостью требует осмотра сейчас: 112 или 103.',assault:'Вы не виноваты в том, что случилось. В первые 72 часа врач может дать лекарства, защищающие от инфекций и нежелательной беременности, — обратитесь в больницу или по номеру 112 / 103.',priap:'Эрекция дольше 4 часов — неотложное состояние. Езжайте в больницу или звоните 112 / 103 сейчас — не ждите, пока пройдёт.',chest:'Остановитесь и звоните 112 / 103. Если вы принимали средство для эрекции — скажите об этом медикам.',fract:'Это требует осмотра в больнице сегодня: 112 / 103.',testpain:'Внезапная сильная боль в яичке — в больницу сейчас: первые часы имеют значение.',numb:'Онемение в промежности или изменения мочеиспускания — повод обратиться за помощью сегодня: 112 / 103.'},
+  stopN:'Телефон помощи: {n}.', stopG:'Если есть непосредственная опасность — позвоните в экстренную службу своей страны (112) или обратитесь в ближайшую больницу.',
+  again:'Пройти ещё раз', mine:'Мой результат от ',
+  ready:'Готово. Вот ваш результат:',
+  hProf:'Ваш профиль', prof:{ok:'хорошо',chg:'есть изменения',att:'стоит внимания'},
+  dom:{des:'Желание',aro:'Возбуждение',lub:'Увлажнение',org:'Оргазм',pain:'Комфорт без боли',life:'Интимная жизнь в целом',ere:'Эрекция',ejac:'Семяизвержение',painx:'Боль',morn:'Утренние эрекции'},
+  lvH:'Ваш уровень',
+  lvT:['Всё в порядке','Стоит поработать с этим','Покажитесь врачу','Помощь сейчас'],
+  lvP:[['Ничто из того, что вы описали, вас не беспокоит. Если вас это устраивает — ничего «чинить» не нужно. Ниже — несколько шагов, чтобы так и оставалось.','Ничто из того, что вы описали, вас не беспокоит. Если вас это устраивает — ничего «чинить» не нужно. Ниже — несколько шагов, чтобы так и оставалось.'],
+       ['Что-то вас беспокоит — и это стоит внимания. Такие изменения часто бывают в этом возрасте и хорошо поддаются изменениям. Начните с шагов ниже; вместе со специалистом VIA-L идти легче — знакомство бесплатное.','Что-то вас беспокоит — и это стоит внимания. Такие изменения часто бывают в этом возрасте и хорошо поддаются изменениям. Начните с шагов ниже; вместе со специалистом ADAM-L идти легче — знакомство бесплатное.'],
+       ['Есть причины показаться врачу (они ниже, со сроком). Это не диагноз — но именно врач может проверить и предложить лечение. Рядом со специалистом VIA-L проще подготовиться к визиту и двигаться дальше.','Есть причины показаться врачу (они ниже, со сроком). Это не диагноз — но именно врач может проверить и предложить лечение. Рядом со специалистом ADAM-L проще подготовиться к визиту и двигаться дальше.']],
+  lvWhy:'Почему так: ', lvB:'Записаться на бесплатное знакомство', spec:'Помощь специалиста VIA-L',
+  when:{days:'В течение нескольких дней',w1:'На этой неделе',w2:'В течение 2 недель',w4:'В течение 2–4 недель',wk:'В ближайшие недели'},
+  fl:{sores:'Новые язвочки или пузырьки — покажитесь врачу или в клинике сексуального здоровья; до осмотра — без близости.',discharge:'Необычные выделения или боль после нового партнёра — стоит провериться на инфекции; до осмотра — без близости.',utifever:'Жжение при мочеиспускании с температурой или болью в пояснице — к врачу без промедления.',
+      pmb:'Кровотечение или мазню после менопаузы или после близости всегда должен посмотреть врач. Чаще всего причина нестрашная, но проверить нужно.',lump:'Уплотнение, белое пятно или ранка, которая не заживает, — покажитесь гинекологу или дерматологу.',itch:'Зуд, который не проходит, — покажитесь врачу: его причины лечатся по-разному.',deeppain:'Новая глубокая боль при близости — повод для осмотра у гинеколога.',dropdes:'Резкое исчезновение желания вместе с усталостью, изменением веса или зябкостью — расскажите врачу: иногда причина в анализах (например, щитовидная железа).',
+      tlump:'Уплотнение или отёк в яичке — запишитесь к врачу на этой неделе. Чаще всего это не страшно, но проверить нужно обязательно.',hemato:'Кровь в сперме после 40, повторно или с другими признаками — покажитесь урологу.',curve:'Новое искривление или боль при эрекции — покажитесь урологу: в начале это лучше всего оценить.',sudden:'Эрекция пропала внезапно — покажитесь врачу: стоит проверить лекарства, стресс и состояние здоровья.',ejpain:'Боль при семяизвержении — повод обратиться к урологу.',breast:'Увеличение груди или головная боль с ухудшением зрения — покажитесь врачу: стоит проверить гормоны.'},
+  rule:{
+    painF:'Боль при близости не стоит терпеть — у врача сухость и боль хорошо лечатся. Покажитесь гинекологу.',
+    gsmF:'Сухость, зуд или циститы вне близости с возрастом сами не проходят, но хорошо лечатся. Обсудите это с гинекологом.',
+    thirstF:'Частая жажда и частые походы в туалет — повод проверить сахар в крови.',
+    medF:'Изменения начались после новых лекарств. Не прекращайте и не меняйте их сами — обсудите это с врачом, который их назначил: часто есть другие варианты.',
+    moodF:'Ваши ответы о настроении — повод поговорить с врачом или психологом. Настроение и желание связаны, и помогать стоит обоим.',
+    cardioM:'Изменения эрекции бывают ранним признаком состояния сосудов — в среднем за несколько лет до проблем с сердцем. Стоит проверить давление, сахар (HbA1c) и холестерин.',
+    testoM:'Ваши ответы (желание, утренние эрекции, эрекция) — повод обсудить с врачом ещё и анализ на тестостерон: утром до 10:00, натощак; обычно его повторяют.',
+    ejacM:'Если семяизвержение стало ранним недавно — покажитесь врачу: иногда за этим стоит эрекция, простата или щитовидная железа.',
+    apneaM:'Остановки дыхания во сне — повод проверить апноэ: оно связано и с эрекцией, и с сердцем.'
+  },
+  respNote:'Ваше желание появляется уже от прикосновений. Это частый и здоровый вариант: «желание само по себе» с возрастом бывает реже, а ответное — остаётся.',
+  hSteps:'Три первых шага',
+  s:{moist:'Увлажняющее средство для интимной зоны регулярно, 2–3 раза в неделю, и лубрикант для близости — без ароматизаторов и «согревающих» добавок.',
+     pf:'Упражнения для мышц тазового дна: при боли или подтекании они помогают. Лучше всего начать с физиотерапевтом тазового дна.',
+     resp:'Время для прикосновений без цели и спешки: желание часто приходит уже в процессе.',
+     mind:'Несколько минут осознанности каждый день: в исследованиях это уменьшает переживания и немного усиливает желание.',
+     sleep:'Сон: плохой сон связан с более слабым желанием. Пройдите бесплатный анализ сна VIA-L — via-l.com/sleep/',
+     talk:'Разговор с партнёром: что вам приятно и что изменилось. Часто это первый шаг, который даёт больше всего.',
+     move:'Движение — регулярно и умеренно: это поддерживает сосуды, настроение и желание.',
+     m150:'150 минут движения в неделю (быстрая ходьба, велосипед, плавание): за 3–6 месяцев это умеренно улучшает эрекцию и защищает сердце.',
+     weight:'Если есть лишний вес — минус 5–10 %: это заметно для сосудов и эрекции.',
+     smoke:'Бросить курить: польза для эрекции больше в младшем возрасте, но для сердца — всегда.',
+     alc:'Меньше алкоголя: при больших дозах эрекция улучшается уже за 1–3 месяца без него.',
+     snore:'Храп стоит проверить: пройдите анализ сна ADAM-L — via-l.com/sleep/?m',
+     stopstart:'Раннее семяизвержение: техника «старт-стоп» и упражнения для тазового дна помогают части мужчин за несколько недель.',
+     anx:'Тревога «получится ли» — очень частая и сама усиливает проблему. Говорите об этом с партнёршей: давление уменьшается, когда о нём знают двое.'},
+  honestM:'Честно: от образа жизни эрекция улучшается умеренно и не сразу — за 3–6 месяцев, и лучше всего вместе с лечением у врача.',
+  medTx:['Некоторые лекарства влияют на желание и близость. Не прекращайте и не меняйте их сами: резкая отмена может навредить. Если считаете, что дело в лекарствах, — обсудите это с врачом, который их назначил.','Некоторые лекарства влияют на желание и эрекцию. Не прекращайте и не меняйте их сами: резкая отмена может навредить. Если считаете, что дело в лекарствах, — обсудите это с врачом, который их назначил.'],
+  bcTx:'Гормональная терапия после рака груди важна для защиты от возвращения болезни. Сухость и боль при ней частые и часто облегчаются увлажняющими средствами — обсудите варианты с вашим онкологом.',
+  suppTx:'Добавки «для либидо» и «для потенции»: доказательств мало, исследования маленькие, а некоторые добавки взаимодействуют с лекарствами (например, женьшень — со средствами от тромбов). Скажите врачу, что принимаете.',
+  ipvT:'Спасибо, что сказали',
+  ipvP:'Никто не заслуживает, чтобы его унижали, пугали или принуждали к близости. Это не ваша вина. Вы сами решаете, что делать дальше, — и можете обратиться за поддержкой, когда будете готовы.',
+  ipvDanger:'Если вы в опасности сейчас — звоните 112 или 102.',
+  ipvNote:'Профиль близости мы не показываем: когда есть страх или принуждение, ответы о желании не могут быть обычными.',
+  ipvNums:{UA:'Украина: 116 123 или 0 800 500 335 — круглосуточно, бесплатно, анонимно; правительственная линия 15 47; полиция 102.',ES:'Испания: 016 — круглосуточно, бесплатно.',X:'Экстренные службы: 112 (Европа) или местный номер.'},
+  helpLine:'Номера помощи',
+  disc:['Это не диагноз и не замена визита к врачу. Результат собрала система VIA-L по правилам, без ИИ.','Это не диагноз и не замена визита к врачу. Результат собрала система ADAM-L по правилам, без ИИ.'],
+  again3:'Пройдите тест ещё раз через 3 месяца — увидите, что изменилось.',
+  dl:'Карточка для врача', file:'VIA-L-intimnoe-zdorovie',
+  hTold:'Что вы рассказали',
+  nextH:'Что дальше',
+  marT:['Знакомство с Мариной — бесплатно','Знакомство с Мариной — бесплатно'],
+  marP:'Марина — мультидисциплинарный специалист для женщин 35+ и мужчин 40+. 15 минут онлайн: разберёте результат и первый шаг. Результат сам подставится в заметку к записи.',
+  appT:['Приложение VIA-L','Приложение ADAM-L'], appP:['Ежедневные отметки самочувствия, сон и настроение, статьи о желании и близости в переходе. Первые 3 дня — бесплатно.','Ежедневные отметки самочувствия, сон и настроение, статьи о желании и эрекции после 40.'],
+  clubT:'Клуб VIA-L в Telegram', clubP:'Бесплатно: разборы исследований, вопросы специалистам, среди них — психолог.', clubB:'Присоединиться',
+  aH:'О тесте',
+  aP:[['Изменения в близости с возрастом — частые. В большом исследовании PRESIDE (31 581 женщина) трудности были почти у каждой второй женщины 45–64 лет, а беспокоили они примерно каждую седьмую. Поэтому тест спрашивает не только «что изменилось», но и «беспокоит ли это вас».','Тест не повторяет чужих анкет и не считает «баллов»: по каждой сфере вы видите одно из трёх — «хорошо», «есть изменения» или «стоит внимания».'],
+       ['Около 3 из 10 мужчин после 40 замечают, что заканчивают раньше, чем хотелось бы, — но беспокоит это лишь примерно 7 из 100 (исследование EMAS). Поэтому тест спрашивает не только «что изменилось», но и «беспокоит ли это вас».','Изменения эрекции бывают ранним признаком состояния сосудов — в среднем за 2–5 лет до проблем с сердцем. Поэтому тест спрашивает о давлении, сахаре и сне.']],
+  faqH:'Частые вопросы',
+  faq:[['Это диагноз?','Нет. Тест показывает, что изменилось и стоит ли к врачу. Диагноз ставит врач.'],
+       ['Кто видит мои ответы?','Только вы: они остаются на вашем телефоне. Ответы о безопасности не сохраняются вообще.'],
+       [['Нет партнёра — можно пройти?','Нет партнёрши — можно пройти?'],'Да. Тогда вопросов о самой близости не будет, а результат учитывает вашу ситуацию.'],
+       ['Почему вы спрашиваете о лекарствах и сне?','Некоторые лекарства, плохой сон и настроение влияют на желание. Это то, что часто можно изменить.']]
+}
+};
+
+// Шаги: [ключ, мульти, «исключающий» вариант, раздел, условие показа]. Условия читают уже данные ответы.
+function act(){ return A.act==='yes'; }
+function bothered(){ return ['des','aro','lub','org','life','ere'].some(function(k){ return A[k]==='bit'||A[k]==='much'; })||A.pain==='often'||A.pain==='always'||A.ejac==='earlyBad'; }
+var NOW_F=['bleed','painfever','assault','harm'], NOW_M=['priap','chest','fract','testpain','numb','harm'];
+var STEPS_F=[['stage',0,0,0],['act',0,0,0],['why',1,0,0,function(){return A.act&&A.act!=='yes';}],['flags',1,'none',1],
+  ['des',0,0,2],['resp',0,0,2],['aro',0,0,2,act],['lub',0,0,2,act],['org',0,0,2,act],['pain',0,0,2,act],['painw',0,0,2,function(){return act()&&(A.pain==='some'||A.pain==='often'||A.pain==='always');}],
+  ['life',0,0,2],['dur',0,0,2,bothered],['out',1,'none',3],['ctx',1,'none',4],['med',1,'none',4],['medt',0,0,4,function(){return (A.med||[]).some(function(x){return x!=='none';});}],
+  ['phq1',0,0,5],['phq2',0,0,5],['gate',0,0,6],['ipv',1,'none',6,function(){return A.gate==='yes';}],['danger',0,0,6,function(){return (A.ipv||[]).some(function(x){return x!=='none';});}]];
+var STEPS_M=[['age',0,0,0],['act',0,0,0],['why',1,0,0,function(){return A.act&&A.act!=='yes';}],['flags',1,'none',1],
+  ['des',0,0,2],['ere',0,0,2,act],['solo',0,0,2],['morn',0,0,2],['onset',0,0,2],['ejac',0,0,2,act],
+  ['life',0,0,2],['dur',0,0,2,bothered],['heart',1,'none',4],['msleep',1,'none',4],['med',1,'none',4],['medt',0,0,4,function(){return (A.med||[]).some(function(x){return x!=='none'&&x!=='supp'&&x!=='alc';});}],
+  ['phq1',0,0,5],['phq2',0,0,5],['gate',0,0,6],['ipv',1,'none',6,function(){return A.gate==='yes';}],['danger',0,0,6,function(){return (A.ipv||[]).some(function(x){return x!=='none';});}]];
+function STEPS(){ return MEN?STEPS_M:STEPS_F; }
+function shown(i){ var s=STEPS()[i]; return !s[4]||s[4](); }
+function total(){ var n=0; STEPS().forEach(function(s,i){ if(shown(i)) n++; }); return n; }
+function posOf(i){ var n=0; for(var k=0;k<=i;k++) if(shown(k)) n++; return n; }
+
+var LANGS=['uk','ru'];
+var lang=(function(){
+  function ok(x){ return LANGS.indexOf(x)>=0; }
+  var q=QS&&QS.get('lang'); if(ok(q)) return q;
+  try{ var s=localStorage.getItem('vial_intim_lang'); if(ok(s)) return s; s=localStorage.getItem('selectedLang'); if(ok(s)) return s; }catch(e){}
+  var fb=QS&&QS.get('fb'); if(ok(fb)) return fb;
+  var n=(navigator.language||'').slice(0,2).toLowerCase(); return n==='ru'?'ru':'uk';
+})();
+var A={}, step=-1, report=null, HIST=[], TIP='';
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function L(){return T[lang];}
+function tx(v){ return Array.isArray(v)?v[MEN?1:0]:v; }
+function br(x){ return MEN?String(x).replace(/VIA-L/g,'ADAM-L'):x; }
+function prog(p){ $('prog').style.width=p+'%'; }
+
+// Воронка: /check-event, источник intim / intimm (+ -метка). Без личных данных; вопросы q1…q12 (дальше воркер не считает).
+var EVSENT={};
+function whenHuman(fn){ if(navigator.webdriver) return; var done=0, t=null, ms=0;
+  function go(){ if(done) return; done=1; clearInterval(t); ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ removeEventListener(e,go,true); }); fn(); }
+  ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ addEventListener(e,go,{capture:true,passive:true}); });
+  t=setInterval(function(){ if(document.visibilityState==='visible'){ ms+=500; if(ms>=4000) go(); } },500); }
+function ev(name){ if(EVSENT[name]) return; EVSENT[name]=1;
+  try{ var b=JSON.stringify({ev:name,src:'intim'+(MEN?'m':'')+(SRC?'-'+SRC:''),lang:lang}), u='https://interpreter.viaelcom.workers.dev/check-event';
+    if(navigator.sendBeacon) navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})); else fetch(u,{method:'POST',body:b,keepalive:true}); }catch(e){} }
+whenHuman(function(){ ev('open'); });
+
+var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU']};
+function lbtnSync(){ var f=LF[lang]; $('lflag').textContent=f[0]; $('lcode').textContent=f[1]; $('lsw').classList.remove('open'); }
+$('lbtn').onclick=function(e){ e.stopPropagation(); $('lsw').classList.toggle('open'); };
+document.addEventListener('click',function(){ $('lsw').classList.remove('open'); });
+// Последний результат — на телефоне; ответы блока «Безпека» НЕ сохраняем (OpenEvidence Q17).
+var LKEY='vial_intim_check_last';
+var LAST=(function(){ try{ var o=JSON.parse(localStorage.getItem(LKEY)||'null'); return o&&o.a&&o.d?o:null; }catch(e){ return null; } })();
+function clean(a){ var o=JSON.parse(JSON.stringify(a)); delete o.gate; delete o.ipv; delete o.danger; return o; }
+function saveLast(){ try{ LAST={a:clean(A),d:new Date().toISOString().slice(0,10),m:MEN?1:0}; localStorage.setItem(LKEY,JSON.stringify(LAST)); }catch(e){} }
+
+function setSex(m){ MEN=!!m; document.documentElement.classList.toggle('m',MEN); $('logo').textContent=MEN?'ADAM-L':'VIA-L';
+  var mt=document.querySelector('meta[name="theme-color"]'); if(!mt){ mt=document.createElement('meta'); mt.name='theme-color'; document.head.appendChild(mt); } mt.content=MEN?'#12161D':'#EAE1C9'; }
+
+function renderIntro(){
+  document.documentElement.lang=lang; document.title=L().docT;
+  document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
+  var t=L(); $('lsub').textContent=tx(t.sub);
+  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+tx(t.get).map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+    '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
+    '<button class="btn" id="go">'+esc(t.start)+'</button>'+
+    (LAST&&!!LAST.m===MEN?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
+    '<p class="core">'+esc(t.core)+'</p><p class="fine">'+esc(t.fine)+'</p>';
+  $('intro').querySelectorAll('.sex button').forEach(function(b){ b.onclick=function(){ setSex(b.dataset.s==='1'); renderIntro(); }; });
+  $('go').onclick=function(){ ev('start'); start(); };
+  if($('mine')) $('mine').onclick=function(){ A=LAST.a; $('intro').hidden=true; $('chat').hidden=true; prog(100); showReport(); };
+  renderInfo(false);
+}
+document.querySelectorAll('.langs button').forEach(function(b){
+  b.onclick=function(){ var nl=b.dataset.l; if(lang===nl) return; lang=nl;
+    try{ localStorage.setItem('vial_intim_lang',nl); localStorage.setItem('selectedLang',nl); }catch(e){}
+    $('lsw').classList.remove('open');
+    if(step<0||report){ renderIntro(); if(report){ $('intro').hidden=true; showReport(); } return; }
+    restart(); };
+});
+function start(){ $('intro').hidden=true; $('info').innerHTML=''; $('chat').hidden=false; $('chat').innerHTML=''; A={}; step=0; report=null; HIST=[]; ask(0); }
+function restart(){ step=-1; report=null; HIST=[]; A={}; $('ctl').innerHTML=''; $('chat').innerHTML=''; $('chat').hidden=true; $('intro').hidden=false; prog(0); renderIntro(); window.scrollTo(0,0); }
+
+function choose(opts,multi,excl,done,exitBtn){
+  var t=L(), sel=[], ctl=$('ctl');
+  ctl.innerHTML='<div class="opts">'+Object.keys(opts).map(function(k){
+    return '<button class="opt" type="button" data-k="'+k+'">'+(multi?'<span class="box"></span>':'<span class="rad"></span>')+'<span>'+esc(tx(opts[k]))+'</span></button>';
+  }).join('')+'</div>'+(TIP?'<div class="tip"><i aria-hidden="true">i</i><div><b>'+esc(t.tipH)+'</b><p>'+esc(TIP)+'</p></div></div>':'')+
+  (exitBtn?'<div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn ghost" id="qx" type="button">✕ '+esc(t.exit)+'</button></div>':'')+
+  '<div class="qnav"><button class="btn ghost" id="bk" type="button">'+esc(t.back)+'</button><button class="btn" id="nx" type="button" disabled>'+esc(t.next)+' →</button></div>';
+  ctl.querySelectorAll('.opt').forEach(function(b){
+    b.onclick=function(){ var k=b.dataset.k;
+      if(!multi) sel=[k];
+      else { var i=sel.indexOf(k); if(i>=0) sel.splice(i,1); else { if(k===excl||k==='na') sel=[]; else sel=sel.filter(function(x){return x!==excl&&x!=='na';}); sel.push(k); } }
+      ctl.querySelectorAll('.opt').forEach(function(o){ var on=sel.indexOf(o.dataset.k)>=0; o.classList.toggle('on',on); if(multi) o.querySelector('.box').textContent=on?'✓':''; });
+      $('nx').disabled=!sel.length; };
+  });
+  $('nx').onclick=function(){ if(!sel.length) return; ctl.innerHTML=''; done(sel.slice()); };
+  $('bk').onclick=HIST.length>1?goBack:restart;
+  if($('qx')) $('qx').onclick=quickExit;
+}
+// «Швидкий вихід» (блок «Безпека»): стираем ответы и уходим на нейтральный сайт без записи в историю
+function quickExit(){ A={}; try{ $('chat').innerHTML=''; $('ctl').innerHTML=''; }catch(e){} location.replace('https://www.google.com/'); }
+function qView(i,q,hint){ var t=L(), s=STEPS()[i], n=posOf(i), m=total(), p=Math.round(100*(n-1)/m);
+  $('chat').hidden=false;
+  $('chat').innerHTML='<div class="qtop"><span>'+(s[0]==='flags'?'':esc(t.qOf.replace('{n}',n).replace('{m}',m)))+'</span><span>'+p+'%</span></div><div class="pbar"><i style="width:'+p+'%"></i></div>'+
+    '<span class="chip">'+esc(t.sec[s[3]])+'</span><h2 class="qh">'+esc(q)+'</h2>'+(hint?'<p class="qhint">'+esc(hint)+'</p>':'');
+  prog(p); window.scrollTo(0,0); }
+function goBack(){ if(HIST.length<2) return; HIST.pop(); var p=HIST.pop(); A=JSON.parse(p.a); $('ctl').innerHTML=''; ask(p.i); }
+function crisisLoad(cb){ if(window.vialCrisisNums) return cb&&cb();
+  var s=document.getElementById('crisisjs'); if(!s){ s=document.createElement('script'); s.id='crisisjs'; s.src='/interpreter/levers.js'; s.async=true; document.head.appendChild(s); }
+  if(cb){ s.addEventListener('load',cb); s.addEventListener('error',cb); } }
+function country(){ try{ return window.vialTzCountry?vialTzCountry():''; }catch(e){ return ''; } }
+function ipvNums(){ var t=L(), c=country(); return c==='UA'?t.ipvNums.UA:c==='ES'?t.ipvNums.ES:t.ipvNums.UA+' '+t.ipvNums.ES+' '+t.ipvNums.X; }
+// Экран «Допомога зараз»: тест останавливается (OpenEvidence Q16/Q24). Номера при мыслях о вреде — сверенная функция из levers.js.
+function stopScreen(keys){ var t=L(), n='';
+  if(keys.indexOf('harm')>=0){ try{ n=window.vialCrisisNums?vialCrisisNums():''; }catch(e){} }
+  var body=keys.map(function(k){ return '<p><b>'+esc(t.stopP[k]||'')+'</b></p>'; }).join('');
+  $('chat').innerHTML=''; $('chat').hidden=true;
+  $('ctl').innerHTML='<div class="stop" id="stopbox"><h2>'+esc(t.stopT)+'</h2>'+body+
+    (n?'<p style="margin-top:8px"><b>'+esc(t.stopN.replace('{n}',n))+'</b></p>':'')+
+    (keys.indexOf('assault')>=0?'<p style="margin-top:8px">'+esc(ipvNums())+'</p>':'')+
+    '<p style="margin-top:8px">'+esc(t.stopG)+'</p></div><div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn ghost" id="ag" type="button">'+esc(t.again)+'</button></div>';
+  $('ag').onclick=restart; prog(100); window.scrollTo(0,0);
+  if(keys.indexOf('harm')>=0&&!window.vialCrisisNums) crisisLoad(function(){ if(window.vialCrisisNums&&$('stopbox')) stopScreen(keys); }); }
+function ask(i){
+  var S=STEPS();
+  while(i<S.length&&!shown(i)){ delete A[S[i][0]]; i++; }
+  if(i>=S.length){ finish(); return; }
+  HIST.push({i:i,a:JSON.stringify(A)});
+  var n=posOf(i); if(n<=12) ev('q'+n);
+  var s=S[i], key=s[0], t=L(), q=t.q[key], opts=Array.isArray(q[1])?q[1][MEN?1:0]:q[1];
+  TIP=(t.tip||{})[key]||'';
+  if(key==='flags'){ ev('safe'); crisisLoad(); }
+  if(key==='gate') crisisLoad();
+  var hint=i===0?t.hello:((key==='phq1'||key==='phq2')?t.phqS:(n===total()?t.almost:''));
+  qView(i,tx(q[0]),hint);
+  choose(opts,!!s[1],s[2],function(v){
+    A[key]=s[1]?v:v[0];
+    if(key==='flags'){ var now=(MEN?NOW_M:NOW_F).filter(function(k){ return v.indexOf(k)>=0; }); if(now.length){ ev('stop'); stopScreen(now); return; } }
+    ask(i+1); }, s[3]===6);
+}
+function finish(){ prog(100); ev('note'); saveLast(); $('chat').innerHTML=''; $('chat').hidden=true; showReport(); window.scrollTo(0,0); }
+
+// ── Результат: правила в коде (проект: ~/Developer/Сексуальное-здоровье/Опросник — проект.md v3) ──
+function has(k,v){ return Array.isArray(A[k])&&A[k].indexOf(v)>=0; }
+function any(k){ return Array.isArray(A[k])&&A[k].some(function(x){ return x!=='none'&&x!=='na'; }); }
+function bad(k){ return A[k]==='bit'||A[k]==='much'; }
+function lbl(key,v){ var q=L().q[key], o=Array.isArray(q[1])?q[1][MEN?1:0]:q[1]; if(v==null) return '';
+  return Array.isArray(v)?v.filter(function(x){return o[x]&&x!=='none'&&x!=='na';}).map(function(x){return tx(o[x]);}).join('; '):tx(o[v]||''); }
+function lc(x){ x=String(x); return x.charAt(0).toLowerCase()+x.slice(1); }
+var WHEN_F={sores:'days',discharge:'days',utifever:'days',pmb:'w2',lump:'w2',itch:'w2',deeppain:'w2',dropdes:'w2'};
+var WHEN_M={tlump:'w1',hemato:'w4',curve:'w4',sudden:'w2',ejpain:'w4',breast:'w2'};
+function build(){
+  var t=L(), r={med:[],why:[],steps:[],notes:[]}, W=MEN?WHEN_M:WHEN_F;
+  r.ipv=(A.ipv||[]).some(function(x){return x!=='none';});
+  // 1) признаки из «Важливо» со сроком
+  r.flags=(A.flags||[]).filter(function(k){ return W[k]; }).map(function(k){ return [W[k],t.fl[k]]; });
+  var phq=0; ['phq1','phq2'].forEach(function(k){ phq+=+(String(A[k]||'p0').slice(1)); });
+  r.mood=phq>=3;
+  var medStart=A.medt==='yes';
+  if(!MEN){
+    if(A.pain==='often'||A.pain==='always'||A.painw==='deep'||A.painw==='both') r.med.push(['wk',t.rule.painF]);
+    var gsm=has('out','dry')||has('out','itch')||has('out','urge');
+    if(has('out','cyst')||(gsm&&(bad('lub')||bad('life')||A.pain==='some'||A.pain==='often'||A.pain==='always'))) r.med.push(['wk',t.rule.gsmF]);
+    if(has('ctx','thirst')) r.med.push(['wk',t.rule.thirstF]);
+  } else {
+    var age40=A.age&&A.age!=='a39';
+    var ereChg=A.ere==='chg'||bad('ere')||A.solo==='weak'||A.solo==='none';
+    var hc=['bp','sugar','chol','waist','smoke','sit','fam','nocheck'].filter(function(k){return has('heart',k);}).length;
+    var vasc=A.onset==='grad'||A.morn==='less'||A.morn==='none'||A.solo==='weak'||A.solo==='none'||hc>=2;
+    if(ereChg&&(age40||vasc)) r.med.push(['wk',t.rule.cardioM]);
+    var three=(bad('des')?1:0)+((A.morn==='less'||A.morn==='none')?1:0)+((bad('ere')||A.solo==='weak'||A.solo==='none')?1:0);
+    if(three>=2&&(A.dur==='m3'||A.dur==='gt6'||A.dur==='always')) r.med.push(['wk',t.rule.testoM]);
+    if(A.ejac==='recent'&&age40) r.med.push(['wk',t.rule.ejacM]);
+    if(has('msleep','apnea')) r.med.push(['wk',t.rule.apneaM]);
+  }
+  if(medStart) r.med.push(['wk',t.rule.medF]);
+  if(r.mood) r.med.push(['wk',t.rule.moodF]);
+  // 2) уровень
+  var anyBad=['des','aro','lub','org','life','ere'].some(bad)||A.pain==='some'||A.pain==='often'||A.pain==='always'||A.ejac==='earlyBad'||A.act==='noSad'||has('why','avoid')||has('why','pain');
+  r.lv=(r.flags.length||r.med.length)?3:anyBad?2:1;
+  // «Чому так»
+  var why=[];
+  (A.flags||[]).forEach(function(k){ if(W[k]) why.push(lc(lbl('flags',[k]))); });
+  ['des','aro','lub','org','ere','life'].forEach(function(k){ if(bad(k)) why.push(t.dom[k]+': '+lc(lbl(k,A[k]))); });
+  if(A.pain&&A.pain!=='no'&&A.pain!=='na') why.push(t.dom.painx+': '+lc(lbl('pain',A.pain)));
+  if(A.ejac==='earlyBad'||A.ejac==='recent') why.push(t.dom.ejac+': '+lc(lbl('ejac',A.ejac)));
+  if(MEN&&(A.morn==='less'||A.morn==='none')) why.push(t.dom.morn+': '+lc(lbl('morn',A.morn)));
+  if(r.mood) why.push(t.sec[5]);
+  r.why=why.slice(0,5);
+  // 3) профиль областей (без цифр)
+  var D=MEN?['des','ere','ejac','life']:['des','aro','lub','org','pain','life'];
+  r.prof=D.map(function(k){ var v=A[k], c=null;
+    if(k==='pain') c=v==='no'?'ok':v==='some'?'chg':(v==='often'||v==='always')?'att':null;
+    else if(k==='ejac') c=v==='ok'?'ok':(v==='earlyOk'||v==='hard')?'chg':(v==='earlyBad'||v==='recent')?'att':null;
+    else c=v==='ok'?'ok':v==='chg'?'chg':(v==='bit'||v==='much')?'att':null;
+    return c?[k,c]:null; }).filter(Boolean);
+  r.resp=!MEN&&(A.des==='chg'||bad('des'))&&A.resp==='yes';
+  // 4) шаги (первые 3 по ответам)
+  var C;
+  if(!MEN) C=[['moist',has('out','dry')||bad('lub')||A.lub==='chg'||(A.pain&&A.pain!=='no'&&A.pain!=='na')],['pf',(A.pain==='some'||A.pain==='often'||A.pain==='always')||has('out','leak')],
+    ['resp',A.des==='chg'||bad('des')||bad('aro')],['mind',bad('des')||bad('life')||has('ctx','stress')],['sleep',has('ctx','sleep')||has('ctx','hf')],['talk',has('ctx','rel')||bad('life')],['move',1]];
+  else C=[['m150',A.ere==='chg'||bad('ere')||has('heart','sit')||ereChg],['weight',has('heart','waist')],['smoke',has('heart','smoke')],['alc',has('med','alc')],['snore',has('msleep','snore')||has('msleep','apnea')],
+    ['stopstart',A.ejac==='earlyBad'],['anx',has('why','avoid')||A.onset==='stress'],['m150',1]];
+  C.forEach(function(c){ if(c[1]&&r.steps.indexOf(c[0])<0) r.steps.push(c[0]); }); r.steps=r.steps.slice(0,3);
+  r.honest=MEN&&r.steps.indexOf('m150')>=0&&(A.ere==='chg'||bad('ere'));
+  // 5) лекарства и добавки
+  if(any('med')&&!(MEN&&(A.med||[]).every(function(x){return x==='supp'||x==='alc'||x==='none';}))) r.notes.push(tx(t.medTx));
+  if(!MEN&&has('med','bc')) r.notes.push(t.bcTx);
+  if(has('ctx','supp')||has('med','supp')) r.notes.push(t.suppTx);
+  return r;
+}
+function pickStore(s){ return (/Android/i.test(navigator.userAgent)&&s.android)?s.android:s.ios; }
+function storeLinks(){ var ct=(MEN?'intimm':'intim')+(SRC?'_'+SRC:'');
+  if(MEN) return { ios:'https://apps.apple.com/app/apple-store/id6828101783?pt=129383674&ct='+encodeURIComponent(ct)+'&mt=8', android:'' };
+  return { ios:'https://apps.apple.com/app/apple-store/id6807062006?pt=129383674&ct='+encodeURIComponent(ct)+'&mt=8',
+    android:'https://play.google.com/store/apps/details?id=com.viael.vial&referrer='+encodeURIComponent('utm_source=intim&utm_medium='+(SRC||'site')+'&utm_campaign=intim_check') }; }
+function specHtml(){ var t=L(); return '<div class="spec"><img src="/sleep/img/marina.jpg" alt="'+esc(br(t.spec))+'" width="320" height="320"><div><b>'+esc(br(t.spec))+'</b><a class="btn" href="'+esc(calUrl(true))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>'; }
+function showReport(){
+  var t=L(); report=build(); var r=report, h='';
+  if(r.ipv){
+    h+='<div class="stop" style="margin-bottom:12px"><h2>'+esc(t.ipvT)+'</h2><p>'+esc(t.ipvP)+'</p>'+(A.danger==='yes'||A.danger==='unk'?'<p style="margin-top:8px"><b>'+esc(t.ipvDanger)+'</b></p>':'')+'<p style="margin-top:8px"><b>'+esc(ipvNums())+'</b></p><p class="fine">'+esc(t.ipvNote)+'</p></div>';
+  }
+  h+='<div class="report" id="rep"><h2>'+esc(t.ready)+'</h2>'+
+    (r.ipv?'':'<div class="lvl lv'+(r.lv===3?3:r.lv)+'"><b>'+esc(t.lvH)+': '+esc(t.lvT[r.lv-1])+'</b><p>'+esc(tx(t.lvP[r.lv-1]))+'</p>'+
+    (r.why.length?'<p class="fine" style="margin-top:6px">'+esc(t.lvWhy+r.why.join('; '))+'</p>':'')+(r.lv>=2?specHtml():'')+'</div>');
+  if(r.flags.length||r.med.length){
+    var groups={}; r.flags.concat(r.med).forEach(function(x){ (groups[x[0]]=groups[x[0]]||[]).push(x[1]); });
+    ['days','w1','w2','w4','wk'].forEach(function(w){ if(!groups[w]) return;
+      h+='<h3>'+esc(t.when[w])+'</h3><ul>'+groups[w].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; });
+    if(r.mood){ var n=''; try{ n=window.vialCrisisNums?vialCrisisNums():''; }catch(e){} if(n) h+='<p class="fine">'+esc(t.stopN.replace('{n}',n))+'</p>'; }
+  }
+  if(!r.ipv&&r.prof.length){
+    h+='<h3>'+esc(t.hProf)+'</h3><div class="prof">'+r.prof.map(function(p){ return '<div class="pr '+p[1]+'"><span>'+esc(t.dom[p[0]])+'</span><b>'+esc(t.prof[p[1]])+'</b></div>'; }).join('')+'</div>';
+    if(r.resp) h+='<p style="margin-top:10px">'+esc(t.respNote)+'</p>';
+  }
+  h+='<h3>'+esc(t.hSteps)+'</h3><ol>'+r.steps.map(function(k){return '<li>'+esc(t.s[k])+'</li>';}).join('')+'</ol>'+
+    (r.honest?'<p style="margin-top:8px">'+esc(t.honestM)+'</p>':'')+
+    r.notes.map(function(x){return '<p style="margin-top:10px">'+esc(x)+'</p>';}).join('')+
+    '<p class="fine">'+esc(t.again3)+'</p><p class="fine">'+esc(tx(t.disc))+'</p>'+
+    '<div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn ghost" id="dl" type="button">⬇ '+esc(t.dl)+'</button><button class="btn ghost" id="ag" type="button">'+esc(t.again)+'</button></div></div>';
+  $('ctl').innerHTML=h;
+  $('dl').onclick=download; $('ag').onclick=restart;
+  renderInfo(true);
+  window.scrollTo(0,0);
+}
+function renderInfo(after){
+  var t=L(), s=storeLinks();
+  var cards='<div class="card"><b>'+esc(tx(t.marT))+'</b><p>'+esc(t.marP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>'+
+    '<div class="card"><b>'+esc(tx(t.appT))+'</b><p>'+esc(tx(t.appP))+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a>'+(s.android?'<a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div></div>'+
+    (MEN?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>');
+  $('info').innerHTML='<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>'+
+    '<h3>'+esc(t.aH)+'</h3>'+tx(t.aP).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+
+    '<div class="faq"><h3>'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(tx(f[0]))+'</summary><p>'+esc(tx(f[1]))+'</p></details>';}).join('')+'</div>'+
+    '<p class="fine">'+esc(t.helpLine)+': '+esc(ipvNums())+'</p>';
+}
+// Текст для Cal.com и «Картки для лікаря» — БЕЗ блока «Безпека» (OpenEvidence Q17)
+function reportText(){ var t=L(), r=report||build(), d=(LAST&&LAST.d)||new Date().toISOString().slice(0,10), out=[];
+  out.push(br('VIA-L — '+tx(t.sub)),d,'');
+  out.push(t.lvH+': '+t.lvT[r.lv-1]); if(r.why.length) out.push(t.lvWhy+r.why.join('; '));
+  var groups={}; r.flags.concat(r.med).forEach(function(x){ (groups[x[0]]=groups[x[0]]||[]).push(x[1]); });
+  ['days','w1','w2','w4','wk'].forEach(function(w){ if(groups[w]){ out.push('',t.when[w]); groups[w].forEach(function(x){ out.push('— '+x); }); } });
+  out.push('',t.hTold);
+  (MEN?['age','act','why','des','ere','solo','morn','onset','ejac','life','dur','heart','msleep','med','medt']:['stage','act','why','des','resp','aro','lub','org','pain','painw','life','dur','out','ctx','med','medt']).forEach(function(k){
+    var v=lbl(k,A[k]); if(v) out.push('— '+tx(t.q[k][0]).replace(/ Можна кілька\.| Можно несколько\./,'')+' '+v); });
+  out.push('',t.hSteps); r.steps.forEach(function(k,i){ out.push((i+1)+'. '+t.s[k]); });
+  out.push('',tx(t.disc),'via-l.com/intim/'+(MEN?'?m':''));
+  return out.join('\n'); }
+function calUrl(after){ if(!after||!report) return CAL; var n=reportText(); if(n.length>1800) n=n.slice(0,1797)+'…'; return CAL+'?notes='+encodeURIComponent(n); }
+function download(){ if(!report) return; var t=L(), d=new Date().toISOString().slice(0,10);
+  var blob=new Blob([reportText()],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=t.file+'-'+d+'.txt'; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },0); }
+setSex(MEN);
+renderIntro();
+})();
+</script>
+</body>
+</html>
