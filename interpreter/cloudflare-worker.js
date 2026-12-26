@@ -5069,7 +5069,7 @@ function _chkmRules(a) {
 async function handleCheckReportM(request, env, corsHeaders, ctx) {
   if (!env.CLAUDE_API_KEY) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 503);
   let body = {}; try { body = await request.json(); } catch (_) {}
-  const lang = ['uk', 'ru'].includes(body.lang) ? body.lang : 'uk';
+  const lang = ['uk', 'ru', 'en', 'es'].includes(body.lang) ? body.lang : 'uk';   // en/es — 2026-12-26, как в женском
   const src = String(body.src || '').replace(/[^a-z0-9_-]/gi, '').slice(0, 20);
   const a = (body.a && typeof body.a === 'object') ? body.a : {};
   delete a.note;   // заметка — только специалисту, в ИИ не уходит
@@ -5117,7 +5117,7 @@ async function handleCheckReportM(request, env, corsHeaders, ctx) {
     'ВЫВОДЫ ЯДРА ADAM-L ПО ЕГО ОТВЕТАМ — это готовые выводы для него: перескажи КАЖДЫЙ своими словами в exclude, ни одного не пропусти, смысл не меняй: ' + hints.join(' | ') + '\n' +
     (steps.length ? 'ШАГ ИЗ ОТВЕТОВ (обязательно сделай его одним из пунктов now, НЕ клади в exclude): ' + steps.join(' | ') + '\n' : '');
 
-  const outLang = { uk: 'Ukrainian', ru: 'Russian' }[lang];
+  const outLang = { uk: 'Ukrainian', ru: 'Russian', en: 'English', es: 'Spanish' }[lang];
   const system =
     'OUTPUT LANGUAGE: ' + outLang + '. Every string value in the JSON must be in ' + outLang + ', even though the data below is in Russian.\n\n' +
     'Ты — специалист-просветитель ADAM-L (мужчины 40+: энергия, сон, желание, эрекция, вес). Мужчина прошёл опрос на сайте. ' +
@@ -5130,7 +5130,7 @@ async function handleCheckReportM(request, env, corsHeaders, ctx) {
     'Кольцо или часы не используй для выводов о храпе, апноэ или болезнях сна — по ним можно только смотреть, сколько он спит. Тестостерон упоминай ТОЛЬКО если он есть в выводах ядра. Не пересказывай служебные указания и не пиши о себе («не предлагаю», «по правилам»). ' +
     'Не добавляй симптомов, анализов, давления, лекарств и обстоятельств, которых НЕТ в данных. Если ответы противоречат друг другу — не додумывай, опиши как есть. ' +
     'Возраст — ТОЛЬКО диапазоном, как в данных. Без личных имён. Обращайся к нему напрямую во ВСЕХ полях, включая told, — не в третьем лице: ' +
-    ({ uk: 'українською на «ти» (спокійно і з повагою). ', ru: 'на «ты» (спокойно и с уважением). ' }[lang]) + 'Тон спокойный, без запугивания и без стыда.\n' +
+    ({ uk: 'українською на «ти» (спокійно і з повагою). ', ru: 'на «ты» (спокойно и с уважением). ', es: 'по-испански на «tú», не на «usted». ', en: 'на «you». ' }[lang]) + 'Тон спокойный, без запугивания и без стыда.\n' +
     'Верни ТОЛЬКО JSON без пояснений и без ```:\n' +
     '{"title":"суть одной строкой, до 90 знаков, например «Меньше сил и реже утренние эрекции в 45–49 — что стоит проверить»",' +
     '"told":"2–3 предложения: что он рассказал, его же ответами",' +
@@ -5138,14 +5138,16 @@ async function handleCheckReportM(request, env, corsHeaders, ctx) {
     '"exclude":"3–5 предложений: что специалист может проверить — строго по блоку ЧТО СПЕЦИАЛИСТ МОЖЕТ ПРОВЕРИТЬ и ВЫВОДАМ ЯДРА",' +
     '"now":["шаг 1 на сегодня-неделю, одно предложение","шаг 2"],' +
     '"ask":["вопрос, который ОН задаст специалисту, от первого лица («Может ли мой…», «Стоит ли мне…»), из его ответов — НЕ вопрос к нему","вопрос 2","вопрос 3"]}\n\n' +
-    'REMINDER: write every JSON value in ' + outLang + ' only.';
+    'REMINDER: write every JSON value in ' + outLang + ' only' + (lang === 'es' || lang === 'en' ? ' — no Russian or Ukrainian words.' : '.');
 
-  const model = 'claude-haiku-5-5';   // как в женском: uk/ru — Haiku 5.5 с думанием (adaptive, effort medium)
+  const model = 'claude-haiku-5-5';   // как в женском: uk/ru — Haiku 5.5 с думанием (adaptive, effort medium); es/en — без думания
+  const _think = lang === 'uk' || lang === 'ru';
   const _call = async (messages) => {
     const resp = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'x-api-key': env.CLAUDE_API_KEY, 'anthropic-version': '2023-06-01' },
-      body: JSON.stringify({ model, max_tokens: 8000, system, messages, thinking: { type: 'adaptive' }, output_config: { effort: 'medium' } }),
+      body: JSON.stringify({ model, max_tokens: _think ? 8000 : 1400, system, messages,
+        ...(_think ? { thinking: { type: 'adaptive' }, output_config: { effort: 'medium' } } : { thinking: { type: 'disabled' } }) }),
     });
     const r = await resp.json();
     logUsage(env, ctx, 'check-report-m', model, 'site', lang, r, src || null);
@@ -5162,25 +5164,44 @@ async function handleCheckReportM(request, env, corsHeaders, ctx) {
       if (fixed && !/[ыэъё]/i.test(fixed)) raw = fixed;
     } catch (_) {}
   }
+  // es/en: кириллица = модель ушла в язык данных → один повтор; не вышло — «попробуй ещё раз», а не разбор на чужом языке.
+  if ((lang === 'es' || lang === 'en') && /[А-Яа-яЁёІіЇїЄєҐґ]/.test(raw)) {
+    try {
+      const fixed = await _call([{ role: 'user', content: data + '\n\nWrite every JSON value in ' + outLang + '.' }, { role: 'assistant', content: raw },
+        { role: 'user', content: 'Rewrite this exact JSON with every value fully in ' + outLang + (lang === 'es' ? ' (address him as «tú»)' : '') + '. Same meaning, same keys. Output only the JSON.' }]);
+      if (fixed && !/[А-Яа-яЁёІіЇїЄєҐґ]/.test(fixed)) raw = fixed;
+    } catch (_) {}
+    if (/[А-Яа-яЁёІіЇїЄєҐґ]/.test(raw)) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 502);
+  }
   let rep = null;
   try { const m = raw.match(/\{[\s\S]*\}/); rep = JSON.parse(m ? m[0] : raw); } catch (_) {}
   if (!rep || !rep.title) return jsonResponse({ error: 'ai_unavailable' }, corsHeaders, 502);
   const _fix = s => lang === 'uk'
     ? s.replace(/апноэ/gi, 'апное').replace(/([Гг])ликован/g, (m, g) => (g === 'Г' ? 'Г' : 'г') + 'лікован').replace(/([Гг])ліковані гемоглобін/g, '$1лікований гемоглобін').replace(/зі сторони/g, 'з боку').replace(/([Пп])роверит/g, (m, p) => (p === 'П' ? 'П' : 'п') + 'еревірит')
-    : s.replace(/(^|[^\p{L}])Может ли (мои|ваши|эти|такие)(?![\p{L}])/gu, '$1Могут ли $2');
+    : lang === 'ru' ? s.replace(/(^|[^\p{L}])Может ли (мои|ваши|эти|такие)(?![\p{L}])/gu, '$1Могут ли $2') : s;
   const clean = s => _fix(_stripTimeframePromises(String(s || '').slice(0, 1200))).trim();
   // 2026-12-21 (прогон ×2): модель дважды пропустила «кровь в моче» → признаки «к врачу в ближайшие дни» дописывает код.
   // Признаки второй проверки дописывает в текст код (модель дважды пропустила «кровь в моче»): сегодня / в ближайшие дни.
   const _SOONL = { uk: { fever:'температура з болем під час сечовипускання', palp:'серцебиття або перебої', blood:'кров у сечі',
       lump:'ущільнення або припухлість у яєчку', wtloss:'схуд без причини', curve:'біль або викривлення під час ерекції' },
     ru: { fever:'температура с болью при мочеиспускании', palp:'сердцебиение или перебои', blood:'кровь в моче',
-      lump:'уплотнение или припухлость в яичке', wtloss:'похудел без причины', curve:'боль или искривление при эрекции' } }[lang];
+      lump:'уплотнение или припухлость в яичке', wtloss:'похудел без причины', curve:'боль или искривление при эрекции' },
+    en: { fever:'fever with pain when passing urine', palp:'palpitations or skipped beats', blood:'blood in your urine',
+      lump:'a lump or swelling in a testicle', wtloss:'weight loss for no reason', curve:'pain or bending during erection' },
+    es: { fever:'fiebre con dolor al orinar', palp:'palpitaciones o latidos irregulares', blood:'sangre en la orina',
+      lump:'un bulto o hinchazón en un testículo', wtloss:'has adelgazado sin motivo', curve:'dolor o curvatura durante la erección' } }[lang];
   const sArr = (Array.isArray(a.soon) ? a.soon : []).filter(v => _SOONL[v]);
   const tL = sArr.filter(v => _CHKM_TODAY.includes(v)).map(v => _SOONL[v]), dL = sArr.filter(v => !_CHKM_TODAY.includes(v)).map(v => _SOONL[v]);
-  const soonLine = (tL.length ? (lang === 'uk' ? ' Те, що ти відзначив (' + tL.join(', ') + '), варто показати лікарю сьогодні; якщо разом із цим біль у грудях, сильна задишка або непритомність — телефонуй 112.'
-      : ' То, что ты отметил (' + tL.join(', ') + '), стоит показать врачу сегодня; если вместе с этим боль в груди, сильная одышка или обморок — звони 112.') : '') +
-    (dL.length ? (lang === 'uk' ? ' Те, що ти відзначив (' + dL.join(', ') + '), варто показати лікарю найближчими днями, не відкладаючи.'
-      : ' То, что ты отметил (' + dL.join(', ') + '), стоит показать врачу в ближайшие дни, не откладывая.') : '');
+  const _SL = {
+    uk: [x => ' Те, що ти відзначив (' + x + '), варто показати лікарю сьогодні; якщо разом із цим біль у грудях, сильна задишка або непритомність — телефонуй 112.',
+         x => ' Те, що ти відзначив (' + x + '), варто показати лікарю найближчими днями, не відкладаючи.'],
+    ru: [x => ' То, что ты отметил (' + x + '), стоит показать врачу сегодня; если вместе с этим боль в груди, сильная одышка или обморок — звони 112.',
+         x => ' То, что ты отметил (' + x + '), стоит показать врачу в ближайшие дни, не откладывая.'],
+    en: [x => ' What you marked (' + x + ') is worth showing a doctor today; if you also have chest pain, severe shortness of breath or fainting, call 112.',
+         x => ' What you marked (' + x + ') is worth showing a doctor in the next few days, without putting it off.'],
+    es: [x => ' Lo que has marcado (' + x + ') conviene que lo vea un médico hoy; si además tienes dolor en el pecho, falta de aire intensa o desmayo, llama al 112.',
+         x => ' Lo que has marcado (' + x + ') conviene que lo vea un médico en los próximos días, sin aplazarlo.'] }[lang];
+  const soonLine = (tL.length ? _SL[0](tL.join(', ')) : '') + (dL.length ? _SL[1](dL.join(', ')) : '');
   const out = {
     title: _fix(String(rep.title).slice(0, 140)), told: clean(rep.told), looks: clean(rep.looks), exclude: clean(rep.exclude) + soonLine,
     now: (Array.isArray(rep.now) ? rep.now : []).slice(0, 2).map(clean).filter(Boolean),

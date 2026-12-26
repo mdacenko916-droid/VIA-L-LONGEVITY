@@ -140,7 +140,7 @@
 <header>
   <div class="bar">
     <a class="logo" href="/">ADAM-L</a>
-    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button></div></div>
+    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button><button data-l="en">🇬🇧 English</button><button data-l="es">🇪🇸 Español</button></div></div>
   </div>
   <div class="progress"><i id="prog"></i></div>
 </header>
@@ -158,7 +158,7 @@ var CAL='https://cal.com/marynaviael/%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%
 var SRC0=(function(){ try{ return (new URLSearchParams(location.search).get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,17); }catch(e){ return ''; } })();
 var SRC='m'+(SRC0?'-'+SRC0:'');
 
-// ── Тексты ×2 (uk, ru) — черновик, утверждённый владельцем 2026-12-21 (скрин/вопросы к врачу/черновик-мужской-разбор.html).
+// ── Тексты ×4 (uk, ru; en/es с 2026-12-26) — черновик, утверждённый владельцем 2026-12-21 (скрин/вопросы к врачу/черновик-мужской-разбор.html).
 // Ключи вариантов = коды воркера (_CHKM в cloudflare-worker.js).
 var T={
 uk:{
@@ -282,6 +282,115 @@ ru:{
   errDay:'Сегодня разборов слишком много — попробуй, пожалуйста, завтра.',
   errGen:'Не получилось подготовить разбор. Попробуй ещё раз через минуту.', retry:'Попробовать ещё раз',
   file:'ADAM-L-razbor'
+},
+// en/es (2026-12-26): без знакомства с Мариной (созвон — uk/ru) и без заметки специалисту — её читает только Марина через запись.
+en:{
+  kick:'For men 40+',
+  title:'40+? Less energy, worse sleep, lower sex drive, a growing belly?',
+  sub:'Get to grips with your men’s health!',
+  lead:'Answer 12 short questions — it takes about a minute. Free, no email, no sign-up.',
+  getH:'You’ll find out:',
+  get:['What could explain the changes in how you feel.','Which tests are worth discussing with your doctor.','Where to start to feel better.','Which questions to take to your doctor.'],
+  core:'Your answers are analysed by the ADAM-L system in line with international clinical guidelines.',
+  start:'Start the check',
+  fine:'The check does not diagnose and does not replace a visit to a doctor. Your answers are anonymous.',
+  next:'Next', write:'Write', skip:'Skip', send:'Send',
+  hello:'Hi! I’ll ask 12 short questions. You can answer “I don’t know” — that counts as an answer too.',
+  half:'Halfway there — just a few more questions 👍', almost:'Almost done — two more steps and your check is ready.',
+  faqH:'Common questions',
+  faq:[['Will this replace a doctor?','No. The check helps you understand what is going on and come to your doctor with the right questions. Diagnosis and treatment come only from a doctor.']],
+  safetyQ:'First, one safety check. If you need urgent help right now, it can’t wait for the result of a questionnaire. Do you have any of these right now?',
+  safety:{chest:'Chest pain or pressure',breath:'Severe shortness of breath',stroke:'Sudden weakness in the face or arm, slurred speech',faint:'Fainting or feeling close to fainting',testis:'Sudden severe pain in a testicle',priap:'An erection lasting more than 4 hours',urine:'Unable to pass urine',harm:'I’m afraid I might harm myself',none:'None of these'},
+  stop1T:'Call 112 now', stop1P:'What you’ve marked needs help without delay. Don’t drive yourself.',
+  stop2T:'Go to the emergency department now', stop2P:'Don’t wait for the result of this questionnaire. If you feel very unwell or can’t get there yourself, call 112.',
+  todayT:'See a doctor today', todayP:'This is worth showing a doctor or urgent care today. If you also have chest pain, severe shortness of breath or fainting, call 112.', more:'The check below is an addition — it does not replace this advice.',
+  stopT:'Please get help now',
+  stopP:'What you’ve marked needs medical help without delay. Call 112 (EU, Ukraine) or go to the nearest emergency department.',
+  stopList:'You marked:',
+  stopHarm:'If there is a risk that you might harm yourself, call 112 or go to the emergency department, and ask someone close to stay with you. You can also talk to a crisis line: Spain — 024; UK and Ireland — Samaritans 116 123; Ukraine — 7333. You are not alone.',
+  soonQ:'And one more check. In the last few days or weeks, have you had any of these?',
+  soonO:{fever:'Fever with pain when passing urine',palp:'Palpitations or skipped beats — new or not going away',blood:'Blood in your urine',lump:'A new lump or swelling in a testicle',wtloss:'Weight loss for no reason',curve:'New pain or bending during erection',none:'None of these'},
+  soonT:'See a doctor in the next few days',
+  soonP:'This is worth showing a doctor without putting it off — ideally in the next few days. Even if it doesn’t hurt.',
+  u40T:'This check is designed for men 40+',
+  u40P:'If something worries you, discuss it with a doctor. And if you need urgent help right now, call 112.',
+  q:{
+    age:['How old are you?',{u40:'Under 40',a40:'40–44',a45:'45–49',a50:'50–54',a55:'55–59',a60:'60+'}],
+    main:['What bothers you most? Choose one.',{energy:'No energy',sleep:'Sleep',mood:'Mood, irritability',libido:'Lower sex drive',erect:'Hard to get or keep an erection',weight:'Growing belly, extra weight',strength:'Strength and recovery after exercise',fog:'Brain fog, memory',joints:'Joints',other:'Something else'}],
+    also:['What else bothers you? You can choose several.',{energy:'No energy',sleep:'Sleep',mood:'Mood, irritability',libido:'Lower sex drive',erect:'Hard to get or keep an erection',weight:'Growing belly, extra weight',strength:'Strength and recovery after exercise',fog:'Brain fog, memory',joints:'Joints',urine:'Trouble passing urine (weak stream, often, straining)',none:'Nothing else'}],
+    morning:['Do you notice morning erections when you wake up?',{same:'Yes, as usual',fewer:'Less often than before',almost_none:'Almost never',unnoticed:'Haven’t paid attention',skip:'I’d rather not answer'}],
+    since:['When did you first notice the main issue?',{lt3:'Less than 3 months ago',m3_12:'3–12 months ago',gt1y:'More than a year ago',before_worse:'It was there before, but got worse'}],
+    impact:['How much does it get in the way of your life?',{barely:'Hardly at all',cope:'I notice it, but I cope',change:'I have to change my plans',daily:'It gets in the way a lot, every day'}],
+    sleep:['How do you sleep? You can choose several.',{ok:'Fine',onset:'Hard to fall asleep',wake:'I wake up at night',nocturia:'I get up to pee 2 times or more',snore:'I snore or people notice pauses in my breathing',short:'I sleep less than 6 hours',unrefreshed:'I wake up feeling drained'}],
+    about:['Which of these apply to you? You can choose several.',{bp:'High blood pressure',sugar:'High blood sugar or diabetes',meds:'I take medication regularly',trt_now:'I’m taking testosterone or anabolic steroids now',trt_past:'I used to take testosterone or anabolic steroids',alcohol:'Alcohol almost every day, or more than 2 drinks at a time',smoke:'I smoke',stress:'A lot of stress',none:'None of these'}],
+    labs:['Blood tests in the last year? You can choose several.',{testo:'Testosterone',cbc:'Full blood count',glucose:'Glucose or HbA1c',chol:'Cholesterol',psa:'PSA',vitd:'Vitamin D',none:'None',dunno:'Can’t remember'}],
+    device:['Do you wear a ring or watch that tracks your sleep?',{oura:'Oura',apple:'Apple Watch',garmin:'Garmin',fitbit:'Fitbit / Google',other:'Other',none:'No'}],
+    tried:['Have you discussed this with a specialist?',{no:'No',told_age:'I was told “it’s your age”',partly:'I tried something, it partly helped',no_help:'It didn’t help'}],
+    want:['What would be most useful?',{lowt:'Could this be low testosterone',now:'What to do now',doctor:'How to start the conversation with a doctor',food:'Food and exercise'}]
+  },
+  wait:'Thanks! Preparing your check — this takes up to a minute. Please don’t close the page.',
+  ready:'Done. Here is your check:',
+  hTold:'What you told us', hLooks:'What this may point to', hExcl:'What a specialist may check', hNow:'What you can do right now', hAsk:'What to ask a specialist',
+  disc:'This is not a diagnosis and does not replace a visit to a doctor. The conclusions come from the ADAM-L system; the text was written by AI.',
+  dl:'Download the check', again:'Take it again', mine:'Open my check from ',
+  errLimit:'You’ve already had 3 checks from this device today. Please try again tomorrow.',
+  errDay:'Too many checks today — please try again tomorrow.',
+  errGen:'We couldn’t prepare your check. Please try again in a minute.', retry:'Try again',
+  file:'ADAM-L-check'
+},
+es:{
+  kick:'Para hombres de 40+',
+  title:'¿Tienes 40+? ¿Menos energía, peor sueño, menos deseo sexual, más tripa?',
+  sub:'¡Entiende tu salud masculina!',
+  lead:'Responde 12 preguntas breves: te llevará un minuto. Gratis, sin correo ni registro.',
+  getH:'Sabrás:',
+  get:['Qué causas pueden explicar los cambios en cómo te sientes.','Qué pruebas conviene comentar con tu médico.','Por dónde empezar para sentirte mejor.','Qué preguntas llevar a tu médico.'],
+  core:'Tus respuestas las analiza el sistema ADAM-L teniendo en cuenta las recomendaciones clínicas internacionales.',
+  start:'Empezar el análisis',
+  fine:'El análisis no diagnostica ni sustituye la visita al médico. Las respuestas son anónimas.',
+  next:'Siguiente', write:'Escribir', skip:'Omitir', send:'Enviar',
+  hello:'¡Hola! Te haré 12 preguntas breves. Puedes responder «no lo sé»: también es una respuesta.',
+  half:'Ya vas por la mitad: unas pocas preguntas más 👍', almost:'Casi listo: dos pasos más y tu análisis estará preparado.',
+  faqH:'Preguntas frecuentes',
+  faq:[['¿Esto sustituye al médico?','No. El análisis te ayuda a entender qué te pasa y a ir al médico con las preguntas adecuadas. El diagnóstico y el tratamiento, solo con un médico.']],
+  safetyQ:'Primero, una comprobación. Si ahora necesitas ayuda urgente, no puede esperar al resultado de un cuestionario. ¿Tienes ahora alguno de estos?',
+  safety:{chest:'Dolor u opresión en el pecho',breath:'Falta de aire intensa',stroke:'Debilidad repentina en la cara o el brazo, dificultad para hablar',faint:'Desmayo o sensación de estar a punto de desmayarte',testis:'Dolor intenso y repentino en un testículo',priap:'Una erección de más de 4 horas',urine:'No consigues orinar',harm:'Tengo miedo de hacerme daño',none:'Nada de esto'},
+  stop1T:'Llama al 112 ahora', stop1P:'Lo que has marcado necesita ayuda sin esperar. No conduzcas tú.',
+  stop2T:'Ve a urgencias ahora', stop2P:'No esperes al resultado de este cuestionario. Si te encuentras muy mal o no puedes ir por tu cuenta, llama al 112.',
+  todayT:'Acude al médico hoy', todayP:'Conviene que lo vea un médico o urgencias hoy. Si además tienes dolor en el pecho, falta de aire intensa o desmayo, llama al 112.', more:'El análisis de abajo es un complemento: no sustituye este consejo.',
+  stopT:'Por favor, busca ayuda ahora',
+  stopP:'Lo que has marcado necesita atención médica sin esperar. Llama al 112 o ve a las urgencias más cercanas.',
+  stopList:'Has marcado:',
+  stopHarm:'Si hay riesgo de que te hagas daño, llama al 112 o ve a urgencias y pide a alguien cercano que se quede contigo. También puedes hablar con la línea de atención a la conducta suicida: en España, el 024 (gratis, 24 horas). No estás solo.',
+  soonQ:'Y una comprobación más. En los últimos días o semanas, ¿has tenido algo de esto?',
+  soonO:{fever:'Fiebre con dolor al orinar',palp:'Palpitaciones o latidos irregulares, nuevos o que no se pasan',blood:'Sangre en la orina',lump:'Un bulto o hinchazón nuevos en un testículo',wtloss:'Has adelgazado sin motivo',curve:'Dolor o curvatura nuevos durante la erección',none:'Nada de esto'},
+  soonT:'Ve al médico en los próximos días',
+  soonP:'Conviene que lo vea un médico sin aplazarlo, mejor en los próximos días. Aunque no duela.',
+  u40T:'El análisis está pensado para hombres de 40+',
+  u40P:'Si algo te preocupa, coméntalo con un médico. Y si ahora necesitas ayuda urgente, llama al 112.',
+  q:{
+    age:['¿Cuántos años tienes?',{u40:'Menos de 40',a40:'40–44',a45:'45–49',a50:'50–54',a55:'55–59',a60:'60+'}],
+    main:['¿Qué es lo que más te preocupa? Elige una opción.',{energy:'Falta de energía',sleep:'El sueño',mood:'Ánimo, irritabilidad',libido:'Menos deseo sexual',erect:'Me cuesta conseguir o mantener la erección',weight:'Más tripa, sobrepeso',strength:'Fuerza y recuperación tras el ejercicio',fog:'Niebla mental, memoria',joints:'Articulaciones',other:'Otra cosa'}],
+    also:['¿Qué más te preocupa? Puedes elegir varias.',{energy:'Falta de energía',sleep:'El sueño',mood:'Ánimo, irritabilidad',libido:'Menos deseo sexual',erect:'Me cuesta conseguir o mantener la erección',weight:'Más tripa, sobrepeso',strength:'Fuerza y recuperación tras el ejercicio',fog:'Niebla mental, memoria',joints:'Articulaciones',urine:'Problemas para orinar (chorro débil, a menudo, con esfuerzo)',none:'Nada más'}],
+    morning:['¿Notas erecciones por la mañana al despertarte?',{same:'Sí, como siempre',fewer:'Menos a menudo que antes',almost_none:'Casi nunca',unnoticed:'No me he fijado',skip:'Prefiero no responder'}],
+    since:['¿Cuándo notaste por primera vez lo principal?',{lt3:'Hace menos de 3 meses',m3_12:'Hace 3–12 meses',gt1y:'Hace más de un año',before_worse:'Ya estaba antes, pero ha empeorado'}],
+    impact:['¿Cuánto te afecta en tu vida?',{barely:'Casi nada',cope:'Lo noto, pero me las arreglo',change:'Tengo que cambiar planes',daily:'Me afecta mucho, cada día'}],
+    sleep:['¿Cómo duermes? Puedes elegir varias.',{ok:'Bien',onset:'Me cuesta dormirme',wake:'Me despierto por la noche',nocturia:'Me levanto a orinar 2 veces o más',snore:'Ronco o notan pausas en mi respiración',short:'Duermo menos de 6 horas',unrefreshed:'Me levanto agotado'}],
+    about:['¿Qué de esto va contigo? Puedes elegir varias.',{bp:'Tensión alta',sugar:'Azúcar alto o diabetes',meds:'Tomo medicación de forma habitual',trt_now:'Ahora tomo testosterona o anabolizantes',trt_past:'Antes tomaba testosterona o anabolizantes',alcohol:'Alcohol casi a diario o más de 2 copas de una vez',smoke:'Fumo',stress:'Mucho estrés',none:'Nada de esto'}],
+    labs:['¿Análisis en el último año? Puedes elegir varias.',{testo:'Testosterona',cbc:'Hemograma',glucose:'Glucosa o hemoglobina glicada',chol:'Colesterol',psa:'PSA',vitd:'Vitamina D',none:'No me he hecho',dunno:'No lo recuerdo'}],
+    device:['¿Llevas un anillo o un reloj que registra tu sueño?',{oura:'Oura',apple:'Apple Watch',garmin:'Garmin',fitbit:'Fitbit / Google',other:'Otro',none:'No'}],
+    tried:['¿Lo has hablado con un especialista?',{no:'No',told_age:'Me dijeron «es la edad»',partly:'Probé algo, ayudó en parte',no_help:'No ayudó'}],
+    want:['¿Qué te resultaría más útil?',{lowt:'Si puede ser testosterona baja',now:'Qué hacer ahora',doctor:'Cómo empezar la conversación con el médico',food:'Alimentación y entrenamiento'}]
+  },
+  wait:'¡Gracias! Estoy preparando tu análisis: tardará hasta un minuto. No cierres la página.',
+  ready:'Listo. Este es tu análisis:',
+  hTold:'Lo que nos has contado', hLooks:'A qué puede deberse', hExcl:'Qué puede revisar un especialista', hNow:'Qué puedes hacer ya', hAsk:'Qué preguntar a un especialista',
+  disc:'No es un diagnóstico ni sustituye la visita al médico. Las conclusiones las ha reunido el sistema ADAM-L; el texto lo ha redactado una IA.',
+  dl:'Descargar el análisis', again:'Hacerlo otra vez', mine:'Abrir mi análisis del ',
+  errLimit:'Hoy ya se han hecho 3 análisis desde este dispositivo. Inténtalo mañana.',
+  errDay:'Hoy hay demasiados análisis: inténtalo mañana, por favor.',
+  errGen:'No hemos podido preparar tu análisis. Inténtalo de nuevo en un minuto.', retry:'Intentar de nuevo',
+  file:'ADAM-L-analisis'
 }};
 // Порядок шагов: [ключ, мульти?, эксклюзивный вариант]. После «also» — две проверки: срочно (112) и «к врачу в ближайшие дни».
 var STEPS=[['age',0],['main',0],['also',1,'none'],['morning',0],['since',0],['impact',0],['sleep',1,'ok'],['about',1,'none'],['labs',1,'none'],['device',0],['tried',0],['want',0]];
@@ -317,7 +426,7 @@ function ev(name){ if(EVSENT[name]) return; EVSENT[name]=1;
     if(navigator.sendBeacon) navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})); else fetch(u,{method:'POST',body:b,keepalive:true}); }catch(e){} }
 whenHuman(function(){ ev('open'); });
 
-var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU']};
+var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU'],en:['🇬🇧','EN'],es:['🇪🇸','ES']};
 function lbtnSync(){ var f=LF[lang]||LF.uk; $('lflag').textContent=f[0]; $('lcode').textContent=f[1]; $('lsw').classList.remove('open'); }
 $('lbtn').onclick=function(e){ e.stopPropagation(); $('lsw').classList.toggle('open'); };
 document.addEventListener('click',function(){ $('lsw').classList.remove('open'); });
@@ -397,7 +506,7 @@ function askSoon(){
 }
 function ask(i){
   if(i===SAFE_AT&&!A._safe){ askSafety(); return; }
-  if(i>=STEPS.length){ ev('note'); askNote(); return; }
+  if(i>=STEPS.length){ if(!L().noteQ){ submit(); return; } ev('note'); askNote(); return; }   // en/es: заметки нет (её читает только Марина)
   ev('q'+(i+1));
   var s=STEPS[i], key=s[0], q=L().q[key], opts=q[1];
   if(key==='also'){ opts={}; Object.keys(q[1]).forEach(function(k){ if(k!==A.main) opts[k]=q[1][k]; }); }
@@ -461,8 +570,8 @@ function showReport(r){
     (r.ask&&r.ask.length?'<h3>'+esc(t.hAsk)+'</h3>'+li(r.ask):'')+
     '<p class="fine">'+esc(t.disc)+'</p>'+
     '<div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn ghost" id="dl">⬇ '+esc(t.dl)+'</button><button class="btn ghost" id="ag">'+esc(t.again)+'</button></div></div>'+
-    '<div class="next"><h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.nextH)+'</h3>'+
-    '<div class="card"><b>'+esc(t.calT)+'</b><p>'+esc(t.calP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl())+'" target="_blank" rel="noopener">'+esc(t.calB)+'</a></div></div>'+
+    '<div class="next">'+(t.calT?'<h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.nextH)+'</h3>'+
+    '<div class="card"><b>'+esc(t.calT)+'</b><p>'+esc(t.calP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl())+'" target="_blank" rel="noopener">'+esc(t.calB)+'</a></div></div>':'')+
     '<div class="faq"><h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join('')+'</div>'+
     '</div>';
   $('dl').onclick=download; $('ag').onclick=restart;
