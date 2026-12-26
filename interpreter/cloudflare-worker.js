@@ -4724,6 +4724,10 @@ const _CHK = {
   cycle: { regular:'цикл регулярный, как раньше', irregular:'цикл стал нерегулярным (короче или длиннее)',
     heavy:'месячные стали обильнее или дольше', skips:'бывают пропуски месячных 2 месяца и больше',
     none12:'месячных нет больше года', unknown:'о цикле сказать не может (гормональная контрацепция, спираль или операция)' },
+  // 2026-12-26 (владелец): уточнения о цикле для STRAW+10 — clast при пропусках, cdiff при нерегулярном, cspot у всех с месячными
+  clast: { lt1:'меньше месяца назад', m1_2:'1–2 месяца назад', m2_6:'2–6 месяцев назад', m6_12:'6–12 месяцев назад', dunno:'не помнит' },
+  cdiff: { lt7:'разница в длине циклов до недели', ge7:'длина циклов отличается на 7 дней и больше, и это уже не первый раз', chaos:'длина циклов сильно скачет, сказать не может' },
+  cspot: { no:'нет', yes:'да' },
   topic: { hf:'приливы и ночная потливость', sleep:'сон и ночные пробуждения', energy:'нет сил', mood:'настроение, тревожность, раздражительность',
     fog:'туман в голове, память', weight:'вес и живот', crave:'тяга к сладкому', libido:'либидо и близость',
     pain:'суставы, скованность', cycle:'цикл' },
@@ -4782,7 +4786,17 @@ function _chkStage(a) {
     none12: 'месячных нет больше года — это может означать менопаузу, если месячные прекратились сами и других объяснений нет',
     heavy: 'изменения кровотечения стоит показать врачу и не объяснять их автоматически переходом; врач может посмотреть общий анализ крови и ферритин',
   })[a.cycle] || 'по ответам о цикле этап перехода не определить — ориентир здесь возраст и симптомы';
-  return base + (a.age === 'a40' && ['irregular', 'skips', 'none12'].includes(a.cycle)
+  // 2026-12-26: уточнения STRAW+10 — ранний этап: разница в длине циклов ≥ 7 дней, повторяется; поздний: перерыв ≥ 60 дней.
+  let ref = base;
+  if (a.cycle === 'skips' && a.clast === 'm6_12')
+    ref = 'месячных нет 6–12 месяцев — такое бывает на позднем этапе перехода; о менопаузе говорят, когда месячных нет 12 месяцев подряд и других причин нет; беременность стоит исключить';
+  else if (a.cycle === 'skips' && a.clast === 'm2_6')
+    ref = 'перерыв между месячными 2 месяца и больше — по международным критериям так описывают поздний этап перехода, если нет других причин; беременность стоит исключить';
+  else if (a.cycle === 'irregular' && a.cdiff === 'ge7')
+    ref = 'длина циклов отличается на 7 дней и больше, и это повторяется — по международным критериям так описывают ранний этап перехода, но у этого есть и другие причины, и по одному опросу этап не определить';
+  else if (a.cycle === 'irregular' && a.cdiff === 'lt7')
+    ref = 'длина циклов отличается меньше чем на неделю — такие колебания бывают и без перехода; по одному опросу этап не определить';
+  return ref + (a.age === 'a40' && ['irregular', 'skips', 'none12'].includes(a.cycle)
     ? '; в 40–44 симптомы вместе с изменениями цикла могут быть ранним наступлением менопаузы — это стоит оценить у врача, а не делать вывод по опросу' : '');
 }
 function _chkPick(map, v) { return Object.prototype.hasOwnProperty.call(map, v) ? map[v] : null; }
@@ -4863,6 +4877,9 @@ async function handleCheckReport(request, env, corsHeaders, ctx) {
   const data =
     'Возраст: ' + _CHK.age[a.age] + '.\n' +
     'Цикл: ' + (_chkPick(_CHK.cycle, a.cycle) || 'не указано') + '.\n' +
+    (_chkPick(_CHK.clast, a.clast) ? 'Последние месячные: ' + _CHK.clast[a.clast] + '.\n' : '') +
+    (_chkPick(_CHK.cdiff, a.cdiff) ? 'Длина циклов: ' + _CHK.cdiff[a.cdiff] + '.\n' : '') +
+    (a.cspot === 'yes' ? 'Кровянистые выделения между месячными или после близости: да.\n' : '') +
     'ГЛАВНОЕ, что беспокоит: ' + _CHK.topic[main] + '.\n' +
     (also.length || extra.length ? 'Ещё беспокоит: ' + also.concat(extra).join('; ') + '.\n' : '') +
     'Когда впервые заметила главное: ' + (_chkPick(_CHK.since, a.since) || 'не указано') + '.\n' +
@@ -4963,7 +4980,12 @@ async function handleCheckReport(request, env, corsHeaders, ctx) {
     pmb: { uk:'Кров’янисті виділення після року без місячних варто показати лікарю найближчими днями — огляд протягом 2 тижнів.', ru:'Кровянистые выделения после года без месячных стоит показать врачу в ближайшие дни — осмотр в течение 2 недель.',
       es:'El sangrado después de un año sin regla debe valorarlo un médico en los próximos días, con revisión en un plazo de 2 semanas.', en:'Bleeding after a year without periods should be checked by a doctor in the next few days, within 2 weeks.' },
   };
-  const warnLine = (Array.isArray(a.warn) ? a.warn : []).filter(v => _W[v]).map(v => ' ' + _W[v][lang]).join('');
+  // 2026-12-26: выделения между месячными / после близости — совет дописывает код, не модель
+  const _SPOT = { uk:'Кров’янисті виділення між місячними або після близькості варто показати гінекологу — не пояснюй їх лише перехідним періодом.',
+    ru:'Кровянистые выделения между месячными или после близости стоит показать гинекологу — не объясняй их только переходным периодом.',
+    es:'El sangrado entre reglas o después de las relaciones sexuales conviene que lo valore un ginecólogo: no lo atribuyas solo a la transición.',
+    en:'Bleeding between periods or after sex should be checked by a gynaecologist — don’t put it down to the transition alone.' };
+  const warnLine = (Array.isArray(a.warn) ? a.warn : []).filter(v => _W[v]).map(v => ' ' + _W[v][lang]).join('') + (a.cspot === 'yes' ? ' ' + _SPOT[lang] : '');
   const out = {
     title: _ukFix(String(rep.title).slice(0, 140)), told: clean(rep.told), looks: clean(rep.looks), exclude: clean(rep.exclude) + warnLine,
     now: (Array.isArray(rep.now) ? rep.now : []).slice(0, 2).map(clean).filter(Boolean),
