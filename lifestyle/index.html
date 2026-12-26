@@ -210,26 +210,25 @@
   .nums input{font:500 22px 'DM Sans',sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--gold-pale);background:rgba(255,252,245,.9);color:var(--text);width:100%}
   html.m .nums input{background:#19202A}
   .err{color:var(--alert);font-size:15px;margin-top:8px}
-  /* фон прохода (владелец 12-26, как /metabolism/): ПК — горизонтальное, телефон — вертикальное; ADAM-L — мужчина под тёмной вуалью */
-  body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(244,234,218,.72),rgba(244,234,218,.72)),#F2E6D3 url('/lifestyle/img/bg.jpg') center/cover no-repeat;pointer-events:none}
-  html.m body::before{background:linear-gradient(rgba(18,22,29,.62),rgba(18,22,29,.62)),#12161D url('/lifestyle/img/bg-m.jpg') center/cover no-repeat}
-  /* телефон: вместо фона под вуалью — небольшое фото сверху без затемнения (владелец 12-26); первый экран выше, вопросы и результат — полосой */
-  .mph{display:none}
-  @media (max-aspect-ratio:3/4){
-    body::before{background:#EAE1C9}
-    html.m body::before{background:#12161D}
-    .mph{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:center 22%;border-radius:20px;margin:2px 0 14px;box-shadow:0 10px 30px rgba(90,70,40,.15)}
-    main:has(#intro[hidden]) .mph{aspect-ratio:5/2;object-position:center 26%;margin-bottom:4px}
-    html.m .mph{box-shadow:0 10px 30px rgba(0,0,0,.35)}
-  }
-
-  /* на ПК люди на фото справа — колонка текста слева (владелец 12-26) */
-  @media (min-width:1100px) and (min-aspect-ratio:3/4){
-    main,header .bar{margin-left:max(32px,7vw);margin-right:auto}
-    /* фото — под шапкой и от верха (головы не режутся); вуаль только под текстом, люди справа без затемнения (владелец 12-26) */
-    body::before{top:72px;background:linear-gradient(to right,rgba(244,234,218,0.82) 0,rgba(244,234,218,0.82) calc(7vw + 500px),rgba(244,234,218,0.785) calc(7vw + 535px),rgba(244,234,218,0.692) calc(7vw + 570px),rgba(244,234,218,0.561) calc(7vw + 605px),rgba(244,234,218,0.41) calc(7vw + 640px),rgba(244,234,218,0.259) calc(7vw + 675px),rgba(244,234,218,0.128) calc(7vw + 710px),rgba(244,234,218,0.035) calc(7vw + 745px),rgba(244,234,218,0.0) calc(7vw + 780px)),#F2E6D3 url('/lifestyle/img/bg.jpg') right top/cover no-repeat}
-    html.m body::before{background:linear-gradient(to right,rgba(18,22,29,0.74) 0,rgba(18,22,29,0.74) calc(7vw + 360px),rgba(18,22,29,0.708) calc(7vw + 418px),rgba(18,22,29,0.624) calc(7vw + 475px),rgba(18,22,29,0.506) calc(7vw + 532px),rgba(18,22,29,0.37) calc(7vw + 590px),rgba(18,22,29,0.234) calc(7vw + 648px),rgba(18,22,29,0.116) calc(7vw + 705px),rgba(18,22,29,0.032) calc(7vw + 762px),rgba(18,22,29,0.0) calc(7vw + 820px)),#12161D url('/lifestyle/img/bg-m.jpg') right top/cover no-repeat}
-  }
+  /* фото — вверху первого экрана, как /sleep/ (владелец 12-26): текст поверх, едет вместе с фото при скролле; вопросы — на фоне без картинки */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(244,234,218,.5),rgba(244,234,218,.5)),#F2E6D3 url('/check/bg.jpg') center bottom/cover no-repeat;pointer-events:none}
+  html.m body::before{background:radial-gradient(120% 55% at 85% -5%,rgba(201,166,107,.14),transparent 60%),radial-gradient(100% 50% at -10% 105%,rgba(64,86,120,.28),transparent 60%),#12161D}
+  .art{position:relative;z-index:0}
+  #intro.art{padding-top:6px}
+  #intro.art::before{content:'';position:absolute;z-index:-1;top:-10px;right:-16px;width:calc(100% + 32px);aspect-ratio:941/1672;
+    background:linear-gradient(to right,rgba(244,234,218,.72) 0,rgba(244,234,218,.5) 45%,rgba(244,234,218,.08) 80%),url('/lifestyle/img/bg-p.jpg') center top/100% auto no-repeat; /* кухня яркая — вуаль под текстом слева, люди справа почти без неё */
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%)}
+  #intro.artm::before{background-image:linear-gradient(to right,rgba(18,22,29,.86) 0,rgba(18,22,29,.68) 45%,rgba(18,22,29,.3) 80%),url('/lifestyle/img/bg-m-p.jpg');-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.08) 3%,rgba(0,0,0,.3) 7%,rgba(0,0,0,.65) 11%,rgba(0,0,0,.9) 15%,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.08) 3%,rgba(0,0,0,.3) 7%,rgba(0,0,0,.65) 11%,rgba(0,0,0,.9) 15%,#000 18%,#000 70%,transparent 100%)}
+  html[dir=rtl] #intro.art::before{right:auto;left:-16px;transform:scaleX(-1)}
+  html:has(#intro.art:not([hidden])) header{border-bottom-color:transparent}
+  html.m:has(#intro.art:not([hidden])) header{background:rgba(18,22,29,.78);border-bottom-color:transparent}
+  #intro.art .kick{margin:8px 0 0;background:rgba(227,217,191,.85)}
+  #intro.art h1{font-size:clamp(26px,6.6vw,36px);line-height:1.18;margin:16px 0 12px;max-width:56%}
+  #intro.art h1,#intro.art .kick{text-shadow:0 0 18px rgba(244,236,222,.9),0 0 2px rgba(244,236,222,.9)}
+  #intro.art .lead0{max-width:60%;font-size:16px;color:var(--text-mid);text-shadow:0 0 14px rgba(244,236,222,.95),0 0 2px rgba(244,236,222,.9)}
+  #intro.art .geth{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;margin:26px 0 8px;color:var(--text)}
+  html.m #intro.art .kick{background:rgba(42,50,64,.85)}
+  html.m #intro.art h1,html.m #intro.art .kick,html.m #intro.art .lead0{text-shadow:0 0 18px rgba(18,22,29,.95),0 0 2px rgba(18,22,29,.9)}
   /* ── індекс способу життя (2026-12-26): ряды-«чипсы», полосы опор ── */
   .opts.chips{flex-direction:row;flex-wrap:wrap;gap:8px;margin-top:14px}
   .opts.chips .opt{width:auto;padding:11px 16px;font-size:17px;border-radius:999px}
@@ -256,7 +255,6 @@
   <div class="progress"><i id="prog"></i></div>
 </header>
 <main>
-  <img class="mph" id="mph" src="/lifestyle/img/bg-p.jpg" alt="" width="941" height="1672">
   <section class="intro" id="intro"></section>
   <div class="chat" id="chat" hidden></div>
   <div id="ctl"></div>
@@ -889,14 +887,15 @@ var PREV=null;
 function saveLast(r){ try{ var a=JSON.parse(JSON.stringify(A)); delete a.ctx; delete a.harm; delete a.joy; delete a.down;
   LAST={a:a,d:new Date().toISOString().slice(0,10),m:MEN?1:0,sc:r.sc,idx:r.idx}; localStorage.setItem(LKEY,JSON.stringify(LAST)); }catch(e){} }
 
-function setSex(m){ MEN=!!m; document.documentElement.classList.toggle('m',MEN); $('logo').textContent=MEN?'ADAM-L':'VIA-L'; $('mph').src=MEN?'/lifestyle/img/bg-m-p.jpg':'/lifestyle/img/bg-p.jpg';
+function setSex(m){ MEN=!!m; document.documentElement.classList.toggle('m',MEN); $('logo').textContent=MEN?'ADAM-L':'VIA-L';
   var mt=document.querySelector('meta[name="theme-color"]'); if(!mt){ mt=document.createElement('meta'); mt.name='theme-color'; document.head.appendChild(mt); } mt.content=MEN?'#12161D':'#EAE1C9'; }
 
 function renderIntro(){
   document.documentElement.lang=lang; document.title=L().docT;
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L(); $('lsub').textContent=tx(t.sub);
-  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+tx(t.get).map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+  $('intro').classList.add('art'); $('intro').classList.toggle('artm',MEN);
+  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p class="lead0">'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+tx(t.get).map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
     '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
     '<button class="btn" id="go">'+esc(t.start)+'</button>'+
     (LAST&&!!LAST.m===MEN?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
