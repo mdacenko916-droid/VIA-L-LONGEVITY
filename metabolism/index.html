@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://via-l.com/metabolism/">
+<title>VIA-L — Тест обміну речовин</title>
+<meta name="description" content="Короткий безкоштовний тест обміну речовин для жінок 35+ і чоловіків 40+: талія, цукор і серце, м’язи, білок, сон — що добре, що варто уваги, який перший крок і які аналізи обговорити з лікарем.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<!-- «Тест обміну речовин VIA-L» (2026-12-26, владелец): тест на сайте по образцу /intim/. Женщины — /metabolism/, мужчины — /metabolism/?m (ADAM-L).
+     Языки: uk/ru (en/es — потом). На «ви». ≈ 1 хвилина — 10 экранов (решение владельца 12-26).
+     Вопросы — СВОИ по областям, не FINDRISC/BEDS-7/TFEQ (нужны права; пересказ ломает пороги — OpenEvidence Q2).
+     Проект и источники: ~/Developer/Обмен-веществ/Опросник — проект v2.md; ответы OpenEvidence — interpreter/Infa Cloude/WEIGHT/ (258/258 DOI сверены).
+     Результат — ПРАВИЛА В КОДЕ (без ИИ). Срочное (одышка, боль в груди, жажда с рвотой) — экран «Допомога зараз», тест стоп (Q18/Q24).
+     Пищевое поведение — до вопросов о весе (Q19): рвота/слабительные → сначала врач, без сопровождения; ограничения → сопровождение без жёстких диет (владелец 12-26).
+     Тяга к сладкому, сонливость после еды, вечерние перекусы — НЕ риск, блок «Що може заважати» (Q9).
+     На сервер — только события воронки (/check-event, src = metab / metabm [+ -метка]); ответы — только на телефоне.
+     ⚠️ noindex и не в sitemap, пока Марина не прочитала тексты (владелец 12-26: «Марина правит потом»). -->
+<style>
+  :root{
+    --cream:#EAE1C9; --cream-dk:#E3D9BF; --cream-md:#DCD1B2;
+    --gold:#6B4F2A; --gold-lt:#8B6030; --gold-pale:#A07840; --gold-xp:#F4EDE3;
+    --text:#0D0A05; --text-mid:#1A1008; --text-lt:#2E2010; --line:rgba(139,111,71,.18);
+    --bubble:#F7F1E4; --me:#6B4F2A; --alert:#8E2B1E;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
+  a{color:var(--gold)}
+  header{position:sticky;top:0;z-index:5;background:rgba(242,232,216,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar{max-width:640px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .logo{font-family:'Playfair Display',serif;font-size:30px;font-weight:600;color:var(--gold);text-decoration:none;letter-spacing:.5px;white-space:nowrap;flex-shrink:0}
+  .lsw{position:relative}
+  .lbtn{display:flex;align-items:center;gap:6px;background:var(--gold-xp);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font:600 15px 'DM Sans',sans-serif;letter-spacing:1px;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .lbtn .arr{font-size:8px;color:var(--text-lt);transition:transform .2s}
+  .lsw.open .arr{transform:rotate(180deg)}
+  .lsw .langs{display:none;position:absolute;top:calc(100% + 6px);right:0;background:var(--cream);border:1px solid var(--gold-pale);border-radius:12px;overflow:hidden;min-width:170px;box-shadow:0 8px 24px rgba(90,70,40,.18);z-index:50;flex-direction:column}
+  .lsw.open .langs{display:flex}
+  .lsw .langs button{display:block;width:100%;text-align:left;border:none;background:transparent;padding:12px 16px;font:500 16px 'DM Sans',sans-serif;color:var(--text-mid);cursor:pointer}
+  .lsw .langs{max-height:70vh;overflow-y:auto}
+  html[dir=rtl] .lsw .langs{right:auto;left:0}
+  html[dir=rtl] .lsw .langs button,html[dir=rtl] .opt{text-align:right}
+  html[dir=rtl] .get li{padding-left:0;padding-right:26px}
+  html[dir=rtl] .get li::before{left:auto;right:2px}
+  html[dir=rtl] .report ul,html[dir=rtl] .info ul,html[dir=rtl] .report ol{padding-left:0;padding-right:22px}
+  html[dir=rtl] .eff b{unicode-bidi:isolate;direction:ltr}
+  html[dir=rtl] #mine{margin-left:0!important;margin-right:8px}
+  .lsw .langs button.on{background:var(--cream-dk);color:var(--gold);font-weight:600}
+  .progress{height:3px;background:var(--cream-md)}
+  .progress i{display:block;height:100%;width:0;background:var(--gold-pale);transition:width .35s}
+  main{max-width:640px;margin:0 auto;padding:20px 16px 120px}
+  .intro h1{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(23px,5.6vw,32px);line-height:1.3;margin:18px 0 12px}
+  .intro p{color:var(--text-lt);margin-bottom:12px;font-size:18px}
+  .intro p.kick{font-size:14px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--gold);margin:14px 0 0}
+  .intro p.geth{color:var(--text-mid);font-weight:600;margin:18px 0 8px}
+  .get{list-style:none;padding:0;margin:0 0 20px}
+  .get li{position:relative;padding:4px 0 4px 26px;font-size:18px;color:var(--text-mid)}
+  .get li::before{content:'✓';position:absolute;left:2px;top:4px;color:var(--gold);font-weight:700}
+  .intro p.core{font-size:15px;color:var(--text-lt);margin:16px 0 0}
+  .sex{display:flex;gap:8px;margin:0 0 14px}
+  .sex button{flex:1;background:transparent;border:1px solid var(--gold-pale);color:var(--gold);border-radius:999px;padding:10px 12px;font:600 16px 'DM Sans',sans-serif;cursor:pointer}
+  .sex button.on{background:var(--gold);color:var(--gold-xp);border-color:var(--gold)}
+  @media (max-width:600px){
+    main{padding-top:10px}
+    .intro h1{font-size:23px;line-height:1.28;margin:4px 0 10px}
+    .intro p.kick{font-size:13px;margin:8px 0 0}
+    .intro p{font-size:16px;line-height:1.45;margin-bottom:6px;color:var(--text-mid)}
+    .intro p.geth{margin:12px 0 4px}
+    .get{margin:0 0 14px}
+    .get li{font-size:16px;line-height:1.4;padding:6px 0 6px 24px}
+    .get li::before{top:6px}
+    .intro .btn#go{width:100%}
+    .intro p.core{font-size:14px;margin-top:12px;color:var(--text-mid)}
+  }
+  .btn{display:inline-block;background:var(--gold);color:var(--gold-xp);border:none;border-radius:14px;padding:15px 24px;font:600 18px 'DM Sans',sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+  .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold-pale)}
+  .btn:disabled{opacity:.45;cursor:default}
+  .fine{font-size:14px;color:var(--text-lt);opacity:.85;margin-top:14px}
+  .chat{display:flex;flex-direction:column;gap:10px}
+  .msg{max-width:92%;padding:13px 17px;font-size:18px;border-radius:16px;background:var(--bubble);border:1px solid var(--line);color:var(--text-mid);animation:in .25s ease}
+  .msg.me{align-self:flex-end;background:var(--me);color:var(--gold-xp);border-color:var(--me)}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .opts{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--gold-xp);border:1px solid var(--line);border-radius:14px;padding:15px 18px;font:600 18px/1.35 'DM Sans',sans-serif;color:var(--text);cursor:pointer}
+  .opt .box{flex:0 0 24px;height:24px;border:1.5px solid var(--gold-pale);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:15px;color:var(--gold-xp)}
+  .opt.on{border-color:var(--gold)}
+  .opt.on .box{background:var(--gold);border-color:var(--gold)}
+  .row{display:flex;justify-content:flex-end;gap:8px;margin-top:6px;flex-wrap:wrap}
+  .stop{background:#F6E3DC;border:1px solid #D9A99A;border-radius:16px;padding:18px;color:var(--alert)}
+  .stop h2{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;margin-bottom:6px}
+  .stop p{margin-top:6px;color:var(--text-mid);font-size:17px}
+  .report{background:var(--gold-xp);border:1px solid var(--line);border-radius:18px;padding:20px 18px;margin-top:10px}
+  .report h2{font-family:'Playfair Display',serif;font-weight:500;font-size:25px;line-height:1.3;margin-bottom:6px}
+  .report h3{font-family:'Playfair Display',serif;font-weight:500;font-size:19px;color:var(--gold);margin:20px 0 6px}
+  .report ul,.info ul{padding-left:20px}
+  .report li,.info li{margin:4px 0}
+  .report ol{padding-left:22px}
+  .report ol li{margin:6px 0}
+  .eff{display:flex;align-items:baseline;gap:10px;margin:4px 0 6px}
+  .eff b{font-family:'Playfair Display',serif;font-size:38px;font-weight:500;color:var(--gold)}
+  .next{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+  .card{background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:16px}
+  .card.paid{border-color:var(--gold,#A07840)} .card .price{display:block;font-weight:600;color:var(--gold,#A07840);margin:4px 0 6px} .card .lnk{color:inherit;text-decoration:underline;text-underline-offset:3px}
+  .card b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;margin-bottom:4px}
+  .card p{font-size:16px;color:var(--text-lt);margin-bottom:10px}
+  .card .row{justify-content:flex-start}
+  .soon{display:inline-block;font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--gold);border:1px solid var(--gold-pale);border-radius:999px;padding:3px 10px}
+  .info{margin-top:34px}
+  .info h3,.next h3,.faq h3{font-family:'Playfair Display',serif;font-weight:500;font-size:22px;margin:22px 0 8px}
+  .info p{font-size:17px;color:var(--text-mid);margin-bottom:10px}
+  .info li{font-size:17px;color:var(--text-mid)}
+  .faq details{background:var(--bubble);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px}
+  .faq summary{cursor:pointer;font-size:17px;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:'+';color:var(--text-lt);font-size:20px;line-height:1}
+  .faq details[open] summary::after{content:'−'}
+  .faq details p{font-size:16px;color:var(--text-lt);margin-top:8px}
+  @media (max-width:360px){body,.msg{font-size:17px}.opt{font-size:17px;padding:13px 14px}}
+  /* ── мужская версия (?m): тёмная подача ADAM-L, как check-m ── */
+  html.m{--cream:#151A22;--cream-dk:#1E2530;--cream-md:#2A3240;--gold:#C9A66B;--gold-lt:#D8B77E;--gold-pale:#9C7F52;
+    --text:#EEE8DC;--text-mid:#E3DCCD;--text-lt:#B8AF9F;--line:rgba(201,166,107,.22);--bubble:#1C232E;--me:#C9A66B;--alert:#F2A796}
+  html.m body{background:#12161D}
+  html.m header{background:rgba(18,22,29,.85);border-bottom-color:rgba(201,166,107,.18)}
+  html.m .btn{color:#14181F}
+  html.m .btn.ghost{background:transparent;color:var(--gold)}
+  html.m .msg.me{color:#14181F}
+  html.m .opt{background:#19202A}
+  html.m .opt .box{color:#14181F}
+  html.m .lbtn{background:#1C232E}
+  html.m .lsw .langs{background:#1C232E}
+  html.m .sex button.on{color:#14181F}
+  html.m .report{background:#19202A}
+  html.m .stop{background:#2A1C1A;border-color:#6B3A32}
+  html.m .stop p{color:var(--text-mid)}
+  /* уровень разбора (1–4) и «Назад» — 2026-12-24 */
+  .lvl{margin:12px 0 6px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:var(--cream)}
+  .lvl b{display:block;font-size:18px;margin-bottom:4px}
+  .lvl.lv4{background:#F6E1DC;border-color:#D9A79C}
+  .lvl .row{justify-content:flex-start;margin-top:10px}
+  html.m .lvl{background:#232B37}
+  html.m .lvl.lv4{background:#2A1C1A;border-color:#6B3A32}
+  /* ── дизайн «один вопрос на экране» (2026-12-24, по макету владельца) ── */
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .lsub{font:400 15px 'Playfair Display',serif;color:var(--gold);border-left:1px solid var(--gold-pale);padding-left:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  html[dir=rtl] .lsub{border-left:none;border-right:1px solid var(--gold-pale);padding-left:0;padding-right:10px}
+  header .progress{display:none}
+  .hero{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:72% 40%;border-radius:20px;margin:6px 0 4px;box-shadow:0 10px 30px rgba(90,70,40,.15)}
+  .qtop{display:flex;justify-content:space-between;font-size:15px;color:var(--text-lt);margin:8px 0 6px}
+  .pbar{height:6px;border-radius:99px;background:var(--cream-md);overflow:hidden}
+  .pbar i{display:block;height:100%;border-radius:99px;background:var(--gold);transition:width .35s}
+  .chip{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin:20px 0 12px;padding:7px 16px;border-radius:99px;background:var(--cream-dk);color:var(--gold);font-size:15px;font-weight:600}
+  .qh{font-family:'Playfair Display',serif;font-weight:500;font-size:clamp(25px,6.4vw,34px);line-height:1.22;color:var(--text);animation:in .25s ease}
+  .qhint{margin-top:10px;font-size:16px;color:var(--text-lt)}
+  #chat .stop{margin-top:14px}
+  .opts{gap:10px;margin-top:20px}
+  .opt{background:rgba(255,252,245,.88);border-color:rgba(139,111,71,.28);border-radius:16px;padding:15px 18px;font-weight:500;gap:14px}
+  .opt .rad{flex:0 0 22px;height:22px;border:1.5px solid var(--gold-lt);border-radius:50%;position:relative}
+  .opt.on{background:#F1E2C6;border-color:var(--gold)}
+  .opt.on .rad::after{content:'';position:absolute;inset:4px;border-radius:50%;background:var(--gold)}
+  .opt .box{border-radius:6px}
+  .qnav{position:sticky;bottom:0;display:flex;gap:10px;margin-top:20px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(rgba(242,232,216,0),rgba(242,232,216,.92) 35%)}
+  .qnav .btn.ghost{background:rgba(255,252,245,.7)}
+  .qnav .btn{border-radius:999px;padding:14px 20px}
+  .qnav .btn.ghost{flex:0 0 38%}
+  .qnav .btn:not(.ghost){flex:1}
+  .spec{display:flex;gap:14px;align-items:center;margin-top:12px;padding:12px;border-radius:16px;background:var(--gold-xp);border:1px solid var(--line)}
+  .spec img{flex:0 0 96px;width:96px;height:96px;border-radius:14px;object-fit:cover}
+  .spec b{font-size:17px;margin-bottom:6px}
+  .spec .btn{padding:11px 16px;font-size:16px;border-radius:999px}
+  @media (max-width:380px){.spec{flex-direction:column;align-items:flex-start}.spec img{width:84px;height:84px;flex-basis:84px}}
+  html.m .opt{background:#19202A}
+  html.m .opt.on{background:#2A3240}
+  html.m .qnav{background:linear-gradient(rgba(18,22,29,0),#12161D 30%)}
+  .qnav,html.m .qnav{background:none} /* на фото-фоне полоса под кнопками торчит прямоугольником (12-25); у кнопок свой фон */
+  html.m .spec{background:#232B37}
+  html.m .qnav .btn.ghost{background:#19202A}
+  /* мерцание кнопки «Почати аналіз» на первом экране (как .qz-btn на главной), VIA-L и ADAM-L */
+  #go{position:relative;overflow:hidden}
+  #go::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,236,190,.6),transparent);transform:skewX(-20deg);animation:goGlint 4.5s ease-in-out infinite;pointer-events:none}
+  html.m #go::after{background:linear-gradient(100deg,transparent,rgba(255,250,235,.75),transparent)}
+  @keyframes goGlint{0%,60%{left:-60%}100%{left:130%}}
+  @media (prefers-reduced-motion:reduce){#go::after{display:none}}
+  /* подсказка «Рекомендація» под вариантами (tip ×12) */
+  .tip{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(241,226,198,.65);border:1px solid var(--line)}
+  .tip i{flex:0 0 36px;height:36px;border-radius:50%;background:var(--cream-dk);display:flex;align-items:center;justify-content:center;color:var(--gold)}
+  .tip b{display:block;font-size:16px;margin-bottom:2px}
+  .tip p{font-size:15px;line-height:1.45;color:var(--text-mid)}
+  html.m .tip{background:#1C232E}
+  html.m .tip i{background:#2A3240}
+  /* профиль областей без цифр (как /intim/) */
+  .prof{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+  .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--cream)}
+  .pr span{font-size:16px;color:var(--text-mid)}
+  .pr b{font-size:15px;font-weight:600;white-space:nowrap}
+  .pr.ok b{color:#3F6B3A} .pr.chg b{color:var(--gold)} .pr.att b{color:var(--alert)}
+  html.m .pr{background:#232B37} html.m .pr.ok b{color:#9FC79A}
+  .lvl.lv3{background:#F6E1DC;border-color:#D9A79C}
+  html.m .lvl.lv3{background:#2A1C1A;border-color:#6B3A32}
+  .tip i{font-style:normal;font-weight:700}
+  .intro p.kick{display:inline-flex;padding:7px 16px;border-radius:99px;background:var(--cream-dk);text-transform:none;letter-spacing:0;font-size:15px}
+  /* ── тест обміну речовин (2026-12-26) ── */
+  body{background:linear-gradient(180deg,#EFE6D2 0%,#EAE1C9 60%,#E3D9BF 100%) fixed}
+  html.m body{background:linear-gradient(180deg,#151A22 0%,#12161D 100%) fixed}
+  .pr.na b{color:var(--text-lt);font-weight:500}
+  .lvl.lv3{background:#F6E1DC;border-color:#D9A79C}
+  .pq{font-size:17px;font-weight:600;color:var(--text-mid);margin:18px 0 -8px}
+  .nums{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+  .nums label{flex:1 1 140px;display:flex;flex-direction:column;gap:6px;font-size:16px;color:var(--text-mid)}
+  .nums input{font:500 22px 'DM Sans',sans-serif;padding:12px 14px;border-radius:14px;border:1px solid var(--gold-pale);background:rgba(255,252,245,.9);color:var(--text);width:100%}
+  html.m .nums input{background:#19202A}
+  .err{color:var(--alert);font-size:15px;margin-top:8px}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><a class="logo" id="logo" href="/">VIA-L</a><span class="lsub" id="lsub"></span></div>
+    <div class="lsw" id="lsw"><button class="lbtn" id="lbtn" type="button" aria-haspopup="true"><span id="lflag">🇺🇦</span><span id="lcode">UK</span><span class="arr">▼</span></button><div class="langs"><button data-l="uk">🇺🇦 Українська</button><button data-l="ru">🇷🇺 Русский</button></div></div>
+  </div>
+  <div class="progress"><i id="prog"></i></div>
+</header>
+<main>
+  <section class="intro" id="intro"></section>
+  <div class="chat" id="chat" hidden></div>
+  <div id="ctl"></div>
+  <section class="info" id="info"></section>
+</main>
+<script>
+(function(){
+'use strict';
+var CAL='https://cal.com/marynaviael/%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F';
+var QS=(function(){ try{ return new URLSearchParams(location.search); }catch(e){ return null; } })();
+var SRC=(QS&&QS.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,12);
+var MEN=!!(QS&&QS.has('m'));
+
+// Тексты uk/ru, на «ви» (как /intim/, /sleep/). Значение-массив [жін., чол.] — где текст зависит от версии (tx()).
+var T={
+uk:{
+  docT:'VIA-L — Тест обміну речовин', sub:['Тест обміну речовин','Тест обміну речовин'],
+  kick:['Для жінок 35+','Для чоловіків 40+'],
+  title:['Вага майже та сама, а живіт росте? Тягне на солодке, після їжі хилить у сон?','Живіт росте, сил менше, ремінь доводиться послаблювати?'],
+  lead:'10 коротких питань — ≈ 1 хвилина. Безкоштовно, без пошти й реєстрації.',
+  getH:'Ви дізнаєтеся:',
+  get:[['Що відбувається з обміном речовин і чому — простими словами.','Що у вас уже добре і що варто уваги — по кожній сфері.','Перший крок, з якого почати саме вам.','Які аналізи обговорити з лікарем.'],
+       ['Що відбувається з обміном речовин після 40 і чому — простими словами.','Що у вас уже добре і що варто уваги — по кожній сфері.','Перший крок, з якого почати саме вам.','Які аналізи обговорити з лікарем.']],
+  sexF:'Я жінка', sexM:'Я чоловік', start:'Почати тест', next:'Далі', back:'← Назад', skip:'Пропустити', qOf:'Питання {n} з {m}',
+  core:['Тест зібраний за міжнародними рекомендаціями і даними великих досліджень жінок у перехідний період. Результат рахують правила, без ШІ.','Тест зібраний за міжнародними рекомендаціями і даними великих досліджень чоловіків після 40. Результат рахують правила, без ШІ.'],
+  fine:'Це не діагноз і не заміна лікаря. Талію й зріст можна не вказувати. Відповіді лишаються на вашому телефоні.',
+  almost:'Останнє питання — і результат готовий.',
+  sec:['Важливо','Їжа і ви','Про вас','Талія','Вага','Що про вас','Рух','Їжа','Що буває','Сон і настрій'],
+  tipH:'Підказка',
+  q:{
+    flags:['Спершу одна перевірка. Чи є зараз щось із цього? Можна кілька.',[
+      {breath:'Задишка в спокої, не можу лежати рівно або прокидаюся від нестачі повітря',chest:'Біль або тиснення в грудях',dka:'Сильна спрага разом із блюванням, болем у животі або сплутаністю',
+       leg:'Раптово набрякла одна нога — болить, червона або гаряча',fluid:'Вага +2 кг за тиждень разом із набряками або задишкою',thirst:'Нова сильна спрага й часте сечовипускання',
+       wtloss:'Схудла без причини — помітно, за останні пів року–рік',belly:'Здуття, швидке насичення або біль унизу живота більшість днів — і це нове цього року',pmb:'Кров’янисті виділення після року без місячних',none:'Нічого з цього'},
+      {breath:'Задишка в спокої, не можу лежати рівно або прокидаюся від нестачі повітря',chest:'Біль або тиснення в грудях — у спокої або при навантаженні',dka:'Сильна спрага разом із блюванням, болем у животі або сплутаністю',
+       leg:'Раптово набрякла одна нога — болить, червона або гаряча',fluid:'Вага +2 кг за тиждень разом із набряками або задишкою',thirst:'Нова сильна спрага й часте сечовипускання',
+       wtloss:'Схуд без причини — помітно, за останні пів року–рік',drive:'Засинаю за кермом або був близький до аварії через сонливість',none:'Нічого з цього'}]],
+    eat:[['Деякі жінки помічають таке. Що з цього про вас? Можна кілька.','Деякі чоловіки помічають таке. Що з цього про вас? Можна кілька.'],
+      {binge:'Буває, що я їм багато й не можу зупинитися — раз на тиждень і частіше',purge:'Викликаю блювання або приймаю проносні чи сечогінні, щоб контролювати вагу',restrict:'Голодую або пропускаю їжу, щоб схуднути; маю суворі правила щодо їжі',burn:'Тренуюся, щоб «відпрацювати» з’їдене, і дуже переживаю, якщо не вийшло',worth:'Вага й фігура сильно впливають на те, як я себе оцінюю',none:'Нічого з цього'}],
+    age:['Ваш вік?',{a35:'35–39',a40:'40–44',a45:'45–49',a50:'50–54',a55:'55–59',a60:'60+'}],
+    waist:['Хочете точніший результат — виміряйте талію',{}],
+    trend:['Як змінилися вага й живіт після 40? Якщо вам менше — за останні 5 років.',[
+      {same:'Майже не змінилися',belly:'Вага та сама, а живіт росте',p35:'Вага +3–5 кг',p5:'Вага більше ніж +5 кг',unk:'Не знаю'},
+      {same:'Майже не змінилися',belly:'Вага та сама, а живіт росте або ремінь — на 2 дірки й більше',p35:'Вага +3–5 кг',p5:'Вага більше ніж +5 кг',unk:'Не знаю'}]],
+    bg:['Що з цього про вас? Можна кілька.',[
+      {gdm:'Був цукровий діабет під час вагітності',pcos:'Синдром полікістозних яєчників (СПКЯ)',sugar:'Казали, що цукор підвищений',fam:'Діабет 2 типу в мами, тата, брата чи сестри',bp:'Підвищений тиск або ліки від тиску',lip:'Казали, що холестерин або тригліцериди підвищені',early:'Місячні припинилися до 45 або видаляли яєчники',meds:'Постійно приймаю ліки для настрою чи сну, від болю в нервах, від діабету, стероїди або гормональний укол',none:'Нічого з цього'},
+      {sugar:'Казали, що цукор підвищений',fam:'Діабет 2 типу в мами, тата, брата чи сестри',bp:'Підвищений тиск або ліки від тиску',lip:'Казали, що холестерин або тригліцериди підвищені',ed:'Проблеми з ерекцією за останні пів року',meds:'Постійно приймаю ліки для настрою чи сну, від болю в нервах, від діабету або стероїди',none:'Нічого з цього'}]],
+    move:['Скільки ви рухаєтеся?',{}],
+    str:['Силове тренування (з вагою, гумками чи власною вагою) — разів на тиждень:',{s0:'0',s1:'1',s2:'2 і більше'}],
+    walk:['Пішки за день:',{lt30:'Менше 30 хв — більшість дня сиджу',m30:'30–60 хв',gt60:'Понад годину'}],
+    prot:['У скількох прийомах їжі за день є білок — яйця, сир, кисломолочне, м’ясо, риба, бобові, тофу?',{none:'Майже ніде',one:'В одному — зазвичай увечері',two:'У двох',all:'У кожному, разом зі сніданком'}],
+    often:['Що з цього буває часто? Можна кілька.',[
+      {crave:'Тягне на солодке',sleepy:'Після їжі хилить у сон',eve:'Перекуси ввечері, після вечері',drinks:'Солодкі напої або соки щодня',alc:'Алкоголь 3 рази на тиждень і частіше',swell:'Набряки, що тримаються тижнями або з’явилися після нових ліків',none:'Нічого з цього'},
+      {crave:'Тягне на солодке',sleepy:'Після їжі хилить у сон',eve:'Перекуси ввечері, після вечері',drinks:'Солодкі напої або соки щодня',alc:'Алкоголь 3 рази на тиждень і частіше',alc5:'Буває 5 порцій алкоголю й більше за раз (порція — 0,5 пива, 150 мл вина або 40 мл міцного)',swell:'Набряки, що тримаються тижнями або з’явилися після нових ліків',none:'Нічого з цього'}]],
+    sleep:['Як зі сном і настроєм? Можна кілька.',[
+      {short:'Сплю менше 7 годин',sweat:'Прокидаюся від жару чи поту',snore:'Хроплю або близькі помічають паузи в диханні',stress:'Зараз багато стресу',low:'Понад 2 тижні майже нічого не тішить',ok:'Сплю нормально, настрій рівний'},
+      {short:'Сплю менше 7 годин',snore:'Хроплю або партнерка помічає паузи в диханні',sleepy:'Удень сильно хилить у сон',stress:'Зараз багато стресу',low:'Понад 2 тижні майже нічого не тішить',lowt:'Менше бажання й ранкових ерекцій, втома, слабшає сила',ok:'Сплю нормально, настрій рівний'}]]
+  },
+  wHow:'Сантиметр — на рівні верхнього краю тазової кістки збоку, не по пупку. Стоячи, ноги разом. Стрічка рівно по колу, щільно, але не врізається. Мірку знімайте наприкінці звичайного видиху, живіт не втягуйте. Двічі — і візьміть середнє.',
+  wL:'Талія, см', hL:'Зріст, см', wBad:'Перевірте цифри: талія 50–200 см, зріст 130–220 см.',
+  tip:{flags:'Деякі ознаки потребують лікаря, а не порад. Ці питання — для вашої безпеки.',eat:'Від цього залежить, які поради будуть корисні саме вам. Відповіді лишаються на телефоні.',
+       trend:'Жир на животі може рости й тоді, коли вага стоїть на місці.',prot:'Білок береже м’язи — а м’язи після 40 зменшуються найшвидше.',
+       often:'Це не рахується як «ризик» — лише показує, що може заважати.'},
+  stopT:'Будь ласка, зверніться по допомогу зараз',
+  stopP:{breath:'Задишка в спокої або коли не можете лежати рівно — телефонуйте 112 / 103 зараз.',chest:'Біль або тиснення в грудях — зупиніться й телефонуйте 112 / 103 зараз.',dka:'Сильна спрага разом із блюванням, болем у животі чи сплутаністю — невідкладний стан: 112 / 103 зараз.'},
+  stopG:'Якщо є безпосередня небезпека — зателефонуйте до екстреної служби своєї країни (112) або зверніться до найближчої лікарні.',
+  stopN:'Телефон допомоги: {n}.',
+  again:'Пройти ще раз', mine:'Мій результат від ',
+  ready:'Готово. Ось ваш результат:',
+  hProf:'Ваш профіль', prof:{ok:'добре',chg:'варто уваги',att:'обговорити з лікарем',na:'не виміряно'},
+  dom:{waist:'Талія й живіт',risk:'Цукор і серце',mus:'М’язи й рух',food:'Білок у їжі',sleep:'Сон і настрій'},
+  lvH:'Ваш рівень',
+  lvT:['Опори в порядку','Є слабкі місця','Варто обговорити з лікарем'],
+  lvP:['Основне у вас у порядку. Щоб так і лишалося — один крок нижче і застосунок VIA-L, щоб не загубити його.',
+       'Є кілька слабких місць — і на них добре можна вплинути. Почніть із кроку нижче; зі спеціалістом VIA-L іти легше — знайомство безкоштовне.',
+       'Є причини обговорити це з лікарем (нижче — що саме і як швидко). Це не діагноз. Поруч зі спеціалістом VIA-L простіше підготуватися до візиту й рухатися далі.'],
+  lvWhy:'Чому так: ', lvB:'Записатися на безкоштовне знайомство', spec:'Допомога спеціаліста VIA-L',
+  when:{today:'Сьогодні',days:'Протягом кількох днів',w2:'Протягом 2 тижнів',wk:'Найближчими тижнями'},
+  fl:{leg:'Раптово набрякла одна нога — сьогодні до лікаря або в приймальне відділення: це треба перевірити на тромб.',fluid:'Вага +2 кг за тиждень разом із набряками чи задишкою — зверніться до лікаря сьогодні: це може бути вода, а не жир.',
+      thirst:'Нова сильна спрага й часте сечовипускання — здайте глюкозу або глікований гемоглобін (HbA1c) протягом кількох днів.',wtloss:['Помітне схуднення без причини — покажіться лікарю протягом 2 тижнів. Поки що — жодних порад щодо схуднення.','Помітне схуднення без причини — покажіться лікарю протягом 2 тижнів. Поки що — жодних порад щодо схуднення.'],
+      belly:'Нові здуття, швидке насичення чи біль унизу живота більшість днів — покажіться лікарю протягом 2 тижнів. Найчастіше причина нестрашна, але перевірити треба.',pmb:'Кров’янисті виділення після року без місячних — покажіться гінекологу протягом 2 тижнів.',
+      drive:'Засинаєте за кермом — не сідайте за кермо сонним і покажіться лікарю протягом 1–2 тижнів: часто причина в апное сну.'},
+  rule:{sugarM:'Вам казали, що цукор підвищений, — глікований гемоглобін (HbA1c) варто зробити незалежно від інших відповідей.',
+    gdm:'Через діабет під час вагітності, СПКЯ або підвищений цукор глікований гемоглобін (HbA1c) варто зробити незалежно від інших відповідей.',
+    waist:['Талія від 0,6 вашого зросту — привід перевірити тиск, цукор і холестерин.','Талія від 102 см або від 0,6 вашого зросту — привід перевірити тиск, цукор і холестерин.'],
+    combo:'Кілька чинників ризику разом із талією — привід перевірити цукор, тиск і холестерин.',
+    ed:'Проблеми з ерекцією бувають ранньою ознакою, що судинам потрібна увага, — інколи за роки до проблем із серцем. Варто перевірити тиск, цукор і холестерин.',
+    lowt:'Менше бажання й ранкових ерекцій, втома — привід обговорити ранковий аналіз на тестостерон (до 10:00) разом із глюкозою.',
+    apnea:'Хропіння й паузи в диханні або сильна денна сонливість — привід перевірити апное сну: воно пов’язане і з вагою, і з серцем.',
+    mood:'Понад 2 тижні майже нічого не тішить — поговоріть із лікарем або психотерапевтом. Це добре лікується.',
+    swell:'Набряки, що тримаються тижнями або з’явилися після нових ліків, варто показати лікарю. Не приймайте сечогінні самі й не обмежуйте воду.'},
+  docH:'Що обговорити з лікарем', docL:'Тиск; глікований гемоглобін (HbA1c) або глюкозу натщесерце; холестерин (ліпідограму); печінкові проби (АЛТ, АСТ); функцію нирок. Якщо є втома, мерзлякуватість, закрепи — ще ТТГ.',
+  eatN:{purge:'Блювання, проносні чи сечогінні заради ваги шкодять серцю й ниркам. Покажіться лікарю найближчими днями і поговоріть із психотерапевтом або фахівцем із харчової поведінки. Поки що — жодних дієт: регулярна їжа, білок, рух.',
+    restrict:'Голод, суворі правила чи «відпрацювання» їжі часто обертаються зривами й втратою м’язів. Варто поговорити з фахівцем із харчової поведінки. Супровід VIA-L — без жорстких дієт: регулярна їжа, білок, сила.',
+    binge:'Переїдання з втратою контролю — часте явище, і воно добре лікується. Варто поговорити з психотерапевтом. Дієти й голодування тут шкодять — допомагають регулярна їжа, білок, рух і сон.',
+    worth:'Вага не визначає вашу цінність. Тут ідеться про здоров’я — силу, сон, аналізи, а не про число на вагах.'},
+  swan:['Вага може не змінюватися, а живіт росте. У перехідний період жир прибавляє вдвічі швидше, а м’язи потроху зменшуються. Це відповідь тіла на гормони, а не слабка воля — і на це можна вплинути.',
+        'Після 40 живіт росте навіть тоді, коли вага майже та сама: менше м’язів і руху, гірший сон, алкоголь. Жир на животі й низький тестостерон часто йдуть разом і підсилюють одне одного — і це можна змінити.'],
+  near:'Ваш результат близько до межі — переміряйте талію ще раз за тиждень.',
+  noMeas:'Талію ви не вимірювали — з нею результат точніший: сантиметр і хвилина часу.',
+  hGood:'Що вже добре', hStep:'Ваш перший крок', hMore:'Ще', hHinder:'Що може заважати',
+  expect:'Чого чекати: за 8–12 тижнів силових і достатнього білка сила помітно росте, а талія зменшується на 1–2 см — навіть коли ваги майже не рухаються.',
+  specLine:'Застосунок — добрий перший крок. Сильніше й довше працює супровід із регулярними зустрічами.',
+  s:{str:'Силове двічі на тиждень: 30–40 хвилин — присідання, тяги, жими, без болю. Це найсильніше, що береже м’язи.',
+     str1:'Додайте друге силове тренування на тиждень — двічі на тиждень м’язи ростуть помітно краще.',
+     prot:'Білок у кожен прийом їжі, починаючи зі сніданку: яйця, сир, грецький йогурт, риба, бобові.',
+     sleep:['Підйом в один час щодня і 10–15 хвилин денного світла в першу годину. Недосип додає апетиту й вечірніх перекусів. Безкоштовний аналіз сну — via-l.com/sleep/','Підйом в один час щодня і 10–15 хвилин денного світла в першу годину. Недосип додає апетиту й вечірніх перекусів. Безкоштовний аналіз сну — via-l.com/sleep/?m'],
+     crave:'Тяга до солодкого: білок на сніданок, солодке — одразу після їжі, а не окремим перекусом; тягне — перечекайте 10 хвилин.',
+     eve:'Кава до 14:00, вечір без алкоголю, вечеря за 3 години до сну.',
+     walk:'10–15 хвилин ходьби після їжі — і більше кроків протягом дня.',
+     veg:'Овочі й білок — перед вуглеводами, 10–15 хвилин ходьби після їжі.'},
+  hn:{crave:'Тяга до солодкого найчастіше від недосипу, довгих перерв у їжі й стресу, а не від «слабкої волі».',sleepy:'Сонливість після їжі буває від великої порції, недосипу чи стресу. Сама по собі вона не означає проблем із цукром.',
+      eve:'Вечірні перекуси часто йдуть від недосипу й малого білка вдень.',drinks:'Солодкі напої й соки — найпростіше, що можна прибрати без втрат.',alc:'Алкоголь додає калорій, погіршує сон і підсилює апетит.',alc5:'5 порцій за раз — найбільше шкодить печінці й сну; сильніше за все впливає на живіт.'},
+  medTx:['Деякі ліки можуть ускладнювати контроль ваги й апетиту. Це не означає, що вони вам не підходять. Не відміняйте й не змінюйте їх самі: якщо вага змінилася після початку ліків (особливо понад 2 кг за місяць), скажіть про це лікарю.','Деякі ліки можуть ускладнювати контроль ваги й апетиту. Це не означає, що вони вам не підходять. Не відміняйте й не змінюйте їх самі: якщо вага змінилася після початку ліків (особливо понад 2 кг за місяць), скажіть про це лікарю.'],
+  suppTx:['Жодна добавка не дає помітного схуднення. Екстракт зеленого чаю й гарцинія траплялися з тяжким ураженням печінки.','Жодна добавка не дає помітного схуднення. Екстракт зеленого чаю й гарцинія траплялися з тяжким ураженням печінки. «Бустери тестостерону» не мають жодного опублікованого випробування.'],
+  disc:['Це не діагноз і не заміна візиту до лікаря. Результат зібрала система VIA-L за правилами, без ШІ.','Це не діагноз і не заміна візиту до лікаря. Результат зібрала система ADAM-L за правилами, без ШІ.'],
+  again3:'Пройдіть тест ще раз через 3 місяці — побачите, що змінилося.',
+  dl:'Картка для лікаря', file:'VIA-L-obmin-rechovyn',
+  hTold:'Що ви розповіли',
+  nextH:'Що далі',
+  marT:'Знайомство зі спеціалістом VIA-L — безкоштовно',
+  marP:'Мультидисциплінарний спеціаліст для жінок 35+ і чоловіків 40+. 15 хвилин онлайн: розберете результат і перший крок. Результат сам підставиться в нотатку до запису.',
+  progT:'Супровід спеціаліста VIA-L · 8 або 12 тижнів', progPr:'від €195',
+  progP:'Особистий план харчування й руху і щотижневі сесії: білок, силові, сон, тяга до солодкого. Без жорстких дієт. На 12-му тижні — повтор тесту, щоб побачити зміни. Спеціаліст не лікар: медичне — разом із вашим лікарем.',
+  progB:'Як влаштований супровід', oneL:'Або одна онлайн-зустріч і план на 3 місяці — €75 →',
+  revT:'Письмовий розбір — €25', revP:'Без зустрічі: спеціаліст письмово підкаже, до якого лікаря йти, що спитати і які аналізи здати. Відповідь протягом 48 годин.', revB:'Оплатити · €25',
+  appT:['Застосунок VIA-L','Застосунок ADAM-L'], appP:['Щодня за хвилину — розбір стану, меню й тренування на день; кроки тижня «Білок», «Силове», «Тяга до солодкого». Перші 3 дні — безкоштовно.','Щодня за хвилину — розбір стану, меню й тренування на день; кроки тижня «Білок», «Силове», «Вечір без алкоголю».'],
+  clubT:'Клуб VIA-L у Telegram', clubP:'Безкоштовно: розбори досліджень, питання фахівцям.', clubB:'Приєднатися',
+  aH:'Про тест',
+  aP:[['У великому дослідженні SWAN (жінки в перехідний період, денситометрія) з початком переходу жир почав прибавлятися вдвічі швидше, а м’язи — зменшуватися. Вага при цьому росла так само, як і раніше. Тому тест питає про талію й силу, а не лише про кілограми.','Обмін речовин у спокої з менопаузою не «ламається»: з поправкою на м’язи він майже не змінюється до 60 років. Менше стає м’язів, руху й спалювання жиру — і саме на це можна вплинути.'],
+       ['Після 40 жир на животі росте навіть без великих змін ваги, а талія показує ризик для тиску, цукру й серця краще, ніж вага. Тому тест питає про талію, а не лише про кілограми.','Обмін речовин у спокої з віком майже не «падає» до 60 років. Менше стає м’язів і руху — і саме на це можна вплинути.']],
+  faqH:'Часті питання',
+  faq:[['Це діагноз?','Ні. Тест показує, що варто уваги і чи потрібен лікар. Діагноз ставить лікар.'],
+       ['Хто бачить мої відповіді?','Тільки ви: вони лишаються на вашому телефоні.'],
+       ['Чому талія, а не вага?','Талія краще за вагу показує жир навколо органів — він пов’язаний із тиском, цукром і холестерином. Вага може стояти, а талія — рости.'],
+       ['Чи допоможуть добавки «для обміну»?','Жодна не дає помітного результату, а деякі (екстракт зеленого чаю, гарцинія) траплялися з ураженням печінки. Працюють силові, білок, сон і рух.'],
+       [['Гормональна терапія впливає на вагу?','Тестостерон допоможе схуднути?'],['Вагу вона не додає, але й не є способом схуднути. Рішення — з лікарем, за симптомами.','Низький тестостерон часто — наслідок жиру на животі. Тестостерон без показань і «бустери» не призначають для схуднення; рішення — з лікарем за аналізами.']]]
+},
+ru:{
+  docT:'VIA-L — Тест обмена веществ', sub:['Тест обмена веществ','Тест обмена веществ'],
+  kick:['Для женщин 35+','Для мужчин 40+'],
+  title:['Вес почти тот же, а живот растёт? Тянет на сладкое, после еды клонит в сон?','Живот растёт, сил меньше, ремень приходится ослаблять?'],
+  lead:'10 коротких вопросов — ≈ 1 минута. Бесплатно, без почты и регистрации.',
+  getH:'Вы узнаете:',
+  get:[['Что происходит с обменом веществ и почему — простыми словами.','Что у вас уже хорошо и что стоит внимания — по каждой сфере.','Первый шаг, с которого начать именно вам.','Какие анализы обсудить с врачом.'],
+       ['Что происходит с обменом веществ после 40 и почему — простыми словами.','Что у вас уже хорошо и что стоит внимания — по каждой сфере.','Первый шаг, с которого начать именно вам.','Какие анализы обсудить с врачом.']],
+  sexF:'Я женщина', sexM:'Я мужчина', start:'Начать тест', next:'Дальше', back:'← Назад', skip:'Пропустить', qOf:'Вопрос {n} из {m}',
+  core:['Тест собран по международным рекомендациям и данным больших исследований женщин в переходный период. Результат считают правила, без ИИ.','Тест собран по международным рекомендациям и данным больших исследований мужчин после 40. Результат считают правила, без ИИ.'],
+  fine:'Это не диагноз и не замена врача. Талию и рост можно не указывать. Ответы остаются на вашем телефоне.',
+  almost:'Последний вопрос — и результат готов.',
+  sec:['Важно','Еда и вы','О вас','Талия','Вес','Что о вас','Движение','Еда','Что бывает','Сон и настроение'],
+  tipH:'Подсказка',
+  q:{
+    flags:['Сначала одна проверка. Есть ли сейчас что-то из этого? Можно несколько.',[
+      {breath:'Одышка в покое, не могу лежать ровно или просыпаюсь от нехватки воздуха',chest:'Боль или давление в груди',dka:'Сильная жажда вместе с рвотой, болью в животе или спутанностью',
+       leg:'Внезапно отекла одна нога — болит, красная или горячая',fluid:'Вес +2 кг за неделю вместе с отёками или одышкой',thirst:'Новая сильная жажда и частое мочеиспускание',
+       wtloss:'Похудела без причины — заметно, за последние полгода–год',belly:'Вздутие, быстрое насыщение или боль внизу живота большинство дней — и это новое в этом году',pmb:'Кровянистые выделения после года без месячных',none:'Ничего из этого'},
+      {breath:'Одышка в покое, не могу лежать ровно или просыпаюсь от нехватки воздуха',chest:'Боль или давление в груди — в покое или при нагрузке',dka:'Сильная жажда вместе с рвотой, болью в животе или спутанностью',
+       leg:'Внезапно отекла одна нога — болит, красная или горячая',fluid:'Вес +2 кг за неделю вместе с отёками или одышкой',thirst:'Новая сильная жажда и частое мочеиспускание',
+       wtloss:'Похудел без причины — заметно, за последние полгода–год',drive:'Засыпаю за рулём или был близок к аварии из-за сонливости',none:'Ничего из этого'}]],
+    eat:[['Некоторые женщины замечают такое. Что из этого про вас? Можно несколько.','Некоторые мужчины замечают такое. Что из этого про вас? Можно несколько.'],
+      {binge:'Бывает, что я ем много и не могу остановиться — раз в неделю и чаще',purge:'Вызываю рвоту или принимаю слабительные или мочегонные, чтобы контролировать вес',restrict:'Голодаю или пропускаю еду, чтобы похудеть; есть строгие правила о еде',burn:'Тренируюсь, чтобы «отработать» съеденное, и сильно переживаю, если не вышло',worth:'Вес и фигура сильно влияют на то, как я себя оцениваю',none:'Ничего из этого'}],
+    age:['Ваш возраст?',{a35:'35–39',a40:'40–44',a45:'45–49',a50:'50–54',a55:'55–59',a60:'60+'}],
+    waist:['Хотите точнее — измерьте талию',{}],
+    trend:['Как изменились вес и живот после 40? Если вам меньше — за последние 5 лет.',[
+      {same:'Почти не изменились',belly:'Вес тот же, а живот растёт',p35:'Вес +3–5 кг',p5:'Вес больше чем +5 кг',unk:'Не знаю'},
+      {same:'Почти не изменились',belly:'Вес тот же, а живот растёт или ремень — на 2 дырки и больше',p35:'Вес +3–5 кг',p5:'Вес больше чем +5 кг',unk:'Не знаю'}]],
+    bg:['Что из этого про вас? Можно несколько.',[
+      {gdm:'Был сахарный диабет во время беременности',pcos:'Синдром поликистозных яичников (СПКЯ)',sugar:'Говорили, что сахар повышен',fam:'Диабет 2 типа у мамы, папы, брата или сестры',bp:'Повышенное давление или лекарства от давления',lip:'Говорили, что холестерин или триглицериды повышены',early:'Месячные прекратились до 45 или удаляли яичники',meds:'Постоянно принимаю лекарства для настроения или сна, от боли в нервах, от диабета, стероиды или гормональный укол',none:'Ничего из этого'},
+      {sugar:'Говорили, что сахар повышен',fam:'Диабет 2 типа у мамы, папы, брата или сестры',bp:'Повышенное давление или лекарства от давления',lip:'Говорили, что холестерин или триглицериды повышены',ed:'Проблемы с эрекцией за последние полгода',meds:'Постоянно принимаю лекарства для настроения или сна, от боли в нервах, от диабета или стероиды',none:'Ничего из этого'}]],
+    move:['Сколько вы двигаетесь?',{}],
+    str:['Силовая (с весом, резинками или своим весом) — раз в неделю:',{s0:'0',s1:'1',s2:'2 и больше'}],
+    walk:['Пешком за день:',{lt30:'Меньше 30 мин — большую часть дня сижу',m30:'30–60 мин',gt60:'Больше часа'}],
+    prot:['В скольких приёмах пищи за день есть белок — яйца, творог, сыр, кисломолочное, мясо, рыба, бобовые, тофу?',{none:'Почти нигде',one:'В одном — обычно вечером',two:'В двух',all:'В каждом, включая завтрак'}],
+    often:['Что из этого бывает часто? Можно несколько.',[
+      {crave:'Тянет на сладкое',sleepy:'После еды клонит в сон',eve:'Перекусы вечером, после ужина',drinks:'Сладкие напитки или соки каждый день',alc:'Алкоголь 3 раза в неделю и чаще',swell:'Отёки, которые держатся неделями или появились после новых лекарств',none:'Ничего из этого'},
+      {crave:'Тянет на сладкое',sleepy:'После еды клонит в сон',eve:'Перекусы вечером, после ужина',drinks:'Сладкие напитки или соки каждый день',alc:'Алкоголь 3 раза в неделю и чаще',alc5:'Бывает 5 порций алкоголя и больше за раз (порция — 0,5 пива, 150 мл вина или 40 мл крепкого)',swell:'Отёки, которые держатся неделями или появились после новых лекарств',none:'Ничего из этого'}]],
+    sleep:['Как со сном и настроением? Можно несколько.',[
+      {short:'Сплю меньше 7 часов',sweat:'Просыпаюсь от жара или пота',snore:'Храплю или близкие замечают паузы в дыхании',stress:'Сейчас много стресса',low:'Больше 2 недель почти ничего не радует',ok:'Сплю нормально, настроение ровное'},
+      {short:'Сплю меньше 7 часов',snore:'Храплю или партнёрша замечает паузы в дыхании',sleepy:'Днём сильно клонит в сон',stress:'Сейчас много стресса',low:'Больше 2 недель почти ничего не радует',lowt:'Меньше желания и утренних эрекций, усталость, слабеет сила',ok:'Сплю нормально, настроение ровное'}]]
+  },
+  wHow:'Сантиметр — на уровне верхнего края тазовой кости сбоку, не по пупку. Стоя, ноги вместе. Лента ровно по кругу, плотно, но не врезается. Мерку снимайте в конце обычного выдоха, живот не втягивайте. Два раза — и возьмите среднее.',
+  wL:'Талия, см', hL:'Рост, см', wBad:'Проверьте цифры: талия 50–200 см, рост 130–220 см.',
+  tip:{flags:'Некоторые признаки требуют врача, а не советов. Эти вопросы — для вашей безопасности.',eat:'От этого зависит, какие советы будут полезны именно вам. Ответы остаются на телефоне.',
+       trend:'Жир на животе может расти и тогда, когда вес стоит на месте.',prot:'Белок бережёт мышцы — а мышцы после 40 уменьшаются быстрее всего.',
+       often:'Это не считается «риском» — только показывает, что может мешать.'},
+  stopT:'Пожалуйста, обратитесь за помощью сейчас',
+  stopP:{breath:'Одышка в покое или когда не можете лежать ровно — звоните 112 / 103 сейчас.',chest:'Боль или давление в груди — остановитесь и звоните 112 / 103 сейчас.',dka:'Сильная жажда вместе с рвотой, болью в животе или спутанностью — неотложное состояние: 112 / 103 сейчас.'},
+  stopG:'Если есть непосредственная опасность — позвоните в экстренную службу своей страны (112) или обратитесь в ближайшую больницу.',
+  stopN:'Телефон помощи: {n}.',
+  again:'Пройти ещё раз', mine:'Мой результат от ',
+  ready:'Готово. Вот ваш результат:',
+  hProf:'Ваш профиль', prof:{ok:'хорошо',chg:'стоит внимания',att:'обсудить с врачом',na:'не измерено'},
+  dom:{waist:'Талия и живот',risk:'Сахар и сердце',mus:'Мышцы и движение',food:'Белок в еде',sleep:'Сон и настроение'},
+  lvH:'Ваш уровень',
+  lvT:['Опоры в порядке','Есть слабые места','Стоит обсудить с врачом'],
+  lvP:['Основное у вас в порядке. Чтобы так и оставалось — один шаг ниже и приложение VIA-L, чтобы не потерять его.',
+       'Есть несколько слабых мест — и на них хорошо можно повлиять. Начните с шага ниже; со специалистом VIA-L идти легче — знакомство бесплатное.',
+       'Есть причины обсудить это с врачом (ниже — что именно и как скоро). Это не диагноз. Рядом со специалистом VIA-L проще подготовиться к визиту и двигаться дальше.'],
+  lvWhy:'Почему так: ', lvB:'Записаться на бесплатное знакомство', spec:'Помощь специалиста VIA-L',
+  when:{today:'Сегодня',days:'В течение нескольких дней',w2:'В течение 2 недель',wk:'В ближайшие недели'},
+  fl:{leg:'Внезапно отекла одна нога — сегодня к врачу или в приёмное отделение: это нужно проверить на тромб.',fluid:'Вес +2 кг за неделю вместе с отёками или одышкой — обратитесь к врачу сегодня: это может быть вода, а не жир.',
+      thirst:'Новая сильная жажда и частое мочеиспускание — сдайте глюкозу или гликированный гемоглобин (HbA1c) в течение нескольких дней.',wtloss:['Заметное похудение без причины — покажитесь врачу в течение 2 недель. Пока — никаких советов по похудению.','Заметное похудение без причины — покажитесь врачу в течение 2 недель. Пока — никаких советов по похудению.'],
+      belly:'Новые вздутие, быстрое насыщение или боль внизу живота большинство дней — покажитесь врачу в течение 2 недель. Чаще всего причина нестрашная, но проверить нужно.',pmb:'Кровянистые выделения после года без месячных — покажитесь гинекологу в течение 2 недель.',
+      drive:'Засыпаете за рулём — не садитесь за руль сонным и покажитесь врачу в течение 1–2 недель: часто причина в апноэ сна.'},
+  rule:{sugarM:'Вам говорили, что сахар повышен, — гликированный гемоглобин (HbA1c) стоит сделать независимо от других ответов.',
+    gdm:'Из-за диабета во время беременности, СПКЯ или повышенного сахара гликированный гемоглобин (HbA1c) стоит сделать независимо от других ответов.',
+    waist:['Талия от 0,6 вашего роста — повод проверить давление, сахар и холестерин.','Талия от 102 см или от 0,6 вашего роста — повод проверить давление, сахар и холестерин.'],
+    combo:'Несколько факторов риска вместе с талией — повод проверить сахар, давление и холестерин.',
+    ed:'Проблемы с эрекцией бывают ранним признаком, что сосудам нужно внимание, — иногда за годы до проблем с сердцем. Стоит проверить давление, сахар и холестерин.',
+    lowt:'Меньше желания и утренних эрекций, усталость — повод обсудить утренний анализ на тестостерон (до 10:00) вместе с глюкозой.',
+    apnea:'Храп и паузы в дыхании или сильная дневная сонливость — повод проверить апноэ сна: оно связано и с весом, и с сердцем.',
+    mood:'Больше 2 недель почти ничего не радует — поговорите с врачом или психотерапевтом. Это хорошо лечится.',
+    swell:'Отёки, которые держатся неделями или появились после новых лекарств, стоит показать врачу. Не принимайте мочегонные сами и не ограничивайте воду.'},
+  docH:'Что обсудить с врачом', docL:'Давление; гликированный гемоглобин (HbA1c) или глюкозу натощак; холестерин (липидограмму); печёночные пробы (АЛТ, АСТ); функцию почек. Если есть усталость, зябкость, запоры — ещё ТТГ.',
+  eatN:{purge:'Рвота, слабительные или мочегонные ради веса вредят сердцу и почкам. Покажитесь врачу в ближайшие дни и поговорите с психотерапевтом или специалистом по пищевому поведению. Пока — никаких диет: регулярная еда, белок, движение.',
+    restrict:'Голод, строгие правила или «отработка» еды часто оборачиваются срывами и потерей мышц. Стоит поговорить со специалистом по пищевому поведению. Сопровождение VIA-L — без жёстких диет: регулярная еда, белок, сила.',
+    binge:'Переедание с потерей контроля — частое явление, и оно хорошо лечится. Стоит поговорить с психотерапевтом. Диеты и голодание здесь вредят — помогают регулярная еда, белок, движение и сон.',
+    worth:'Вес не определяет вашу ценность. Здесь речь о здоровье — силе, сне, анализах, а не о числе на весах.'},
+  swan:['Вес может не меняться, а живот растёт. В переходный период жир прибавляется вдвое быстрее, а мышцы понемногу уменьшаются. Это ответ тела на гормоны, а не слабая воля — и на это можно повлиять.',
+        'После 40 живот растёт даже тогда, когда вес почти тот же: меньше мышц и движения, хуже сон, алкоголь. Жир на животе и низкий тестостерон часто идут вместе и усиливают друг друга — и это можно изменить.'],
+  near:'Ваш результат близко к границе — перемерьте талию ещё раз через неделю.',
+  noMeas:'Талию вы не измеряли — с ней результат точнее: сантиметр и минута времени.',
+  hGood:'Что уже хорошо', hStep:'Ваш первый шаг', hMore:'Ещё', hHinder:'Что может мешать',
+  expect:'Чего ждать: за 8–12 недель силовых и достаточного белка сила заметно растёт, а талия уменьшается на 1–2 см — даже когда весы почти не двигаются.',
+  specLine:'Приложение — хороший первый шаг. Сильнее и дольше работает сопровождение с регулярными встречами.',
+  s:{str:'Силовая два раза в неделю: 30–40 минут — приседания, тяги, жимы, без боли. Это самое сильное, что бережёт мышцы.',
+     str1:'Добавьте вторую силовую в неделю — два раза в неделю мышцы растут заметно лучше.',
+     prot:'Белок в каждый приём пищи, начиная с завтрака: яйца, творог, греческий йогурт, рыба, бобовые.',
+     sleep:['Подъём в одно время каждый день и 10–15 минут дневного света в первый час. Недосып добавляет аппетита и вечерних перекусов. Бесплатный анализ сна — via-l.com/sleep/','Подъём в одно время каждый день и 10–15 минут дневного света в первый час. Недосып добавляет аппетита и вечерних перекусов. Бесплатный анализ сна — via-l.com/sleep/?m'],
+     crave:'Тяга к сладкому: белок в завтрак, сладкое — сразу после еды, а не отдельным перекусом; тянет — переждите 10 минут.',
+     eve:'Кофе до 14:00, вечер без алкоголя, ужин за 3 часа до сна.',
+     walk:'10–15 минут ходьбы после еды — и больше шагов в течение дня.',
+     veg:'Овощи и белок — раньше углеводов, 10–15 минут ходьбы после еды.'},
+  hn:{crave:'Тягу к сладкому чаще всего разгоняют недосып, долгие перерывы в еде и стресс, а не «слабая воля».',sleepy:'Сонливость после еды бывает от большой порции, недосыпа или стресса. Сама по себе она не означает проблем с сахаром.',
+      eve:'Вечерние перекусы часто идут от недосыпа и малого количества белка днём.',drinks:'Сладкие напитки и соки — самое простое, что можно убрать без потерь.',alc:'Алкоголь добавляет калорий, ухудшает сон и усиливает аппетит.',alc5:'5 порций за раз больше всего вредят печени и сну и сильнее всего влияют на живот.'},
+  medTx:['Некоторые лекарства могут мешать контролю веса и аппетита. Это не значит, что они вам не подходят. Не отменяйте и не меняйте их сами: если вес изменился после начала лекарств (особенно больше 2 кг за месяц), скажите об этом врачу.','Некоторые лекарства могут мешать контролю веса и аппетита. Это не значит, что они вам не подходят. Не отменяйте и не меняйте их сами: если вес изменился после начала лекарств (особенно больше 2 кг за месяц), скажите об этом врачу.'],
+  suppTx:['Ни одна добавка не даёт заметного похудения. Экстракт зелёного чая и гарциния встречались с тяжёлым поражением печени.','Ни одна добавка не даёт заметного похудения. Экстракт зелёного чая и гарциния встречались с тяжёлым поражением печени. У «бустеров тестостерона» нет ни одного опубликованного испытания.'],
+  disc:['Это не диагноз и не замена визита к врачу. Результат собрала система VIA-L по правилам, без ИИ.','Это не диагноз и не замена визита к врачу. Результат собрала система ADAM-L по правилам, без ИИ.'],
+  again3:'Пройдите тест ещё раз через 3 месяца — увидите, что изменилось.',
+  dl:'Карточка для врача', file:'VIA-L-obmen-veshchestv',
+  hTold:'Что вы рассказали',
+  nextH:'Что дальше',
+  marT:'Знакомство со специалистом VIA-L — бесплатно',
+  marP:'Мультидисциплинарный специалист для женщин 35+ и мужчин 40+. 15 минут онлайн: разберёте результат и первый шаг. Результат сам подставится в заметку к записи.',
+  progT:'Сопровождение специалиста VIA-L · 8 или 12 недель', progPr:'от €195',
+  progP:'Личный план питания и движения и еженедельные сессии: белок, силовые, сон, тяга к сладкому. Без жёстких диет. На 12-й неделе — повтор теста, чтобы увидеть изменения. Специалист не врач: медицинское — вместе с вашим врачом.',
+  progB:'Как устроено сопровождение', oneL:'Или одна онлайн-встреча и план на 3 месяца — €75 →',
+  revT:'Письменный разбор — €25', revP:'Без встречи: специалист письменно подскажет, к какому врачу идти, что спросить и какие анализы сдать. Ответ в течение 48 часов.', revB:'Оплатить · €25',
+  appT:['Приложение VIA-L','Приложение ADAM-L'], appP:['Каждый день за минуту — разбор состояния, меню и тренировка на день; шаги недели «Белок», «Силовая», «Тяга к сладкому». Первые 3 дня — бесплатно.','Каждый день за минуту — разбор состояния, меню и тренировка на день; шаги недели «Белок», «Силовая», «Вечер без алкоголя».'],
+  clubT:'Клуб VIA-L в Telegram', clubP:'Бесплатно: разборы исследований, вопросы специалистам.', clubB:'Присоединиться',
+  aH:'О тесте',
+  aP:[['В большом исследовании SWAN (женщины в переходный период, денситометрия) с началом перехода жир начал прибавляться вдвое быстрее, а мышцы — уменьшаться. Вес при этом рос так же, как и раньше. Поэтому тест спрашивает о талии и силе, а не только о килограммах.','Обмен веществ в покое с менопаузой не «ломается»: с поправкой на мышцы он почти не меняется до 60 лет. Меньше становится мышц, движения и сжигания жира — и именно на это можно повлиять.'],
+       ['После 40 жир на животе растёт даже без больших изменений веса, а талия показывает риск для давления, сахара и сердца лучше, чем вес. Поэтому тест спрашивает о талии, а не только о килограммах.','Обмен веществ в покое с возрастом почти не «падает» до 60 лет. Меньше становится мышц и движения — и именно на это можно повлиять.']],
+  faqH:'Частые вопросы',
+  faq:[['Это диагноз?','Нет. Тест показывает, что стоит внимания и нужен ли врач. Диагноз ставит врач.'],
+       ['Кто видит мои ответы?','Только вы: они остаются на вашем телефоне.'],
+       ['Почему талия, а не вес?','Талия лучше веса показывает жир вокруг органов — он связан с давлением, сахаром и холестерином. Вес может стоять, а талия — расти.'],
+       ['Помогут ли добавки «для обмена»?','Ни одна не даёт заметного результата, а некоторые (экстракт зелёного чая, гарциния) встречались с поражением печени. Работают силовые, белок, сон и движение.'],
+       [['Гормональная терапия влияет на вес?','Тестостерон поможет похудеть?'],['Вес она не добавляет, но и не способ похудеть. Решение — с врачом, по симптомам.','Низкий тестостерон часто — следствие жира на животе. Тестостерон без показаний и «бустеры» не назначают для похудения; решение — с врачом по анализам.']]]
+}
+};
+
+// Шаги: [ключ, тип (0 — один, 1 — несколько, 'num' — замер талии, 'pair' — два вопроса о движении), «исключающий» вариант, раздел]
+var STEPS=[['flags',1,'none',0],['eat',1,'none',1],['age',0,0,2],['waist','num',0,3],['trend',0,0,4],['bg',1,'none',5],['move','pair',0,6],['prot',0,0,7],['often',1,'none',8],['sleep',1,'ok',9]];
+var NOW=['breath','chest','dka'];
+var LANGS=['uk','ru'];
+var CORE=function(){ return lang==='uk'||lang==='ru'; }; // uk/ru: созвон (Cal.com), клуб, онлайн-встреча — как /intim/
+var lang=(function(){
+  function ok(x){ return LANGS.indexOf(x)>=0; }
+  var q=QS&&QS.get('lang'); if(ok(q)) return q;
+  try{ var s=localStorage.getItem('vial_metab_lang'); if(ok(s)) return s; s=localStorage.getItem('selectedLang'); if(ok(s)) return s; }catch(e){}
+  var n=(navigator.language||'').slice(0,2).toLowerCase(); return n==='ru'?'ru':'uk';
+})();
+var A={}, step=-1, report=null, HIST=[], TIP='';
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function L(){return T[lang];}
+function tx(v){ return Array.isArray(v)?v[MEN?1:0]:v; }
+function br(x){ return MEN?String(x).replace(/VIA-L/g,'ADAM-L'):x; }
+function prog(p){ $('prog').style.width=p+'%'; }
+
+// Воронка: /check-event, источник metab / metabm (+ -метка). Без личных данных, только номер показанного вопроса.
+var EVSENT={};
+function whenHuman(fn){ if(navigator.webdriver) return; var done=0, t=null, ms=0;
+  function go(){ if(done) return; done=1; clearInterval(t); ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ removeEventListener(e,go,true); }); fn(); }
+  ['pointerdown','touchstart','scroll','keydown','wheel'].forEach(function(e){ addEventListener(e,go,{capture:true,passive:true}); });
+  t=setInterval(function(){ if(document.visibilityState==='visible'){ ms+=500; if(ms>=4000) go(); } },500); }
+function ev(name){ if(EVSENT[name]) return; EVSENT[name]=1;
+  try{ var b=JSON.stringify({ev:name,src:'metab'+(MEN?'m':'')+(SRC?'-'+SRC:''),lang:lang}), u='https://interpreter.viaelcom.workers.dev/check-event';
+    if(navigator.sendBeacon) navigator.sendBeacon(u,new Blob([b],{type:'text/plain'})); else fetch(u,{method:'POST',body:b,keepalive:true}); }catch(e){} }
+whenHuman(function(){ ev('open'); });
+
+var LF={uk:['🇺🇦','UK'],ru:['🇷🇺','RU']};
+function lbtnSync(){ var f=LF[lang]; $('lflag').textContent=f[0]; $('lcode').textContent=f[1]; $('lsw').classList.remove('open'); }
+$('lbtn').onclick=function(e){ e.stopPropagation(); $('lsw').classList.toggle('open'); };
+document.addEventListener('click',function(){ $('lsw').classList.remove('open'); });
+// Последний результат — только на телефоне
+var LKEY='vial_metab_check_last';
+var LAST=(function(){ try{ var o=JSON.parse(localStorage.getItem(LKEY)||'null'); return o&&o.a&&o.d?o:null; }catch(e){ return null; } })();
+function saveLast(){ try{ LAST={a:JSON.parse(JSON.stringify(A)),d:new Date().toISOString().slice(0,10),m:MEN?1:0}; localStorage.setItem(LKEY,JSON.stringify(LAST)); }catch(e){} }
+
+function setSex(m){ MEN=!!m; document.documentElement.classList.toggle('m',MEN); $('logo').textContent=MEN?'ADAM-L':'VIA-L';
+  var mt=document.querySelector('meta[name="theme-color"]'); if(!mt){ mt=document.createElement('meta'); mt.name='theme-color'; document.head.appendChild(mt); } mt.content=MEN?'#12161D':'#EAE1C9'; }
+
+function renderIntro(){
+  document.documentElement.lang=lang; document.title=L().docT;
+  document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
+  var t=L(); $('lsub').textContent=tx(t.sub);
+  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+tx(t.get).map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+    '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
+    '<button class="btn" id="go">'+esc(t.start)+'</button>'+
+    (LAST&&!!LAST.m===MEN?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
+    '<p class="core">'+esc(tx(t.core))+'</p><p class="fine">'+esc(t.fine)+'</p>';
+  $('intro').querySelectorAll('.sex button').forEach(function(b){ b.onclick=function(){ setSex(b.dataset.s==='1'); renderIntro(); }; });
+  $('go').onclick=function(){ ev('start'); start(); };
+  if($('mine')) $('mine').onclick=function(){ A=LAST.a; $('intro').hidden=true; $('chat').hidden=true; prog(100); showReport(); };
+  renderInfo(false);
+}
+document.querySelectorAll('.langs button').forEach(function(b){
+  b.onclick=function(){ var nl=b.dataset.l; if(lang===nl) return; lang=nl;
+    try{ localStorage.setItem('vial_metab_lang',nl); localStorage.setItem('selectedLang',nl); }catch(e){}
+    $('lsw').classList.remove('open');
+    if(step<0||report){ renderIntro(); if(report){ $('intro').hidden=true; showReport(); } return; }
+    restart(); };
+});
+function start(){ $('intro').hidden=true; $('info').innerHTML=''; $('chat').hidden=false; $('chat').innerHTML=''; A={}; step=0; report=null; HIST=[]; ask(0); }
+function restart(){ step=-1; report=null; HIST=[]; A={}; $('ctl').innerHTML=''; $('chat').innerHTML=''; $('chat').hidden=true; $('intro').hidden=false; prog(0); renderIntro(); window.scrollTo(0,0); }
+
+function navHtml(){ var t=L(); return '<div class="qnav"><button class="btn ghost" id="bk" type="button">'+esc(t.back)+'</button><button class="btn" id="nx" type="button" disabled>'+esc(t.next)+' →</button></div>'; }
+function tipHtml(){ var t=L(); return TIP?'<div class="tip"><i aria-hidden="true">i</i><div><b>'+esc(t.tipH)+'</b><p>'+esc(TIP)+'</p></div></div>':''; }
+function optsHtml(opts,multi,pre){ return '<div class="opts">'+Object.keys(opts).map(function(k){
+    return '<button class="opt" type="button" data-g="'+(pre||'')+'" data-k="'+k+'">'+(multi?'<span class="box"></span>':'<span class="rad"></span>')+'<span>'+esc(tx(opts[k]))+'</span></button>'; }).join('')+'</div>'; }
+function choose(opts,multi,excl,done){
+  var sel=[], ctl=$('ctl');
+  ctl.innerHTML=optsHtml(opts,multi)+tipHtml()+navHtml();
+  ctl.querySelectorAll('.opt').forEach(function(b){
+    b.onclick=function(){ var k=b.dataset.k;
+      if(!multi) sel=[k];
+      else { var i=sel.indexOf(k); if(i>=0) sel.splice(i,1); else { if(k===excl) sel=[]; else sel=sel.filter(function(x){return x!==excl;}); sel.push(k); } }
+      ctl.querySelectorAll('.opt').forEach(function(o){ var on=sel.indexOf(o.dataset.k)>=0; o.classList.toggle('on',on); if(multi) o.querySelector('.box').textContent=on?'✓':''; });
+      $('nx').disabled=!sel.length; };
+  });
+  $('nx').onclick=function(){ if(!sel.length) return; ctl.innerHTML=''; done(sel.slice()); };
+  $('bk').onclick=HIST.length>1?goBack:restart;
+}
+// Экран «Талія»: два числа или «Пропустити» (OpenEvidence Q4: инструкция по NIH, всё по желанию — Q20)
+function chooseNum(done){
+  var t=L(), ctl=$('ctl'), w0=A.wc||'', h0=A.ht||'';
+  ctl.innerHTML='<p class="qhint" style="margin-top:4px">'+esc(t.wHow)+'</p><div class="nums">'+
+    '<label>'+esc(t.wL)+'<input id="wc" type="number" inputmode="decimal" min="50" max="200" step="0.5" value="'+esc(w0)+'"></label>'+
+    '<label>'+esc(t.hL)+'<input id="ht" type="number" inputmode="decimal" min="130" max="220" step="0.5" value="'+esc(h0)+'"></label></div>'+
+    '<p class="err" id="werr" hidden>'+esc(t.wBad)+'</p>'+
+    '<div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn ghost" id="wsk" type="button">'+esc(t.skip)+'</button></div>'+navHtml();
+  function val(){ var w=parseFloat(String($('wc').value).replace(',','.')), h=parseFloat(String($('ht').value).replace(',','.'));
+    return (w>=50&&w<=200&&h>=130&&h<=220)?[w,h]:null; }
+  function sync(){ var v=val(), any=$('wc').value||$('ht').value; $('nx').disabled=!v; $('werr').hidden=!(any&&$('wc').value&&$('ht').value&&!v); }
+  $('wc').oninput=sync; $('ht').oninput=sync; sync();
+  $('nx').onclick=function(){ var v=val(); if(!v) return; ctl.innerHTML=''; done({wc:v[0],ht:v[1]}); };
+  $('wsk').onclick=function(){ ctl.innerHTML=''; done(null); };
+  $('bk').onclick=HIST.length>1?goBack:restart;
+}
+// Экран «Рух»: два коротких вопроса (силовые и ходьба) — один экран, чтобы уложиться в 10
+function choosePair(done){
+  var t=L(), ctl=$('ctl'), v={str:A.str||null,walk:A.walk||null};
+  ctl.innerHTML='<p class="pq">'+esc(t.q.str[0])+'</p>'+optsHtml(t.q.str[1],false,'str')+'<p class="pq">'+esc(t.q.walk[0])+'</p>'+optsHtml(t.q.walk[1],false,'walk')+navHtml();
+  function paint(){ ctl.querySelectorAll('.opt').forEach(function(o){ o.classList.toggle('on',v[o.dataset.g]===o.dataset.k); }); $('nx').disabled=!(v.str&&v.walk); }
+  ctl.querySelectorAll('.opt').forEach(function(b){ b.onclick=function(){ v[b.dataset.g]=b.dataset.k; paint(); }; });
+  paint();
+  $('nx').onclick=function(){ if(!(v.str&&v.walk)) return; ctl.innerHTML=''; done(v); };
+  $('bk').onclick=HIST.length>1?goBack:restart;
+}
+function qView(i,q,hint){ var t=L(), s=STEPS[i], n=i+1, m=STEPS.length, p=Math.round(100*(n-1)/m);
+  $('chat').hidden=false;
+  $('chat').innerHTML='<div class="qtop"><span>'+(s[0]==='flags'?'':esc(t.qOf.replace('{n}',n).replace('{m}',m)))+'</span><span>'+p+'%</span></div><div class="pbar"><i style="width:'+p+'%"></i></div>'+
+    '<span class="chip">'+esc(t.sec[s[3]])+'</span><h2 class="qh">'+esc(q)+'</h2>'+(hint?'<p class="qhint">'+esc(hint)+'</p>':'');
+  prog(p); window.scrollTo(0,0); }
+function goBack(){ if(HIST.length<2) return; HIST.pop(); var p=HIST.pop(); A=JSON.parse(p.a); $('ctl').innerHTML=''; ask(p.i); }
+function crisisLoad(cb){ if(window.vialCrisisNums) return cb&&cb();
+  var s=document.getElementById('crisisjs'); if(!s){ s=document.createElement('script'); s.id='crisisjs'; s.src='/interpreter/levers.js'; s.async=true; document.head.appendChild(s); }
+  if(cb){ s.addEventListener('load',cb); s.addEventListener('error',cb); } }
+// Экран «Допомога зараз»: тест останавливается (OpenEvidence Q18/Q24)
+function stopScreen(keys){ var t=L();
+  var body=keys.map(function(k){ return '<p><b>'+esc(t.stopP[k]||'')+'</b></p>'; }).join('');
+  $('chat').innerHTML=''; $('chat').hidden=true;
+  $('ctl').innerHTML='<div class="stop"><h2>'+esc(t.stopT)+'</h2>'+body+'<p style="margin-top:8px">'+esc(t.stopG)+'</p></div><div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn ghost" id="ag" type="button">'+esc(t.again)+'</button></div>';
+  $('ag').onclick=restart; prog(100); window.scrollTo(0,0); }
+function ask(i){
+  if(i>=STEPS.length){ finish(); return; }
+  HIST.push({i:i,a:JSON.stringify(A)});
+  ev('q'+(i+1));
+  var s=STEPS[i], key=s[0], t=L(), q=t.q[key];
+  TIP=(t.tip||{})[key]||'';
+  if(key==='flags') ev('safe');
+  if(key==='sleep') crisisLoad();
+  qView(i,tx(q[0]),i===STEPS.length-1?t.almost:'');
+  if(s[1]==='num'){ chooseNum(function(v){ if(v){ A.wc=v.wc; A.ht=v.ht; } else { delete A.wc; delete A.ht; } ask(i+1); }); return; }
+  if(s[1]==='pair'){ choosePair(function(v){ A.str=v.str; A.walk=v.walk; ask(i+1); }); return; }
+  var opts=Array.isArray(q[1])?q[1][MEN?1:0]:q[1];
+  choose(opts,!!s[1],s[2],function(v){
+    A[key]=s[1]?v:v[0];
+    if(key==='flags'){ var now=NOW.filter(function(k){ return v.indexOf(k)>=0; }); if(now.length){ ev('stop'); stopScreen(now); return; } }
+    ask(i+1); });
+}
+function finish(){ prog(100); ev('note'); saveLast(); $('chat').innerHTML=''; $('chat').hidden=true; showReport(); window.scrollTo(0,0); }
+
+// ── Результат: правила в коде (проект: ~/Developer/Обмен-веществ/Опросник — проект v2.md) ──
+function has(k,v){ return Array.isArray(A[k])&&A[k].indexOf(v)>=0; }
+function lbl(key,v){ var q=L().q[key], o=Array.isArray(q[1])?q[1][MEN?1:0]:q[1]; if(v==null) return '';
+  return Array.isArray(v)?v.filter(function(x){return o[x]&&x!=='none'&&x!=='ok';}).map(function(x){return tx(o[x]);}).join('; '):tx(o[v]||''); }
+function lc(x){ x=String(x); return x.charAt(0).toLowerCase()+x.slice(1); }
+var WHEN={leg:'today',fluid:'today',thirst:'days',wtloss:'w2',belly:'w2',pmb:'w2',drive:'w2'};
+function build(){
+  var t=L(), r={med:[],steps:[],why:[],notes:[],good:[],hinder:[]};
+  // 1) признаки из «Важливо» со сроком
+  r.flags=(A.flags||[]).filter(function(k){ return WHEN[k]; }).map(function(k){ return [WHEN[k],tx(t.fl[k])]; });
+  // 2) области: ok / chg (варто уваги) / att (обговорити з лікарем) / na
+  var D={}, whtr=(A.wc&&A.ht)?A.wc/A.ht:null;
+  r.whtr=whtr; r.near=whtr!=null&&whtr>=0.48&&whtr<=0.52;
+  var tw=A.trend==='belly'||A.trend==='p35'||A.trend==='p5';
+  if(whtr!=null){
+    var c=whtr>=0.6?'att':whtr>=0.5?'chg':'ok';
+    if(MEN){ var cw=A.wc>=102?'att':A.wc>=94?'chg':'ok'; if(cw==='att'||(cw==='chg'&&c==='ok')) c=cw; }
+    D.waist=c;
+  } else D.waist=tw?'chg':'na';
+  var hard=MEN?['sugar','ed']:['gdm','pcos','sugar'], soft=MEN?['fam','bp','lip']:['fam','bp','lip','early'];
+  var nSoft=soft.filter(function(k){return has('bg',k);}).length+(A.trend==='p5'?1:0);
+  var big=whtr!=null&&whtr>=0.5;
+  D.risk=hard.some(function(k){return has('bg',k);})||(nSoft>=3&&big)?'att':nSoft?'chg':'ok';
+  D.mus=(A.str==='s2'&&A.walk!=='lt30')?'ok':'chg';
+  D.food=A.prot==='all'?'ok':'chg';
+  var sl=A.sleep||[];
+  D.sleep=(has('sleep','snore')||has('sleep','low')||has('sleep','sleepy')||has('sleep','lowt'))?'att':(has('sleep','short')||has('sleep','sweat')||has('sleep','stress'))?'chg':'ok';
+  r.prof=['waist','risk','mus','food','sleep'].map(function(k){ return [k,D[k]]; });
+  r.good=r.prof.filter(function(p){return p[1]==='ok';}).map(function(p){return t.dom[p[0]];});
+  // 3) что обсудить с врачом
+  if(D.waist==='att') r.med.push(['wk',tx(t.rule.waist)]);
+  if(!MEN&&(has('bg','gdm')||has('bg','pcos')||has('bg','sugar'))) r.med.push(['wk',t.rule.gdm]);
+  if(MEN&&has('bg','sugar')) r.med.push(['wk',t.rule.sugarM]);
+  if(D.risk==='att'&&!hard.some(function(k){return has('bg',k);})) r.med.push(['wk',t.rule.combo]);
+  if(MEN&&has('bg','ed')) r.med.push(['wk',t.rule.ed]);
+  if(MEN&&has('sleep','lowt')) r.med.push(['wk',t.rule.lowt]);
+  if(has('sleep','snore')||has('sleep','sleepy')) r.med.push(['wk',t.rule.apnea]);
+  if(has('sleep','low')) r.med.push(['wk',t.rule.mood]);
+  if(has('often','swell')) r.med.push(['wk',t.rule.swell]);
+  // 4) пищевое поведение (OpenEvidence Q19): режим «бережно»
+  r.purge=has('eat','purge'); r.restrict=has('eat','restrict')||has('eat','burn'); r.binge=has('eat','binge');
+  if(r.purge) r.notes.push(t.eatN.purge);
+  else if(r.restrict) r.notes.push(t.eatN.restrict);
+  if(r.binge&&!r.purge) r.notes.push(t.eatN.binge);
+  if(has('eat','worth')) r.notes.push(t.eatN.worth);
+  // 5) уровень
+  var nChg=r.prof.filter(function(p){return p[1]==='chg';}).length;
+  r.lv=(r.flags.length||r.med.length||r.purge)?3:nChg>=2?2:1;
+  r.prof.forEach(function(p){ if(p[1]!=='ok'&&p[1]!=='na') r.why.push(t.dom[p[0]]+': '+t.prof[p[1]]); });
+  (A.flags||[]).forEach(function(k){ if(WHEN[k]) r.why.unshift(lc(lbl('flags',[k]))); });
+  r.why=r.why.slice(0,5);
+  // 6) один шаг + «Ще» (levers.js)
+  var sleepy=has('sleep','short')||has('sleep','sweat');
+  var C=[['str',A.str==='s0'],['prot',A.prot!=='all'],['sleep',sleepy],['crave',has('often','crave')],['eve',has('often','eve')||has('often','alc')||has('often','alc5')],['str1',A.str==='s1'],['walk',A.walk==='lt30'],['veg',1]];
+  C.forEach(function(c){ if(c[1]&&r.steps.indexOf(c[0])<0) r.steps.push(c[0]); }); r.steps=r.steps.slice(0,3);
+  // 7) что может мешать (не риск) + лекарства
+  ['crave','sleepy','eve','drinks','alc','alc5'].forEach(function(k){ if(has('often',k)) r.hinder.push(t.hn[k]); });
+  if(has('bg','meds')) r.hinder.push(tx(t.medTx));
+  r.swan=(A.trend==='belly')||(whtr!=null&&whtr>=0.5)||(MEN&&A.wc>=94);
+  return r;
+}
+function pickStore(s){ return (/Android/i.test(navigator.userAgent)&&s.android)?s.android:s.ios; }
+function storeLinks(){ var ct=(MEN?'metabm':'metab')+(SRC?'_'+SRC:'');
+  if(MEN) return { ios:'https://apps.apple.com/app/apple-store/id6828101783?pt=129383674&ct='+encodeURIComponent(ct)+'&mt=8', android:'' };
+  return { ios:'https://apps.apple.com/app/apple-store/id6807062006?pt=129383674&ct='+encodeURIComponent(ct)+'&mt=8',
+    android:'https://play.google.com/store/apps/details?id=com.viael.vial&referrer='+encodeURIComponent('utm_source=metab&utm_medium='+(SRC||'site')+'&utm_campaign=metab_check') }; }
+function specHtml(){ var t=L(); return '<div class="spec"><img src="/sleep/img/marina.jpg" alt="'+esc(br(t.spec))+'" width="320" height="320"><div><b>'+esc(br(t.spec))+'</b><a class="btn" href="'+esc(calUrl(true))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>'; }
+function showReport(){
+  var t=L(); report=build(); var r=report, h='';
+  h+='<div class="report" id="rep"><h2>'+esc(t.ready)+'</h2>'+
+    '<div class="lvl lv'+r.lv+'"><b>'+esc(t.lvH)+': '+esc(t.lvT[r.lv-1])+'</b><p>'+esc(br(t.lvP[r.lv-1]))+'</p>'+
+    (r.why.length?'<p class="fine" style="margin-top:6px">'+esc(t.lvWhy+r.why.join('; '))+'</p>':'')+(r.lv>=2&&CORE()?specHtml():'')+'</div>';
+  if(r.flags.length){
+    var g={}; r.flags.forEach(function(x){ (g[x[0]]=g[x[0]]||[]).push(x[1]); });
+    ['today','days','w2'].forEach(function(w){ if(g[w]) h+='<h3>'+esc(t.when[w])+'</h3><ul>'+g[w].map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'; });
+  }
+  r.notes.forEach(function(x){ h+='<p style="margin-top:10px">'+esc(x)+'</p>'; });
+  if(r.good.length) h+='<h3>'+esc(t.hGood)+'</h3><p>'+esc(r.good.join(', '))+'.</p>';
+  if(r.swan) h+='<p style="margin-top:10px">'+esc(tx(t.swan))+'</p>';
+  h+='<h3>'+esc(t.hProf)+'</h3><div class="prof">'+r.prof.map(function(p){ return '<div class="pr '+p[1]+'"><span>'+esc(t.dom[p[0]])+'</span><b>'+esc(t.prof[p[1]])+'</b></div>'; }).join('')+'</div>';
+  if(r.whtr==null) h+='<p class="fine">'+esc(t.noMeas)+'</p>'; else if(r.near) h+='<p class="fine">'+esc(t.near)+'</p>';
+  h+='<h3>'+esc(t.hStep)+'</h3><p><b>'+esc(tx(t.s[r.steps[0]]))+'</b></p>'+
+    (r.steps.length>1?'<p class="fine" style="margin-top:8px">'+esc(t.hMore)+':</p><ul>'+r.steps.slice(1).map(function(k){return '<li>'+esc(tx(t.s[k]))+'</li>';}).join('')+'</ul>':'');
+  if(r.lv>=2&&!r.purge) h+='<p style="margin-top:10px">'+esc(t.expect)+'</p><p style="margin-top:6px">'+esc(t.specLine)+'</p>';
+  if(r.med.length||r.lv===3){
+    h+='<h3>'+esc(t.docH)+'</h3>'+(r.med.length?'<ul>'+r.med.map(function(x){return '<li>'+esc(x[1])+'</li>';}).join('')+'</ul>':'')+'<p>'+esc(t.docL)+'</p>';
+    if(has('sleep','low')){ var n=''; try{ n=window.vialCrisisNums?vialCrisisNums():''; }catch(e){} if(n) h+='<p class="fine">'+esc(t.stopN.replace('{n}',n))+'</p>'; }
+  }
+  if(r.hinder.length) h+='<h3>'+esc(t.hHinder)+'</h3><ul>'+r.hinder.map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>';
+  h+='<p style="margin-top:10px">'+esc(tx(t.suppTx))+'</p>'+
+    '<p class="fine">'+esc(t.again3)+'</p><p class="fine">'+esc(tx(t.disc))+'</p>'+
+    '<div class="row" style="justify-content:flex-start;margin-top:14px"><button class="btn ghost" id="dl" type="button">⬇ '+esc(t.dl)+'</button><button class="btn ghost" id="ag" type="button">'+esc(t.again)+'</button></div></div>';
+  $('ctl').innerHTML=h;
+  $('dl').onclick=download; $('ag').onclick=restart;
+  renderInfo(true);
+  window.scrollTo(0,0);
+}
+function renderInfo(after){
+  var t=L(), s=storeLinks();
+  // Конец теста по уровню (как /intim/): 1 → приложение/клуб; 2 → знакомство + супровід €195/€295 (или €75); 3 → знакомство + письменный €25
+  var lv=(after&&report)?report.lv:0;
+  var mar=!CORE()?'':'<div class="card"><b>'+esc(br(t.marT))+'</b><p>'+esc(t.marP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl(after))+'" target="_blank" rel="noopener">'+esc(t.lvB)+'</a></div></div>';
+  var prg='<div class="card paid"><b>'+esc(br(t.progT))+'</b><span class="price">'+esc(t.progPr)+'</span><p>'+esc(t.progP)+'</p><div class="row"><a class="btn" href="/'+(MEN?'Andropauza':'Menopauza')+'-program.html#accompaniment" target="_blank" rel="noopener">'+esc(t.progB)+'</a></div><p style="margin-top:10px"><a class="lnk" href="https://pay.hotmart.com/W108327700Y" target="_blank" rel="noopener">'+esc(t.oneL)+'</a></p></div>';
+  var rev='<div class="card paid"><b>'+esc(t.revT)+'</b><p>'+esc(t.revP)+'</p><div class="row"><a class="btn" href="https://pay.hotmart.com/L108327479C" target="_blank" rel="noopener">'+esc(t.revB)+'</a></div></div>';
+  var app='<div class="card"><b>'+esc(tx(t.appT))+'</b><p>'+esc(tx(t.appP))+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a>'+(s.android?'<a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div></div>';
+  var club=(MEN||!CORE())?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>';
+  // рвота/слабительные ради веса — сначала врач: сопровождение по питанию не показываем (проект v2)
+  var purge=after&&report&&report.purge;
+  var cards=lv===3?mar+(purge?'':rev)+app+club:lv===2?mar+prg+app+club:lv===1?app+club+mar:mar+app+club;
+  $('info').innerHTML='<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>'+
+    '<h3>'+esc(t.aH)+'</h3>'+tx(t.aP).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+
+    '<div class="faq"><h3>'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(tx(f[0]))+'</summary><p>'+esc(tx(f[1]))+'</p></details>';}).join('')+'</div>';
+}
+// Текст для Cal.com и «Картки для лікаря»: без ответов о пищевом поведении (личное), только вывод
+function reportText(){ var t=L(), r=report||build(), d=(LAST&&LAST.d)||new Date().toISOString().slice(0,10), out=[];
+  out.push(br('VIA-L — '+tx(t.sub)),d,'');
+  out.push(t.lvH+': '+t.lvT[r.lv-1]); if(r.why.length) out.push(t.lvWhy+r.why.join('; '));
+  r.flags.forEach(function(x){ out.push('— '+t.when[x[0]]+': '+x[1]); });
+  out.push('',t.hProf); r.prof.forEach(function(p){ out.push('— '+t.dom[p[0]]+': '+t.prof[p[1]]); });
+  if(r.whtr!=null) out.push('— '+t.wL+': '+A.wc+', '+t.hL+': '+A.ht+' ('+r.whtr.toFixed(2)+')');
+  out.push('',t.hTold);
+  ['age','trend','bg','prot','often','sleep'].forEach(function(k){ var v=lbl(k,A[k]); if(v) out.push('— '+tx(t.q[k][0]).replace(/ Можна кілька\.| Можно несколько\./,'')+' '+v); });
+  if(A.str) out.push('— '+t.q.str[0]+' '+lbl('str',A.str)+'; '+t.q.walk[0]+' '+lc(lbl('walk',A.walk)));
+  out.push('',t.hStep+': '+tx(t.s[r.steps[0]]));
+  if(r.med.length){ out.push('',t.docH); r.med.forEach(function(x){ out.push('— '+x[1]); }); out.push('— '+t.docL); }
+  out.push('',tx(t.disc),'via-l.com/metabolism/'+(MEN?'?m':''));
+  return out.join('\n'); }
+function calUrl(after){ if(!after||!report) return CAL; var n=reportText(); if(n.length>1800) n=n.slice(0,1797)+'…'; return CAL+'?notes='+encodeURIComponent(n); }
+function download(){ if(!report) return; var t=L(), d=new Date().toISOString().slice(0,10);
+  var blob=new Blob([reportText()],{type:'text/plain;charset=utf-8'}), a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download=t.file+'-'+d+'.txt'; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },0); }
+setSex(MEN);
+renderIntro();
+})();
+</script>
+</body>
+</html>
