@@ -28,7 +28,7 @@
   html{-webkit-text-size-adjust:100%}
   body{background:var(--cream);color:var(--text);font-family:'DM Sans',sans-serif;font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh}
   a{color:var(--gold)}
-  body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(244,234,218,.35),rgba(244,234,218,.35)),#F2E6D3 url('/intim/img/bg.jpg') center/cover no-repeat;pointer-events:none} /* фон прохода — спальня, светлая (владелец 12-25) */
+  body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(244,234,218,.5),rgba(244,234,218,.5)),#F2E6D3 url('/check/bg.jpg') center bottom/cover no-repeat;pointer-events:none} /* вопросы — фон как /sleep/; фото спальни — вверху вступления (владелец 12-26) */
   @media (max-aspect-ratio:1/1){body::before{background-position:14% bottom}}
   header{position:sticky;top:0;z-index:5;background:rgba(242,232,216,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .bar{max-width:640px;margin:0 auto;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -123,7 +123,7 @@
   html.m{--cream:#151A22;--cream-dk:#1E2530;--cream-md:#2A3240;--gold:#C9A66B;--gold-lt:#D8B77E;--gold-pale:#9C7F52;
     --text:#EEE8DC;--text-mid:#E3DCCD;--text-lt:#B8AF9F;--line:rgba(201,166,107,.22);--bubble:#1C232E;--me:#C9A66B;--alert:#F2A796}
   html.m body{background:#12161D}
-  html.m body::before{background:linear-gradient(rgba(18,22,29,.62),rgba(18,22,29,.62)),#12161D url('/intim/img/bg-m.jpg') center/cover no-repeat} /* ADAM-L: тёмная спальня (владелец 12-25) */
+  html.m body::before{background:radial-gradient(120% 55% at 85% -5%,rgba(201,166,107,.14),transparent 60%),radial-gradient(100% 50% at -10% 105%,rgba(64,86,120,.28),transparent 60%),#12161D}
   html.m header{background:rgba(18,22,29,.85);border-bottom-color:rgba(201,166,107,.18)}
   html.m .btn{color:#14181F}
   html.m .btn.ghost{background:transparent;color:var(--gold)}
@@ -177,10 +177,24 @@
   html.m .opt{background:#19202A}
   html.m .opt.on{background:#2A3240}
   html.m .qnav{background:linear-gradient(rgba(18,22,29,0),#12161D 30%)}
-  @media (max-aspect-ratio:3/4){ /* телефон: вертикальные версии фона (владелец 12-25) */
-    body::before{background:linear-gradient(rgba(244,234,218,.35),rgba(244,234,218,.35)),#F2E6D3 url('/intim/img/bg-p.jpg') center/cover no-repeat}
-    html.m body::before{background:linear-gradient(rgba(18,22,29,.62),rgba(18,22,29,.62)),#12161D url('/intim/img/bg-m-p.jpg') center/cover no-repeat}
-  }
+  /* фото спальни — вверху первого экрана, как /sleep/ (владелец 12-26): текст поверх, едет со скроллом; людей нет — фото на всю ширину, вуаль слева под текстом */
+  .art{position:relative;z-index:0}
+  #intro.art{padding-top:6px}
+  #intro.art::before{content:'';position:absolute;z-index:-1;top:-10px;right:-16px;width:calc(100% + 32px);aspect-ratio:941/1672;
+    background:linear-gradient(to right,rgba(244,234,218,.8) 0,rgba(244,234,218,.55) 40%,rgba(244,234,218,.1) 75%) 0 0/100% 100% no-repeat,url('/intim/img/bg-p.jpg') center top/100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%)}
+  #intro.artm::before{background:linear-gradient(to right,rgba(18,22,29,.88) 0,rgba(18,22,29,.62) 40%,rgba(18,22,29,.2) 75%) 0 0/100% 100% no-repeat,url('/intim/img/bg-m-p.jpg') center top/100% auto no-repeat;
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.3) 7%,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.3) 7%,#000 18%,#000 70%,transparent 100%)}
+  html[dir=rtl] #intro.art::before{right:auto;left:-16px;transform:scaleX(-1)}
+  html:has(#intro.art:not([hidden])) header{border-bottom-color:transparent}
+  html.m:has(#intro.art:not([hidden])) header{background:rgba(18,22,29,.78);border-bottom-color:transparent}
+  #intro.art .kick{margin:8px 0 0;background:rgba(227,217,191,.85)}
+  #intro.art h1{font-size:clamp(26px,6.6vw,36px);line-height:1.18;margin:16px 0 12px;max-width:62%}
+  #intro.art h1,#intro.art .kick{text-shadow:0 0 18px rgba(244,236,222,.9),0 0 2px rgba(244,236,222,.9)}
+  #intro.art .lead0{max-width:64%;font-size:16px;color:var(--text-mid);text-shadow:0 0 14px rgba(244,236,222,.95),0 0 2px rgba(244,236,222,.9)}
+  #intro.art .geth{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;margin:26px 0 8px;color:var(--text)}
+  html.m #intro.art .kick{background:rgba(42,50,64,.85)}
+  html.m #intro.art h1,html.m #intro.art .kick,html.m #intro.art .lead0{text-shadow:0 0 18px rgba(18,22,29,.95),0 0 2px rgba(18,22,29,.9)}
   .qnav,html.m .qnav{background:none} /* на фото-фоне полоса под кнопками торчит прямоугольником (12-25); у кнопок свой фон */
   html.m .spec{background:#232B37}
   html.m .qnav .btn.ghost{background:#19202A}
@@ -197,34 +211,6 @@
   .tip p{font-size:15px;line-height:1.45;color:var(--text-mid)}
   html.m .tip{background:#1C232E}
   html.m .tip i{background:#2A3240}
-  /* фото — часть экрана (эталон: макет вопроса 2026-12-24): справа сверху, растворяется в кремовом влево и вниз; текст — слева поверх */
-  .art{position:relative;z-index:0}
-  .art::before{content:'';position:absolute;z-index:-1;top:var(--art-top,40px);right:-16px;width:calc(100% + 32px);max-width:640px;aspect-ratio:16/10;
-    background:url('/sleep/img/hero.jpg') 75% 30%/cover no-repeat;
-    -webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 22%,#000 55%),linear-gradient(to bottom,transparent 0,#000 14%,#000 60%,transparent 100%);-webkit-mask-composite:source-in;
-    mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.25) 22%,#000 55%),linear-gradient(to bottom,transparent 0,#000 14%,#000 60%,transparent 100%);mask-composite:intersect}
-  html[dir=rtl] .art::before{right:auto;left:-16px;transform:scaleX(-1)}
-  .art .qh,.art .qhint,.art h1,.art .kick{max-width:62%;text-shadow:0 0 18px rgba(244,236,222,.9),0 0 2px rgba(244,236,222,.9)}
-  .art .qh{margin-top:6px}
-  .art .chip{background:rgba(227,217,191,.85)}
-  #intro.art{--art-top:0px}
-  /* вступление как в эталоне 2026-12-24: текст наверху поверх фото, метка-пилюля, крупный заголовок */
-  #intro.art{padding-top:6px;--art-top:-20px}
-  @media (max-width:600px){#intro.art{--art-top:-10px}}
-  html:has(#intro.art:not([hidden])) header{border-bottom-color:transparent}
-  html.m:has(#intro.art:not([hidden])) header{background:linear-gradient(rgba(18,22,29,.9),rgba(18,22,29,0));-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:transparent}
-  /* фон первого экрана — вертикальная картинка во весь рост (2026-12-24): заходит под полупрозрачную шапку, внизу растворяется */
-  #intro.art::before{width:calc(100% + 32px);max-width:none;aspect-ratio:941/1672;background-size:100% auto;background-position:center top;
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 70%,transparent 100%)}
-  #intro.art .kick{display:inline-flex;align-items:center;gap:8px;margin:8px 0 0;padding:7px 16px;border-radius:99px;background:rgba(227,217,191,.85);text-transform:none;letter-spacing:0;font-size:15px}
-  #intro.art .kick::before{content:'☾';font-size:17px}
-  #intro.art h1{font-size:clamp(26px,6.6vw,36px);line-height:1.18;margin:16px 0 12px;max-width:56%}
-  #intro.art .lead0{max-width:60%;font-size:16px;color:var(--text-mid);text-shadow:0 0 14px rgba(244,236,222,.95),0 0 2px rgba(244,236,222,.9)}
-  #intro.art .geth{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;margin:26px 0 8px}
-  html.m #intro.art .kick{background:rgba(42,50,64,.85)}
-  html.m #intro.art .lead0{text-shadow:0 0 14px rgba(18,22,29,.95),0 0 2px rgba(18,22,29,.9)}
-  #intro.artm::before{background-image:url('/sleep/img/hero-m.jpg');-webkit-mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.08) 3%,rgba(0,0,0,.3) 7%,rgba(0,0,0,.65) 11%,rgba(0,0,0,.9) 15%,#000 18%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,rgba(0,0,0,.08) 3%,rgba(0,0,0,.3) 7%,rgba(0,0,0,.65) 11%,rgba(0,0,0,.9) 15%,#000 18%,#000 70%,transparent 100%)}
-  html.m .art .qh,html.m .art h1,html.m .art .kick,html.m .art .qhint{text-shadow:0 0 18px rgba(18,22,29,.95),0 0 2px rgba(18,22,29,.9)}
   /* ── тест інтимного здоров’я (2026-12-25): профиль областей без цифр, уровень 3 «Покажіться лікарю» ── */
   .prof{display:flex;flex-direction:column;gap:8px;margin-top:6px}
   .pr{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--cream)}
@@ -864,7 +850,8 @@ function renderIntro(){
   document.documentElement.lang=lang; document.title=L().docT;
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L(); $('lsub').textContent=tx(t.sub);
-  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+tx(t.get).map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
+  $('intro').classList.add('art'); $('intro').classList.toggle('artm',MEN);
+  $('intro').innerHTML='<p class="kick">'+esc(tx(t.kick))+'</p><h1>'+esc(tx(t.title))+'</h1><p class="lead0">'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+tx(t.get).map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+'</ul>'+
     '<div class="sex"><button type="button" data-s="0"'+(MEN?'':' class="on"')+'>'+esc(t.sexF)+'</button><button type="button" data-s="1"'+(MEN?' class="on"':'')+'>'+esc(t.sexM)+'</button></div>'+
     '<button class="btn" id="go">'+esc(t.start)+'</button>'+
     (LAST&&!!LAST.m===MEN?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
