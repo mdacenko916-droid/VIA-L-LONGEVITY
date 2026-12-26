@@ -213,10 +213,16 @@
   /* фон прохода (владелец 12-26, как /metabolism/): ПК — горизонтальное, телефон — вертикальное; ADAM-L — мужчина под тёмной вуалью */
   body::before{content:'';position:fixed;inset:0;z-index:-1;background:linear-gradient(rgba(244,234,218,.72),rgba(244,234,218,.72)),#F2E6D3 url('/lifestyle/img/bg.jpg') center/cover no-repeat;pointer-events:none}
   html.m body::before{background:linear-gradient(rgba(18,22,29,.62),rgba(18,22,29,.62)),#12161D url('/lifestyle/img/bg-m.jpg') center/cover no-repeat}
+  /* телефон: вместо фона под вуалью — небольшое фото сверху без затемнения (владелец 12-26); первый экран выше, вопросы и результат — полосой */
+  .mph{display:none}
   @media (max-aspect-ratio:3/4){
-    body::before{background:linear-gradient(rgba(244,234,218,.72),rgba(244,234,218,.72)),#F2E6D3 url('/lifestyle/img/bg-p.jpg') center/cover no-repeat}
-    html.m body::before{background:linear-gradient(rgba(18,22,29,.62),rgba(18,22,29,.62)),#12161D url('/lifestyle/img/bg-m-p.jpg') center/cover no-repeat}
+    body::before{background:#EAE1C9}
+    html.m body::before{background:#12161D}
+    .mph{display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:center 22%;border-radius:20px;margin:2px 0 14px;box-shadow:0 10px 30px rgba(90,70,40,.15)}
+    main:has(#intro[hidden]) .mph{aspect-ratio:5/2;object-position:center 26%;margin-bottom:4px}
+    html.m .mph{box-shadow:0 10px 30px rgba(0,0,0,.35)}
   }
+
   /* на ПК люди на фото справа — колонка текста слева (владелец 12-26) */
   @media (min-width:1100px) and (min-aspect-ratio:3/4){
     main,header .bar{margin-left:max(32px,7vw);margin-right:auto}
@@ -250,6 +256,7 @@
   <div class="progress"><i id="prog"></i></div>
 </header>
 <main>
+  <img class="mph" id="mph" src="/lifestyle/img/bg-p.jpg" alt="" width="941" height="1672">
   <section class="intro" id="intro"></section>
   <div class="chat" id="chat" hidden></div>
   <div id="ctl"></div>
@@ -596,7 +603,7 @@ var PREV=null;
 function saveLast(r){ try{ var a=JSON.parse(JSON.stringify(A)); delete a.ctx; delete a.harm; delete a.joy; delete a.down;
   LAST={a:a,d:new Date().toISOString().slice(0,10),m:MEN?1:0,sc:r.sc,idx:r.idx}; localStorage.setItem(LKEY,JSON.stringify(LAST)); }catch(e){} }
 
-function setSex(m){ MEN=!!m; document.documentElement.classList.toggle('m',MEN); $('logo').textContent=MEN?'ADAM-L':'VIA-L';
+function setSex(m){ MEN=!!m; document.documentElement.classList.toggle('m',MEN); $('logo').textContent=MEN?'ADAM-L':'VIA-L'; $('mph').src=MEN?'/lifestyle/img/bg-m-p.jpg':'/lifestyle/img/bg-p.jpg';
   var mt=document.querySelector('meta[name="theme-color"]'); if(!mt){ mt=document.createElement('meta'); mt.name='theme-color'; document.head.appendChild(mt); } mt.content=MEN?'#12161D':'#EAE1C9'; }
 
 function renderIntro(){
