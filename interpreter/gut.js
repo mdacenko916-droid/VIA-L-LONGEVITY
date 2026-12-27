@@ -1,4 +1,4 @@
-/* VIA·L — «Пищеварение: щадящие недели и возврат продуктов» (2026-11-24, ЧТО-КАК-РЕЗУЛЬТАТ §10.5 п.7). Карточка в шаге 3 (#rdGut).
+/* VIA·L и ADAM-L (с 2026-12-27) — «Пищеварение: щадящие недели и возврат продуктов» (2026-11-24, ЧТО-КАК-РЕЗУЛЬТАТ §10.5 п.7). Карточка в шаге 3 (#rdGut).
    Та же схема, что слой воркера DM-LOWFODMAP: на 4–6 недель меньше бродящих продуктов (FODMAP), затем обратный ввод
    по одной группе ~3 дня; если за 2–6 недель не полегчало — прекратить. Модуль ведёт человека по этапам, ИИ не нужен.
    Видна при отметке «Тяжесть/вздутие после еды», «Запор», «Жидкий стул» в профиле (gi) или состоянии ibs.
@@ -82,7 +82,7 @@
     if (!want(P)) { box.innerHTML = ''; return; }
     var s = get(), d0 = today(), h = '<div class="sl-card"><div class="sl-h"><button type="button" class="help-btn-inline" aria-label="info" onclick="vialGut.info()">ℹ</button>🌿 ' + esc(t('title')) + '</div>'
       + '<div id="gt-info" class="sl-note"' + (infoOpen ? '' : ' hidden') + '>' + esc(t('info')) + '</div>';
-    var flags = '<div class="sl-lbl">' + esc(t('flag_t')) + '</div><div class="sl-note gt-pre">' + esc(t('flag')) + '</div>';
+    var flags = '<div class="sl-lbl">' + esc(t('flag_t')) + '</div><div class="sl-note gt-pre">' + esc(flagText()) + '</div>';
     if (!s.ph) {   // ещё не начали: сначала красные флаги, потом исходная оценка
       h += '<div class="sl-tx">' + esc(t('sub')) + '</div>' + flags
         + '<div class="sl-lbl">' + esc(t('start')) + '</div><div class="sl-tx">' + esc(t('score_q')) + '</div>' + scores();
@@ -140,6 +140,9 @@
   var css = document.createElement('style');
   css.textContent = '#rdGut:empty{display:none;}#rdGut{margin:12px 0;}.gt-sc{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px;}.gt-sc .sl-pill{flex:0 0 auto;min-width:40px;}.gt-pre{white-space:pre-wrap;}';
   document.head.appendChild(css);
+
+  // ADAM-L (профиль gender:'male', 2026-12-27): последний пункт «у женщин… яичники» не показываем
+  function flagText() { var x = t('flag'); if (prof().gender !== 'male') return x; var i = x.lastIndexOf('\n•'); return i > 0 ? x.slice(0, i) : x; }
 
   window.vialGut = {
     card: card, score: score, react: react,
