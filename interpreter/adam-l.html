@@ -15064,6 +15064,7 @@ function _sigOf(o){ try{var s=JSON.stringify(o),h=0;for(var i=0;i<s.length;i++){
 function _mdOnly(txt){ return String(txt==null?'':txt).replace(/^[ \t]*(?:[-\u2013\u2014*_][ \t]*){3,}$/gm,'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
   .replace(/^#{1,3}\s*(.+)$/gm,'<div class="ai-subh">$1</div>')
   .replace(/^\s*\*\*([^*]+?)\*\*\s*:?\s*$/gm,'<div class="ai-subh">$1</div>')   // строка-«**Подзаголовок**» → микро-заголовок
+  .replace(/\n([ \t]*[•☐])/g,'<br>$1').replace(/<\/div><br>/g,'</div>')   // строки «•»/«☐» — каждая с новой строки (без этого список шёл одним абзацем)
   .replace(/\*\*([^*]+?)\*\*/g,'<strong>$1</strong>')
   .replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?!\w)/g,'$1<em>$2</em>'); }   // *курсив* модели — раньше показывались сами звёздочки (2026-10-11)
 function _moreLbl(){ return L({ru:'Почему так считает ADAM-L →',uk:'Чому так вважає ADAM-L →',en:'Why ADAM-L thinks so →',es:'Por qué ADAM-L lo cree →',de:'Warum ADAM-L das denkt →',pt:'Por que a ADAM-L pensa assim →',fr:'Pourquoi ADAM-L le pense →',pl:'Dlaczego ADAM-L tak sądzi →',it:'Perché ADAM-L lo pensa →',he:'← למה ADAM-L חושב כך',ja:'ADAM-Lがそう考える理由 →',ko:'ADAM-L가 그렇게 보는 이유 →'}); }
@@ -15158,6 +15159,28 @@ function _renderAnalysis(raw){
 // (при иврите русский разбор шёл справа налево, точка в начале строки). Только на текст: кнопки и шапки
 // остаются в направлении страницы (обёртка dir="auto" на весь блок увела кнопки влево).
 function _mdDir(t){ return '<div dir="auto">'+_mdOnly(t)+'</div>'; }
+// Модель изредка роняет ВСЕ маркеры [[S]]/[[D]] и пишет темы жирными строками (ADAM-L 2026-12-27) → без них
+// разбор шёл простынёй в шаге 2, а шаг 4 «Почему у меня так» оставался пустым. Восстанавливаем по тексту
+// (то же, что _structFromBold в воркере): тема = строка целиком жирная/##, за ней обычный абзац, и до следующей
+// такой строки есть действие ☐. Чинит и уже сохранённые в телефоне разборы. Меньше двух тем — не трогаем.
+function _structFromBold(text){
+  if(!text || text.indexOf('[[S]]')>=0) return text;
+  var lines=String(text).split('\n'), cand=[], themes=[], i, j, k, x;
+  var HEAD=/^\s*(?:\*\*([^*\n]{2,80}?)\*\*|#{1,3}\s+([^\n]{2,80}?))\s*:?\s*(?:\|\s*([A-Za-z]+)\s*)?$/, LIST=/^\s*(?:[•☐]|\*\*|#{1,3}\s|[-*]\s)/;
+  for(i=0;i<lines.length;i++){ var m=lines[i].match(HEAD); if(!m) continue;
+    j=i+1; while(j<lines.length && !lines[j].trim()) j++;
+    if(j>=lines.length || LIST.test(lines[j])) continue;
+    cand.push({i:i,title:String(m[1]||m[2]||'').trim().replace(/[\s.:]+$/,''),flag:String(m[3]||'').toLowerCase()}); }
+  for(k=0;k<cand.length;k++){ var end=k+1<cand.length?cand[k+1].i:lines.length;
+    for(x=cand[k].i+1;x<end;x++) if(/^\s*☐\s/.test(lines[x])){ themes.push(cand[k]); break; } }
+  if(themes.length<2) return text;
+  var out=lines.slice(0,themes[0].i).join('\n').replace(/\s+$/,'');
+  for(k=0;k<themes.length;k++){ var th=themes[k], body=lines.slice(th.i+1,k+1<themes.length?themes[k+1].i:lines.length), cut=body.length;
+    for(x=0;x<body.length;x++) if(LIST.test(body[x])){ cut=x; break; }
+    var sum=body.slice(0,cut).join('\n').trim(), det=body.slice(cut).join('\n').trim();
+    out+='\n\n[[S]] | '+th.title+(th.flag?' | '+th.flag:'')+(sum?'\n'+sum:'')+(det?'\n[[D]]\n'+det:''); }
+  return out;
+}
 function _renderAnalysisInner(raw){
   var text=(typeof _wl==='function')?_wl(String(raw==null?'':raw)):String(raw==null?'':raw);
   // Хвост [[T]] — триаж, собранный воркером. В приложении его показывает свой блок «На что
@@ -15167,6 +15190,7 @@ function _renderAnalysisInner(raw){
   // так триаж и потерялся у клиента 25.08). В сохранённом тексте и в кабинете строки остаются.
   var _t=text.indexOf('[[T]]'); if(_t>=0) text=text.slice(0,_t).replace(/\s+$/,'');
   text=text.replace(/\[\[(?![SDT]\]\])[A-Z][A-Z0-9_-]*\]\]/g,'');   // ИИ изредка выдумывает свои метки ([[D-END]] у владельца 2026-12-15) — клиенту не показываем
+  if(text.indexOf('[[S]]')<0){ try{ text=_structFromBold(text); }catch(e){} }   // маркеры потеряны → восстановить по жирным заголовкам
   if(text.indexOf('[[S]]')<0) return _mdDir(text);   // старый/неструктурный → обычный рендер (обратная совместимость)
   var parts=text.split(/\n?\[\[S\]\]\s*/), intro=parts.shift(), secs=[], html='';
   for(var i=0;i<parts.length;i++){

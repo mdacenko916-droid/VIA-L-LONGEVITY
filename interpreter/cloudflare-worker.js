@@ -3043,6 +3043,40 @@ function _shortTitle(t) {
   }
   return { title: t, rest: '' };
 }
+// Модель изредка роняет ВСЕ маркеры [[S]]/[[D]] и пишет темы просто жирными строками (ADAM-L 2026-12-27,
+// Haiku 5.5: «**Берегите вечер и сон** | priority»). Без маркеров приложение рисует простыню: всё в шаге 2,
+// шаг 4 «Почему у меня так» пуст. Восстанавливаем по самому тексту, без слов языка:
+// тема = строка целиком жирная (или ##), за ней идёт обычный абзац (не •/☐/**), и до следующей такой строки
+// есть хотя бы одна строка-действие ☐. «Где вы сейчас»/«Общая картина» (без ☐) остаются во вступлении,
+// подзаголовки «Что в ваших данных»/«Что сделать» (за ними сразу •/☐) границей темы не считаются.
+// Меньше двух тем — не трогаем. Та же функция в приложении (_structFromBold в adam-l.html / interpreter-via-l.html).
+function _structFromBold(text) {
+  if (!text || text.indexOf('[[S]]') >= 0) return text;
+  const lines = String(text).split('\n');
+  const HEAD = /^\s*(?:\*\*([^*\n]{2,80}?)\*\*|#{1,3}\s+([^\n]{2,80}?))\s*:?\s*(?:\|\s*([A-Za-z]+)\s*)?$/;
+  const LIST = /^\s*(?:[•☐]|\*\*|#{1,3}\s|[-*]\s)/;
+  const cand = [];
+  for (let i = 0; i < lines.length; i++) {
+    const m = lines[i].match(HEAD); if (!m) continue;
+    let j = i + 1; while (j < lines.length && !lines[j].trim()) j++;
+    if (j >= lines.length || LIST.test(lines[j])) continue;
+    cand.push({ i, title: String(m[1] || m[2] || '').trim().replace(/[\s.:]+$/, ''), flag: String(m[3] || '').toLowerCase() });
+  }
+  const themes = cand.filter((c, k) => {
+    const end = k + 1 < cand.length ? cand[k + 1].i : lines.length;
+    for (let x = c.i + 1; x < end; x++) if (/^\s*☐\s/.test(lines[x])) return true;
+    return false;
+  });
+  if (themes.length < 2) return text;
+  let out = lines.slice(0, themes[0].i).join('\n').replace(/\s+$/, '');
+  themes.forEach((th, k) => {
+    const body = lines.slice(th.i + 1, k + 1 < themes.length ? themes[k + 1].i : lines.length);
+    let cut = body.findIndex(l => LIST.test(l)); if (cut < 0) cut = body.length;
+    const sum = body.slice(0, cut).join('\n').trim(), det = body.slice(cut).join('\n').trim();
+    out += '\n\n[[S]] | ' + th.title + (th.flag ? ' | ' + th.flag : '') + (sum ? '\n' + sum : '') + (det ? '\n[[D]]\n' + det : '');
+  });
+  return out;
+}
 function _structRepair(text) {
   if (!text || text.indexOf('[[S]]') < 0) return text;
   const parts = text.split(/\n?\[\[S\]\]\s*/);
@@ -3071,7 +3105,8 @@ function _structRepair(text) {
   }
   if (!secs.length) return text;   // структуры нет вовсе → не трогаем (пусть клиент рендерит как есть)
   return secs.reduce((acc, s) => {
-    const head = (s.emoji ? s.emoji + ' | ' : '') + s.title + (s.flag ? ' | ' + s.flag : '');
+    // без эмодзи, но с флагом — пустой первый сегмент: иначе клиент примет заголовок за эмодзи, а «priority» за заголовок
+    const head = (s.emoji || s.flag ? s.emoji + ' | ' : '') + s.title + (s.flag ? ' | ' + s.flag : '');
     return acc + '\n\n[[S]] ' + head + (s.summary ? '\n' + s.summary : '') + (s.detail ? '\n[[D]]\n' + s.detail : '');
   }, intro.replace(/\s+$/, ''));
 }
@@ -3637,7 +3672,12 @@ async function _analyzeCore(body, env, ctx) {
       text = wellnessHardScrub(text, genLang, _nameOk);   // скраб ищет русские слова — язык ГЕНЕРАЦИИ, перевод ещё не сделан
     } catch (e) { /* скраб не должен ронять ответ */ }
     // Скраб мог вырезать строки внутри блока → структуру чиним ПОСЛЕ него, последним шагом.
-    if (structured && !trial) { try { text = _structRepair(text); } catch (e) { /* ремонт не должен ронять ответ */ } }
+    if (structured && !trial) {
+      try {   // маркеры потеряны целиком → восстановить по жирным заголовкам (и отметить в ai_usage, чтобы видеть частоту)
+        if (text && text.indexOf('[[S]]') < 0) { const _rb = _structFromBold(text); if (_rb !== text) { text = _rb; logRiskProbe(env, ctx, 'rule-probe', tier, genLang, 'analyze: struct-rebuilt'); } }
+      } catch (e) { /* восстановление не должно ронять ответ */ }
+      try { text = _structRepair(text); } catch (e) { /* ремонт не должен ронять ответ */ }
+    }
   }
 
   // Язык проверяем ПОСЛЕ скрабов (они ищут русские слова в исходном тексте), но ДО строк,
