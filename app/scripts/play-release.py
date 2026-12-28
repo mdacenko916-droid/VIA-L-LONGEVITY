@@ -9,7 +9,7 @@
     python3 app/scripts/play-release.py status
     python3 app/scripts/play-release.py release --track "1.0 (1) — закрытый тест" --version 4
     python3 app/scripts/play-release.py release --track "..." --version 4 --yes    # с публикацией
-    python3 app/scripts/play-release.py review-product --yes                        # товар «Разбор» €50
+    python3 app/scripts/play-release.py review-product --yes                        # товар «Разбор» €25
 
 Без --yes ничего не публикуется: скрипт только печатает, что сделал бы (черновой прогон).
 
@@ -379,7 +379,7 @@ REVIEW_TEXT = [   # Play: название ≤55, описание ≤200; яз�
 ]
 
 
-PLAN_ID = "via_l_specialist_plan"         # «Рекомендации на 3 месяца» €150 (2026-11-02), id как в App Store / iap-bridge.js / воркере
+PLAN_ID = "via_l_specialist_plan"         # «Рекомендации на 3 месяца» €75 (с 2026-11-27, было €150), id как в App Store / iap-bridge.js / воркере
 PLAN_TEXT = [
     ("en-US", "3-month recommendations", "A specialist reviews your health history, lab results, lifestyle and food diary and gives you a 3-month plan to follow on your own. 7 days for follow-up questions."),
     ("ru-RU", "Рекомендации на 3 месяца", "Специалист разберёт историю здоровья, анализы, образ жизни и дневник питания и даст план на 3 месяца, который вы выполняете сами. 7 дней на вопросы."),
@@ -389,13 +389,13 @@ PLAN_TEXT = [
 
 
 def cmd_plan_product(args):
-    """Разовый товар «Рекомендации на 3 месяца»: €150 / $164,99 — тот же путь, что у разбора."""
-    cmd_review_product(args, PLAN_ID, PLAN_TEXT, "150", ("164", 990000000))
+    """Разовый товар «Рекомендации на 3 месяца»: €75 / $82,50 (с 2026-11-27, было €150 / $164,99) — тот же путь, что у разбора."""
+    cmd_review_product(args, PLAN_ID, PLAN_TEXT, "75", ("82", 500000000))
 
 
-def cmd_review_product(args, pid=None, texts=None, eur="50", usd=("54", 990000000)):
-    """Разовый товар «Разбор со специалистом» (docs/SPECIALIST-REVIEW-PLAN.md): €50 в зоне евро, $54,99 в США
-    (как в App Store), остальные страны — пересчёт Google от €50. Создаёт или обновляет товар и включает покупку."""
+def cmd_review_product(args, pid=None, texts=None, eur="25", usd=("27", 500000000)):
+    """Разовый товар «Разбор со специалистом» (docs/SPECIALIST-REVIEW-PLAN.md): €25 в зоне евро, $27,50 в США (с 2026-11-27, было €50 / $54,99);
+    остальные страны — пересчёт Google от €25 (в App Store США $27,49 — ступень Apple). Создаёт или обновляет товар и включает покупку."""
     REVIEW_ID, REVIEW_TEXT_ = pid or globals()["REVIEW_ID"], texts or REVIEW_TEXT
     tok = token()
     conv = call(tok, API + "/pricing:convertRegionPrices", "POST", {"price": {"currencyCode": "EUR", "units": eur}})
@@ -460,10 +460,10 @@ def main():
     sc.add_argument("--skip", action="append", help="имя кадра, который не ставить в Play (например 01.png)")
     sc.add_argument("--yes", action="store_true", help="действительно заменить")
     sc.set_defaults(hold=False)
-    rp = sub.add_parser("review-product", help="разовый товар «Разбор со специалистом» (€50) — создать/обновить и включить")
+    rp = sub.add_parser("review-product", help="разовый товар «Разбор со специалистом» (€25) — создать/обновить и включить")
     rp.add_argument("--yes", action="store_true", help="действительно создать")
     rp.set_defaults(hold=False)
-    pp = sub.add_parser("plan-product", help="разовый товар «Рекомендации на 3 месяца» (€150) — создать/обновить и включить")
+    pp = sub.add_parser("plan-product", help="разовый товар «Рекомендации на 3 месяца» (€75) — создать/обновить и включить")
     pp.add_argument("--yes", action="store_true", help="действительно создать")
     pp.set_defaults(hold=False)
     li = sub.add_parser("listing", help="обновить описание страницы Play (4 языка) из PLAY-ВСТАВИТЬ.txt")
