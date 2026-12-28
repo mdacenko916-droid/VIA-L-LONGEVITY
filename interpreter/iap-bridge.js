@@ -65,11 +65,28 @@
   // предложение (одно на Apple ID в группе); Android — Play отдаёт бесплатную фазу только тем, кому она положена.
   // Возвращает {productId:true}; флаг vialp_st_offer = «пробник магазина существует» — по нему приложение
   // даёт без карты 1 день вместо 7 (пока в сторе предложения нет — всё по-старому).
+  // Сколько дней пробника даёт магазин (по умолчанию 7 — с 2026-12-28). Тексты экрана оплаты написаны с «3»:
+  // iapTrialText меняет это число на настоящее, в ru/uk — с правильным окончанием («7 дней», «7 днів»).
+  window.iapTrialDays = function(){ try { var d = parseInt(localStorage.getItem('vialp_st_days'), 10); return d > 0 ? d : 7; } catch(e){ return 7; } };
+  window.iapTrialText = function(s, lg){
+    var d = window.iapTrialDays(); if(d === 3 || typeof s !== 'string') return s;
+    s = s.replace(/(^|[^0-9])3(?=\s?(бесплатных|безкоштовних|дня|дні|days|free|días|Gratistage|Tage|dias|jours|premiers|darmowych|dni|giorni|ימי|ימים|הימים|日|일))/g, '$1' + d);
+    var m = d % 10, h = d % 100, few = m >= 2 && m <= 4 && (h < 12 || h > 14), one = m === 1 && h !== 11;
+    if(lg === 'ru') s = s.replace(new RegExp(d + ' дня', 'g'), d + (one ? ' день' : few ? ' дня' : ' дней'));
+    if(lg === 'uk') s = s.replace(new RegExp(d + ' дні', 'g'), d + (one ? ' день' : few ? ' дні' : ' днів'));
+    return s;
+  };
+
   window.iapTrialEligible = async function(pkgs){
     var p = rc(), out = {}; if(!p || !pkgs || !pkgs.length) return out;
     var free = pkgs.filter(function(k){ var ip = k && k.product && k.product.introPrice; return ip && Number(ip.price) === 0; });
     try { localStorage.setItem('vialp_st_offer', free.length ? '1' : '0'); } catch(e){}
     if(!free.length) return out;
+    // 2026-12-28: длина пробника — из самого магазина (тексты экрана оплаты подставляют её через iapTrialText)
+    try { var ip0 = free[0].product.introPrice, u = String(ip0.periodUnit || '').toUpperCase(), n = Number(ip0.periodNumberOfUnits) || 0;
+      var d = u === 'DAY' ? n : u === 'WEEK' ? n * 7 : u === 'MONTH' ? n * 30 : 0;
+      var pm = !d && /^P(\d+)([DW])$/.exec(String(ip0.period || '')); if(pm) d = Number(pm[1]) * (pm[2] === 'W' ? 7 : 1);   // запасной путь: «P1W», «P3D»
+      if(d > 0) localStorage.setItem('vialp_st_days', String(d)); } catch(e){}
     if(window.iapPlatform() === 'ios' && p.checkTrialOrIntroductoryPriceEligibility){
       try {
         var r = await p.checkTrialOrIntroductoryPriceEligibility({ productIdentifiers: free.map(function(k){ return k.product.identifier; }) });
