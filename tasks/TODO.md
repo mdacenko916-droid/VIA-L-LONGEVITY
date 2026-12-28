@@ -27,8 +27,10 @@
 Причина: недельный разбор открывается с 5 дней записей, самый короткий курс — 7 дней; при 3 днях человек платит, не увидев их.
 - [x] 12-28 код: экран оплаты берёт число дней из магазина (`iap-bridge.js` iapTrialText) — VIA-L + ADAM-L (eaa18918).
 - [ ] Описание ru → согласовать с владельцем: `app/store/ios/ASC-1.0.27-ОПИСАНИЕ-ru.txt`, `app-adam/store/ios/ASC-1.0.5-ОПИСАНИЕ-ru.txt`; затем 12 языков (≤4000 знаков, de/fr проверить длину).
-- [ ] Сборки VIA-L 1.0.27 / ADAM-L 1.0.5 (+ Android) с этим кодом и описанием; в notes ревью — «7-day free trial».
-- [ ] В день выхода сборок: App Store — у 4 подписок закрыть THREE_DAYS (endDate) и завести ONE_WEEK FREE_TRIAL, 175 стран; Play — `free-7d` (P7D) на monthly/yearly обоих приложений, `free-3d` выключить.
+- [x] 12-28 ADAM-L: пробник 7 дней в App Store (175 стран) и Play (free-7d), 1.0.5 (сборка 204) подан с новым описанием ×12 и промо — WAITING_FOR_REVIEW.
+- [ ] VIA-L 1.0.27 (сборка 423 готова): после одобрения 1.0.26 — переключить пробник VIA-L (App Store + Play) и подать тем же скриптом (`submit.py`, `trial7.py`, `play7.py` — в scratchpad сессии 12-28; при потере — переписать по ADAM-L), notes «7-day».
+- [ ] Android VIA-L / ADAM-L — новые сборки с этим кодом (экран оплаты берёт дни из Play) — по слову владельца.
+- [ ] VIA-L: App Store — ONE_WEEK вместо THREE_DAYS у via_l_pro_monthly/yearly; Play — free-7d на monthly/yearly, free-3d выключить (у ADAM-L ✅ 12-28).
 - [ ] Тот же день — сайт «3 дня» → «7 дней»: interpreter/index.html, check/, perimenopause/, lifestyle/, metabolism/, intim/ (uk/ru/en/es); память project_store_free_trial.
 
 ## 🔎 Доходят ли новые модули до разбора (владелец 2026-12-27)
