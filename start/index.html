@@ -47,8 +47,7 @@
   .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .btn{display:inline-block;background:var(--btn);color:var(--btnt);text-decoration:none;font-weight:600;padding:12px 20px;border-radius:999px;font-size:16px}
   .btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
-  .appx{margin-top:34px;padding:26px 18px 24px;border-radius:22px;background:var(--card);border:1px solid var(--gold);position:relative}
-  .appx .pre{font-size:14px;color:var(--mid);margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .appx{margin-top:18px;padding:26px 18px 24px;border-radius:22px;background:var(--card);border:1px solid var(--gold);position:relative}
   .appx h2{font-family:'Playfair Display',serif;font-weight:500;font-size:30px;line-height:1.15;margin:4px 0 10px}
   .appx h2 em{font-style:italic;color:var(--gold)}
   .appx .desc{color:var(--mid);font-size:16px;max-width:520px}
@@ -64,6 +63,23 @@
   .stores{justify-content:center;margin-top:20px}
   .terms{font-size:13px;color:var(--mid);text-align:center;margin-top:12px;line-height:1.5}
   @media(min-width:640px){.appgrid{flex-direction:row;align-items:center;gap:28px}.phone{width:230px;flex-shrink:0}.appx{padding:32px 28px}.appx h2{font-size:36px}.stores{justify-content:flex-start;padding-left:258px}.terms{text-align:left;padding-left:258px}}
+  /* Переход «тест → приложение» (2026-12-28): золотая линия-путь + «Your next step»; не карточка */
+  .path{display:flex;flex-direction:column;align-items:center;margin-top:22px}
+  .path .ln{display:block;width:1px;height:64px;background:linear-gradient(var(--line),var(--gold));transform-origin:top}
+  .path .dot{display:block;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px color-mix(in srgb,var(--gold) 16%,transparent)}
+  .nexts{text-align:center;max-width:460px;margin:14px auto 0;padding:0 8px}
+  .nexts .tag{margin-bottom:6px}
+  .nexts p{color:var(--mid);font-size:16px;line-height:1.5}
+  /* Появление при прокрутке — только ниже первого экрана, один раз; класс rv ставит скрипт (без скрипта всё видно) */
+  html.rv .rv-i{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms)}
+  html.rv .rv-i.in{opacity:1;transform:none}
+  html.rv .path.rv-i{transform:none}
+  html.rv .path.rv-i .ln{transform:scaleY(0);transition:transform .9s cubic-bezier(.4,0,.2,1)}
+  html.rv .path.rv-i .dot{opacity:0;transition:opacity .4s ease .8s}
+  html.rv .path.rv-i.in .ln{transform:scaleY(1)}
+  html.rv .path.rv-i.in .dot{opacity:1}
+  @media (hover:hover) and (pointer:fine){.card img{transition:transform .6s ease}.card:hover img{transform:scale(1.025)}}
+  @media (prefers-reduced-motion:reduce){html.rv .rv-i,html.rv .path.rv-i .ln,html.rv .path.rv-i .dot{opacity:1;transform:none;transition:none}.card:hover img{transform:none}}
   .fine{font-size:13px;color:var(--mid);margin-top:26px;line-height:1.5}
   @media(min-width:640px){h1{font-size:38px}.hero img{height:300px}}
 </style>
@@ -139,7 +155,9 @@ var rows=MEN?[
  ['plan','Your plan and health data','Food, workouts, reminders, blood pressure and lab results.'],
  ['dev','With or without a wearable','Works with Oura, Apple Health and other wearables — or with no gadget at all.']];
 var shot=MEN?'/start/img/adam-home.jpg':'/start/img/vial-home.jpg';   // чистый главный экран (без надписи магазина) — в CSS-рамке телефона
-h+='<section class="appx"><p class="pre">Done a check? The next step is every day.</p>'+
+h+='<div class="path" aria-hidden="true"><span class="ln"></span><span class="dot"></span></div>'+
+  '<div class="nexts"><span class="tag">Your next step</span><p>A check shows where you are today. '+(MEN?'ADAM-L':'VIA-L')+' helps you see how it changes — every day.</p></div>';
+h+='<section class="appx">'+
   '<span class="tag">The app · Free trial</span>'+
   '<h2>'+(MEN?'ADAM-L':'VIA-L')+' — every day, <em>not once</em></h2>'+
   '<p class="desc">'+(MEN?'Track how you feel day to day and better understand the changes in your body after 40.':'Track how you feel day to day and better understand the changes in your body through perimenopause and menopause.')+'</p>'+
@@ -149,6 +167,25 @@ h+='<section class="appx"><p class="pre">Done a check? The next step is every da
   '<p class="terms">Free trial with full access. After it ends, choose a monthly or yearly subscription, or lifetime access. You can cancel any time in your store settings.</p></section>';
 h+='<p class="fine">VIA-L and ADAM-L are wellness and lifestyle tools. They do not diagnose, treat or replace your doctor. If something about how you feel worries you, talk to a clinician. <a href="/legal-app/privacy.html">Privacy</a></p>';
 document.getElementById('main').innerHTML=h;
+// Появление при прокрутке: первый экран не трогаем (что видно при загрузке — видно сразу), остальное — один раз, по очереди.
+(function(){
+  try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
+  var m=document.getElementById('main'), vh=window.innerHeight||700, els=[];
+  [].forEach.call(m.querySelectorAll('.card, .path, .nexts, .appx > .tag, .appx > h2, .appx > .desc, .appgrid, .stores, .terms, .fine'),function(el){
+    if(el.getBoundingClientRect().top>vh) els.push(el); });
+  if(!els.length) return;
+  els.forEach(function(el){ el.classList.add('rv-i'); });
+  document.documentElement.classList.add('rv');
+  // Своя проверка при прокрутке (не IntersectionObserver): работает в любом встроенном браузере соцсетей.
+  var tick=false;
+  function check(){ tick=false; var h=window.innerHeight||vh, n=0;
+    els=els.filter(function(el){ if(el.getBoundingClientRect().top<h*0.92){ el.style.setProperty('--d',(n++*100)+'ms'); el.classList.add('in'); return false; } return true; });
+    if(!els.length){ window.removeEventListener('scroll',on); window.removeEventListener('resize',on); clearInterval(iv); } }
+  function on(){ if(!tick){ tick=true; (window.requestAnimationFrame||setTimeout)(check); } }
+  window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
+  // Страховка на браузеры, где событие прокрутки не приходит (встроенные в соцсети, «назад»): тихая проверка раз в 250 мс, пока не всё показано.
+  var iv=setInterval(check,250);
+})();
 try{ var b=JSON.stringify({ev:'land',src:'start'+(MEN?'m':'')+(SRC?'-'+SRC:''),lang:'en'}), w='https://interpreter.viaelcom.workers.dev/check-event';
   if(navigator.sendBeacon) navigator.sendBeacon(w,new Blob([b],{type:'text/plain'})); else fetch(w,{method:'POST',body:b,keepalive:true}); }catch(e){}
 })();
