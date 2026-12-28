@@ -291,7 +291,7 @@ en:{
   lead:'Answer 12 short questions — it takes about a minute. Free, no email, no sign-up.',
   getH:'You’ll find out:',
   get:['What could explain the changes in how you feel.','Which tests are worth discussing with your doctor.','Where to start to feel better.','Which questions to take to your doctor.'],
-  core:'Your answers are analysed by the ADAM-L system in line with international clinical guidelines.',
+  core:'Your answers are analyzed by the ADAM-L system in line with international clinical guidelines.',
   start:'Start the check',
   fine:'The check does not diagnose and does not replace a visit to a doctor. Your answers are anonymous.',
   next:'Next', write:'Write', skip:'Skip', send:'Send',
@@ -435,6 +435,7 @@ var LAST=(function(){ try{ var o=JSON.parse(localStorage.getItem('adam_check_las
 function saveLast(r,soon,note,also){ try{ LAST={r:r,d:new Date().toISOString().slice(0,10),soon:soon||[],note:note||'',also:(also||[]).filter(function(k){return k==='palp'||k==='wtloss';})}; localStorage.setItem('adam_check_last',JSON.stringify(LAST)); }catch(e){} }
 function renderIntro(){
   document.documentElement.lang=lang;
+  try{ document.title=({"uk": "ADAM-L — безкоштовний розбір для чоловіків 40+", "ru": "ADAM-L — бесплатный разбор для мужчин 40+", "en": "ADAM-L — free check for men 40+", "es": "ADAM-L — análisis gratuito para hombres de 40+"})[lang]||document.title; }catch(e){}   // заголовок вкладки на языке страницы (2026-12-28)
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L();
   $('intro').innerHTML=(t.kick?'<p class="kick">'+esc(t.kick)+'</p>':'')+'<h1>'+esc(t.title)+'</h1>'+(t.sub?'<p class="sub">'+esc(t.sub)+'</p>':'')+'<p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+

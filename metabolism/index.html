@@ -589,7 +589,7 @@ en:{
     swell:'Swelling that lasts for weeks or started after new medicines should be shown to a doctor. Don’t take water pills on your own or cut back on water.'},
   docH:'What to discuss with your doctor', docL:'Blood pressure; HbA1c or fasting glucose; cholesterol (lipid panel); liver tests (ALT, AST); kidney function. If you also have tiredness, feeling cold or constipation — TSH too.',
   eatN:{purge:'Vomiting, laxatives or water pills for weight harm the heart and kidneys. See a doctor in the next few days and talk to a therapist or an eating-disorder specialist. For now — no diets: regular meals, protein, movement.',
-    restrict:'Starving, strict rules or “burning off” food often lead to binges and muscle loss. It is worth talking to an eating-behaviour specialist. VIA-L support uses no strict diets: regular meals, protein, strength.',
+    restrict:'Starving, strict rules or “burning off” food often lead to binges and muscle loss. It is worth talking to an eating-behavior specialist. VIA-L support uses no strict diets: regular meals, protein, strength.',
     binge:'Overeating with loss of control is common, and it is very treatable. It is worth talking to a therapist. Diets and fasting make it worse — regular meals, protein, movement and sleep help.',
     worth:'Your weight does not define your worth. This is about health — strength, sleep, test results — not a number on the scale.'},
   swan:['Your weight may stay the same while your belly grows. In midlife, fat is gained twice as fast and muscle slowly shrinks. That is the body’s response to hormones, not weak willpower — and you can influence it.',
@@ -1011,6 +1011,9 @@ function renderInfo(after){
   var club=(MEN||!CORE())?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>';
   // рвота/слабительные ради веса — сначала врач: сопровождение по питанию не показываем (проект v2)
   var purge=after&&report&&report.purge;
+  // США (часовой пояс, как _reviewUS в приложении): платную работу специалиста не предлагаем — только приложение (2026-12-28)
+  var US=false; try{ US=/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Menominee|Metlakatla|Nome|Sitka|Yakutat|North_Dakota)|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''); }catch(e){}
+  if(US){ rev=''; prg=''; }
   var cards=lv===3?mar+(purge?'':rev)+app+club:lv===2?mar+prg+app+club:lv===1?app+club+mar:mar+app+club;
   $('info').innerHTML='<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>'+
     '<h3>'+esc(t.aH)+'</h3>'+tx(t.aP).map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+

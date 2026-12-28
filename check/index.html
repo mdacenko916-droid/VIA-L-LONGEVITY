@@ -122,6 +122,8 @@
 </main>
 <script>
 (function(){
+// США (часовой пояс, как _reviewUS в приложении): письменную консультацию не обещаем — в приложении она там скрыта (2026-12-28)
+var US=false; try{ US=/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Menominee|Metlakatla|Nome|Sitka|Yakutat|North_Dakota)|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''); }catch(e){}
 'use strict';
 var WORKER='https://interpreter.viaelcom.workers.dev/check-report';
 var CAL='https://cal.com/marynaviael/%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F';
@@ -307,7 +309,7 @@ en:{
   lead:'Answer a few short questions (up to 14) — it takes only about a minute. Free, no email, no sign-up.',
   getH:'You’ll find out:',
   get:['What may be happening in your body and why you feel this way.','What your symptoms may be linked to and what’s worth checking.','What you can do now to feel better.','You can also get a written consultation with a specialist in the VIA-L app.'],
-  core:'Your answers are analysed by the VIA-L system, taking into account clinical guidelines and the international STRAW+10 criteria.',
+  core:'Your answers are analyzed by the VIA-L system, taking into account clinical guidelines and the international STRAW+10 criteria.',
   start:'Start',
   fine:'This is not a diagnosis and does not replace a visit to a doctor. Answers are anonymous.',
   next:'Next', write:'Write', skip:'Skip', send:'Send',
@@ -315,7 +317,7 @@ en:{
   half:'Halfway there — just a few more questions 👍', almost:'Almost done — two more steps and your summary is ready.',
   faqH:'Common questions',
   faq:[['Does this replace a doctor?','No. The summary helps you understand what’s going on and arrive at your doctor with the right questions. Diagnosis and treatment stay with your doctor.'],
-       ['What does the VIA-L app do?','Every day, in a minute: a short plain-language read of how you are, plus a menu and workout for the day. Once a week, a recap and one main step. Courses for hot flushes, sleep, mood and weight. Works with a ring or watch, or without. The first 3 days are free.']],
+       ['What does the VIA-L app do?','Every day, in a minute: a short plain-language read of how you are, plus a menu and workout for the day. Once a week, a recap and one main step. Courses for hot flashes, sleep, mood and weight. Works with a ring or watch, or without. The first 3 days are free.']],
   safetyQ:'First, one check. If you need urgent help right now, it can’t wait for the result of a questionnaire. Do you have any of these right now?',
   safety:{chest:'Severe chest pain',breath:'Marked shortness of breath',faint:'Fainting or feeling close to fainting',bleed:'Heavy bleeding with weakness or dizziness',pmb:'Bleeding or spotting after a year without periods (even once)',pregpain:'I might be pregnant and have lower abdominal pain or bleeding',belly:'Sudden severe pain in the abdomen or pelvis',harm:'I’m afraid I might harm myself',none:'None of these'},
   wTodayT:'See a doctor today', wTodayP:'A possible pregnancy with lower abdominal pain or bleeding should be seen by a doctor today. If the pain is severe, the bleeding heavy or you feel faint, call 112.',
@@ -330,8 +332,8 @@ en:{
     clast:['When was your last period?',{lt1:'Less than a month ago',m1_2:'1–2 months ago',m2_6:'2–6 months ago',m6_12:'6–12 months ago',dunno:'I don’t remember'}],
     cdiff:['How much does the length of your cycles vary?',{lt7:'Less than a week',ge7:'7 days or more, and it has happened more than once',chaos:'It varies so much I can’t say'}],
     cspot:['Do you have bleeding or spotting between periods or after sex?',{no:'No',yes:'Yes'}],
-    main:['What bothers you most? Choose one.',{hf:'Hot flushes and night sweats',sleep:'Sleep and night waking',energy:'No energy',mood:'Mood, anxiety, irritability',fog:'Brain fog, memory',weight:'Weight and belly',crave:'Sugar cravings',libido:'Libido and intimacy',pain:'Joints, stiffness',cycle:'Cycle'}],
-    also:['What else bothers you? Choose any.',{hf:'Hot flushes and night sweats',sleep:'Sleep and night waking',energy:'No energy',mood:'Mood, anxiety, irritability',fog:'Brain fog, memory',weight:'Weight and belly',crave:'Sugar cravings',libido:'Libido and intimacy',pain:'Joints, stiffness',cycle:'Cycle',cold:'Feeling cold, constipation, dry skin',palp:'Palpitations, skipped beats',wtloss:'Lost weight for no reason',none:'Nothing else'}],
+    main:['What bothers you most? Choose one.',{hf:'Hot flashes and night sweats',sleep:'Sleep and night waking',energy:'No energy',mood:'Mood, anxiety, irritability',fog:'Brain fog, memory',weight:'Weight and belly',crave:'Sugar cravings',libido:'Libido and intimacy',pain:'Joints, stiffness',cycle:'Cycle'}],
+    also:['What else bothers you? Choose any.',{hf:'Hot flashes and night sweats',sleep:'Sleep and night waking',energy:'No energy',mood:'Mood, anxiety, irritability',fog:'Brain fog, memory',weight:'Weight and belly',crave:'Sugar cravings',libido:'Libido and intimacy',pain:'Joints, stiffness',cycle:'Cycle',cold:'Feeling cold, constipation, dry skin',palp:'Palpitations, skipped beats',wtloss:'Lost weight for no reason',none:'Nothing else'}],
     since:['When did you first notice the main thing?',{lt3:'Less than 3 months ago',m3_12:'3–12 months ago',gt1y:'More than a year ago',before_same:'I had it before, it’s the same now',before_worse:'I had it before, but it’s clearly worse',dunno:'I don’t remember'}],
     impact:['How much does it affect your everyday life?',{barely:'Hardly at all',cope:'I notice it, but I cope',change:'I have to change plans, work or rest',daily:'It affects me a lot every day'}],
     sleep:['How do you sleep? Choose any.',{ok:'I sleep fine',onset:'Hard to fall asleep',mind:'I lie awake and can’t switch off my thoughts',wake_back:'I wake at night and fall asleep again',early:'I wake at 3–5 am and can’t get back to sleep',sweat:'I wake from heat or sweat',dreams:'Distressing dreams or nightmares',snore:'I snore, or others notice pauses in my breathing',unrefreshed:'I sleep enough but wake up exhausted'}],
@@ -406,10 +408,11 @@ var LAST=(function(){ try{ var o=JSON.parse(localStorage.getItem('vial_check_las
 function saveLast(r,warn){ try{ LAST={r:r,d:new Date().toISOString().slice(0,10),warn:warn||[]}; localStorage.setItem('vial_check_last',JSON.stringify(LAST)); }catch(e){} }
 function renderIntro(){
   document.documentElement.lang=lang;
+  try{ document.title=({"uk": "VIA-L — Що з вами відбувається?", "ru": "VIA-L — Что с вами происходит?", "en": "VIA-L — What’s happening to you? Free check", "es": "VIA-L — ¿Qué te está pasando? Análisis gratuito"})[lang]||document.title; }catch(e){}   // заголовок вкладки на языке страницы (2026-12-28)
   document.querySelectorAll('.langs button').forEach(function(b){ b.classList.toggle('on',b.dataset.l===lang); }); lbtnSync();
   var t=L();
   // 2026-12-20 (владелец): с проблемы, простым языком, на «ты»; что получишь — списком; ядро VIA-L — под кнопкой
-  $('intro').innerHTML='<p class="kick">'+esc(t.kick)+'</p><h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+t.get.map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+
+  $('intro').innerHTML='<p class="kick">'+esc(t.kick)+'</p><h1>'+esc(t.title)+'</h1><p>'+esc(t.lead)+'</p><p class="geth">'+esc(t.getH)+'</p><ul class="get">'+(US?t.get.filter(function(c){return !/consult|консульт/i.test(c);}):t.get).map(function(c){return '<li>'+esc(c)+'</li>';}).join('')+
     '</ul><button class="btn" id="go">'+esc(t.start)+'</button>'+
     (LAST?'<button class="btn ghost" id="mine" style="margin-left:8px">'+esc(t.mine+LAST.d.split('-').reverse().join('.'))+'</button>':'')+
     '<p class="core">'+esc(t.core)+'</p><p class="fine">'+esc(t.fine)+'</p>';
@@ -550,7 +553,7 @@ function showReport(r){
     (t.calT
       ? '<div class="card"><b>'+esc(t.calT)+'</b><p>'+esc(t.calP)+'</p><div class="row"><a class="btn" href="'+esc(calUrl())+'" target="_blank" rel="noopener">'+esc(t.calB)+'</a></div></div>'+
         '<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>'
-      : '<div class="card"><b>'+esc(t.wrT)+'</b><p>'+esc(t.wrP)+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a><a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a></div></div>')+
+      : US ? '' : '<div class="card"><b>'+esc(t.wrT)+'</b><p>'+esc(t.wrP)+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a><a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a></div></div>')+
     (t.faq?'<div class="faq"><h3 style="font-family:Playfair Display,serif;font-weight:500;font-size:22px;margin-top:8px">'+esc(t.faqH)+'</h3>'+t.faq.map(function(f){return '<details><summary>'+esc(f[0])+'</summary><p>'+esc(f[1])+'</p></details>';}).join('')+'</div>':'')+
     '</div>';
   $('dl').onclick=download; $('ag').onclick=restart;

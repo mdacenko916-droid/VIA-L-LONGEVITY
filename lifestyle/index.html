@@ -619,7 +619,7 @@ en:{
       {k:'alc',q:'How many drinks of alcohol a week?',h:'A drink is a 150 ml glass of wine, a 330 ml beer or 40 ml of spirits.',o:{a0:'I don’t drink',a7:'Up to 7',a14:'8–14',a15:'More than 14'}},
       {k:'binge',q:'How often do you have 6 or more drinks at once?',o:{nv:'Never',lt:'Less than monthly',mo:'Monthly or more',wk:'Weekly'}}]],
     ctx:['Do any of these apply to you right now? It helps us suggest realistic tips. You can pick several.',[
-      {vms:'Hot flushes, night sweats or cycle changes disturb my sleep or mood',snore:'I snore, or people notice pauses in my breathing during sleep',insom:'Trouble falling or staying asleep — 3+ nights a week, for months',health:'Illness, pain or limited mobility',care:'I care for someone',shift:'Shift or night work',money:'Money is tight right now',none:'None of these'},
+      {vms:'Hot flashes, night sweats or cycle changes disturb my sleep or mood',snore:'I snore, or people notice pauses in my breathing during sleep',insom:'Trouble falling or staying asleep — 3+ nights a week, for months',health:'Illness, pain or limited mobility',care:'I care for someone',shift:'Shift or night work',money:'Money is tight right now',none:'None of these'},
       {snore:'I snore, or people notice pauses in my breathing during sleep',libido:'Lower desire, erection problems or marked tiredness',insom:'Trouble falling or staying asleep — 3+ nights a week, for months',health:'Illness, pain or limited mobility',care:'I care for someone',shift:'Shift or night work',money:'Money is tight right now',none:'None of these'}]]
   },
   tip:{flags:'Some signs need a doctor, not tips. These questions are for your safety.',
@@ -678,11 +678,11 @@ en:{
      socLow:'message or call one person this week.',
      free:'On a budget: frozen and canned vegetables, beans, lentils and oats count too; walking, stairs and free online classes are movement too.'},
   spread:'Small changes spread: better sleep or more movement often makes both eating well and handling stress easier.',
-  cx:{vms:'Hot flushes and night sweats often sit behind poor sleep and mood in midlife — and this is treatable. It’s worth discussing with your doctor.',
+  cx:{vms:'Hot flashes and night sweats often sit behind poor sleep and mood in midlife — and this is treatable. It’s worth discussing with your doctor.',
       health:'If you have an illness or pain, a doctor or physiotherapist can help you adapt the step safely. Move in ways that suit your body: any movement counts.',
       care:'When you care for someone, there is little energy left for yourself — that is not your fault. Even 5 minutes for you counts: looking after yourself helps you keep caring.',
-      insom:'Long-term insomnia responds well to treatment without pills — cognitive behavioural therapy. Free sleep check: via-l.com/sleep/',
-      insomM:'Long-term insomnia responds well to treatment without pills — cognitive behavioural therapy. Free sleep check: via-l.com/sleep/?m',
+      insom:'Long-term insomnia responds well to treatment without pills — cognitive behavioral therapy. Free sleep check: via-l.com/sleep/',
+      insomM:'Long-term insomnia responds well to treatment without pills — cognitive behavioral therapy. Free sleep check: via-l.com/sleep/?m',
       libido:'Lower desire, erection problems or marked tiredness are worth discussing with a doctor. Free sexual health check: via-l.com/intim/?m'},
   hNext:'Where next',
   nx:{sleep:['Free sleep check','/sleep/'],check:['',''],metab:['Metabolism check','/metabolism/'],intim:['Sexual health check','/intim/']},
@@ -1131,6 +1131,9 @@ function renderInfo(after){
   var rev='<div class="card paid"><b>'+esc(t.revT)+'</b><p>'+esc(t.revP)+'</p><div class="row"><a class="btn" href="https://pay.hotmart.com/L108327479C" target="_blank" rel="noopener">'+esc(t.revB)+'</a></div></div>';
   var app='<div class="card"><b>'+esc(tx(t.appT))+'</b><p>'+esc(tx(t.appP))+'</p><div class="row"><a class="btn" href="'+s.ios+'" target="_blank" rel="noopener">App Store</a>'+(s.android?'<a class="btn" href="'+s.android+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div></div>';
   var club=(MEN||!CORE())?'':'<div class="card"><b>'+esc(t.clubT)+'</b><p>'+esc(t.clubP)+'</p><div class="row"><a class="btn" href="https://t.me/vial_club_guard_bot?start='+(lang==='ru'?'RU':'UK')+'" target="_blank" rel="noopener">'+esc(t.clubB)+'</a></div></div>';
+  // США (часовой пояс, как _reviewUS в приложении): платную работу специалиста не предлагаем — только приложение (2026-12-28)
+  var US=false; try{ US=/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Menominee|Metlakatla|Nome|Sitka|Yakutat|North_Dakota)|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''); }catch(e){}
+  if(US){ rev=''; prg=''; }
   var cards=lv===3?mar+rev+app+club:lv===2?mar+(low?prg:'')+app+club:lv===1?app+club+mar:mar+app+club;
   $('info').innerHTML='<div class="next"><h3>'+esc(t.nextH)+'</h3>'+cards+'</div>'+
     '<h3>'+esc(t.aH)+'</h3>'+t.aP.map(function(p){return '<p>'+esc(p)+'</p>';}).join('')+
