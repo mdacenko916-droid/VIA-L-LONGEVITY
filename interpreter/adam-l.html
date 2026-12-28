@@ -11156,6 +11156,7 @@ function _programsPayload(){
    o.pelvic={w:wk(x.start),days:Array.isArray(x.log)?Object.keys(x.log.reduce(function(m,e){ if(e&&e.d) m[e.d]=1; return m; },{})).length:0,sc:ab(x.sc)}; if(x.bt&&x.bt.base) o.pelvic.bt=Math.min(x.bt.base+15*(wk(x.bt.start)-1),180); }
   x=J('vial_gsmcare'); if(x&&x.start) o.gsm={w:wk(x.start),sc:ab(x.sc)};
   x=J('vial_fog'); if(x&&x.start) o.fog={w:wk(x.start),sc:ab(x.sc)};
+  x=J('vial_hair'); if(x&&x.start) o.hair={mo:Math.floor((Date.now()-Date.parse(x.start))/2592e6),sc:ab(x.sc)};   // фото не уходят — только месяц и оценка
   x=J('vial_wplan'); if(x&&x.start&&Array.isArray(x.m)&&x.m.length){ a=x.m[0]; b=x.m[x.m.length-1]; o.wplan={w:wk(x.start),w0:a.w,w1:b.w,c0:a.c,c1:b.c}; }
   x=J('vial_gut'); if(x&&x.ph&&x.start) o.gut={ph:x.ph,w:wk(x.start),sc:ab(x.sc)};
   x=J('vial_ftest'); if(x&&Array.isArray(x.m)&&x.m.length){ a=x.m[0]; b=x.m[x.m.length-1]; o.ftest={n:x.m.length,c0:a.c,c1:b.c,b0:a.b,b1:b.b}; }
