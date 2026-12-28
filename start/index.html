@@ -177,14 +177,17 @@ document.getElementById('main').innerHTML=h;
   els.forEach(function(el){ el.classList.add('rv-i'); });
   document.documentElement.classList.add('rv');
   // Своя проверка при прокрутке (не IntersectionObserver): работает в любом встроенном браузере соцсетей.
+  // Владелец 2026-12-28: появление — когда верх блока дошёл до середины экрана; повторяется при каждом новом
+  // проходе вниз: блок, ушедший целиком ниже экрана (прокрутили назад вверх), снова прячется. Выше экрана — остаётся видимым.
   var tick=false;
   function check(){ tick=false; var h=window.innerHeight||vh, n=0;
-    els=els.filter(function(el){ if(el.getBoundingClientRect().top<h*0.92){ el.style.setProperty('--d',(n++*100)+'ms'); el.classList.add('in'); return false; } return true; });
-    if(!els.length){ window.removeEventListener('scroll',on); window.removeEventListener('resize',on); clearInterval(iv); } }
+    els.forEach(function(el){ var r=el.getBoundingClientRect(), on=el.classList.contains('in');
+      if(!on && r.top<h*0.5 && r.bottom>0){ el.style.setProperty('--d',(n++*100)+'ms'); el.classList.add('in'); }
+      else if(on && r.top>h){ el.style.setProperty('--d','0ms'); el.classList.remove('in'); } }); }
   function on(){ if(!tick){ tick=true; (window.requestAnimationFrame||setTimeout)(check); } }
   window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
-  // Страховка на браузеры, где событие прокрутки не приходит (встроенные в соцсети, «назад»): тихая проверка раз в 250 мс, пока не всё показано.
-  var iv=setInterval(check,250);
+  // Страховка на браузеры, где событие прокрутки не приходит (встроенные в соцсети, «назад»): тихая проверка раз в 300 мс.
+  setInterval(check,300);
 })();
 try{ var b=JSON.stringify({ev:'land',src:'start'+(MEN?'m':'')+(SRC?'-'+SRC:''),lang:'en'}), w='https://interpreter.viaelcom.workers.dev/check-event';
   if(navigator.sendBeacon) navigator.sendBeacon(w,new Blob([b],{type:'text/plain'})); else fetch(w,{method:'POST',body:b,keepalive:true}); }catch(e){}
