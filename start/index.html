@@ -181,9 +181,11 @@ document.getElementById('main').innerHTML=h;
   // Владелец 2026-12-28: появление — когда верх блока дошёл до середины экрана; повторяется при каждом новом
   // проходе вниз: блок, ушедший целиком ниже экрана (прокрутили назад вверх), снова прячется. Выше экрана — остаётся видимым.
   var tick=false;
-  function check(){ tick=false; var h=window.innerHeight||vh, n=0;
+  function check(){ tick=false; var h=window.innerHeight||vh, n=0, de=document.documentElement;
+    // Низ страницы: последние блоки (кнопки магазинов, условия) до середины экрана не доезжают — у самого низа показываем всё, что на экране.
+    var end=(window.pageYOffset||de.scrollTop)+h>=de.scrollHeight-4;
     els.forEach(function(el){ var r=el.getBoundingClientRect(), on=el.classList.contains('in');
-      if(!on && r.top<h*0.5 && r.bottom>0){ el.style.setProperty('--d',(n++*100)+'ms'); el.classList.add('in'); }
+      if(!on && (r.top<h*0.5 || (end && r.top<h)) && r.bottom>0){ el.style.setProperty('--d',(n++*100)+'ms'); el.classList.add('in'); }
       else if(on && r.top>h){ el.style.setProperty('--d','0ms'); el.classList.remove('in'); } }); }
   function on(){ if(!tick){ tick=true; (window.requestAnimationFrame||setTimeout)(check); } }
   window.addEventListener('scroll',on,{passive:true}); window.addEventListener('resize',on);
