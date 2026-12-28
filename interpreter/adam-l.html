@@ -11143,6 +11143,26 @@ function _labHint(k,state){
 }
 // Анализы для отправки в воркер: только канонические значения + давность в месяцах.
 // Давность нужна, чтобы старый результат не читался как сегодняшний.
+// vial_pelvic.log — подходы (до 3 в день): дни считаем по уникальным датам.
+// Прогресс программ приложения → разбор (2026-12-28, слово владельца: «доходят ли до воркера»). Только то, что начато;
+// недели и «было → стало» считает код, ИИ лишь опирается. Одинаково в interpreter-via-l.html и adam-l.html.
+function _programsPayload(){
+  function J(k){ try{ return JSON.parse(localStorage.getItem(k)||'null'); }catch(e){ return null; } }
+  function wk(st){ if(!st) return 0; var t=(typeof st==='number')?st:Date.parse(st); if(!isFinite(t)) return 0; return Math.max(1,Math.floor((Date.now()-t)/6048e5)+1); }
+  function ab(sc){ sc=Array.isArray(sc)?sc.filter(function(x){ return x&&typeof x.v==='number'; }):[]; return sc.length?{a:sc[0].v,b:sc[sc.length-1].v,n:sc.length}:null; }
+  var o={}, x, a, b;
+  var pr=J('vialp_profile')||{}, intimOk=(typeof _intimOk==='function')?_intimOk():false;
+  x=J('vial_pelvic'); if(x&&x.start&&(pr.gender!=='male'||intimOk)){   // мужская версия = «подкапывает» — интимное, только со второй галочкой (_INTIM_KEYS)
+   o.pelvic={w:wk(x.start),days:Array.isArray(x.log)?Object.keys(x.log.reduce(function(m,e){ if(e&&e.d) m[e.d]=1; return m; },{})).length:0,sc:ab(x.sc)}; if(x.bt&&x.bt.base) o.pelvic.bt=Math.min(x.bt.base+15*(wk(x.bt.start)-1),180); }
+  x=J('vial_gsmcare'); if(x&&x.start) o.gsm={w:wk(x.start),sc:ab(x.sc)};
+  x=J('vial_fog'); if(x&&x.start) o.fog={w:wk(x.start),sc:ab(x.sc)};
+  x=J('vial_wplan'); if(x&&x.start&&Array.isArray(x.m)&&x.m.length){ a=x.m[0]; b=x.m[x.m.length-1]; o.wplan={w:wk(x.start),w0:a.w,w1:b.w,c0:a.c,c1:b.c}; }
+  x=J('vial_gut'); if(x&&x.ph&&x.start) o.gut={ph:x.ph,w:wk(x.start),sc:ab(x.sc)};
+  x=J('vial_ftest'); if(x&&Array.isArray(x.m)&&x.m.length){ a=x.m[0]; b=x.m[x.m.length-1]; o.ftest={n:x.m.length,c0:a.c,c1:b.c,b0:a.b,b1:b.b}; }
+  x=J('vialp_therapy'); if(x&&x.start) o.therapy={w:wk(x.start)};
+  x=J('vial_hyp'); if(x&&x.start) o.hyp={w:wk(x.start),n:Array.isArray(x.log)?x.log.length:0};
+  return Object.keys(o).length?o:null;
+}
 function _labsPayload(){
   var all=_labsGet(), out=null;
   Object.keys(all).forEach(function(k){
@@ -12655,6 +12675,7 @@ function _showResultsInner(){
     // Анализы (если введены): воркер уже читает data.labs в selectKBPatterns — включает нужные
     // темы и, главное, гасит лишние советы. Значения канонические, давность в месяцах отдельно.
     labs:(function(){try{return (typeof _labsPayload==='function')?_labsPayload():null;}catch(e){return null;}})(),
+    programs:(function(){try{return _programsPayload();}catch(e){return null;}})(),   // прогресс программ приложения (2026-12-28)
     ai_memory:(function(){try{var m=JSON.parse(localStorage.getItem('vialp_ai_memory')||'null');
       if(!m)return null;
       return {memory:(m.memory||[]).slice(0,6),focus:(m.focus||[]).slice(0,3)};}catch(e){return null;}})(),
