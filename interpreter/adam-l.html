@@ -11152,9 +11152,10 @@ function _programsPayload(){
   function ab(sc){ sc=Array.isArray(sc)?sc.filter(function(x){ return x&&typeof x.v==='number'; }):[]; return sc.length?{a:sc[0].v,b:sc[sc.length-1].v,n:sc.length}:null; }
   var o={}, x, a, b;
   var pr=J('vialp_profile')||{}, intimOk=(typeof _intimOk==='function')?_intimOk():false;
-  x=J('vial_pelvic'); if(x&&x.start&&(pr.gender!=='male'||intimOk)){   // мужская версия = «подкапывает» — интимное, только со второй галочкой (_INTIM_KEYS)
+  x=J('vial_pelvic'); if(x&&x.start&&intimOk){   // интимное (подтекание / подкапывание): без второй галочки _aiData вычищает gsm и уро-ответы — и программу тоже не шлём
    o.pelvic={w:wk(x.start),days:Array.isArray(x.log)?Object.keys(x.log.reduce(function(m,e){ if(e&&e.d) m[e.d]=1; return m; },{})).length:0,sc:ab(x.sc)}; if(x.bt&&x.bt.base) o.pelvic.bt=Math.min(x.bt.base+15*(wk(x.bt.start)-1),180); }
-  x=J('vial_gsmcare'); if(x&&x.start) o.gsm={w:wk(x.start),sc:ab(x.sc)};
+  x=J('vial_gsmcare'); if(x&&x.start&&intimOk) o.gsm={w:wk(x.start),sc:ab(x.sc)};
+  x=J('vial_desire'); if(x&&x.start&&intimOk) o.desire={w:wk(x.start),sc:ab(x.sc),done:x.done?Object.keys(x.done).length:0};
   x=J('vial_fog'); if(x&&x.start) o.fog={w:wk(x.start),sc:ab(x.sc)};
   x=J('vial_hair'); if(x&&x.start) o.hair={mo:Math.floor((Date.now()-Date.parse(x.start))/2592e6),sc:ab(x.sc)};   // фото не уходят — только месяц и оценка
   x=J('vial_wplan'); if(x&&x.start&&Array.isArray(x.m)&&x.m.length){ a=x.m[0]; b=x.m[x.m.length-1]; o.wplan={w:wk(x.start),w0:a.w,w1:b.w,c0:a.c,c1:b.c}; }
