@@ -4,7 +4,7 @@
   dec:',', hr:' h',
   kick:['Per donne dai 35 anni','Per uomini dai 40 anni'],
   title:'Ti svegli alle 3–4 di notte e non riesci più a dormire? Oppure ci metti tanto ad addormentarti?',
-  lead:'12 brevi domande sul tuo sonno — circa 2 minuti. Gratis, senza e-mail e senza registrazione.',
+  lead:'12 brevi domande sul tuo sonno — circa un minuto. Gratis, senza e-mail e senza registrazione.',
   getH:'Scoprirai:',
   get:['Che tipo di problema di sonno hai e perché succede.','L’efficienza approssimativa del tuo sonno — il numero chiave della CBT-I.','Tre primi passi da iniziare già oggi.','Se conviene prima consultare un medico.'],
   sexF:'Sono una donna', sexM:'Sono un uomo',

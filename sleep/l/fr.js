@@ -4,7 +4,7 @@
   dec:',', hr:' h',
   kick:['Pour les femmes de 35 ans et plus','Pour les hommes de 40 ans et plus'],
   title:'Tu te réveilles à 3–4 h du matin sans pouvoir te rendormir ? Ou tu mets longtemps à t’endormir ?',
-  lead:'12 questions courtes sur ton sommeil — environ 2 minutes. Gratuit, sans e-mail ni inscription.',
+  lead:'12 questions courtes sur ton sommeil — environ une minute. Gratuit, sans e-mail ni inscription.',
   getH:'Tu sauras :',
   get:['Quel type de problème de sommeil tu as et pourquoi il apparaît.','L’efficacité approximative de ton sommeil — le chiffre clé de la TCC-I.','Trois premières étapes à commencer dès aujourd’hui.','S’il vaut mieux voir d’abord un médecin.'],
   sexF:'Je suis une femme', sexM:'Je suis un homme',

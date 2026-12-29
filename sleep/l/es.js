@@ -4,7 +4,7 @@
   dec:',', hr:' h',
   kick:['Para mujeres de 35+','Para hombres de 40+'],
   title:'¿Te despiertas a las 3–4 de la madrugada y no vuelves a dormirte? ¿O tardas mucho en conciliar el sueño?',
-  lead:'12 preguntas cortas sobre tu sueño — unos 2 minutos. Gratis, sin correo y sin registro.',
+  lead:'12 preguntas cortas sobre tu sueño — un minuto. Gratis, sin correo y sin registro.',
   getH:'Sabrás:',
   get:['Qué tipo de problema de sueño tienes y por qué ocurre.','La eficiencia aproximada de tu sueño — la cifra clave de la TCC-I.','Tres primeros pasos que puedes empezar hoy mismo.','Si conviene ver primero a un médico.'],
   sexF:'Soy mujer', sexM:'Soy hombre',

@@ -4,7 +4,7 @@
   dec:',', hr:' h',
   kick:['Para mulheres 35+','Para homens 40+'],
   title:'Você acorda às 3–4 da madrugada e não consegue voltar a dormir? Ou demora muito para pegar no sono?',
-  lead:'12 perguntas curtas sobre o seu sono — cerca de 2 minutos. Grátis, sem e-mail e sem cadastro.',
+  lead:'12 perguntas curtas sobre o seu sono — cerca de um minuto. Grátis, sem e-mail e sem cadastro.',
   getH:'Você vai descobrir:',
   get:['Que tipo de problema de sono você tem e por que isso acontece.','A eficiência aproximada do seu sono — o número-chave da TCC-I.','Três primeiros passos para começar hoje mesmo.','Se vale a pena procurar um médico primeiro.'],
   sexF:'Sou mulher', sexM:'Sou homem',

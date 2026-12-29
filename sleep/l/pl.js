@@ -4,7 +4,7 @@
   dec:',', hr:' godz.',
   kick:['Dla kobiet 35+','Dla mężczyzn 40+'],
   title:'Budzisz się o 3–4 w nocy i nie możesz zasnąć? Albo długo nie możesz usnąć wieczorem?',
-  lead:'12 krótkich pytań o twój sen — około 2 minut. Bezpłatnie, bez e-maila i rejestracji.',
+  lead:'12 krótkich pytań o twój sen — około minuty. Bezpłatnie, bez e-maila i rejestracji.',
   getH:'Dowiesz się:',
   get:['Jaki masz rodzaj problemu ze snem i skąd się bierze.','Przybliżoną wydajność twojego snu — najważniejszą liczbę w CBT-I.','Trzy pierwsze kroki, które możesz zacząć już dziś.','Czy najpierw warto pójść do lekarza.'],
   sexF:'Jestem kobietą', sexM:'Jestem mężczyzną',

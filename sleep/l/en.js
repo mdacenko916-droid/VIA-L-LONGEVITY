@@ -4,7 +4,7 @@
   dec:'.', hr:' h', noLc:true,
   kick:['For women 35+','For men 40+'],
   title:'Waking at 3–4 a.m. and can’t get back to sleep? Or lying awake for ages before you drift off?',
-  lead:'12 short questions about your sleep — about 2 minutes. Free, no email, no sign-up.',
+  lead:'12 short questions about your sleep — about a minute. Free, no email, no sign-up.',
   getH:'You’ll find out:',
   get:['What kind of sleep problem you have and why it happens.','Your approximate sleep efficiency — the key number in CBT-I.','Three first steps you can start today.','Whether you should see a doctor first.'],
   sexF:'I’m a woman', sexM:'I’m a man',

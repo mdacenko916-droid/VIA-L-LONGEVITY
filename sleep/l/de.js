@@ -4,7 +4,7 @@
   dec:',', hr:' Std.', noLc:true,
   kick:['Für Frauen ab 35','Für Männer ab 40'],
   title:'Du wachst um 3–4 Uhr nachts auf und kannst nicht wieder einschlafen? Oder du liegst lange wach, bevor du einschläfst?',
-  lead:'12 kurze Fragen zu deinem Schlaf — etwa 2 Minuten. Kostenlos, ohne E-Mail und ohne Anmeldung.',
+  lead:'12 kurze Fragen zu deinem Schlaf — etwa eine Minute. Kostenlos, ohne E-Mail und ohne Anmeldung.',
   getH:'Du erfährst:',
   get:['Welche Art von Schlafproblem du hast und warum es entsteht.','Deine ungefähre Schlafeffizienz — die wichtigste Zahl der KVT-I.','Drei erste Schritte, mit denen du heute beginnen kannst.','Ob du zuerst zum Arzt gehen solltest.'],
   sexF:'Ich bin eine Frau', sexM:'Ich bin ein Mann',
