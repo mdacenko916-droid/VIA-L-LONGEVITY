@@ -62,7 +62,8 @@
   .feat b{display:block;font-size:16px;font-weight:600;line-height:1.3}
   .feat span{display:block;font-size:15px;color:var(--mid);line-height:1.45;margin-top:2px}
   .stores{justify-content:center;margin-top:20px}
-  .terms{font-size:13px;color:var(--mid);text-align:center;margin-top:12px;line-height:1.5}
+  .terms{font-size:14px;color:var(--text);text-align:center;margin-top:12px;line-height:1.5}
+  .terms b{font-weight:600}
   @media(min-width:640px){.appgrid{flex-direction:row;align-items:center;gap:28px}.phone{width:230px;flex-shrink:0}.appx{padding:32px 28px}.appx h2{font-size:36px}.stores{justify-content:flex-start;padding-left:258px}.terms{text-align:left;padding-left:258px}}
   /* Переход «тест → приложение» (2026-12-28): золотая линия-путь + «Your next step»; не карточка */
   .path{display:flex;flex-direction:column;align-items:center;margin-top:22px}
@@ -165,7 +166,12 @@ h+='<section class="appx">'+
   '<div class="appgrid"><div class="phone"><img src="'+shot+'" alt="'+(MEN?'ADAM-L':'VIA-L')+' app home screen" width="540" height="1170" loading="lazy"></div>'+
   '<ul class="feat">'+rows.map(function(r){ return '<li><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[r[0]]+'</svg></i><div><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></li>'; }).join('')+'</ul></div>'+
   '<div class="row stores"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">App Store</a>'+(and?'<a class="btn" href="'+and+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div>'+
-  '<p class="terms">Free trial with full access. After it ends, choose a monthly or yearly subscription, or lifetime access. You can cancel any time in your store settings.</p></section>';
+  // Условия для США (FTC / законы штатов об автопродлении): срок пробника, цена, автопродление, как отменить — рядом с кнопками.
+  // Цены сверены в App Store Connect и Google Play 2026-12-29 (США): $14.99 / $99.99 / $199.99; пробник VIA-L 3 дня, ADAM-L 7 дней.
+  // ⚠️ VIA-L переключит пробник на 7 дней после выхода 1.0.27 — поменять TRIAL здесь в тот же день.
+  '<p class="terms"><b>'+(MEN?'7-day':'3-day')+' free trial, then $14.99/month or $99.99/year (US prices).</b> '+
+  'The subscription renews automatically until you cancel. To avoid being charged, cancel before the trial ends — in '+(MEN?'the App Store':'the App Store or Google Play')+' settings'+
+  ' (App Store: at least 24 hours before). Or lifetime access: $199.99, one-time payment, no renewal.</p></section>';
 h+='<p class="fine">VIA-L and ADAM-L are wellness and lifestyle tools. They do not diagnose, treat or replace your doctor. If something about how you feel worries you, talk to a clinician. <a href="/legal-app/privacy.html">Privacy</a></p>';
 document.getElementById('main').innerHTML=h;
 // Появление при прокрутке: первый экран не трогаем (что видно при загрузке — видно сразу), остальное — один раз, по очереди.
