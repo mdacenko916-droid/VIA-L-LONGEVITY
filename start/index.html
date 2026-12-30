@@ -90,6 +90,15 @@
   .teaser b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;line-height:1.3;margin-bottom:4px}
   .teaser p{color:var(--mid);font-size:15px;line-height:1.5}
   .teaser a{display:inline-block;margin-top:8px;font-weight:600;font-size:15px;color:var(--gold);text-decoration:none}
+  /* Маленький телефон на подставке слева (владелец 2026-12-30): рамка и подставка — CSS, экран — тот же скрин, что в большом блоке */
+  .teaser{display:flex;gap:16px;align-items:center}
+  .teaser .tph{flex-shrink:0;display:flex;flex-direction:column;align-items:center;text-decoration:none;margin:0}
+  .tph span{display:block}
+  .tph .ph{width:66px;padding:3px;border-radius:13px;background:linear-gradient(145deg,#3a3530,#0d0b09 45%,#2a2622);box-shadow:0 0 0 1px rgba(201,168,106,.45),0 8px 16px rgba(13,10,5,.25);transform:rotate(-4deg)}
+  .tph .ph img{display:block;width:100%;height:auto;border-radius:10px}
+  .tph .st{width:34px;height:8px;margin-top:-2px;background:linear-gradient(#8B6F47,#5a4528);clip-path:polygon(22% 0,78% 0,100% 100%,0 100%)}
+  .tph .bs{width:58px;height:4px;border-radius:3px;background:#5a4528;box-shadow:0 3px 6px rgba(13,10,5,.25)}
+  @media(min-width:640px){.tph .ph{width:84px}}
   /* Блок Марины — только украинская версия (?lang=uk) и не для часовых поясов США */
   .mar{margin-top:22px;background:var(--card);border:1px solid var(--gold);border-radius:18px;overflow:hidden}
   .mar img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
@@ -154,11 +163,12 @@ var h='<section class="hero"><img src="/start/img/hero.jpg" alt="" width="1200" 
   '<h1>'+(MEN?T('Understand what’s changing in your body after 40','Зрозумійте, що змінюється у вашому тілі після 40'):T('Understand what’s happening to your body after 35','Зрозумійте, що відбувається з вашим тілом після 35'))+'</h1>'+
   '<p class="lead">'+T('Five free checks, about a minute each. No email, no sign-up — your answers stay on your phone. Conclusions follow fixed rules built on clinical guidelines — not AI guesses.','П’ять безкоштовних перевірок, близько хвилини кожна. Без пошти й реєстрації — відповіді залишаються на вашому телефоні. Висновки — за чіткими правилами на основі клінічних рекомендацій, а не здогадки ШІ.')+'</p></div></section>';
 // Короткое знакомство с приложением до тестов: без кнопок магазинов (единая точка установки — большой блок внизу)
-h+='<aside class="teaser"><span class="tag">'+APP+' · '+T('The app','Застосунок')+'</span>'+
+var shot=MEN?'/start/img/adam-home'+(UK?'-uk':'')+'.jpg':'/start/img/vial-home'+(UK?'-uk':'')+'.jpg';
+h+='<aside class="teaser"><a class="tph" href="#app" aria-hidden="true" tabindex="-1"><span class="ph"><img src="'+shot+'" alt="" width="540" height="1170"></span><span class="st"></span><span class="bs"></span></a><div><span class="tag">'+APP+' · '+T('The app','Застосунок')+'</span>'+
   '<b>'+T('Want to understand how you feel — not just today, but every day?','Хочете розуміти своє самопочуття не лише сьогодні, а щодня?')+'</b>'+
   '<p>'+T('In the '+APP+' app you check in daily and see how your sleep, energy, mood and other signs change over time. Start with the free checks below — the app helps you follow the changes every day.',
           'У застосунку '+APP+' ви щодня відмічаєте самопочуття й бачите, як змінюються сон, енергія, настрій та інші показники. Спершу пройдіть безкоштовні перевірки нижче — а застосунок допоможе стежити за змінами щодня.')+'</p>'+
-  '<a href="#app">'+T('About the app ↓','Дізнатися про застосунок ↓')+'</a></aside>';
+  '<a href="#app">'+T('About the app ↓','Дізнатися про застосунок ↓')+'</a></div></aside>';
 C.forEach(function(c){
   h+='<article class="card"><img src="'+c.img+'"'+(c.pos?' style="object-position:'+c.pos+'"':'')+' alt="" loading="lazy" width="1200" height="675"><div class="in"><span class="tag">'+esc(c.tag)+'</span><h2>'+esc(c.h)+'</h2><p>'+esc(c.p)+'</p>'+
      '<div class="row"><a class="btn" href="'+c.href+'">'+esc(c.b)+' →</a></div></div></article>';
@@ -215,7 +225,7 @@ var rows=UK?(MEN?[
  ['prog','Programs','Courses for hot flashes, sleep, brain fog, hair and skin, and pelvic floor health.'],
  ['plan','Your plan and health data','Food, workouts, reminders, blood pressure and lab results.'],
  ['dev','With or without a wearable','Works with Oura, Apple Health and other wearables — or with no gadget at all.']];
-var shot=MEN?'/start/img/adam-home'+(UK?'-uk':'')+'.jpg':'/start/img/vial-home'+(UK?'-uk':'')+'.jpg';   // чистый главный экран (без надписи магазина) — в CSS-рамке телефона
+// чистый главный экран (без надписи магазина) — в CSS-рамке телефона
 h+='<div class="path" aria-hidden="true"><span class="ln"></span><span class="dot"></span></div>'+
   '<div class="nexts"><span class="tag">'+T('Your next step','Ваш наступний крок')+'</span><p>'+T('A check shows where you are today. '+APP+' helps you see how it changes — every day.','Перевірка показує, де ви сьогодні. '+APP+' допомагає бачити, як це змінюється — щодня.')+'</p></div>';
 h+='<section class="appx" id="app">'+
