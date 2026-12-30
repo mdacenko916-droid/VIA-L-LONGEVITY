@@ -12,7 +12,9 @@
 <!-- Фото 2026-12-29 (владелец, скрин/1): start/img/*.jpg 1200×675 из «… веб.png»; карточки 16:9 — фото целиком. «Пять опор» у женщин — одна женщина (lifestyle/img/bg.jpg).
      Фото: «-m» в site-*-m.jpg = мобильная обрезка, НЕ мужская; мужские — img/bg-m.jpg и sleep/img/hero-m.jpg.
      /start/ — страница для рекламы в США (владелец 2026-12-28): 6 карточек — бесплатный разбор, 4 теста (сон, интим, обмен веществ,
-     образ жизни), приложение. Только английский. Женщины — /start/, мужчины — /start/?m (ADAM-L, тёмная подача).
+     образ жизни), приложение. Английский; ?lang=uk (2026-12-30) — украинская версия для украиноязычных по всему миру:
+     блок Марины (знакомство / разбор €25 / сопровождение; скрыт для часовых поясов США), свои скрины приложения (*-uk.jpg),
+     условия подписки без цен (цену в своей валюте показывает магазин). Короткое знакомство с приложением — под шапкой, без кнопок. Женщины — /start/, мужчины — /start/?m (ADAM-L, тёмная подача).
      Метка ?src= из рекламы уходит в тесты как src=us[-метка] (их события /check-event) и в ct/referrer магазинов.
      Пикселя рекламных сетей НЕТ (правила FTC о данных здоровья): тесты держат ответы на телефоне.
      Цены специалиста в тестах для часовых поясов США скрыты (intim/metabolism/lifestyle, check — пункт о консультации).
@@ -82,6 +84,23 @@
   html.rv .path.rv-i.in .dot{opacity:1}
   @media (hover:hover) and (pointer:fine){.card img{transition:transform .6s ease}.card:hover img{transform:scale(1.025)}}
   @media (prefers-reduced-motion:reduce){html.rv .rv-i,html.rv .path.rv-i .ln,html.rv .path.rv-i .dot{opacity:1;transform:none;transition:none}.card:hover img{transform:none}}
+  /* Короткое знакомство с приложением в начале (2026-12-30, совет GPT владельцу): без кнопок магазинов — ссылка вниз к большому блоку */
+  .teaser{margin:0 0 6px;padding:14px 16px 14px 18px;border-radius:14px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--gold)}
+  .teaser .tag{margin-bottom:2px}
+  .teaser b{display:block;font-family:'Playfair Display',serif;font-weight:500;font-size:19px;line-height:1.3;margin-bottom:4px}
+  .teaser p{color:var(--mid);font-size:15px;line-height:1.5}
+  .teaser a{display:inline-block;margin-top:8px;font-weight:600;font-size:15px;color:var(--gold);text-decoration:none}
+  /* Блок Марины — только украинская версия (?lang=uk) и не для часовых поясов США */
+  .mar{margin-top:22px;background:var(--card);border:1px solid var(--gold);border-radius:18px;overflow:hidden}
+  .mar img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+  .mar .in{padding:18px 18px 20px}
+  .mar h2{font-family:'Playfair Display',serif;font-weight:500;font-size:24px;line-height:1.25;margin:2px 0 8px}
+  .mar>.in>p{color:var(--mid);font-size:16px}
+  .opt{border-top:1px solid var(--line);padding:12px 0 2px;margin-top:12px}
+  .opt b{display:block;font-size:16px;font-weight:600}
+  .opt span{display:block;color:var(--mid);font-size:15px;margin-top:2px}
+  .opt .row{margin-top:10px}
+  .mar .note{font-size:13px;color:var(--mid);margin-top:14px}
   .fine{font-size:13px;color:var(--mid);margin-top:26px;line-height:1.5}
   @media(min-width:640px){h1{font-size:38px}}
 </style>
@@ -93,48 +112,76 @@
 <script>
 (function(){
 var QS=new URLSearchParams(location.search), MEN=QS.has('m');
-var SRC=(QS.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,30), TAG='us'+(SRC?'-'+SRC:'');
+// ?lang=uk — украинская версия для украиноязычных по всему миру (владелец 2026-12-30): цены в тестах видны, есть блок Марины.
+var UK=QS.get('lang')==='uk'; function T(en,uk){ return UK?uk:en; }
+var USTZ=false; try{ USTZ=/^(America\/(New_York|Chicago|Denver|Phoenix|Los_Angeles|Anchorage|Detroit|Indiana|Kentucky|Boise|Juneau|Menominee|Metlakatla|Nome|Sitka|Yakutat|North_Dakota)|Pacific\/Honolulu)/.test(Intl.DateTimeFormat().resolvedOptions().timeZone||''); }catch(e){}
+if(UK){ document.documentElement.lang='uk'; document.title=MEN?'ADAM-L — безкоштовні перевірки для чоловіків 40+':'VIA-L — безкоштовні перевірки для жінок 35+';
+  document.getElementById('sw-f').textContent='Жінки 35+'; document.getElementById('sw-m').textContent='Чоловіки 40+'; }
+var SRC=(QS.get('src')||'').replace(/[^a-z0-9_-]/gi,'').slice(0,30), TAG=(UK?'ua':'us')+(SRC?'-'+SRC:'');
 if(MEN) document.documentElement.className='m';
 document.getElementById('sw-f').className=MEN?'':'on'; document.getElementById('sw-m').className=MEN?'on':'';
-['sw-f','sw-m'].forEach(function(id){ var a=document.getElementById(id); if(SRC) a.href+=(a.href.indexOf('?')>0?'&':'?')+'src='+SRC; });
-document.getElementById('logo').textContent=MEN?'ADAM-L':'VIA-L';
-function u(path){ return path+(path.indexOf('?')>0?'&':'?')+'lang=en&src='+encodeURIComponent(TAG); }
+['sw-f','sw-m'].forEach(function(id){ var a=document.getElementById(id); if(UK) a.href+=(a.href.indexOf('?')>0?'&':'?')+'lang=uk'; if(SRC) a.href+=(a.href.indexOf('?')>0?'&':'?')+'src='+SRC; });
+document.getElementById('logo').textContent=MEN?'ADAM-L':'VIA-L'; if(UK) document.getElementById('logo').href='/start/?lang=uk';
+var APP=MEN?'ADAM-L':'VIA-L';
+function u(path){ return path+(path.indexOf('?')>0?'&':'?')+'lang='+(UK?'uk':'en')+'&src='+encodeURIComponent(TAG); }
 var mq=MEN?'?m':'';
 function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
 // Тексты — из английских версий самих тестов (kick/title/lead/get), сжато.
 var C=[
-  {img:MEN?'/start/img/check-m.jpg':'/start/img/check-f.jpg', tag:'Midlife check · free · ≈ 1 minute', href:u(MEN?'/check-m/':'/check/'),
-   h:MEN?'40+? Less energy, worse sleep, lower sex drive, a growing belly?':'35+? Sleeping worse, your cycle changing, low on energy, mood up and down?',
-   p:MEN?'12 short questions. You’ll see what could explain the changes, which tests to discuss with your doctor and where to start.':'Up to 14 short questions. You’ll see what may be happening in your body, what it may be linked to and what you can do now.',
-   b:'Start the free check'},
-  {img:MEN?'/sleep/img/hero-m.jpg':'/sleep/img/site-sleep.jpg?v=2', pos:MEN?'center 8%':'', tag:'Sleep · ≈ 1 minute', href:u('/sleep/'+mq),
-   h:'Waking at 3–4 a.m. and can’t get back to sleep?',
-   p:'12 questions about your sleep: what kind of sleep problem it is, your approximate sleep efficiency, three first steps — and whether to see a doctor first. Built on the principles of CBT-I.',
-   b:'Check my sleep'},
-  {img:'/start/img/intim.jpg', tag:'Intimate health · ≈ 1 minute', href:u('/intim/'+mq),
-   h:MEN?'Desire, erections, intimacy — what has changed?':'Desire, comfort, intimacy — what has changed?',
-   p:'Area by area: what is fine, what has changed and what deserves attention, whether to see a doctor and how soon — plus three first steps.',
-   b:'Take the test'},
-  {img:MEN?'/start/img/metab-m.jpg':'/start/img/metab-f.jpg', tag:'Metabolism & weight · ≈ 1 minute', href:u('/metabolism/'+mq),
-   h:MEN?'Belly growing, less strength, loosening your belt?':'Weight about the same, but your belly keeps growing?',
-   p:'10 questions on waist, sugar and heart, muscle and protein: what is happening and why in plain words, the first step that suits you and which tests to discuss with your doctor.',
-   b:'Take the test'},
-  {img:MEN?'/lifestyle/img/bg-m.jpg':'/lifestyle/img/bg.jpg', tag:'Lifestyle index · ≈ 1 minute', href:u('/lifestyle/'+mq),
-   h:'Five pillars of longevity — which ones already hold you up?',
-   p:'Sleep, movement, food, recovery and the people around you: a score from 0 to 100 for each pillar, what is already going well and one or two small steps to start with.',
-   b:'Get my index'}
+  {img:MEN?'/start/img/check-m.jpg':'/start/img/check-f.jpg', tag:T('Midlife check · free · ≈ 1 minute','Безкоштовний розбір '+(MEN?'ADAM-L':'VIA-L')+' · ≈ 1 хвилина'), href:u(MEN?'/check-m/':'/check/'),
+   h:MEN?T('40+? Less energy, worse sleep, lower sex drive, a growing belly?','Вам 40+? Менше сил, гірший сон, знизилося бажання, виріс живіт?'):T('35+? Sleeping worse, your cycle changing, low on energy, mood up and down?','Вам 35+? Гірше спите, змінився цикл, бракує сил, настрій скаче?'),
+   p:MEN?T('12 short questions. You’ll see what could explain the changes, which tests to discuss with your doctor and where to start.','12 коротких питань. Побачите, чим можуть пояснюватися зміни, які аналізи обговорити з лікарем і з чого почати.'):T('Up to 14 short questions. You’ll see what may be happening in your body, what it may be linked to and what you can do now.','До 14 коротких питань. Побачите, що може відбуватися у вашому тілі, з чим це може бути пов’язано і що можна зробити вже зараз.'),
+   b:T('Start the free check','Почати безкоштовний розбір')},
+  {img:MEN?'/sleep/img/hero-m.jpg':'/sleep/img/site-sleep.jpg?v=2', pos:MEN?'center 8%':'', tag:T('Sleep · ≈ 1 minute','Сон · ≈ 1 хвилина'), href:u('/sleep/'+mq),
+   h:T('Waking at 3–4 a.m. and can’t get back to sleep?','Прокидаєтеся о 3–4 ночі й не можете знову заснути?'),
+   p:T('12 questions about your sleep: what kind of sleep problem it is, your approximate sleep efficiency, three first steps — and whether to see a doctor first. Built on the principles of CBT-I.','12 питань про сон: який саме тип проблеми, приблизна ефективність сну, три перші кроки — і чи варто спершу піти до лікаря. На принципах КПТ-І.'),
+   b:T('Check my sleep','Перевірити сон')},
+  {img:'/start/img/intim.jpg', tag:T('Intimate health · ≈ 1 minute','Інтимне здоров’я · ≈ 1 хвилина'), href:u('/intim/'+mq),
+   h:MEN?T('Desire, erections, intimacy — what has changed?','Бажання, ерекція, близькість — що змінилося?'):T('Desire, comfort, intimacy — what has changed?','Бажання, комфорт, близькість — що змінилося?'),
+   p:T('Area by area: what is fine, what has changed and what deserves attention, whether to see a doctor and how soon — plus three first steps.','По кожній сфері: що в порядку, що змінилося і на що варто звернути увагу, чи потрібен лікар і як скоро — плюс три перші кроки.'),
+   b:T('Take the test','Пройти тест')},
+  {img:MEN?'/start/img/metab-m.jpg':'/start/img/metab-f.jpg', tag:T('Metabolism & weight · ≈ 1 minute','Обмін речовин і вага · ≈ 1 хвилина'), href:u('/metabolism/'+mq),
+   h:MEN?T('Belly growing, less strength, loosening your belt?','Живіт росте, сил менше, ремінь доводиться послаблювати?'):T('Weight about the same, but your belly keeps growing?','Вага майже та сама, а живіт росте?'),
+   p:T('10 questions on waist, sugar and heart, muscle and protein: what is happening and why in plain words, the first step that suits you and which tests to discuss with your doctor.','10 питань про талію, цукор і серце, м’язи й білок: що відбувається і чому — простими словами, перший крок саме для вас і які аналізи обговорити з лікарем.'),
+   b:T('Take the test','Пройти тест')},
+  {img:MEN?'/lifestyle/img/bg-m.jpg':'/lifestyle/img/bg.jpg', tag:T('Lifestyle index · ≈ 1 minute','Індекс способу життя · ≈ 1 хвилина'), href:u('/lifestyle/'+mq),
+   h:T('Five pillars of longevity — which ones already hold you up?','П’ять опор довголіття — які з них уже тримають вас?'),
+   p:T('Sleep, movement, food, recovery and the people around you: a score from 0 to 100 for each pillar, what is already going well and one or two small steps to start with.','Сон, рух, їжа, відновлення і люди поруч: оцінка від 0 до 100 для кожної опори, що вже йде добре, і один-два маленькі кроки для початку.'),
+   b:T('Get my index','Дізнатися свій індекс')}
 ];
 var h='<section class="hero"><img src="/start/img/hero.jpg" alt="" width="1200" height="675"><div>'+
-  '<span class="kick">'+(MEN?'For men 40+':'For women 35+')+'</span>'+
-  '<h1>'+(MEN?'Understand what’s changing in your body after 40':'Understand what’s happening to your body after 35')+'</h1>'+
-  '<p class="lead">Five free checks, about a minute each. No email, no sign-up — your answers stay on your phone. Conclusions follow fixed rules built on clinical guidelines — not AI guesses.</p></div></section>';
+  '<span class="kick">'+(MEN?T('For men 40+','Для чоловіків 40+'):T('For women 35+','Для жінок 35+'))+'</span>'+
+  '<h1>'+(MEN?T('Understand what’s changing in your body after 40','Зрозумійте, що змінюється у вашому тілі після 40'):T('Understand what’s happening to your body after 35','Зрозумійте, що відбувається з вашим тілом після 35'))+'</h1>'+
+  '<p class="lead">'+T('Five free checks, about a minute each. No email, no sign-up — your answers stay on your phone. Conclusions follow fixed rules built on clinical guidelines — not AI guesses.','П’ять безкоштовних перевірок, близько хвилини кожна. Без пошти й реєстрації — відповіді залишаються на вашому телефоні. Висновки — за чіткими правилами на основі клінічних рекомендацій, а не здогадки ШІ.')+'</p></div></section>';
+// Короткое знакомство с приложением до тестов: без кнопок магазинов (единая точка установки — большой блок внизу)
+h+='<aside class="teaser"><span class="tag">'+APP+' · '+T('The app','Застосунок')+'</span>'+
+  '<b>'+T('Want to understand how you feel — not just today, but every day?','Хочете розуміти своє самопочуття не лише сьогодні, а щодня?')+'</b>'+
+  '<p>'+T('In the '+APP+' app you check in daily and see how your sleep, energy, mood and other signs change over time. Start with the free checks below — the app helps you follow the changes every day.',
+          'У застосунку '+APP+' ви щодня відмічаєте самопочуття й бачите, як змінюються сон, енергія, настрій та інші показники. Спершу пройдіть безкоштовні перевірки нижче — а застосунок допоможе стежити за змінами щодня.')+'</p>'+
+  '<a href="#app">'+T('About the app ↓','Дізнатися про застосунок ↓')+'</a></aside>';
 C.forEach(function(c){
   h+='<article class="card"><img src="'+c.img+'"'+(c.pos?' style="object-position:'+c.pos+'"':'')+' alt="" loading="lazy" width="1200" height="675"><div class="in"><span class="tag">'+esc(c.tag)+'</span><h2>'+esc(c.h)+'</h2><p>'+esc(c.p)+'</p>'+
      '<div class="row"><a class="btn" href="'+c.href+'">'+esc(c.b)+' →</a></div></div></article>';
 });
-var ct=encodeURIComponent('start'+(SRC?'_'+SRC:''));
+// Блок Марины: только украинская версия и не для часовых поясов США (там цены специалиста скрыты и в тестах).
+// Ссылки — те же, что в тестах: знакомство Cal.com (15 мин бесплатно), письменный разбор €25 (Hotmart), сопровождение от €195.
+if(UK && !USTZ){
+  var CAL='https://cal.com/marynaviael/%D0%B1%D0%B5%D1%81%D0%BF%D0%BB%D0%B0%D1%82%D0%BD%D0%B0%D1%8F-%D0%BA%D0%BE%D0%BD%D1%81%D1%83%D0%BB%D1%8C%D1%82%D0%B0%D1%86%D0%B8%D1%8F';
+  h+='<section class="mar" id="marina"><img src="/start/img/marina.jpg" alt="Марина, спеціаліст VIA-L" width="1200" height="675" loading="lazy"><div class="in">'+
+    '<span class="tag">Спеціаліст VIA-L</span>'+
+    '<h2>Марина — мультидисциплінарний спеціаліст для жінок 35+ і чоловіків 40+</h2>'+
+    '<p>Якщо хочеться не лише тесту, а живої людини: Марина подивиться на ваш стан цілком і підкаже, з чого почати саме вам. Українською.</p>'+
+    '<div class="opt"><b>Знайомство — 15 хвилин безкоштовно</b><span>Обговорите свій стан, і Марина підкаже перший крок. Це ні до чого не зобов’язує.</span>'+
+      '<div class="row"><a class="btn" href="'+CAL+'" target="_blank" rel="noopener">Записатися на знайомство</a></div></div>'+
+    '<div class="opt"><b>Письмовий розбір — €25</b><span>Без зустрічі: письмово — до якого лікаря йти, що спитати і які аналізи здати. Відповідь протягом 48 годин.</span>'+
+      '<div class="row"><a class="btn ghost" href="https://pay.hotmart.com/L108327479C" target="_blank" rel="noopener">Оплатити · €25</a></div></div>'+
+    '<div class="opt"><b>Супровід — 8 або 12 тижнів, від €195</b><span>Особистий план і щотижневі сесії: сон, рух, харчування, настрій.</span>'+
+      '<div class="row"><a class="btn ghost" href="/'+(MEN?'Andropauza':'Menopauza')+'-program.html#accompaniment" target="_blank" rel="noopener">Дізнатися про супровід</a></div></div>'+
+    '<p class="note">Спеціаліст не лікар: медичні питання — разом із вашим лікарем.</p></div></section>';
+}
+var ct=encodeURIComponent('start'+(UK?'_uk':'')+(SRC?'_'+SRC:''));
 var ios=MEN?'https://apps.apple.com/app/apple-store/id6828101783?pt=129383674&ct='+ct+'&mt=8':'https://apps.apple.com/app/apple-store/id6807062006?pt=129383674&ct='+ct+'&mt=8';
-var and=MEN?'':'https://play.google.com/store/apps/details?id=com.viael.vial&referrer='+encodeURIComponent('utm_source=start&utm_medium='+(SRC||'site')+'&utm_campaign=us_start');
+var and=MEN?'':'https://play.google.com/store/apps/details?id=com.viael.vial&referrer='+encodeURIComponent('utm_source=start&utm_medium='+(SRC||'site')+'&utm_campaign='+(UK?'ua':'us')+'_start');
 // Блок приложения (2026-12-28, структура владельца): надпись → «каждый день, а не один раз» → одна строка → 5 строк с иконками →
 // кнопки → условия. Главная картинка — настоящий экран из магазина (VIA-L — images-app/store/en/03, ADAM-L — start/img/adam-03 из скринов Play).
 // Это следующий шаг после теста, а не ещё одна карточка: отдельная полоса, подводка «Done a check?».
@@ -144,7 +191,19 @@ var IC={
  prog:'<path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6"/>',
  plan:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/>',
  dev:'<rect x="7" y="6" width="10" height="12" rx="3"/><path d="M9 6l1-4h4l1 4M9 18l1 4h4l1-4"/>'};
-var rows=MEN?[
+var rows=UK?(MEN?[
+ ['day','Щоденна відмітка','Хвилина на день — і зрозумілий розбір енергії, сну й відновлення.'],
+ ['step','Маленькі кроки, що працюють','Один крок на тиждень — і перевірка, чи він справді допоміг.'],
+ ['prog','Програми','Талія і вага, травлення, тазове дно і що робити далі з результатами аналізів.'],
+ ['plan','Ваш план і дані здоров’я','Харчування, тренування з голосовим супроводом, нагадування, тиск і аналізи.'],
+ ['dev','З носимим пристроєм або без','Працює з Oura, Apple Health та іншими пристроями — або зовсім без гаджета.']
+]:[
+ ['day','Щоденна відмітка','Хвилина на день — і зрозумілий розбір вашого самопочуття.'],
+ ['step','Маленькі кроки, що працюють','Один крок на тиждень — і перевірка, чи він справді допоміг.'],
+ ['prog','Програми','Курси про припливи, сон, туман у голові, волосся і шкіру та здоров’я тазового дна.'],
+ ['plan','Ваш план і дані здоров’я','Харчування, тренування, нагадування, тиск і аналізи.'],
+ ['dev','З носимим пристроєм або без','Працює з Oura, Apple Health та іншими пристроями — або зовсім без гаджета.']
+]):MEN?[
  ['day','Daily check-in','A one-minute check-in and a plain-language read of your energy, sleep and recovery.'],
  ['step','Small steps that work','One step a week — and a check whether it actually helped.'],
  ['prog','Programs','Waist and weight, digestion, pelvic floor, and what to do next with your lab results.'],
@@ -156,29 +215,35 @@ var rows=MEN?[
  ['prog','Programs','Courses for hot flashes, sleep, brain fog, hair and skin, and pelvic floor health.'],
  ['plan','Your plan and health data','Food, workouts, reminders, blood pressure and lab results.'],
  ['dev','With or without a wearable','Works with Oura, Apple Health and other wearables — or with no gadget at all.']];
-var shot=MEN?'/start/img/adam-home.jpg':'/start/img/vial-home.jpg';   // чистый главный экран (без надписи магазина) — в CSS-рамке телефона
+var shot=MEN?'/start/img/adam-home'+(UK?'-uk':'')+'.jpg':'/start/img/vial-home'+(UK?'-uk':'')+'.jpg';   // чистый главный экран (без надписи магазина) — в CSS-рамке телефона
 h+='<div class="path" aria-hidden="true"><span class="ln"></span><span class="dot"></span></div>'+
-  '<div class="nexts"><span class="tag">Your next step</span><p>A check shows where you are today. '+(MEN?'ADAM-L':'VIA-L')+' helps you see how it changes — every day.</p></div>';
-h+='<section class="appx">'+
-  '<span class="tag">The app · Free trial</span>'+
-  '<h2>'+(MEN?'ADAM-L':'VIA-L')+' — every day, <em>not once</em></h2>'+
-  '<p class="desc">'+(MEN?'Track how you feel day to day and better understand the changes in your body after 40.':'Track how you feel day to day and better understand the changes in your body through perimenopause and menopause.')+'</p>'+
-  '<div class="appgrid"><div class="phone"><img src="'+shot+'" alt="'+(MEN?'ADAM-L':'VIA-L')+' app home screen" width="540" height="1170" loading="lazy"></div>'+
+  '<div class="nexts"><span class="tag">'+T('Your next step','Ваш наступний крок')+'</span><p>'+T('A check shows where you are today. '+APP+' helps you see how it changes — every day.','Перевірка показує, де ви сьогодні. '+APP+' допомагає бачити, як це змінюється — щодня.')+'</p></div>';
+h+='<section class="appx" id="app">'+
+  '<span class="tag">'+T('The app · Free trial','Застосунок · Безкоштовний пробний період')+'</span>'+
+  '<h2>'+APP+' — '+T('every day, <em>not once</em>','щодня, <em>а не один раз</em>')+'</h2>'+
+  '<p class="desc">'+(MEN?T('Track how you feel day to day and better understand the changes in your body after 40.','Стежте за самопочуттям щодня і краще розумійте зміни в тілі після 40.'):T('Track how you feel day to day and better understand the changes in your body through perimenopause and menopause.','Стежте за самопочуттям щодня і краще розумійте зміни в тілі в період перименопаузи та менопаузи.'))+'</p>'+
+  '<div class="appgrid"><div class="phone"><img src="'+shot+'" alt="'+T(APP+' app home screen','Головний екран '+APP)+'" width="540" height="1170" loading="lazy"></div>'+
   '<ul class="feat">'+rows.map(function(r){ return '<li><i aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+IC[r[0]]+'</svg></i><div><b>'+esc(r[1])+'</b><span>'+esc(r[2])+'</span></div></li>'; }).join('')+'</ul></div>'+
   '<div class="row stores"><a class="btn" href="'+ios+'" target="_blank" rel="noopener">App Store</a>'+(and?'<a class="btn" href="'+and+'" target="_blank" rel="noopener">Google Play</a>':'')+'</div>'+
   // Условия для США (FTC / законы штатов об автопродлении): срок пробника, цена, автопродление, как отменить — рядом с кнопками.
   // Цены сверены в App Store Connect и Google Play 2026-12-29 (США): $14.99 / $99.99 / $199.99; пробник VIA-L 3 дня, ADAM-L 7 дней.
   // ⚠️ VIA-L переключит пробник на 7 дней после выхода 1.0.27 — поменять TRIAL здесь в тот же день.
-  '<p class="terms"><b>'+(MEN?'7-day':'3-day')+' free trial, then $14.99/month or $99.99/year (US prices).</b> '+
+  '<p class="terms">'+(UK
+   // Украинская версия — для разных стран: цену в своей валюте магазин показывает перед оплатой.
+   ? '<b>'+(MEN?'7 днів':'3 дні')+' безкоштовно, далі — місячна або річна підписка.</b> Ціну у вашій валюті App Store'+(MEN?' показує':' і Google Play показують')+' перед оплатою. '+
+     'Підписка продовжується автоматично, доки ви її не скасуєте. Щоб не платити, скасуйте до кінця пробного періоду в налаштуваннях '+(MEN?'App Store':'App Store або Google Play')+
+     ' (App Store — щонайменше за 24 години). Або доступ назавжди — разова оплата, без продовження.'
+   : '<b>'+(MEN?'7-day':'3-day')+' free trial, then $14.99/month or $99.99/year (US prices).</b> '+
   'The subscription renews automatically until you cancel. To avoid being charged, cancel before the trial ends — in '+(MEN?'the App Store':'the App Store or Google Play')+' settings'+
-  ' (App Store: at least 24 hours before). Or lifetime access: $199.99, one-time payment, no renewal.</p></section>';
-h+='<p class="fine">VIA-L and ADAM-L are wellness and lifestyle tools. They do not diagnose, treat or replace your doctor. If something about how you feel worries you, talk to a clinician. <a href="/legal-app/privacy.html">Privacy</a></p>';
+  ' (App Store: at least 24 hours before). Or lifetime access: $199.99, one-time payment, no renewal.')+'</p></section>';
+h+='<p class="fine">'+T('VIA-L and ADAM-L are wellness and lifestyle tools. They do not diagnose, treat or replace your doctor. If something about how you feel worries you, talk to a clinician. <a href="/legal-app/privacy.html">Privacy</a>',
+  'VIA-L і ADAM-L — інструменти для самопочуття і способу життя. Вони не ставлять діагнозів, не лікують і не замінюють лікаря. Якщо щось у самопочутті вас турбує — зверніться до лікаря. <a href="/legal-app/privacy.html">Конфіденційність</a>')+'</p>';
 document.getElementById('main').innerHTML=h;
 // Появление при прокрутке: первый экран не трогаем (что видно при загрузке — видно сразу), остальное — один раз, по очереди.
 (function(){
   try{ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; }catch(e){}
   var m=document.getElementById('main'), vh=window.innerHeight||700, els=[];
-  [].forEach.call(m.querySelectorAll('.card, .path, .nexts, .appx > .tag, .appx > h2, .appx > .desc, .appgrid, .stores, .terms, .fine'),function(el){
+  [].forEach.call(m.querySelectorAll('.teaser, .card, .mar, .path, .nexts, .appx > .tag, .appx > h2, .appx > .desc, .appgrid, .stores, .terms, .fine'),function(el){
     if(el.getBoundingClientRect().top>vh) els.push(el); });
   if(!els.length) return;
   els.forEach(function(el){ el.classList.add('rv-i'); });
@@ -198,7 +263,7 @@ document.getElementById('main').innerHTML=h;
   // Страховка на браузеры, где событие прокрутки не приходит (встроенные в соцсети, «назад»): тихая проверка раз в 300 мс.
   setInterval(check,300);
 })();
-try{ var b=JSON.stringify({ev:'land',src:'start'+(MEN?'m':'')+(SRC?'-'+SRC:''),lang:'en'}), w='https://interpreter.viaelcom.workers.dev/check-event';
+try{ var b=JSON.stringify({ev:'land',src:'start'+(MEN?'m':'')+(UK?'-uk':'')+(SRC?'-'+SRC:''),lang:UK?'uk':'en'}), w='https://interpreter.viaelcom.workers.dev/check-event';
   if(navigator.sendBeacon) navigator.sendBeacon(w,new Blob([b],{type:'text/plain'})); else fetch(w,{method:'POST',body:b,keepalive:true}); }catch(e){}
 })();
 </script>
