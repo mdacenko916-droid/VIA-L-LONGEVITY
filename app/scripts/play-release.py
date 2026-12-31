@@ -289,7 +289,7 @@ def cmd_prices(args):
     # Актуальная версия на 2026-09-12 — 2025/03 (её называет сам Google в тексте ошибки, когда
     # версия неверна: «latest value is ...»). Список — на случай, если Google выпустит новую.
     tries = [args.regions_version, (sub.get("regionsVersion") or {}).get("version"),
-             "2025/03", "2025/02", "2025/01", "2022/02"]
+             "2026/01", "2025/03", "2025/02", "2025/01", "2022/02"]   # 2026/01 — актуальная на 2026-12-31 (Аргентина в ARS)
     last = None
     for rv in [x for i, x in enumerate(tries) if x and x not in tries[:i]]:
         r = urllib.request.Request(url + "?updateMask=basePlans&regionsVersion.version=" + urllib.parse.quote(rv),
