@@ -109,6 +109,12 @@
   .mar .note{font-size:13px;color:var(--mid);margin-top:14px}
   .pay{margin-top:16px;padding:14px 14px 12px;border-radius:14px;background:color-mix(in srgb,var(--gold) 8%,transparent);border:1px dashed var(--gold)}
   .pay b{display:block;font-size:15px;font-weight:600;margin-bottom:6px}
+  .pay summary{cursor:pointer;list-style:none;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .pay summary::-webkit-details-marker{display:none}
+  .pay summary::after{content:'▾';color:var(--gold);font-size:18px;transition:transform .2s}
+  .pay[open] summary::after{transform:rotate(180deg)}
+  .pay[open] summary{margin-bottom:6px}
+  .pay:not([open]){padding-bottom:14px}
   .pay ol{margin:0 0 0 18px;color:var(--mid);font-size:15px}
   .pay li{margin-top:6px}
   .card-no{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px}
@@ -197,14 +203,14 @@ if(UK && !USTZ){
       '<div class="row"><a class="btn" href="#pay">Оплатити карткою · €75</a><a class="btn ghost" href="https://pay.hotmart.com/W108327700Y" target="_blank" rel="noopener">Hotmart · €90,75</a></div></div>'+
     // Оплата (владелец 2026-12-31): на выбор — карта Марины (ПриватБанк) или Hotmart (дороже: с НДС Испании 21%: €25→€30,25, €75→€90,75).
     // После оплаты — запись в Cal.com, в заметке имя плательщика и почта (сверка оплаты вручную).
-    '<div class="pay" id="pay"><b>Як оплатити карткою</b><ol>'+
+    '<details class="pay" id="pay"><summary>Як оплатити карткою</summary><ol>'+
       '<li>Переказ на картку ПриватБанку (€25 або €75 — або еквівалент у гривнях):'+
         '<div class="card-no"><code id="cardno">5169 3600 3274 3845</code><button type="button" id="cardcp">Скопіювати</button></div>'+
         '<span style="display:block;margin-top:4px">Отримувач: Марина Даценко</span></li>'+
       '<li><b style="display:inline;font-size:15px">Експрес-розбір €25</b> — після оплати напишіть на пошту <a href="mailto:viaelcom@gmail.com?subject='+encodeURIComponent('Експрес письмовий розбір')+'">viaelcom@gmail.com</a>: ім’я платника, свою пошту і коротко, що турбує. Відповідь — письмово, протягом 48 годин.</li>'+
       '<li><b style="display:inline;font-size:15px">Консультація €75</b> — після оплати запишіться на онлайн-консультацію 60 хвилин; у нотатці вкажіть ім’я платника і свою пошту.'+
         '<div class="row"><a class="btn ghost" href="'+CAL60+'" target="_blank" rel="noopener">Записатися на консультацію</a></div></li>'+
-    '</ol><p class="note" style="margin-top:10px">Через Hotmart ціна вища — до неї додається ПДВ. Після оплати через Hotmart зробіть те саме: лист на пошту або запис на консультацію.</p></div>'+
+    '</ol><p class="note" style="margin-top:10px">Через Hotmart ціна вища — до неї додається ПДВ. Після оплати через Hotmart зробіть те саме: лист на пошту або запис на консультацію.</p></details>'+
     '<p class="note">Спеціаліст не лікар: медичні питання — разом із вашим лікарем.</p></div></section>';
 }
 var ct=encodeURIComponent('start'+(UK?'_uk':'')+(SRC?'_'+SRC:''));
@@ -268,6 +274,8 @@ h+='<p class="fine">'+T('VIA-L and ADAM-L are wellness and lifestyle tools. They
   'VIA-L і ADAM-L — інструменти для самопочуття і способу життя. Вони не ставлять діагнозів, не лікують і не замінюють лікаря. Якщо щось у самопочутті вас турбує — зверніться до лікаря. <a href="/legal-app/privacy.html">Конфіденційність</a>')+'</p>';
 document.getElementById('main').innerHTML=h;
 (function(){ var b=document.getElementById('cardcp'); if(!b) return;
+  // Свёрнутый блок «Як оплатити карткою» (владелец 2026-12-31): кнопки «Оплатити карткою» раскрывают его
+  document.querySelectorAll('a[href="#pay"]').forEach(function(a){ a.addEventListener('click',function(){ var d=document.getElementById('pay'); if(d) d.open=true; }); });
   b.onclick=function(){ var t='5169360032743845';
     function ok(){ b.textContent='Скопійовано ✓'; setTimeout(function(){ b.textContent='Скопіювати'; },2000); }
     if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,function(){});
