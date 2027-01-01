@@ -4228,7 +4228,7 @@ function buildMemoryUserMessage(profile, summary, daily, prevMemory) {
     if (daily.energy != null)  d.push('энергия ' + daily.energy + '/10');
     if (daily.stress != null)  d.push('стресс ' + daily.stress);
     if (daily.fogDays != null) d.push('туман ' + daily.fogDays + '/' + daily.days + ' дн.');
-    if (daily.alcDays != null) d.push('алкоголь ' + daily.alcDays + '/' + daily.days + ' дн.');
+    if (daily.alcDays != null) d.push('алкоголь ' + daily.alcDays + '/' + (daily.alcAsked != null ? daily.alcAsked + ' отмеченных' : daily.days) + ' дн.');
     if (d.length) out += '\nДневная детализация за месяц: ' + d.join(', ') + '.\n';
   }
   if (prevMemory) {
@@ -4358,7 +4358,7 @@ function buildWeeklyUserMessage(summary, daily, lang, period, exp) {
     if (daily.memory != null)  d.push(`- Memory: ${typeof daily.memory === 'number' ? daily.memory + '/10 avg' : 'mostly ' + daily.memory}`);
     if (daily.fogDays != null) d.push(`- Brain fog: ${daily.fogDays}/${daily.days} days`);
     if (daily.stress != null)  d.push(`- Stress: ${typeof daily.stress === 'number' ? daily.stress + '/10 avg' : 'mostly ' + daily.stress}`);
-    if (daily.alcDays != null) d.push(`- Alcohol: ${daily.alcDays}/${daily.days} days`);
+    if (daily.alcDays != null) d.push(`- Alcohol: ${daily.alcDays}/${daily.alcAsked != null ? daily.alcAsked + ' asked' : daily.days} days`);
     // Давление: тренд за окно, а не разовая цифра дня — именно в динамике видно, работают ли рычаги питания.
     if (daily.bpSys != null && daily.bpDia != null) {
       let bp = `- Blood pressure (home measurement at rest): ${daily.bpSys}/${daily.bpDia} average over ${daily.bpDays || '?'} measurement(s)`;
@@ -9684,9 +9684,17 @@ function buildUserMessage(data, lang, tier) {
     hrv:'восстановление (кольцо/трекер)', hrv_trend:'тренд восстановления (трекер)',
     resp_rate:'частота дыхания (трекер)', temp:'ночная температура (трекер)' };
   const _skLabels = [...sk].map(k => _SKIP_LBL[k]).filter(Boolean);
-  const skipNote = sk.size
-    ? '⚠️ ВАЖНО: часть данных клиент НЕ вводил (помечены «не указано»): ' + (_skLabels.join(', ') || '—') + '. НЕ интерпретируй эти показатели, НЕ приписывай значения и НЕ строй на них выводы. Если часть блока клиент УЖЕ указал (например, часы сна и ночные пробуждения есть, а «ощущение сна» — нет) — НЕ говори, что данных о сне/энергии нет; в «Общей картине» мягко предложи уточнить ТОЛЬКО конкретные недостающие пункты из списка выше (один-два, без давления, без общих фраз вроде «внесите данные о сне»). Приборные показатели (кольцо/трекер) проси только если клиент упоминает устройство.\n\n'
+  // Короткий проход (2027-01-01): вопрос не задан, потому что ночь/день спокойные — это НЕ «нет» и НЕ пропуск.
+  const _NA_LBL = { alc:'алкоголь вчера', last_meal:'время ужина', evening_food:'еда вечером', caffeine_late:'кофеин после 14:00',
+    stress:'стресс вчера', sore:'боль в мышцах', memory:'память', fog:'туман в голове' };
+  const _na = (Array.isArray(data._not_asked) ? data._not_asked : []).map(k => _NA_LBL[k]).filter(Boolean);
+  const notAskedNote = _na.length
+    ? 'ℹ️ Сегодня НЕ спрашивали (короткий ежедневный проход — ночь и день без тревожных признаков): ' + _na.join(', ')
+      + '. Это не «нет» и не пропуск: не делай выводов об этих пунктах, не хвали за их отсутствие и не проси клиента их ввести.\n'
     : '';
+  const skipNote = notAskedNote + (sk.size
+    ? '⚠️ ВАЖНО: часть данных клиент НЕ вводил (помечены «не указано»): ' + (_skLabels.join(', ') || '—') + '. НЕ интерпретируй эти показатели, НЕ приписывай значения и НЕ строй на них выводы. Если часть блока клиент УЖЕ указал (например, часы сна и ночные пробуждения есть, а «ощущение сна» — нет) — НЕ говори, что данных о сне/энергии нет; в «Общей картине» мягко предложи уточнить ТОЛЬКО конкретные недостающие пункты из списка выше (один-два, без давления, без общих фраз вроде «внесите данные о сне»). Приборные показатели (кольцо/трекер) проси только если клиент упоминает устройство.\n\n'
+    : '');
 
   // ── KB PATTERN SELECTION ──────────────────────────────────────
   const kbPatterns = selectKBPatterns(data);
@@ -10187,7 +10195,7 @@ function buildUserMessage(data, lang, tier) {
           + (useTx ? useTx + '\n' : '');
       })(data.sleep_diary)
     + 'Энергия: ' + SK('energy', enNorm || (energyVal + '/10')) + ' | Тревога: ' + SK('anxiety', anxietyVal + '/10') + ' | Настроение: ' + SK('mood', _V(data.mood)) + ' | Раздражительность: ' + SK('irritability', _V(data.irritability)) + '\n'
-    + 'Температура ночью: ' + SK('temp', data.temp) + ' | Стресс: ' + SK('stress', data.stress) + ' | Алкоголь вчера: ' + data.alc + '\n'
+    + 'Температура ночью: ' + SK('temp', data.temp) + ' | Стресс: ' + SK('stress', data.stress == null ? 'не спрашивали' : data.stress) + ' | Алкоголь вчера: ' + (data.alc == null ? 'не спрашивали' : data.alc) + '\n'
     // «ничего не беспокоит» — это ОТВЕТ клиента, а не молчание: иначе ИИ читал «не указаны» и мог просить уточнить уже отвеченное.
     + 'Симптомы: ' + (symptoms.length ? symptoms.join(', ') : ((data.symptoms || []).length ? 'нет — клиент отметил, что ничего не беспокоит' : (sevLine ? 'см. строку ниже' : 'не указаны'))) + '\n'
     + sevLine

@@ -3715,7 +3715,16 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
       <div class="card-accent"></div>
       <button type="button" class="help-btn" onclick="openHelp('signals')" aria-label="info">ℹ</button>
       <div class="step-badge" data-t="s3_l3">Сигналы тела</div>
-      <div class="input-group" id="s3-sym">
+      <!-- Ворота (2027-01-01): «Что-то беспокоит?» Нет → «Ничего особенного», список скрыт; Да → список.
+           В день недельного обзора ворот нет — сразу полный список. -->
+      <div class="input-group" id="sym-gate">
+        <div class="q-prompt" id="sym-gate-q">Что-то беспокоит в теле или настроении сегодня?</div>
+        <div class="chips yn-grid">
+          <div class="chip"><input type="radio" name="sym_gate" id="sg1" value="no" onchange="_symGate()"><label for="sg1" data-t="no">Нет</label></div>
+          <div class="chip"><input type="radio" name="sym_gate" id="sg2" value="yes" onchange="_symGate()"><label for="sg2" data-t="yes">Да</label></div>
+        </div>
+      </div>
+      <div class="input-group" id="s3-sym" style="display:none;">
         <div class="q-prompt" data-t="s3_q3">Что вы замечаете в теле и настроении?</div>
         <div class="chips sym-grid">
           <div class="chip"><input type="checkbox" id="sym1" value="fatigue" onchange="_symChange(this)"><label for="sym1" data-t="sym_fatigue">🥱 Усталость</label></div>
@@ -3847,7 +3856,11 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
         <div class="sq-ends"><span style="color:#e06b6b;" data-t="energy_low">🪫 Низкий физический ресурс</span><span class="en-badge" id="en-badge"></span></div>
         <button type="button" class="as-usual" onclick="_setNormal('energy','renderEnergyScale')" data-t="as_usual">Всё как обычно</button>
       </div>
+      <!-- ВЕЧЕР ВЧЕРА (2027-01-01, docs/DAILY-CHECKIN-RULES.md): показываем, только если ночь плохая
+           или сегодня недельный обзор (_ckRefresh). Скрыт → ответы снимаются, уходят null + _not_asked. -->
+      <div id="ck-eve" style="display:none;">
       <div class="divider"></div>
+      <div class="q-prompt" id="ck-eve-why" style="margin-bottom:10px;"></div>
       <div class="input-group">
         <label data-t="s4_l2">Алкоголь</label>
         <div class="q-prompt" data-t="s4_q2">Был ли вчера алкоголь?</div>
@@ -3888,7 +3901,8 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
             <div class="chip"><input type="radio" name="caffeine_late" id="caf3" value="many"><label for="caf3" data-t="caf_many">☕☕ Две и больше</label></div>
           </div>
         </div>
-<div class="input-group">
+      </div><!-- /ck-eve -->
+<div class="input-group" id="ck-stress" style="display:none;">
         <label data-t="s4_l3">Стресс вчера</label>
         <div class="q-prompt" data-t="s4_q3">Каким был вчерашний день по напряжению?</div>
         <div class="chips stress-grid">
@@ -3926,7 +3940,7 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
         </div>
       </div>
       <!-- «Мышцы сегодня» — вход для выбора нагрузки на сегодня (воркер, _todayMovePlan). 2026-09-18 -->
-      <div class="input-group">
+      <div class="input-group" id="ck-sore" style="display:none;">
         <label data-t="sore_l">Мышцы сегодня</label>
         <div class="q-prompt" data-t="sore_q">Болят ли мышцы после прошлых нагрузок?</div>
         <div class="chips cog-grid">
@@ -3941,6 +3955,7 @@ body.has-tts-fab #stepResult .rd-tts-row,body.has-tts-fab #stepResult #ai-tts{di
       <!-- Артериальное давление (по желанию; и в гаджетном, и в ручном проходе — у гипертоников есть тонометр).
            i18n подписей — через _bpI18n() (applyLang не фолбэчит на ru); значения полей сохраняются при смене языка. -->
       <div class="divider"></div>
+      <button type="button" class="as-usual" id="bp-more" onclick="window.__bpOpen=true;_ckRefresh();" style="display:none;"></button>
       <div class="input-group" id="bp-block">
         <label><span id="bp-lbl">Артериальное давление</span> <span id="bp-opt" style="font-weight:400;color:var(--t3);font-size:var(--fs-cap);">(по желанию)</span></label>
         <div class="q-prompt" id="bp-q">Если измеряли давление тонометром в покое — впишите.</div>
@@ -5569,7 +5584,8 @@ function setLang(l){
   // перевёлся в испанский (язык на тот момент), а после переключения на английский
   // так и остался испанским.
   setTimeout(function(){ try{ _reportEnsureLang('weekly'); _reportEnsureLang('monthly'); }catch(e){} },0);
-  try{ _bpI18n(); }catch(e){}   // подписи блока «Давление» на текущем языке (значения полей сохраняются)
+  try{ _bpI18n(); }catch(e){}
+  try{ _ckI18n(); }catch(e){}   // тексты короткого прохода (ворота «Тело», «+ тиск», недельный обзор)   // подписи блока «Давление» на текущем языке (значения полей сохраняются)
   try{ if(typeof _pmIdle==='function' && !_pmBusy) _pmIdle(); }catch(e){}   // циферблат/кнопка пульса — на текущем языке (кроме идущего замера)
   try{ if(typeof renderSleepScale==='function')renderSleepScale(); }catch(e){}
   try{ if(typeof _applySleepEnds==='function')_applySleepEnds(); }catch(e){}
@@ -8082,8 +8098,8 @@ function _weeklyDaily(win){
     hfDays:cnt('hf_count',function(x){return x&&x!=='none';}),
     hfCount:modal('hf_count'), hfIntensity:modal('hf_intensity'),
     tempDev:avg('tempDev'), spo2:avg('spo2'), stress:avg('stress'),
-    memory:avg('memory'), fogDays:cnt('fog',function(x){return x!=null&&+x>0;}),
-    alcDays:cnt('alc',function(x){return x!=null&&+x>0;}),
+    memory:avg('memory'), fogDays:cnt('fog',function(x){return x!=null&&x!==''&&x!=='none'&&x!=='0'&&x!==0;}),
+    alcDays:cnt('alc',function(x){return x==='yes'||(x!=null&&+x>0);}), alcAsked:cnt('alc',function(x){return x!=null&&x!=='';}),   // null = не спрашивали (хорошая ночь)
     sleep:(function(){ try{ return window.vialSleep&&vialSleep.stats?vialSleep.stats(win):null; }catch(e){ return null; } })(),   // блок «Сон»: ритуал, дневник, эффективность против прошлого окна (2026-11-11)
     complaint:(function(){
       var c=P.complaint||null; if(!c) return null;
@@ -10214,6 +10230,117 @@ function _profileDone(){ try{var p=JSON.parse(localStorage.getItem('vialp_profil
 const STEP_CADENCE={0:'base',11:'base',17:'base',12:'base',7:'base',9:'base',
                     2:'daily',4:'daily',16:'daily',5:'daily',6:'daily',15:'daily',
                     8:'weekly',14:'daily',10:'biweekly'};   // 14 «Что нового за сутки» — переназначен с weekly на daily (2026-07-20)
+// ══ КОРОТКИЙ ПРОХОД + НЕДЕЛЬНЫЙ ОБЗОР (2027-01-01, docs/DAILY-CHECKIN-RULES.md) ═══════════════════
+// Вечер вчера (алкоголь/ужин/еда/кофеин) — только если ночь плохая; стресс — ночь плохая или энергия ≤4;
+// мышцы — после силовой/HIIT/спорта; «Тело» — за воротами Нет/Да; давление — свёрнуто в «+ тиск»,
+// кроме курса DASH или последнего замера ≥140/90. Раз в 7 дней — недельный обзор: всё открыто.
+// Скрытый вопрос = null + ключ в window.__notAsked (воркер пишет «не спрашивали», а не «нет»).
+window.__notAsked=window.__notAsked||new Set();
+function _ckWeekly(){
+  if(window.__editMode) return true;
+  var lp=null; try{ lp=localStorage.getItem('vialp_lastpass'); }catch(e){}
+  if(!lp) return false;                                  // самый первый проход — короткий, отсчёт недели с него
+  var w=_stepLastMap().wk; return !w || (Date.now()-w) >= 7*86400000;
+}
+function _ckClarityDaily(){
+  try{ var f=JSON.parse(localStorage.getItem('vial_fog')||'{}')||{}; if(f.start) return true; }catch(e){}
+  try{ var c=(typeof _cmpGet==='function'&&_cmpGet())||{}; var all=[].concat(c.items||[],c.also||[],c.key?[c.key]:[]);
+    if(all.some(function(k){ return /fog|memory|cogn/.test(String(k)); })) return true; }catch(e){}
+  return false;
+}
+function _ckTouched(id){ return !!(window.__touched&&window.__touched.has(id)) && !(window.__normalFlag&&window.__normalFlag[id]); }
+function _ckNum(id){ var e=document.getElementById(id); return e?parseFloat(e.value):NaN; }
+function _ckNightBad(){
+  if(_ckTouched('sleep_qual') && _ckNum('sleep_qual')<=4) return true;
+  var w=getRadio('wake'); if(w==='multiple'||w==='many') return true;
+  if(getRadio('hf_wake')==='yes' || getRadio('hf_intensity')==='high') return true;
+  var sh=_ckNum('sleep_hours'); if(sh>0 && sh<6) return true;
+  try{ var d=(typeof importedData!=='undefined')?importedData:null;
+    if(d){ var b=_baselineFromDaily(), m=(b&&b.metrics)||{};
+      if(d.sleepHours!=null && (+d.sleepHours<6 || (m.sleepHours && +d.sleepHours < m.sleepHours.usual-1))) return true;
+      if(d.hrv!=null && m.hrv && +d.hrv < m.hrv.usual*0.85) return true;
+      if(d.rhr!=null && m.rhr && +d.rhr >= m.rhr.usual+5) return true; } }catch(e){}
+  return false;
+}
+function _ckSoreDue(){
+  var hard=function(v){ return v==='strength'||v==='hiit'||v==='sport'; };
+  if(hard(getRadio('move_today'))) return true;          // «Движение вчера» = вчерашняя нагрузка
+  try{ var a=JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[], td=_dayKey();
+    var r=a.filter(function(x){ return x&&x.day!==td; })[0];
+    if(r && hard(r.move_today) && (Date.now()-(r.ts||0)) < 3*86400000) return true; }catch(e){}   // позавчера — мышцы болят до 72 ч
+  return false;
+}
+function _ckBpOpen(){
+  if(window.__bpOpen) return true;
+  var s=document.getElementById('bp-sys'); if(s&&s.value) return true;
+  try{ var e=_expGet(); if(e&&e.lever==='dash') return true; }catch(x){}
+  try{ var a=JSON.parse(localStorage.getItem('vialp_daily')||'[]')||[];
+    var r=a.filter(function(x){ return x&&x.bp_sys; })[0];
+    if(r && (+r.bp_sys>=140 || +r.bp_dia>=90)) return true; }catch(x){}
+  return false;
+}
+function _ckClear(box){
+  box.querySelectorAll('input[type=radio],input[type=checkbox]').forEach(function(i){
+    if(i.checked){ i.checked=false; try{ if(window.__touched){ window.__touched.delete(i.name); window.__touched.delete(i.id); } }catch(e){} } });
+  box.querySelectorAll('textarea').forEach(function(t){ t.value=''; t.style.display='none'; });
+}
+function _ckShow(id, on, keys){
+  var b=document.getElementById(id); if(!b) return;
+  b.style.display=on?'':'none';
+  if(!on) _ckClear(b);
+  (keys||[]).forEach(function(k){ if(on) window.__notAsked.delete(k); else window.__notAsked.add(k); });
+}
+function _ckRefresh(){
+  if(!document.getElementById('ck-eve')) return;
+  var wk=_ckWeekly(), bad=_ckNightBad();
+  _ckShow('ck-eve', wk||bad, ['alc','last_meal','evening_food','caffeine_late']);
+  _ckShow('ck-stress', wk||bad||(_ckTouched('energy')&&_ckNum('energy')<=4), ['stress']);
+  _ckShow('ck-sore', _ckSoreDue(), ['sore']);
+  var bo=_ckBpOpen(), bb=document.getElementById('bp-block'), bm=document.getElementById('bp-more');
+  if(bb) bb.style.display=bo?'':'none'; if(bm) bm.style.display=bo?'none':'';
+  // «Тело»: в недельный обзор — сразу список; иначе ворота
+  var g=document.getElementById('sym-gate'), ls=document.getElementById('s3-sym');
+  if(g&&ls){ if(wk){ g.style.display='none'; ls.style.display=''; }
+    else { g.style.display=''; ls.style.display=(getRadio('sym_gate')==='yes')?'':'none'; } }
+  // «Ясность ума» не в ленте → перенесённые ответы прошлого раза не отправляем
+  var s6=document.getElementById('step6');
+  if(s6 && !s6.classList.contains('flow-show')){ _ckClear(s6); window.__notAsked.add('memory'); window.__notAsked.add('fog'); }
+  else { window.__notAsked.delete('memory'); window.__notAsked.delete('fog'); }
+  _ckI18n();
+}
+function _symGate(){
+  var v=getRadio('sym_gate'), n=document.getElementById('sym7'), ls=document.getElementById('s3-sym');
+  if(v==='no'){ if(n){ n.checked=true; _symChange(n); } if(ls) ls.style.display='none'; }
+  else if(v==='yes'){ if(n&&n.checked){ n.checked=false; _symChange(n); } if(ls) ls.style.display=''; }
+  try{ _refreshGate(); }catch(e){}
+}
+var _CK_T={
+  gate:{ru:'Что-то беспокоит в теле или настроении сегодня?',uk:'Щось турбує в тілі чи настрої сьогодні?',en:'Anything bothering you in your body or mood today?',es:'¿Algo te molesta hoy en el cuerpo o en el ánimo?',de:'Beschäftigt Sie heute etwas im Körper oder in der Stimmung?',pt:'Algo incomoda hoje no corpo ou no humor?',fr:'Quelque chose vous gêne aujourd’hui dans le corps ou l’humeur ?',pl:'Czy coś dziś dokucza w ciele albo w nastroju?',it:'Oggi qualcosa ti disturba nel corpo o nell’umore?',he:'משהו מטריד היום בגוף או במצב הרוח?',ja:'今日、体や気分で気になることはありますか？',ko:'오늘 몸이나 기분에 신경 쓰이는 것이 있나요?'},
+  eve:{ru:'Ночь была неспокойной — пара вопросов про вчерашний вечер: они помогают понять, что мешает сну.',uk:'Ніч була неспокійною — кілька запитань про вчорашній вечір: вони допомагають зрозуміти, що заважає сну.',en:'The night was restless — a few questions about last evening help show what gets in the way of sleep.',es:'La noche fue inquieta: unas preguntas sobre ayer por la tarde ayudan a ver qué te quita el sueño.',de:'Die Nacht war unruhig — ein paar Fragen zu gestern Abend zeigen, was den Schlaf stört.',pt:'A noite foi agitada — algumas perguntas sobre a noite de ontem ajudam a entender o que atrapalha o sono.',fr:'La nuit a été agitée : quelques questions sur hier soir aident à voir ce qui gêne le sommeil.',pl:'Noc była niespokojna — kilka pytań o wczorajszy wieczór pomoże zrozumieć, co przeszkadza w śnie.',it:'La notte è stata agitata: qualche domanda su ieri sera aiuta a capire cosa disturba il sonno.',he:'הלילה היה לא רגוע — כמה שאלות על ערב אתמול יעזרו להבין מה מפריע לשינה.',ja:'眠りが浅い夜でした。昨夜の過ごし方について少しだけ質問します。睡眠を妨げているものが見えてきます。',ko:'밤잠이 편하지 않았어요. 어젯밤에 대한 몇 가지 질문으로 무엇이 잠을 방해하는지 알 수 있어요.'},
+  eve_wk:{ru:'Недельный обзор: вчерашний вечер.',uk:'Тижневий огляд: вчорашній вечір.',en:'Weekly review: last evening.',es:'Repaso semanal: ayer por la tarde.',de:'Wochenrückblick: gestern Abend.',pt:'Revisão semanal: a noite de ontem.',fr:'Bilan de la semaine : hier soir.',pl:'Przegląd tygodnia: wczorajszy wieczór.',it:'Riepilogo settimanale: ieri sera.',he:'סקירה שבועית: ערב אתמול.',ja:'週のふり返り：昨夜のこと。',ko:'주간 점검: 어젯밤.'},
+  bp:{ru:'+ давление',uk:'+ тиск',en:'+ blood pressure',es:'+ presión arterial',de:'+ Blutdruck',pt:'+ pressão arterial',fr:'+ tension',pl:'+ ciśnienie',it:'+ pressione',he:'+ לחץ דם',ja:'＋ 血圧',ko:'+ 혈압'},
+  wk:{ru:'Сегодня — недельный обзор: чуть больше вопросов, около 2 минут. В остальные дни — до минуты.',uk:'Сьогодні — тижневий огляд: трохи більше запитань, близько 2 хвилин. В інші дні — до хвилини.',en:'Today is your weekly review: a few more questions, about 2 minutes. Other days take up to a minute.',es:'Hoy toca el repaso semanal: algunas preguntas más, unos 2 minutos. Los demás días, hasta un minuto.',de:'Heute ist Ihr Wochenrückblick: ein paar Fragen mehr, etwa 2 Minuten. An anderen Tagen bis zu einer Minute.',pt:'Hoje é a revisão semanal: algumas perguntas a mais, cerca de 2 minutos. Nos outros dias, até um minuto.',fr:'Aujourd’hui, bilan de la semaine : quelques questions de plus, environ 2 minutes. Les autres jours, une minute au plus.',pl:'Dziś przegląd tygodnia: kilka pytań więcej, około 2 minut. W pozostałe dni — do minuty.',it:'Oggi c’è il riepilogo settimanale: qualche domanda in più, circa 2 minuti. Gli altri giorni, fino a un minuto.',he:'היום סקירה שבועית: עוד כמה שאלות, כ-2 דקות. בשאר הימים — עד דקה.',ja:'今日は週のふり返りです。質問が少し多く、約2分です。ほかの日は1分以内です。',ko:'오늘은 주간 점검이에요. 질문이 조금 더 있고 약 2분 걸려요. 다른 날은 1분 이내예요.'}
+};
+function _ckI18n(){
+  var q=document.getElementById('sym-gate-q'); if(q) q.textContent=L(_CK_T.gate);
+  var e=document.getElementById('ck-eve-why'); if(e) e.textContent=L(_ckWeekly()?_CK_T.eve_wk:_CK_T.eve);
+  var b=document.getElementById('bp-more'); if(b) b.textContent=L(_CK_T.bp);
+  var w=document.getElementById('ck-week'); if(w) w.textContent='🗓 '+L(_CK_T.wk);
+}
+function _ckBanner(){
+  var old=document.getElementById('ck-week'); if(old) old.remove();
+  if(window.__editMode || !_ckWeekly()) return;
+  var first=document.querySelector('.step.flow-show'); var pick=null;
+  document.querySelectorAll('.step.flow-show').forEach(function(s){ var n=+String(s.id).replace('step',''); if(!pick && (STEP_CADENCE[n]||'daily')==='daily') pick=s; });
+  pick=pick||first; if(!pick) return;
+  var anchor=(pick.previousElementSibling&&pick.previousElementSibling.classList.contains('flow-group-head'))?pick.previousElementSibling:pick;
+  var d=document.createElement('div'); d.id='ck-week'; d.className='q-prompt';
+  d.style.cssText='margin:6px 4px 12px;padding:10px 12px;border-radius:12px;background:rgba(226,185,90,.12);color:var(--t1);';
+  anchor.parentNode.insertBefore(d,anchor); _ckI18n();
+}
+// Пересчёт на любое касание в ленте (шкалы сна/энергии — кнопки без change-события)
+(function(){ function on(){ if(document.body.classList.contains('flow-mode')) setTimeout(function(){ try{ _ckRefresh(); }catch(e){} },0); }
+  document.addEventListener('change', on, false); document.addEventListener('click', on, false); })();
 function _stepLastMap(){try{return JSON.parse(localStorage.getItem('vialp_steplast')||'{}')||{};}catch(e){return {};}}
 function _stepDue(n){
   var c=STEP_CADENCE[n];
@@ -10227,6 +10354,7 @@ function _stepDue(n){
   // «Что нового за сутки» в САМЫЙ ПЕРВЫЙ проход не спрашиваем (владелец 2026-10-31): жалоба, вес и талия только что
   // введены в профиле — «лучше/хуже, чем вчера», недельная оценка и вес за 25 секунд не изменятся. Со второго дня — как было.
   if(n===14){ var _lp=null; try{ _lp=localStorage.getItem('vialp_lastpass'); }catch(e){} if(!_lp) return false; }
+  if(n===6 && !_ckClarityDaily() && !_ckWeekly()) return false;   // 2027-01-01, DAILY-CHECKIN-RULES
   if(c==='base')return !_profileDone();
   if(c==='weekly'||c==='biweekly'){
     var last=_stepLastMap()[n]; if(!last)return true;
@@ -10239,6 +10367,7 @@ function _markPeriodicDone(){
   try{var map=_stepLastMap(),ch=false;
     Object.keys(STEP_CADENCE).forEach(function(n){var c=STEP_CADENCE[n];
       if((c==='weekly'||c==='biweekly')&&_stepDue(+n)){map[n]=Date.now();ch=true;}});
+    if(!window.__editMode && (_ckWeekly()||!map.wk)){ map.wk=Date.now(); ch=true; }   // недельный обзор пройден (или первый проход — отсчёт 7 дней)
     if(ch)localStorage.setItem('vialp_steplast',JSON.stringify(map));
   }catch(e){}
 }
@@ -10246,6 +10375,7 @@ function _allFlow(){ return FLOW_ALL.filter(function(n){ if(!_stepDue(n))return 
 function showAll(){
   if(!window.__editMode && typeof _passedToday==='function'&&_passedToday()){ _showDailyDoneGate(); return; }   // сегодня пройдено → гейт «возвращайтесь завтра»
   _showFlow(_allFlow()); if(typeof renderGadgetPanel==='function')renderGadgetPanel();
+  try{ window.__bpOpen=false; _ckRefresh(); _ckBanner(); }catch(e){}
   try{ if(typeof _cycTodayRender==='function')_cycTodayRender(); }catch(e){}
   try{ if(typeof _hfWakeRender==='function')_hfWakeRender(); }catch(e){}
   // Обычный проход: кнопка через строгий гейт — результат только когда все блоки отвечены.
@@ -12735,7 +12865,8 @@ function _showResultsInner(){
     gender:getRadio('gender')||'female',
     phase:determinePhase(),
     name:(document.getElementById('prof-name')?document.getElementById('prof-name').value:'').trim(),   // паритет с VIO: без name воркер не обращается по имени
-    _skipped:(window.__SOFTSKIP||[]).filter(function(k){return !(window.__touched&&window.__touched.has(k));}),
+    _skipped:(window.__SOFTSKIP||[]).filter(function(k){return !(window.__touched&&window.__touched.has(k)) && !(window.__notAsked&&window.__notAsked.has(k));}),
+    _not_asked:(window.__notAsked?Array.from(window.__notAsked):[]),   // короткий проход: вопрос не задан ≠ «нет»
     age:parseInt(document.getElementById('prof-age')?.value)||null,
     weight:parseFloat(document.getElementById('prof-weight')?.value)||null,
     height:parseFloat(document.getElementById('prof-height')?.value)||null,
