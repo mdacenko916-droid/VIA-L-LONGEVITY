@@ -10304,8 +10304,8 @@ function _ckRefresh(){
     else { g.style.display=''; ls.style.display=(getRadio('sym_gate')==='yes')?'':'none'; } }
   // «Ясность ума» не в ленте → перенесённые ответы прошлого раза не отправляем
   var s6=document.getElementById('step6');
-  if(s6 && !s6.classList.contains('flow-show')){ _ckClear(s6); window.__notAsked.add('memory'); window.__notAsked.add('fog'); }
-  else { window.__notAsked.delete('memory'); window.__notAsked.delete('fog'); }
+  if(s6 && !s6.classList.contains('flow-show') && !(window.__vfForce&&window.__vfForce.clar)){ _ckClear(s6); window.__notAsked.add('memory'); window.__notAsked.add('fog'); }
+  else if(s6){ window.__notAsked.delete('memory'); window.__notAsked.delete('fog'); }
   _ckI18n();
 }
 function _symGate(){
@@ -10347,7 +10347,7 @@ function _ckBanner(){
 // гейт, «тронуто», условные блоки работают как при ручном ответе. Не сказано — человек дозаполняет кнопками.
 var _VF_T={
   t:{ru:'Заполнить голосом',uk:'Заповнити голосом',en:'Fill in by voice',es:'Rellenar con la voz',de:'Per Sprache ausfüllen',pt:'Preencher por voz',fr:'Remplir à la voix',pl:'Wypełnij głosem',it:'Compila con la voce',he:'מילוי בקול',ja:'声で入力',ko:'음성으로 입력'},
-  h:{ru:'Скажите одной-двумя фразами: как спали и сколько раз просыпались, как силы, что нового. Остальное отметите кнопками.',uk:'Скажіть одним-двома реченнями: як спали й скільки разів прокидалися, як сили, що нового. Решту позначите кнопками.',en:'Say it in a sentence or two: how you slept and how often you woke up, your energy, anything new. Tap the rest.',es:'Dilo en una o dos frases: cómo dormiste y cuántas veces te despertaste, tu energía, si hay algo nuevo. El resto, con los botones.',de:'Sagen Sie es in ein, zwei Sätzen: wie Sie geschlafen haben und wie oft Sie aufgewacht sind, Ihre Energie, was neu ist. Den Rest tippen Sie an.',pt:'Diga em uma ou duas frases: como dormiu e quantas vezes acordou, sua energia, o que há de novo. O resto, nos botões.',fr:'Dites-le en une ou deux phrases : votre sommeil et vos réveils, votre énergie, ce qui est nouveau. Le reste, en touchant les boutons.',pl:'Powiedz jednym-dwoma zdaniami: jak spałaś i ile razy się budziłaś, jak z energią, co nowego. Resztę zaznaczysz przyciskami.',it:'Dillo in una o due frasi: come hai dormito e quante volte ti sei svegliata, l’energia, cosa c’è di nuovo. Il resto con i pulsanti.',he:'אמרו במשפט או שניים: איך ישנתם וכמה פעמים התעוררתם, איך האנרגיה, מה חדש. את השאר תסמנו בכפתורים.',ja:'1〜2文で話してください：眠りと夜中に目が覚めた回数、元気さ、新しい変化。残りはボタンで選べます。',ko:'한두 문장으로 말해 주세요: 잠은 어땠고 몇 번 깼는지, 기운은 어떤지, 새로운 변화가 있는지. 나머지는 버튼으로 고르면 돼요.'},
+  h:{ru:'Скажите одной-двумя фразами: как спали и сколько раз просыпались, были ли приливы, как силы и голова, что нового; если начались месячные — тоже скажите. Остальное отметите кнопками.',uk:'Скажіть одним-двома реченнями: як спали й скільки разів прокидалися, чи були припливи, як сили й голова, що нового; якщо почалися місячні — теж скажіть. Решту позначите кнопками.',en:'Say it in a sentence or two: how you slept and how often you woke up, any hot flashes, your energy and focus, anything new — and if your period started today. Tap the rest.',es:'Dilo en una o dos frases: cómo dormiste y cuántas veces te despertaste, si hubo sofocos, cómo están tu energía y tu cabeza, si hay algo nuevo, y si hoy te ha venido la regla. El resto, con los botones.',de:'Sagen Sie es in ein, zwei Sätzen: wie Sie geschlafen haben und wie oft Sie aufgewacht sind, ob Hitzewallungen da waren, wie Energie und Kopf sind, was neu ist — und ob heute die Periode begonnen hat. Den Rest tippen Sie an.',pt:'Diga em uma ou duas frases: como dormiu e quantas vezes acordou, se teve fogachos, como estão a energia e a cabeça, o que há de novo — e se a menstruação começou hoje. O resto, nos botões.',fr:'Dites-le en une ou deux phrases : votre sommeil et vos réveils, les bouffées de chaleur, votre énergie et votre concentration, ce qui est nouveau — et si vos règles ont commencé aujourd’hui. Le reste, en touchant les boutons.',pl:'Powiedz jednym-dwoma zdaniami: jak spałaś i ile razy się budziłaś, czy były uderzenia gorąca, jak z energią i głową, co nowego — i czy dziś zaczęła się miesiączka. Resztę zaznaczysz przyciskami.',it:'Dillo in una o due frasi: come hai dormito e quante volte ti sei svegliata, se ci sono state vampate, come vanno energia e testa, cosa c’è di nuovo — e se oggi è arrivato il ciclo. Il resto con i pulsanti.',he:'אמרו במשפט או שניים: איך ישנתם וכמה פעמים התעוררתם, אם היו גלי חום, איך האנרגיה והריכוז, מה חדש — ואם הווסת התחילה היום. את השאר תסמנו בכפתורים.',ja:'1〜2文で話してください：眠りと夜中に目が覚めた回数、ほてりの有無、元気さと頭のすっきり具合、新しい変化、今日生理が始まったかどうか。残りはボタンで選べます。',ko:'한두 문장으로 말해 주세요: 잠은 어땠고 몇 번 깼는지, 열감이 있었는지, 기운과 집중은 어떤지, 새로운 변화, 오늘 생리가 시작됐는지도요. 나머지는 버튼으로 고르면 돼요.'},
   ex:{ru:'«Спала плохо, просыпалась два раза, ночью был прилив, сил мало, вчера бокал вина»',uk:'«Спала погано, прокидалась двічі, вночі був приплив, сил мало, вчора келих вина»',en:'“Slept badly, woke up twice, had a hot flash at night, low energy, a glass of wine yesterday”',es:'«Dormí mal, me desperté dos veces, tuve un sofoco por la noche, poca energía, ayer una copa de vino»',de:'„Schlecht geschlafen, zweimal aufgewacht, nachts eine Hitzewallung, wenig Energie, gestern ein Glas Wein“',pt:'“Dormi mal, acordei duas vezes, tive um fogacho à noite, pouca energia, ontem uma taça de vinho”',fr:'« Mal dormi, réveillée deux fois, une bouffée de chaleur la nuit, peu d’énergie, un verre de vin hier »',pl:'„Spałam źle, budziłam się dwa razy, w nocy uderzenie gorąca, mało energii, wczoraj kieliszek wina”',it:'«Ho dormito male, mi sono svegliata due volte, una vampata di notte, poca energia, ieri un bicchiere di vino»',he:'״ישנתי רע, התעוררתי פעמיים, היה לי גל חום בלילה, מעט אנרגיה, אתמול כוס יין״',ja:'「よく眠れず、2回目が覚めた。夜にほてりがあった。元気が出ない。昨日はワインを1杯」',ko:'“잠을 잘 못 잤고 두 번 깼어요. 밤에 열감이 있었고 기운이 없어요. 어제 와인 한 잔”'},
   ex_l:{ru:'Например:',uk:'Наприклад:',en:'For example:',es:'Por ejemplo:',de:'Zum Beispiel:',pt:'Por exemplo:',fr:'Par exemple :',pl:'Na przykład:',it:'Per esempio:',he:'לדוגמה:',ja:'例：',ko:'예:'},
   mic:{ru:'🎤 Говорить',uk:'🎤 Говорити',en:'🎤 Speak',es:'🎤 Hablar',de:'🎤 Sprechen',pt:'🎤 Falar',fr:'🎤 Parler',pl:'🎤 Mów',it:'🎤 Parla',he:'🎤 לדבר',ja:'🎤 話す',ko:'🎤 말하기'},
@@ -10442,10 +10442,14 @@ function _vfApply(f){
   if(f.alc||f.last_meal||f.caffeine_late) window.__vfForce.eve=true;
   if(f.stress) window.__vfForce.stress=true;
   if(f.sore) window.__vfForce.sore=true;
+  if(f.memory||f.fog) window.__vfForce.clar=true;
   try{ _ckRefresh(); }catch(e){}
   if(f.sleep_qual){ try{ setSleepQual(+f.sleep_qual); n++; }catch(e){} }
   if(f.energy){ try{ setEnergy(+f.energy); n++; }catch(e){} }
-  ['wake','hf_intensity','alc','last_meal','caffeine_late','stress','move_today','sore'].forEach(function(k){ if(f[k]) n+=_vfRadio(k,f[k]); });
+  if(f.hf_intensity){ n+=_vfRadio('hf_intensity',f.hf_intensity); try{ _hfChange(); }catch(e){} }   // сначала сила: она открывает «как часто»
+  if(f.hf_wake && document.querySelector('input[name="hf_wake"]')) n+=_vfRadio('hf_wake',f.hf_wake);
+  if(f.period_today){ try{ var _P=_cycProfile(); if((_P.lastperiod||'')!==_dayKey()){ _cycStartToday(); n++; } }catch(e){} }
+  ['wake','hf_count','memory','fog','alc','last_meal','caffeine_late','stress','move_today','sore'].forEach(function(k){ if(f[k]) n+=_vfRadio(k,f[k]); });
   if(f.cmp_delta && document.getElementById('cmpDelta')){ try{ _cmpDelta(f.cmp_delta,null); n++; }catch(e){} }
   if(f.new_symptoms){ var ns=document.getElementById('new_symptoms');
     if(ns){ if(f.new_symptoms==='none') _asUsual('new_symptoms',null); else { ns.value=f.new_symptoms; ns.dispatchEvent(new Event('input',{bubbles:true})); } n++; } }
@@ -10457,6 +10461,35 @@ function _vfApply(f){
   }
   try{ _ckRefresh(); _refreshGate(); }catch(e){}
   return n;
+}
+// ══ МЕТКИ OURA → АНКЕТА (2027-01-01, просьба специалиста) ═══════════════════════════════════
+// Человек ставит в приложении Oura метки «приливы», «ночная потливость», «месячные». Раньше они шли только в текст
+// разбора; теперь: месячные (метка за 3 дня, позже записанной даты) → дата начала цикла; приливы сегодня/вчера →
+// «Приливы» отмечены (сила «слабая», пока человек не уточнит — у метки Oura силы нет) + подпись «из Oura».
+var _WT_HF=/hot.?flash|night.?sweat|flush|sweat|прилив|припли|потлив|sofoc|bouff|hitzewall|vampat|fogach|calor|uderzen|pot |חום|ほてり|열감/i;
+var _WT_PER=/period|menstru|menses|месячн|менстру|місячн|regla|periode|periodo|período|ciclo mestr|okres|miesiącz|וסת|生理|생리/i;
+var _WT_T={ru:'Отмечено по вашей метке в Oura — измените силу, если она другая.',uk:'Позначено за вашою міткою в Oura — змініть силу, якщо вона інша.',en:'Marked from your Oura tag — change the strength if it’s different.',es:'Marcado según tu etiqueta de Oura: cambia la intensidad si es otra.',de:'Aus Ihrer Oura-Markierung übernommen — ändern Sie die Stärke, falls sie anders war.',pt:'Marcado pela sua etiqueta no Oura — mude a intensidade se for outra.',fr:'Repris de votre étiquette Oura : changez l’intensité si elle est différente.',pl:'Zaznaczono według Twojej etykiety w Oura — zmień siłę, jeśli była inna.',it:'Segnato dalla tua etichetta Oura: cambia l’intensità se è diversa.',he:'סומן לפי התגית שלכם ב-Oura — שנו את העוצמה אם היא אחרת.',ja:'Ouraのタグから入力しました。強さが違う場合は変更してください。',ko:'Oura 태그로 표시했어요. 강도가 다르면 바꿔 주세요.'};
+function _wtText(x){ return [x&&x.c,x&&x.n,x&&x.t].filter(Boolean).join(' ').replace(/_/g,' '); }
+function _wearTagPrefill(){
+  try{
+    if(window.__editMode) return;
+    var tags=(typeof _wearTagsFresh==='function')?_wearTagsFresh():[]; if(!tags.length) return;
+    var P=_cycProfile(); var male=(typeof getRadio==='function'&&getRadio('gender')==='male')||P.gender==='male'; if(male) return;
+    var today=_dayKey(), yest=new Date(Date.parse(today)-86400000).toISOString().slice(0,10);
+    // месячные
+    if(P.cycle_status!=='absent'){
+      var per=tags.filter(function(x){ return _WT_PER.test(_wtText(x)); }).map(function(x){ return String(x.d); }).sort().pop();
+      if(per && per<=today && (!P.lastperiod || per>P.lastperiod)){ _cycSetLast(per); try{ _cycTodayRender(); }catch(e){} }
+    }
+    // приливы
+    var hf=tags.some(function(x){ return (x.d===today||x.d===yest) && _WT_HF.test(_wtText(x)); });
+    if(hf && !getRadio('hf_intensity')){
+      var el=document.querySelector('input[name="hf_intensity"][value="mild"]');
+      if(el){ el.click(); try{ _hfChange(); }catch(e){}
+        var sec=document.getElementById('hf-section');
+        if(sec && !document.getElementById('hf-oura')){ var d=document.createElement('div'); d.id='hf-oura'; d.className='hf-q'; d.style.margin='0 0 8px'; d.textContent='⌚ '+L(_WT_T); sec.insertBefore(d, sec.firstChild); } }
+    }
+  }catch(e){}
 }
 function _stepLastMap(){try{return JSON.parse(localStorage.getItem('vialp_steplast')||'{}')||{};}catch(e){return {};}}
 function _stepDue(n){
@@ -10492,7 +10525,7 @@ function _allFlow(){ return FLOW_ALL.filter(function(n){ if(!_stepDue(n))return 
 function showAll(){
   if(!window.__editMode && typeof _passedToday==='function'&&_passedToday()){ _showDailyDoneGate(); return; }   // сегодня пройдено → гейт «возвращайтесь завтра»
   _showFlow(_allFlow()); if(typeof renderGadgetPanel==='function')renderGadgetPanel();
-  try{ window.__bpOpen=false; window.__vfForce={}; _ckRefresh(); _ckBanner(); _vfMount(); }catch(e){}
+  try{ window.__bpOpen=false; window.__vfForce={}; _ckRefresh(); _ckBanner(); _vfMount(); _wearTagPrefill(); }catch(e){}
   try{ if(typeof _cycTodayRender==='function')_cycTodayRender(); }catch(e){}
   try{ if(typeof _hfWakeRender==='function')_hfWakeRender(); }catch(e){}
   // Обычный проход: кнопка через строгий гейт — результат только когда все блоки отвечены.
@@ -14419,7 +14452,7 @@ async function fetchOuraLive(sid){
     if(j.ok&&j.temp_series) _tempSeriesSave('oura','dev',j.temp_series);
     if(j.ok&&j.night_wakes&&typeof window._nightWakesSave==='function') window._nightWakesSave('oura',j.night_wakes);
     if(j.ok&&j.sleep_win&&typeof window._sleepWinSave==='function') window._sleepWinSave('oura',j.sleep_win);   // окно сна → «Ритм сна» (2026-12-24)   // ночные пробуждения → «был ли прилив?» (показ только за сегодня)
-    if(j.ok&&Array.isArray(j.tags)) _wearTagsSave(j.tags);   // метки, которые человек сам ставит в Oura (2026-10-12)
+    if(j.ok&&Array.isArray(j.tags)){ _wearTagsSave(j.tags); try{ if(document.body.classList.contains('flow-mode')) _wearTagPrefill(); }catch(e){} }   // метки, которые человек сам ставит в Oura (2026-10-12)
     if(j.ok){ try{ localStorage.setItem('vialp_oura_on','1'); }catch(e){} _ouraDiscPaint(); }   // ряд ночей — для температурной проверки цикла
     if(j.ok&&j.ex&&Object.keys(j.ex).length){
       _saveImportedDay(j);

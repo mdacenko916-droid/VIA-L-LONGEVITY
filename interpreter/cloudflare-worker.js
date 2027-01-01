@@ -10383,7 +10383,9 @@ function _advKey(request, body) {
 // его по полям анкеты; назад уходят ТОЛЬКО значения из белого списка. Чего в речи нет — не возвращаем:
 // человек дозаполнит кнопками. ≈$0,001 за вызов.
 const _VF_ENUM = {
-  wake: ['none','once','multiple','many'], hf_intensity: ['none','mild','moderate','high'],
+  wake: ['none','once','multiple','many'], hf_intensity: ['none','mild','moderate','high','veryhigh'],
+  hf_count: ['none','low','mid','high','veryhigh'], hf_wake: ['yes','no'],
+  memory: ['good','slight','slower','support'], fog: ['none','morning','daily','allday'],
   alc: ['no','yes'], last_meal: ['early','normal','late','verylate'], caffeine_late: ['none','one','many'],
   stress: ['no','mild','high'], move_today: ['sedentary','light','walk','cardio','strength','yoga','pilates','hiit','sport'],
   sore: ['none','mild','strong'], cmp_delta: ['better','same','worse'],
@@ -10402,7 +10404,7 @@ async function handleVoiceFill(request, env, corsHeaders, ctx) {
 Поля:
 - sleep_qual: 1–10 — как чувствует себя после сна (1 = совсем разбитая, 5 = так себе, 8 = хорошо выспалась, 10 = отлично)
 - wake: ночные пробуждения: none (ни разу) | once (1 раз) | multiple (2–4 раза) | many (5 и больше, «всю ночь»)
-${male ? '' : '- hf_intensity: приливы за сутки: none (прямо сказала, что приливов НЕ было) | mild | moderate | high | present (приливы были, сила не названа)\n'}- energy: 1–10 — энергия сегодня (1 = нет сил, 5 = средне, 8 = бодрая)
+${male ? '' : '- hf_intensity: приливы за сутки: none (прямо сказала, что приливов НЕ было) | mild | moderate | high | veryhigh; приливы были, а сила не названа → mild\n- hf_count: сколько приливов за сутки: none | low (1–2) | mid (3–5) | high (6–10) | veryhigh (больше 10)\n- hf_wake: просыпалась ли от прилива/жара/пота ночью: yes | no\n- period_today: true — если сказала, что месячные начались сегодня\n'}- energy: 1–10 — энергия сегодня (1 = нет сил, 5 = средне, 8 = бодрая)
 - cmp_delta: основная жалоба по сравнению со вчера: better | same | worse — ТОЛЬКО если человек прямо сравнил со вчера («лучше, чем вчера», «так же»); общее «плохо/сил мало» — не сравнение
 - new_symptoms: новое в самочувствии — коротко, на языке человека; «ничего нового» → "none"
 - alc: алкоголь вчера: yes | no
@@ -10411,6 +10413,8 @@ ${male ? '' : '- hf_intensity: приливы за сутки: none (прямо 
 - stress: стресс вчера: no | mild | high
 - move_today: движение вчера: sedentary | light | walk | cardio | strength | yoga | pilates | hiit | sport
 - sore: мышцы сегодня: none | mild | strong
+- memory: память и концентрация: good (всё ясно) | slight (иногда отвлекаюсь, забываю мелочи) | slower (думается медленнее) | support (трудно собраться с мыслями)
+- fog: туман в голове: none | morning (только утром) | daily (большую часть дня) | allday (весь день)
 - symptoms: массив из: fatigue (усталость), restless_mind (беспокойный ум, тревога), mood (перепады настроения), pulse_awareness (ощутимое сердцебиение), movement_stiff (скованность, суставы), irritable_day (раздражительность), cool_sensitivity (мёрзну), ice_craving (тяга грызть лёд), restless_legs (беспокойные ноги), sensory_shift (онемение, покалывание); «в теле ничего не беспокоит» → ["nothing"]
 Текст: «${text.replace(/[«»]/g, '"')}»`;
   // Haiku 5.5 по умолчанию думает: первый блок ответа — thinking, поэтому callClaudeSimple (content[0].text) давал ''.
@@ -10429,7 +10433,8 @@ ${male ? '' : '- hf_intensity: приливы за сутки: none (прямо 
   let j = {}; try { const m = raw.match(/\{[\s\S]*\}/); j = m ? JSON.parse(m[0]) : {}; } catch (_) { j = {}; }
   const out = {};
   for (const k of ['sleep_qual', 'energy']) { const v = Math.round(Number(j[k])); if (v >= 1 && v <= 10) out[k] = v; }
-  for (const k of Object.keys(_VF_ENUM)) { if (male && k === 'hf_intensity') continue; const v = String(j[k] == null ? '' : j[k]); if (_VF_ENUM[k].includes(v)) out[k] = v; }
+  if (!male && (j.period_today === true || j.period_today === 'true')) out.period_today = true;
+  for (const k of Object.keys(_VF_ENUM)) { if (male && /^hf_/.test(k)) continue; const v = String(j[k] == null ? '' : j[k]); if (_VF_ENUM[k].includes(v)) out[k] = v; }
   if (Array.isArray(j.symptoms)) { const a = [...new Set(j.symptoms.map(String).filter(x => _VF_SYM.includes(x)))]; if (a.length) out.symptoms = a.includes('nothing') ? ['nothing'] : a; }
   if (typeof j.new_symptoms === 'string' && j.new_symptoms.trim()) out.new_symptoms = j.new_symptoms.trim().slice(0, 200);
   return jsonResponse({ ok: true, fields: out }, corsHeaders);
