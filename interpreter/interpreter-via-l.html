@@ -5585,7 +5585,7 @@ function setLang(l){
   // так и остался испанским.
   setTimeout(function(){ try{ _reportEnsureLang('weekly'); _reportEnsureLang('monthly'); }catch(e){} },0);
   try{ _bpI18n(); }catch(e){}
-  try{ _ckI18n(); }catch(e){}   // тексты короткого прохода (ворота «Тело», «+ тиск», недельный обзор)   // подписи блока «Давление» на текущем языке (значения полей сохраняются)
+  try{ _ckI18n(); _vfI18n(); }catch(e){}   // тексты короткого прохода и голосового ввода; (ворота «Тело», «+ тиск», недельный обзор)   // подписи блока «Давление» на текущем языке (значения полей сохраняются)
   try{ if(typeof _pmIdle==='function' && !_pmBusy) _pmIdle(); }catch(e){}   // циферблат/кнопка пульса — на текущем языке (кроме идущего замера)
   try{ if(typeof renderSleepScale==='function')renderSleepScale(); }catch(e){}
   try{ if(typeof _applySleepEnds==='function')_applySleepEnds(); }catch(e){}
@@ -10293,9 +10293,9 @@ function _ckShow(id, on, keys){
 function _ckRefresh(){
   if(!document.getElementById('ck-eve')) return;
   var wk=_ckWeekly(), bad=_ckNightBad();
-  _ckShow('ck-eve', wk||bad, ['alc','last_meal','evening_food','caffeine_late']);
-  _ckShow('ck-stress', wk||bad||(_ckTouched('energy')&&_ckNum('energy')<=4), ['stress']);
-  _ckShow('ck-sore', _ckSoreDue(), ['sore']);
+  _ckShow('ck-eve', wk||bad||!!(window.__vfForce&&window.__vfForce.eve), ['alc','last_meal','evening_food','caffeine_late']);
+  _ckShow('ck-stress', wk||bad||!!(window.__vfForce&&window.__vfForce.stress)||(_ckTouched('energy')&&_ckNum('energy')<=4), ['stress']);
+  _ckShow('ck-sore', _ckSoreDue()||!!(window.__vfForce&&window.__vfForce.sore), ['sore']);
   var bo=_ckBpOpen(), bb=document.getElementById('bp-block'), bm=document.getElementById('bp-more');
   if(bb) bb.style.display=bo?'':'none'; if(bm) bm.style.display=bo?'none':'';
   // «Тело»: в недельный обзор — сразу список; иначе ворота
@@ -10341,6 +10341,123 @@ function _ckBanner(){
 // Пересчёт на любое касание в ленте (шкалы сна/энергии — кнопки без change-события)
 (function(){ function on(){ if(document.body.classList.contains('flow-mode')) setTimeout(function(){ try{ _ckRefresh(); }catch(e){} },0); }
   document.addEventListener('change', on, false); document.addEventListener('click', on, false); })();
+// ══ ГОЛОСОВОЕ ЗАПОЛНЕНИЕ (2027-01-01) ═══════════════════════════════════════════════════════
+// Речь → текст на самом телефоне (плагин @capacitor-community/speech-recognition; в браузере — Web Speech API,
+// если есть), текст → воркер /voice-fill (Haiku 5.5, ≈$0,001) → клик по тем же кнопкам, что и руками:
+// гейт, «тронуто», условные блоки работают как при ручном ответе. Не сказано — человек дозаполняет кнопками.
+var _VF_T={
+  t:{ru:'Заполнить голосом',uk:'Заповнити голосом',en:'Fill in by voice',es:'Rellenar con la voz',de:'Per Sprache ausfüllen',pt:'Preencher por voz',fr:'Remplir à la voix',pl:'Wypełnij głosem',it:'Compila con la voce',he:'מילוי בקול',ja:'声で入力',ko:'음성으로 입력'},
+  h:{ru:'Скажите одной-двумя фразами: как спали и сколько раз просыпались, как силы, что нового. Остальное отметите кнопками.',uk:'Скажіть одним-двома реченнями: як спали й скільки разів прокидалися, як сили, що нового. Решту позначите кнопками.',en:'Say it in a sentence or two: how you slept and how often you woke up, your energy, anything new. Tap the rest.',es:'Dilo en una o dos frases: cómo dormiste y cuántas veces te despertaste, tu energía, si hay algo nuevo. El resto, con los botones.',de:'Sagen Sie es in ein, zwei Sätzen: wie Sie geschlafen haben und wie oft Sie aufgewacht sind, Ihre Energie, was neu ist. Den Rest tippen Sie an.',pt:'Diga em uma ou duas frases: como dormiu e quantas vezes acordou, sua energia, o que há de novo. O resto, nos botões.',fr:'Dites-le en une ou deux phrases : votre sommeil et vos réveils, votre énergie, ce qui est nouveau. Le reste, en touchant les boutons.',pl:'Powiedz jednym-dwoma zdaniami: jak spałaś i ile razy się budziłaś, jak z energią, co nowego. Resztę zaznaczysz przyciskami.',it:'Dillo in una o due frasi: come hai dormito e quante volte ti sei svegliata, l’energia, cosa c’è di nuovo. Il resto con i pulsanti.',he:'אמרו במשפט או שניים: איך ישנתם וכמה פעמים התעוררתם, איך האנרגיה, מה חדש. את השאר תסמנו בכפתורים.',ja:'1〜2文で話してください：眠りと夜中に目が覚めた回数、元気さ、新しい変化。残りはボタンで選べます。',ko:'한두 문장으로 말해 주세요: 잠은 어땠고 몇 번 깼는지, 기운은 어떤지, 새로운 변화가 있는지. 나머지는 버튼으로 고르면 돼요.'},
+  ex:{ru:'«Спала плохо, просыпалась два раза, ночью был прилив, сил мало, вчера бокал вина»',uk:'«Спала погано, прокидалась двічі, вночі був приплив, сил мало, вчора келих вина»',en:'“Slept badly, woke up twice, had a hot flash at night, low energy, a glass of wine yesterday”',es:'«Dormí mal, me desperté dos veces, tuve un sofoco por la noche, poca energía, ayer una copa de vino»',de:'„Schlecht geschlafen, zweimal aufgewacht, nachts eine Hitzewallung, wenig Energie, gestern ein Glas Wein“',pt:'“Dormi mal, acordei duas vezes, tive um fogacho à noite, pouca energia, ontem uma taça de vinho”',fr:'« Mal dormi, réveillée deux fois, une bouffée de chaleur la nuit, peu d’énergie, un verre de vin hier »',pl:'„Spałam źle, budziłam się dwa razy, w nocy uderzenie gorąca, mało energii, wczoraj kieliszek wina”',it:'«Ho dormito male, mi sono svegliata due volte, una vampata di notte, poca energia, ieri un bicchiere di vino»',he:'״ישנתי רע, התעוררתי פעמיים, היה לי גל חום בלילה, מעט אנרגיה, אתמול כוס יין״',ja:'「よく眠れず、2回目が覚めた。夜にほてりがあった。元気が出ない。昨日はワインを1杯」',ko:'“잠을 잘 못 잤고 두 번 깼어요. 밤에 열감이 있었고 기운이 없어요. 어제 와인 한 잔”'},
+  ex_l:{ru:'Например:',uk:'Наприклад:',en:'For example:',es:'Por ejemplo:',de:'Zum Beispiel:',pt:'Por exemplo:',fr:'Par exemple :',pl:'Na przykład:',it:'Per esempio:',he:'לדוגמה:',ja:'例：',ko:'예:'},
+  mic:{ru:'🎤 Говорить',uk:'🎤 Говорити',en:'🎤 Speak',es:'🎤 Hablar',de:'🎤 Sprechen',pt:'🎤 Falar',fr:'🎤 Parler',pl:'🎤 Mów',it:'🎤 Parla',he:'🎤 לדבר',ja:'🎤 話す',ko:'🎤 말하기'},
+  stop:{ru:'⏹ Готово',uk:'⏹ Готово',en:'⏹ Done',es:'⏹ Listo',de:'⏹ Fertig',pt:'⏹ Pronto',fr:'⏹ Terminé',pl:'⏹ Gotowe',it:'⏹ Fatto',he:'⏹ סיום',ja:'⏹ 完了',ko:'⏹ 완료'},
+  go:{ru:'Разложить по анкете',uk:'Розкласти по анкеті',en:'Fill in the check-in',es:'Rellenar el registro',de:'In den Check-in übernehmen',pt:'Preencher o registro',fr:'Remplir le bilan',pl:'Wypełnij ankietę',it:'Compila il check-in',he:'למלא את השאלון',ja:'チェックインに反映',ko:'체크인에 채우기'},
+  ph:{ru:'Можно и написать текстом',uk:'Можна й написати текстом',en:'You can also type it',es:'También puedes escribirlo',de:'Sie können es auch tippen',pt:'Também pode escrever',fr:'Vous pouvez aussi l’écrire',pl:'Możesz też to wpisać',it:'Puoi anche scriverlo',he:'אפשר גם להקליד',ja:'文字で入力しても大丈夫です',ko:'글로 입력해도 돼요'},
+  lis:{ru:'Слушаю… Скажите и нажмите «Готово».',uk:'Слухаю… Скажіть і натисніть «Готово».',en:'Listening… Speak, then tap “Done”.',es:'Escuchando… Habla y pulsa «Listo».',de:'Ich höre zu… Sprechen Sie und tippen Sie auf „Fertig“.',pt:'Ouvindo… Fale e toque em “Pronto”.',fr:'J’écoute… Parlez, puis touchez « Terminé ».',pl:'Słucham… Powiedz i naciśnij „Gotowe”.',it:'Ti ascolto… Parla e poi tocca «Fatto».',he:'מקשיבה… דברו ולחצו ״סיום״.',ja:'聞いています… 話したら「完了」を押してください。',ko:'듣고 있어요… 말한 뒤 “완료”를 눌러 주세요.'},
+  wait:{ru:'Раскладываю по анкете…',uk:'Розкладаю по анкеті…',en:'Filling in…',es:'Rellenando…',de:'Wird übernommen…',pt:'Preenchendo…',fr:'Remplissage…',pl:'Wypełniam…',it:'Compilo…',he:'ממלאת…',ja:'反映しています…',ko:'채우는 중…'},
+  done:{ru:'Отмечено ответов: {n}. Проверьте их и дозаполните остальное кнопками.',uk:'Позначено відповідей: {n}. Перевірте їх і дозаповніть решту кнопками.',en:'Answers filled in: {n}. Check them and tap the rest.',es:'Respuestas marcadas: {n}. Revísalas y completa el resto con los botones.',de:'Ausgefüllte Antworten: {n}. Prüfen Sie sie und tippen Sie den Rest an.',pt:'Respostas marcadas: {n}. Confira e complete o resto nos botões.',fr:'Réponses remplies : {n}. Vérifiez-les et complétez le reste.',pl:'Zaznaczone odpowiedzi: {n}. Sprawdź je i uzupełnij resztę przyciskami.',it:'Risposte compilate: {n}. Controllale e completa il resto con i pulsanti.',he:'סומנו תשובות: {n}. בדקו אותן והשלימו את השאר בכפתורים.',ja:'入力された回答：{n}件。確認して、残りをボタンで選んでください。',ko:'채워진 답변: {n}개. 확인하고 나머지를 버튼으로 골라 주세요.'},
+  none:{ru:'Не нашла в сказанном ответов на вопросы анкеты — попробуйте сказать про сон, силы и самочувствие.',uk:'Не знайшла в сказаному відповідей на запитання анкети — спробуйте сказати про сон, сили й самопочуття.',en:'I couldn’t find answers to the check-in questions — try mentioning your sleep, energy and how you feel.',es:'No encontré respuestas a las preguntas del registro: prueba a hablar del sueño, la energía y cómo te sientes.',de:'Ich habe keine Antworten auf die Fragen gefunden — erzählen Sie von Schlaf, Energie und Befinden.',pt:'Não encontrei respostas às perguntas — tente falar do sono, da energia e de como se sente.',fr:'Je n’ai pas trouvé de réponses aux questions : parlez de votre sommeil, de votre énergie et de votre état.',pl:'Nie znalazłam odpowiedzi na pytania ankiety — powiedz coś o śnie, energii i samopoczuciu.',it:'Non ho trovato risposte alle domande: prova a parlare di sonno, energia e come ti senti.',he:'לא מצאתי תשובות לשאלות — נסו לספר על השינה, האנרגיה וההרגשה.',ja:'質問への答えが見つかりませんでした。睡眠、元気さ、体調について話してみてください。',ko:'질문에 대한 답을 찾지 못했어요. 잠, 기운, 컨디션에 대해 말해 보세요.'},
+  err:{ru:'Не получилось — попробуйте ещё раз или напишите текстом.',uk:'Не вийшло — спробуйте ще раз або напишіть текстом.',en:'That didn’t work — try again or type it.',es:'No ha funcionado: inténtalo de nuevo o escríbelo.',de:'Das hat nicht geklappt — versuchen Sie es noch einmal oder tippen Sie.',pt:'Não deu certo — tente de novo ou escreva.',fr:'Ça n’a pas marché : réessayez ou écrivez-le.',pl:'Nie udało się — spróbuj jeszcze raz albo wpisz tekst.',it:'Non ha funzionato: riprova o scrivilo.',he:'זה לא הצליח — נסו שוב או הקלידו.',ja:'うまくいきませんでした。もう一度試すか、文字で入力してください。',ko:'잘 되지 않았어요. 다시 해 보거나 글로 입력해 주세요.'},
+  perm:{ru:'Нет доступа к микрофону или распознаванию речи — разрешите их в настройках телефона или напишите текстом.',uk:'Немає доступу до мікрофона чи розпізнавання мовлення — дозвольте їх у налаштуваннях телефона або напишіть текстом.',en:'No access to the microphone or speech recognition — allow it in your phone settings, or type it.',es:'No hay acceso al micrófono o al reconocimiento de voz: actívalo en los ajustes del teléfono o escríbelo.',de:'Kein Zugriff auf Mikrofon oder Spracherkennung — erlauben Sie ihn in den Telefoneinstellungen oder tippen Sie.',pt:'Sem acesso ao microfone ou ao reconhecimento de fala — permita nos ajustes do telefone ou escreva.',fr:'Pas d’accès au micro ou à la reconnaissance vocale : autorisez-le dans les réglages du téléphone, ou écrivez.',pl:'Brak dostępu do mikrofonu lub rozpoznawania mowy — zezwól w ustawieniach telefonu albo wpisz tekst.',it:'Nessun accesso al microfono o al riconoscimento vocale: consentilo nelle impostazioni del telefono o scrivi.',he:'אין גישה למיקרופון או לזיהוי דיבור — אשרו בהגדרות הטלפון או הקלידו.',ja:'マイクまたは音声認識へのアクセスがありません。電話の設定で許可するか、文字で入力してください。',ko:'마이크나 음성 인식 권한이 없어요. 휴대폰 설정에서 허용하거나 글로 입력해 주세요.'},
+  priv:{ru:'Речь в текст переводит сам телефон. Текст уходит на сервер VIA-L только чтобы разложить его по анкете и не сохраняется.',uk:'Мовлення в текст перетворює сам телефон. Текст іде на сервер VIA-L лише для того, щоб розкласти його по анкеті, і не зберігається.',en:'Your phone turns speech into text. The text goes to the VIA-L server only to fill in the check-in and isn’t stored.',es:'El teléfono convierte la voz en texto. El texto va al servidor de VIA-L solo para rellenar el registro y no se guarda.',de:'Ihr Telefon wandelt Sprache in Text um. Der Text geht nur zum Ausfüllen an den VIA-L-Server und wird nicht gespeichert.',pt:'O próprio telefone transforma a fala em texto. O texto vai ao servidor da VIA-L só para preencher o registro e não é guardado.',fr:'Votre téléphone transforme la voix en texte. Le texte va au serveur VIA-L seulement pour remplir le bilan et n’est pas conservé.',pl:'Mowę na tekst zamienia sam telefon. Tekst trafia na serwer VIA-L tylko po to, by wypełnić ankietę, i nie jest zapisywany.',it:'È il telefono a trasformare la voce in testo. Il testo va al server VIA-L solo per compilare il check-in e non viene salvato.',he:'הטלפון עצמו הופך דיבור לטקסט. הטקסט נשלח לשרת VIA-L רק כדי למלא את השאלון ואינו נשמר.',ja:'音声から文字への変換は電話の中で行われます。文字はチェックインに反映するためだけにVIA-Lのサーバーへ送られ、保存されません。',ko:'말을 글로 바꾸는 건 휴대폰이 해요. 글은 체크인을 채우기 위해서만 VIA-L 서버로 가고 저장되지 않아요.'}
+};
+function _vfPlug(){ return (window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.SpeechRecognition)||null; }
+function _vfWebCtor(){ return window.SpeechRecognition||window.webkitSpeechRecognition||null; }
+function _vfCan(){ return !!(_vfPlug()||_vfWebCtor()); }
+var _vfOn=false, _vfWeb=null;
+function _vfMsg(k,n){ var m=document.getElementById('vf-msg'); if(!m) return; m.textContent=k?L(_VF_T[k]).replace('{n}',n):''; m.style.display=k?'':'none'; }
+function _vfMount(){
+  var old=document.getElementById('vf-card'); if(old) old.remove();
+  if(window.__editMode) return;
+  var pick=null; document.querySelectorAll('.step.flow-show').forEach(function(s){ var n=+String(s.id).replace('step',''); if(!pick && (STEP_CADENCE[n]||'daily')==='daily') pick=s; });
+  if(!pick) return;
+  var d=document.createElement('div'); d.id='vf-card'; d.className='card';
+  d.style.cssText='margin:0 0 14px;padding:14px 16px;';
+  d.innerHTML='<div class="step-badge" id="vf-t"></div><div class="q-prompt" id="vf-h" style="margin-top:6px;"></div>'
+    +'<div id="vf-ex" style="font-size:var(--fs-cap);color:var(--t3);line-height:1.45;margin:6px 0 10px;"></div>'
+    +'<textarea id="vf-text" class="manual-input" rows="3" maxlength="600" style="width:100%;text-align:left;font-size:var(--fs-body);"></textarea>'
+    +'<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">'
+    +'<button type="button" class="as-usual" id="vf-mic" onclick="_vfToggle()"></button>'
+    +'<button type="button" class="as-usual" id="vf-go" onclick="_vfSend()"></button></div>'
+    +'<div id="vf-msg" class="q-prompt" style="display:none;margin-top:8px;"></div>'
+    +'<div id="vf-priv" style="font-size:var(--fs-cap);color:var(--t3);line-height:1.4;margin-top:8px;"></div>';
+  pick.parentNode.insertBefore(d, pick);   // сразу перед первым ежедневным блоком (под заголовком группы)
+  _vfI18n();
+}
+function _vfI18n(){
+  var set=function(id,txt){ var e=document.getElementById(id); if(e) e.textContent=txt; };
+  set('vf-t','🎤 '+L(_VF_T.t)); set('vf-h',L(_VF_T.h)); set('vf-ex',L(_VF_T.ex_l)+' '+L(_VF_T.ex)); set('vf-priv',L(_VF_T.priv));
+  set('vf-go',L(_VF_T.go));
+  var m=document.getElementById('vf-mic'); if(m){ m.style.display=_vfCan()?'':'none'; m.textContent=L(_vfOn?_VF_T.stop:_VF_T.mic); }
+  var t=document.getElementById('vf-text'); if(t) t.placeholder=L(_VF_T.ph);
+}
+async function _vfToggle(){ if(_vfOn) return _vfStop(); return _vfStart(); }
+async function _vfStart(){
+  var ta=document.getElementById('vf-text'); _vfMsg('');
+  var p=_vfPlug();
+  try{
+    if(p){
+      var perm=await p.checkPermissions(); if(!perm||perm.speechRecognition!=='granted') perm=await p.requestPermissions();
+      if(!perm||perm.speechRecognition!=='granted'){ _vfMsg('perm'); return; }
+      try{ await p.removeAllListeners(); }catch(e){}
+      var base=ta.value?ta.value.trim()+' ':'';
+      p.addListener('partialResults', function(r){ var m=r&&r.matches&&r.matches[0]; if(m!=null) ta.value=base+m; });
+      p.addListener('listeningState', function(st){ if(st&&st.status==='stopped'&&_vfOn){ _vfOn=false; _vfI18n(); if(ta.value.trim()) _vfSend(); } });
+      _vfOn=true; _vfI18n(); _vfMsg('lis');
+      await p.start({language:_locale(), partialResults:true, popup:false, maxResults:1});
+    } else {
+      var C=_vfWebCtor(); if(!C){ _vfMsg('err'); return; }
+      var r=new C(); _vfWeb=r; r.lang=_locale(); r.interimResults=true; r.continuous=true;
+      var base2=ta.value?ta.value.trim()+' ':'';
+      r.onresult=function(e){ var s=''; for(var i=0;i<e.results.length;i++) s+=e.results[i][0].transcript; ta.value=base2+s; };
+      r.onerror=function(e){ _vfOn=false; _vfI18n(); _vfMsg(e&&/not-allowed|service-not-allowed/.test(e.error)?'perm':'err'); };
+      r.onend=function(){ if(_vfOn){ _vfOn=false; _vfI18n(); if(ta.value.trim()) _vfSend(); } };
+      r.start(); _vfOn=true; _vfI18n(); _vfMsg('lis');
+    }
+  }catch(e){ _vfOn=false; _vfI18n(); _vfMsg(/denied|permission|not-allowed/i.test(String(e&&e.message||e))?'perm':'err'); }
+}
+async function _vfStop(){
+  _vfOn=false; _vfI18n();
+  try{ var p=_vfPlug(); if(p) await p.stop(); else if(_vfWeb) _vfWeb.stop(); }catch(e){}
+  var ta=document.getElementById('vf-text'); if(ta&&ta.value.trim()) _vfSend(); else _vfMsg('');
+}
+var _vfBusy=false;
+async function _vfSend(){
+  var ta=document.getElementById('vf-text'); var txt=ta?ta.value.trim():''; if(!txt||_vfBusy) return;
+  _vfBusy=true; _vfMsg('wait');
+  try{
+    var male=(typeof getRadio==='function'&&getRadio('gender')==='male');
+    var res=await fetch('https://interpreter.viaelcom.workers.dev/voice-fill',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({text:txt.slice(0,600), lang:(typeof lang!=='undefined'?lang:'en'), male:male})});
+    var j=await res.json(); if(!j||!j.ok) throw new Error('bad');
+    var n=_vfApply(j.fields||{}); _vfMsg(n?'done':'none', n);
+    if(n){ setTimeout(function(){ try{ var g=_refreshGate(); if(g.first) g.first.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} },350); }
+  }catch(e){ _vfMsg('err'); }
+  _vfBusy=false;
+}
+function _vfRadio(name,v){ var el=document.querySelector('input[name="'+name+'"][value="'+v+'"]'); if(!el) return 0; if(!el.checked) el.click(); return 1; }
+function _vfApply(f){
+  var n=0; window.__vfForce=window.__vfForce||{};
+  if(f.alc||f.last_meal||f.caffeine_late) window.__vfForce.eve=true;
+  if(f.stress) window.__vfForce.stress=true;
+  if(f.sore) window.__vfForce.sore=true;
+  try{ _ckRefresh(); }catch(e){}
+  if(f.sleep_qual){ try{ setSleepQual(+f.sleep_qual); n++; }catch(e){} }
+  if(f.energy){ try{ setEnergy(+f.energy); n++; }catch(e){} }
+  ['wake','hf_intensity','alc','last_meal','caffeine_late','stress','move_today','sore'].forEach(function(k){ if(f[k]) n+=_vfRadio(k,f[k]); });
+  if(f.cmp_delta && document.getElementById('cmpDelta')){ try{ _cmpDelta(f.cmp_delta,null); n++; }catch(e){} }
+  if(f.new_symptoms){ var ns=document.getElementById('new_symptoms');
+    if(ns){ if(f.new_symptoms==='none') _asUsual('new_symptoms',null); else { ns.value=f.new_symptoms; ns.dispatchEvent(new Event('input',{bubbles:true})); } n++; } }
+  if(Array.isArray(f.symptoms)&&f.symptoms.length){
+    var gateOn=document.getElementById('sym-gate')&&document.getElementById('sym-gate').style.display!=='none';
+    if(f.symptoms[0]==='nothing'){ if(gateOn) _vfRadio('sym_gate','no'); else { var s7=document.getElementById('sym7'); if(s7&&!s7.checked) s7.click(); } n++; }
+    else { if(gateOn) _vfRadio('sym_gate','yes');
+      f.symptoms.forEach(function(v){ var c=document.querySelector('#s3-sym input[type=checkbox][value="'+v+'"]'); if(c&&!c.checked){ c.click(); n++; } }); }
+  }
+  try{ _ckRefresh(); _refreshGate(); }catch(e){}
+  return n;
+}
 function _stepLastMap(){try{return JSON.parse(localStorage.getItem('vialp_steplast')||'{}')||{};}catch(e){return {};}}
 function _stepDue(n){
   var c=STEP_CADENCE[n];
@@ -10375,7 +10492,7 @@ function _allFlow(){ return FLOW_ALL.filter(function(n){ if(!_stepDue(n))return 
 function showAll(){
   if(!window.__editMode && typeof _passedToday==='function'&&_passedToday()){ _showDailyDoneGate(); return; }   // сегодня пройдено → гейт «возвращайтесь завтра»
   _showFlow(_allFlow()); if(typeof renderGadgetPanel==='function')renderGadgetPanel();
-  try{ window.__bpOpen=false; _ckRefresh(); _ckBanner(); }catch(e){}
+  try{ window.__bpOpen=false; window.__vfForce={}; _ckRefresh(); _ckBanner(); _vfMount(); }catch(e){}
   try{ if(typeof _cycTodayRender==='function')_cycTodayRender(); }catch(e){}
   try{ if(typeof _hfWakeRender==='function')_hfWakeRender(); }catch(e){}
   // Обычный проход: кнопка через строгий гейт — результат только когда все блоки отвечены.

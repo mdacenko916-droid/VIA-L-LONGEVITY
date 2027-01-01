@@ -1494,6 +1494,7 @@ export default {
       if (path === '/care-webhook')     return new Response('ok');
       if (path === '/anketa-submit')    return handleAnketaSubmit(request, env, corsHeaders, ctx);
       if (path === '/advisor-chat')     return handleAdvisorChat(request, env, corsHeaders, ctx);
+      if (path === '/voice-fill')       return handleVoiceFill(request, env, corsHeaders, ctx);   // голос → поля ежедневного прохода (2027-01-01)
       if (path === '/weekly-report')    return handleWeeklyReport(request, env, corsHeaders, ctx);
       if (path === '/check-report')     return handleCheckReport(request, env, corsHeaders, ctx);
       if (path === '/check-report-m')   return handleCheckReportM(request, env, corsHeaders, ctx);   // мужской разбор ADAM-L via-l.com/check-m/ (2026-12-21)   // опросник сайта via-l.com/check/
@@ -10377,6 +10378,50 @@ function _advKey(request, body) {
   return 'adv:' + who + ':' + day;
 }
 
+// ══ ГОЛОСОВОЕ ЗАПОЛНЕНИЕ ПРОХОДА (2027-01-01) ═══════════════════════════════════════════════
+// Телефон сам превращает речь в текст; сюда приходит только текст (≤600 знаков). Haiku 5.5 раскладывает
+// его по полям анкеты; назад уходят ТОЛЬКО значения из белого списка. Чего в речи нет — не возвращаем:
+// человек дозаполнит кнопками. ≈$0,001 за вызов.
+const _VF_ENUM = {
+  wake: ['none','once','multiple','many'], hf_intensity: ['none','mild','moderate','high'],
+  alc: ['no','yes'], last_meal: ['early','normal','late','verylate'], caffeine_late: ['none','one','many'],
+  stress: ['no','mild','high'], move_today: ['sedentary','light','walk','cardio','strength','yoga','pilates','hiit','sport'],
+  sore: ['none','mild','strong'], cmp_delta: ['better','same','worse'],
+};
+const _VF_SYM = ['fatigue','restless_mind','mood','pulse_awareness','movement_stiff','irritable_day','cool_sensitivity','ice_craving','restless_legs','sensory_shift','nothing'];
+async function handleVoiceFill(request, env, corsHeaders, ctx) {
+  if (request.method !== 'POST') return jsonResponse({ ok: false, error: 'method' }, corsHeaders, 405);
+  if (!env.CLAUDE_API_KEY) return jsonResponse({ ok: false, error: 'no_ai' }, corsHeaders, 503);
+  let body = {}; try { body = await request.json(); } catch (_) {}
+  const text = String(body.text || '').replace(/\s+/g, ' ').trim().slice(0, 600);
+  const lang = String(body.lang || 'en').slice(0, 5);
+  const male = !!body.male;
+  if (text.length < 3) return jsonResponse({ ok: false, error: 'empty' }, corsHeaders, 400);
+  const prompt = `Человек одной-двумя фразами рассказал о своём дне (язык: ${lang}). Разложи сказанное по полям анкеты.
+Верни ТОЛЬКО JSON-объект. Включай поле, ТОЛЬКО если человек прямо сказал об этом; ничего не додумывай; не сказано — не включай.
+Поля:
+- sleep_qual: 1–10 — как чувствует себя после сна (1 = совсем разбитая, 5 = так себе, 8 = хорошо выспалась, 10 = отлично)
+- wake: ночные пробуждения: none (ни разу) | once (1 раз) | multiple (2–4 раза) | many (5 и больше, «всю ночь»)
+${male ? '' : '- hf_intensity: приливы за сутки: none (не было) | mild | moderate | high\n'}- energy: 1–10 — энергия сегодня (1 = нет сил, 5 = средне, 8 = бодрая)
+- cmp_delta: основная жалоба по сравнению со вчера: better | same | worse
+- new_symptoms: новое в самочувствии — коротко, на языке человека; «ничего нового» → "none"
+- alc: алкоголь вчера: yes | no
+- last_meal: последний приём пищи вчера: early (до 18) | normal (18–20) | late (20–22) | verylate (после 22)
+- caffeine_late: кофе/крепкий чай после 14:00: none | one | many
+- stress: стресс вчера: no | mild | high
+- move_today: движение вчера: sedentary | light | walk | cardio | strength | yoga | pilates | hiit | sport
+- sore: мышцы сегодня: none | mild | strong
+- symptoms: массив из: fatigue (усталость), restless_mind (беспокойный ум, тревога), mood (перепады настроения), pulse_awareness (ощутимое сердцебиение), movement_stiff (скованность, суставы), irritable_day (раздражительность), cool_sensitivity (мёрзну), ice_craving (тяга грызть лёд), restless_legs (беспокойные ноги), sensory_shift (онемение, покалывание); «в теле ничего не беспокоит» → ["nothing"]
+Текст: «${text.replace(/[«»]/g, '"')}»`;
+  const raw = await callClaudeSimple(prompt, env, 300, ctx, 'voice-fill', lang, 'claude-haiku-5-5');
+  let j = {}; try { const m = raw.match(/\{[\s\S]*\}/); j = m ? JSON.parse(m[0]) : {}; } catch (_) { j = {}; }
+  const out = {};
+  for (const k of ['sleep_qual', 'energy']) { const v = Math.round(Number(j[k])); if (v >= 1 && v <= 10) out[k] = v; }
+  for (const k of Object.keys(_VF_ENUM)) { if (male && k === 'hf_intensity') continue; const v = String(j[k] == null ? '' : j[k]); if (_VF_ENUM[k].includes(v)) out[k] = v; }
+  if (Array.isArray(j.symptoms)) { const a = [...new Set(j.symptoms.map(String).filter(x => _VF_SYM.includes(x)))]; if (a.length) out.symptoms = a.includes('nothing') ? ['nothing'] : a; }
+  if (typeof j.new_symptoms === 'string' && j.new_symptoms.trim()) out.new_symptoms = j.new_symptoms.trim().slice(0, 200);
+  return jsonResponse({ ok: true, fields: out }, corsHeaders);
+}
 async function handleAdvisorChat(request, env, corsHeaders, ctx){
   if(request.method!=='POST') return jsonResponse({ok:false,error:'method'}, corsHeaders, 405);
   if(!env.CLAUDE_API_KEY)      return jsonResponse({ok:false,error:'no_ai'}, corsHeaders, 503);
