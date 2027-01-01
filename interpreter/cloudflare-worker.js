@@ -10402,8 +10402,8 @@ async function handleVoiceFill(request, env, corsHeaders, ctx) {
 Поля:
 - sleep_qual: 1–10 — как чувствует себя после сна (1 = совсем разбитая, 5 = так себе, 8 = хорошо выспалась, 10 = отлично)
 - wake: ночные пробуждения: none (ни разу) | once (1 раз) | multiple (2–4 раза) | many (5 и больше, «всю ночь»)
-${male ? '' : '- hf_intensity: приливы за сутки: none (не было) | mild | moderate | high\n'}- energy: 1–10 — энергия сегодня (1 = нет сил, 5 = средне, 8 = бодрая)
-- cmp_delta: основная жалоба по сравнению со вчера: better | same | worse
+${male ? '' : '- hf_intensity: приливы за сутки: none (прямо сказала, что приливов НЕ было) | mild | moderate | high | present (приливы были, сила не названа)\n'}- energy: 1–10 — энергия сегодня (1 = нет сил, 5 = средне, 8 = бодрая)
+- cmp_delta: основная жалоба по сравнению со вчера: better | same | worse — ТОЛЬКО если человек прямо сравнил со вчера («лучше, чем вчера», «так же»); общее «плохо/сил мало» — не сравнение
 - new_symptoms: новое в самочувствии — коротко, на языке человека; «ничего нового» → "none"
 - alc: алкоголь вчера: yes | no
 - last_meal: последний приём пищи вчера: early (до 18) | normal (18–20) | late (20–22) | verylate (после 22)
@@ -10413,7 +10413,19 @@ ${male ? '' : '- hf_intensity: приливы за сутки: none (не был
 - sore: мышцы сегодня: none | mild | strong
 - symptoms: массив из: fatigue (усталость), restless_mind (беспокойный ум, тревога), mood (перепады настроения), pulse_awareness (ощутимое сердцебиение), movement_stiff (скованность, суставы), irritable_day (раздражительность), cool_sensitivity (мёрзну), ice_craving (тяга грызть лёд), restless_legs (беспокойные ноги), sensory_shift (онемение, покалывание); «в теле ничего не беспокоит» → ["nothing"]
 Текст: «${text.replace(/[«»]/g, '"')}»`;
-  const raw = await callClaudeSimple(prompt, env, 300, ctx, 'voice-fill', lang, 'claude-haiku-5-5');
+  // Haiku 5.5 по умолчанию думает: первый блок ответа — thinking, поэтому callClaudeSimple (content[0].text) давал ''.
+  let raw = '';
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': env.CLAUDE_API_KEY, 'anthropic-version': '2023-06-01' },
+      body: JSON.stringify({ model: 'claude-haiku-5-5', max_tokens: 400, thinking: { type: 'disabled' }, messages: [{ role: 'user', content: prompt }] }),
+    });
+    const r = await resp.json();
+    logUsage(env, ctx, 'voice-fill', 'claude-haiku-5-5', '', lang, r, null);
+    raw = r && Array.isArray(r.content) ? r.content.filter(b => b.type === 'text').map(b => b.text).join('') : '';
+    if (!raw && r && r.error) return jsonResponse({ ok: false, error: 'ai' }, corsHeaders, 502);
+  } catch (e) { return jsonResponse({ ok: false, error: 'ai' }, corsHeaders, 502); }
   let j = {}; try { const m = raw.match(/\{[\s\S]*\}/); j = m ? JSON.parse(m[0]) : {}; } catch (_) { j = {}; }
   const out = {};
   for (const k of ['sleep_qual', 'energy']) { const v = Math.round(Number(j[k])); if (v >= 1 && v <= 10) out[k] = v; }
