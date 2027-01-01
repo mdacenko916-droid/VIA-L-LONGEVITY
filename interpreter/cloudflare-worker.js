@@ -10411,7 +10411,7 @@ ${male ? '' : '- hf_intensity: приливы за сутки: none (прямо 
 - last_meal: последний приём пищи вчера: early (до 18) | normal (18–20) | late (20–22) | verylate (после 22)
 - caffeine_late: кофе/крепкий чай после 14:00: none | one | many
 - stress: стресс вчера: no | mild | high
-- move_today: движение вчера: sedentary | light | walk | cardio | strength | yoga | pilates | hiit | sport
+- move_today: движение вчера: sedentary (сидел весь день) | light (немного) | walk (много ходил) | cardio (бег, велосипед, плавание) | strength (силовая, зал, гантели, штанга) | yoga (йога, растяжка) | pilates | hiit | sport (футбол, теннис, игра)
 - sore: мышцы сегодня: none | mild | strong
 - memory: память и концентрация: good (всё ясно) | slight (иногда отвлекаюсь, забываю мелочи) | slower (думается медленнее) | support (трудно собраться с мыслями)
 - fog: туман в голове: none | morning (только утром) | daily (большую часть дня) | allday (весь день)
